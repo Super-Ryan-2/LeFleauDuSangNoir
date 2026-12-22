@@ -1,0 +1,58 @@
+LEFLÉAUDUSANGNOIR : MUSIQUE DE VALMIRE
+========================================
+
+Version de travail du jeu en développement.
+Musique instrumentale originale produite par synthèse logicielle.
+Aucun échantillon externe, aucune voix et aucun chant.
+
+CONTENU
+-------
+GAL_Prologue_Sous_Titres.wav
+  16 secondes, lecture unique. Drone grave, nappes sombres et cloche fissurée
+  pour accompagner les textes du prologue.
+
+GAL_M01_Valmire_Exploration.wav
+  Boucle de 32 secondes. Exploration du village, nappes lentes, basse continue
+  et motif de cloche clairsemé.
+
+GAL_M01_Valmire_Combat.wav
+  Boucle de 32 secondes. Ajoute un ostinato grave, des percussions et des
+  frappes métalliques tout en conservant le motif de l'exploration.
+
+GAL_M01_Valmire_Boss.wav
+  Boucle de 32 secondes. Version plus dense et plus agressive pour la Mère des
+  Cendres, avec double pulsation, cuivres synthétiques et percussions rapides.
+
+GAL_M01_Valmire_Rite.wav
+  8 secondes, lecture unique. Montée modale et cloches pour le rite du puits.
+
+DIRECTION MUSICALE
+------------------
+Tempo commun : 120 BPM, mesure 4/4.
+Couleur : ré mineur avec des notes de mi bémol et de do dièse.
+Motif commun : ré, mi bémol, fa, do dièse.
+Les trois boucles ont la même durée, le même tempo et la même progression.
+Elles peuvent donc être synchronisées et fondues entre elles dans Unreal.
+
+INTÉGRATION CONSEILLÉE DANS UNREAL
+----------------------------------
+1. Importer les WAV dans le projet.
+2. Créer une classe Sound Class pour la musique, distincte des effets.
+3. Lancer les trois boucles de mission de manière synchronisée.
+4. Fondre entre exploration, combat et boss sur environ 1,5 à 2 secondes.
+5. Garder les signaux sonores des attaques au-dessus de la musique.
+6. Réduire légèrement la musique pendant les longs textes du prologue.
+7. Prévoir un réglage de volume musique séparé et vérifier le mode mono.
+
+FORMAT ET VÉRIFICATION
+----------------------
+WAV PCM 16 bits, stéréo, 44 100 Hz.
+Les durées, canaux, niveaux, absence de saturation et raccords de boucle ont
+été contrôlés automatiquement. Les résultats sont dans verification.json.
+Le rendu artistique doit encore être écouté et ajusté dans le jeu.
+
+PERSONNALISATION
+----------------
+composition.json résume le tempo, la progression et le motif.
+generate_music.py contient la synthèse et permet de régénérer les fichiers.
+Ces musiques sont des versions de travail fonctionnelles, pas un mix orchestral final.
