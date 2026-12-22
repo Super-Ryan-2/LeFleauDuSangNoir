@@ -1,0 +1,36 @@
+{
+  "title": "LeFléauDuSangNoir - Valmire - version de travail",
+  "original_synthesis": true,
+  "samples_used": false,
+  "voices_used": false,
+  "seed": 24051996,
+  "sample_rate": 44100,
+  "channels": 2,
+  "format": "PCM WAV 16-bit",
+  "bpm": 120,
+  "meter": "4/4",
+  "key_colour": "D minor with E-flat and C-sharp",
+  "progression": [
+    "Dm",
+    "Eb",
+    "Dm",
+    "C",
+    "Bb",
+    "Gm",
+    "Eb",
+    "A"
+  ],
+  "motif_midi": [
+    62,
+    63,
+    65,
+    61
+  ],
+  "loop_seconds": 32.0,
+  "loop_crossfade_seconds": 1.0,
+  "states": [
+    "exploration",
+    "combat",
+    "boss"
+  ]
+}

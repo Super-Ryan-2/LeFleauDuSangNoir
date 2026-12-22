@@ -1,0 +1,29 @@
+be90a19c5beadd556fb84a0c2fa4e93f2adb0eeec77e4e050767559a7a61c588  ./AGENTS.md
+36eb56c9d44b1f896486a569716c4b5b1aa97e60b850158daa62dd5256832f67  ./LISEZ-MOI.md
+77b61510496ee0e326ea46e6a16cdeb4507a1a17f6dc377b8e430ad5fb359247  ./LeFléauDuSangNoir.html
+1a042e1a271e3f16f2b82cb8add50264fddf49c9e95c68a605913f03bf6f5c4c  ./Mission 1/dialogue-villageois-aveugle.md
+b7de081fb281e2a689508e80cf7c4aa6908502e3773fb8a01fa63ced4da218c7  ./assets/audio/Gallia_Valmire_Music/GAL_M01_Valmire_Boss.wav
+4de7bdef76466387164db55f91c5015e6765609fdef61b7ee6ee0b24fed6f1d9  ./assets/audio/Gallia_Valmire_Music/GAL_M01_Valmire_Combat.wav
+201beb1a53d88dbe43859d5ca628eb0b3815acf78d51e582d862e3b68c4c5324  ./assets/audio/Gallia_Valmire_Music/GAL_M01_Valmire_Exploration.wav
+0bf506423c593a75840da8b53f5fc0a46ca22f967941557a8ed0c93fcdd51a34  ./assets/audio/Gallia_Valmire_Music/GAL_M01_Valmire_Rite.wav
+7214ad003ff41d9de903761a1cbacd01384a8f4516b0460d65ea9e5a6d120975  ./assets/audio/Gallia_Valmire_Music/GAL_Prologue_Sous_Titres.wav
+cd15fb3265049b4f8792ed75552d6f6d2a25fe0b6913ce591ca9519bd1af3bdb  ./assets/audio/Gallia_Valmire_Music/LISEZ_MOI.txt
+b0547a8e78e39192d7e0030203855f7252eeeae98455b73d7bf948ef26ca1e0a  ./assets/audio/Gallia_Valmire_Music/composition.json
+bba6fb0c72509e1d0bb52e78ad128582bc374bc51a894261070f4f0ecb16ccb5  ./assets/audio/Gallia_Valmire_Music/generate_music.py
+0b621c3aef2c7b0e140095d0c7fa71e370d7baea6a783cb75b5dd891759c5e4b  ./assets/audio/Gallia_Valmire_Music/verification.json
+aac0dcfa5c9d8b277a611aca92ff1cd0f6903ada92825332beaa477f804acdb3  ./assets/images/Jeu/apercu-prologue-digitise.png
+ce8644408723559adde3b96d1bb5aaac0c1d486cfa3cfc35334a8a1997f59e14  ./assets/images/Jeu/apercu-rodeurs-proposition.png
+dfb3107739ed9e37a1df8c671a6721ea46c901191a64b35c3e1afcb96b2f372d  ./assets/images/Jeu/apercu-villageois-aveugle.png
+337a0f8645f0d23fe1d62593d96bb2700a4fabd398bdfc1b572a9fd82ded538a  ./assets/images/Jeu/assets-natifs-build-r2.png
+9d12c1cc19249b09896b87539a1be37b0eac8030bfdc34a99bf36cdacbd7fb63  ./assets/images/Jeu/corrections-natives-r2.png
+6d29142660a84be86906c296d9e9e06817ca1503befb330e748298db1687f6cf  ./assets/images/References/01 - Mère des Cendres - design validé.jpg
+7dcc56412aad06085e98437975293cd646bfe4182aa6755e0244ca02af3e6070  ./assets/images/References/02 - Valmire nocturne - design validé.jpg
+9c55458f26e2af496604bc9946aca43abc86f07ca6cc1c7befcebcd86662bc97  ./assets/images/References/03 - Porteur du Fléau - design validé.jpg
+61002fc09038f370a3c2f0fcc8b88a5fa3107df3a980f8b4da80bfc3969889fa  ./assets/images/References/04 - Sir Lucian - design validé.jpg
+883851e6ff2ad7a46c329b2ca8bcb718a413c86efffb8bccb419f44189e1ffa5  ./docs/DA-PIPELINE.md
+79c7d286f80e769dd455e5d900c8ab2a557587b835b785959bb6439509a3b7bc  ./docs/audit-synchronisation.md
+28e1906f0eb30a993824df978b37a17c8c19ab3123ad4d8547b66ea93d49d159  ./docs/bible-canonique.md
+ee77eb832ed5868de1d45d1c3dbd5d0d6c1aacb5b7bc0597db97a963166d11af  ./docs/da-manifest.json
+9abdc0bb1d9729c9db360f7622dbdc3f79226b4fb0fb162e88613b6b55811ee2  ./docs/index-references-DA.md
+70ddf8c53a2cbb53352f8ea3c34b43eb3fce497520551d745d20319897a42263  ./docs/projet-gallia.md
+a0071e959736be4094e0bbfbed05fb03c390cad01280f351e5a8369aa41c66ca  ./docs/sources-images.md
