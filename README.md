@@ -2,11 +2,13 @@ Ce dossier contient le jeu LeFléauDuSangNoir et ses documents de développement
 
 ## Version à tester maintenant
 
-**[Ouvrir la mission 1 sur GitHub Pages](https://super-ryan-2.github.io/LeFleauDuSangNoir/LeFleauDuSangNoir-Mission1-30min.html)** puis choisir **« Jouer la mission 1 »** pour commencer sans le prologue. Cliquer dans le jeu pour prendre le contrôle et suivre le marqueur **« OUVRIR LA PORTE »**. Aucun kill n’est requis.
+**[Ouvrir la mission 1 sur GitHub Pages](https://super-ryan-2.github.io/LeFleauDuSangNoir/LeFleauDuSangNoir-Mission1-30min.html)**, faire **Ctrl+F5**, puis choisir **« Jouer la mission 1 »**. Cliquer dans le jeu pour prendre le contrôle et suivre **« PRENDRE LE CHEMIN DU MOULIN »**. Les maisons, le puits, l’Aveugle et les lectures sont facultatifs. Aucun kill n’est requis.
 
-Cette candidate est publiée en petits fichiers modifiables dans `mission-1-30min/js/` et `mission-1-30min/css/`, avec la coquille `LeFleauDuSangNoir-Mission1-30min.html` à la racine. Déploiement vérifié au commit `4f287dbe2eedbb916093d886e83fca1ca0b98d1d` : 17 fichiers sur 17 correspondent aux sources par taille et blob Git. Le guide de modification est dans [`mission-1-30min/README.md`](mission-1-30min/README.md) et l’audit dans [`docs/mission-1-30min-audit.md`](docs/mission-1-30min-audit.md).
+Cette candidate est publiée en fichiers modifiables dans `mission-1-30min/js/` et `mission-1-30min/css/`, avec la coquille `LeFleauDuSangNoir-Mission1-30min.html` à la racine. Révision runtime et guide vérifiée au commit `200eccd2adc595a257d40238e8fd8fb75e1d54d5`, avec le code du chemin au commit `9ed022727387e205d8fad50dd1d44749b0def2d8` : 17 fichiers sur 17 correspondent aux sources par taille, SHA-256 et blob Git. Le guide est dans [`mission-1-30min/README.md`](mission-1-30min/README.md) et l’audit dans [`docs/mission-1-30min-audit.md`](docs/mission-1-30min-audit.md).
 
-**Workflow obligatoire : faire un commit sur `main` après chaque modification logique.** Conserver l’ordre des 12 scripts classiques, exécuter les tests, attendre GitHub Pages, recharger avec Ctrl+F5, vérifier la console et jouer la modification. Ne pas accumuler les changements non poussés.
+La révision corrige les modèles 3D et les portes, les PNJ, le mobilier, les dialogues sans clic de reprise, l’exploration facultative, la largeur du village et le chemin extérieur. Celui-ci compte dix cibles espacées et seule sa sortie est obligatoire. **Pour cette passe, tester jusqu’au refuge seulement**, sans évaluer le boss, le rite ou la sortie.
+
+**Workflow obligatoire : faire un commit sur `main` après chaque modification logique.** Conserver l’ordre des 12 scripts classiques, exécuter les tests, attendre GitHub Pages, recharger avec Ctrl+F5, vérifier la console et jouer la modification. Ne pas accumuler les changements non poussés. N’ajouter aucun remplissage obligatoire pour atteindre 30 minutes.
 
 L’ancien [`LeFléauDuSangNoir.html`](LeFl%C3%A9auDuSangNoir.html) reste disponible séparément. C’est une version autonome partielle : sur cette ancienne page, tuer les monstres ne débloque pas la suite. Ne pas l’utiliser pour tester le chemin des cendres.
 
@@ -33,7 +35,7 @@ Le principe des Rôdeurs est arbitré, mais **leur design visuel reste en attent
 
 Les tests consignés pour la version Three.js sont simulés sous Node et Python. Les exports prouvent le contenu des scripts inline ou externes du build ; les aperçus sont ensuite des rendus logiciels. Ils ne prouvent ni le rendu dans un vrai navigateur, ni une écoute réelle, ni les performances, ni un playtest humain.
 
-Pour la candidate Pages, les contrôles PASS sont de 543 vérifications système, 53 runtime autonome, 53 runtime Pages avec scripts séparés, 34 build autonome et 165 audit statique Pages. Les durées restent estimées : 34,38 min au boss pour le profil attentif hypothétique, mais 9,22 min pour le speedrun de stress. Le minimum de 30 min n’est donc pas garanti. L’URL canonique et une CSS ont été ouvertes en HTTP, sans exécution WebGL dans un vrai navigateur. Voir le [rapport de mission](docs/mission-1-30min-audit.md) et le [rapport de validation](docs/mission-1-30min-validation.json).
+Pour la candidate Pages, les contrôles PASS sont de 757 vérifications système, 61 runtime Pages avec scripts séparés et 79 rendus factices, 183 contrôles d’audit statique, 55 contrôles de validation consolidée et 20 contrôles de déploiement, dont 17 fichiers sur 17. Les anciennes durées estimées de 9,22 à 54,46 minutes décrivaient les lectures obligatoires supprimées : elles sont obsolètes et la durée n’a pas été recalculée. La passe demandée s’arrête au refuge ; le boss, le rite et la sortie ne sont pas validés. L’URL canonique et une CSS ont été ouvertes en HTTP, sans exécution WebGL dans un vrai navigateur. Voir le [rapport de mission](docs/mission-1-30min-audit.md) et le [rapport de validation](docs/mission-1-30min-validation.json).
 
 Aucun fichier `.uproject` ou `.blend` n’a été trouvé dans les sources rassemblées ici. Ce dossier n’est donc pas présenté comme un projet Unreal ou Blender complet. La stack de travail actuelle est Three.js dans Vibe Work.
 

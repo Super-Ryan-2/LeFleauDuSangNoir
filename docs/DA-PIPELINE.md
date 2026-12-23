@@ -15,6 +15,16 @@
 
 Pour la candidate Pages, les scripts sont les fichiers de `mission-1-30min/js/` et les styles ceux de `mission-1-30min/css/`. Extraire les preuves de ces fichiers externes, sans recompresser les assets gelés. **Faire un commit sur `main` après chaque modification logique**, puis attendre Pages, recharger avec Ctrl+F5 et tester dans un vrai navigateur. Ne pas utiliser le dossier Desktop historique comme source de publication.
 
+## Révision des modèles et du village du 23 décembre 2026
+
+- Les images flottantes des interactions sont remplacées par des modèles procéduraux Three.js reconnaissables, ancrés au sol et alignés sur leurs collisions. Les portes restent dans leur dormant et s’ouvrent par pivot, sans vantail détaché devant l’encadrement.
+- Les PNJ et leurs trajectoires sont déplacés hors des murs. Les intérieurs reçoivent des armoires, lits, tables, chaises, coffres, étagères, bancs, autel et colonnes en volumes 3D.
+- Le village est élargi pour espacer la cloche, le puits et les cibles d’interaction. Le chemin du moulin est reconstruit en extérieur avec sol, route de terre, ornières, barrières, arbres, rochers et herbes, sans murs traversiers.
+- Ces modèles sont des géométries procédurales de travail. Le manifeste ne déclare aucune nouvelle couleur pour cette révision : les matériaux existants sont réutilisés, sans nouvelle texture numérisée ni recompression des assets préservés.
+- Les maisons, le puits, l’Aveugle et les lectures sont facultatifs. Seule la sortie du chemin fait avancer cette zone ; aucune lecture ou attente obligatoire n’est ajoutée pour remplir la durée.
+
+Cette révision est contrôlée par des tests simulés et des audits statiques. Elle ne constitue ni une validation WebGL dans un vrai navigateur, ni une validation artistique ou un playtest. Ryan doit tester le village et le chemin **jusqu’au refuge seulement** avant toute nouvelle passe sur le boss, le rite ou la sortie.
+
 ## Familles et exceptions
 
 - `surface` : décors, props, épée et textures procédurales générales ; 32 couleurs fixes.

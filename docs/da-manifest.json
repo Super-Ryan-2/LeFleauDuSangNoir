@@ -308,7 +308,7 @@
     }
   },
   "mission1Candidate": {
-    "status": "DÉPLOYÉ SUR GITHUB PAGES EN MULTI-FICHIERS, VALIDATION NAVIGATEUR ET PLAYTEST REQUIS",
+    "status": "CORRECTIONS JUSQU’AU REFUGE DÉPLOYÉES SUR GITHUB PAGES, VALIDATION NAVIGATEUR ET PLAYTEST REQUIS",
     "rootHtmlUpdated": false,
     "gitHubPagesUpdated": true,
     "baseCommit": "1224bfe203d1d3cdc2166f3ae622254d53fcebfb",
@@ -320,26 +320,26 @@
     },
     "auditReport": {
       "path": "docs/mission-1-30min-audit.md",
-      "sha256": "1c78a71782d81810baa548393833b4fc0c8a88707a07fc8f1565bec3892f6ba9",
-      "bytes": 17330
+      "bytes": 9403,
+      "sha256": "8d2a71537f64ebed49b83dcc6cadafb080182d6d28134383b77f08915690b938"
     },
     "sourceSha256": {
-      "standalone-helpers.js": "ed2355361d05eb38acead02f52294952c07f99ff8591cc7dc9e70277e056c978",
-      "standalone-app.js": "51d6f432aeb4688ea0bc7ab4abc98b059ff9907f7ea0f2a8b730fb5d1b3c384d",
-      "prologue-frames.js": "934d0d5e43a8aa6246a057690f24bb9b799d794f688abc14e0344f4ef5fa0f00",
-      "audio-system.js": "0dd160b948c35cf6f06b945c31eee95c2451a084ea04e59ee9a035d1ebf2f90a",
-      "rodeur-system.js": "f41f727dcfc81b1b225e6a5bcd93a6596be7a8d53c43f09c04298cfbaed434e0",
-      "arrival-system.js": "ba1918fe1fe8544e306218466bc9fb5bd8338c8ccfe1b8e980df65481523990b",
-      "village-interactions.js": "7bf15a60716db9fcfcdc1badcae4c5fd7e4a3474c81e64ca18713a1106ca60f5",
-      "prologue-draw.js": "aa3ff3f248c439b88eab8b82c47accd27d1e451085d00df38611526a7dc852db",
-      "mission-1-content.js": "921c63568a2d99bbda527d1949f9d1d1a593e2f455bd3f840e4c1f858fda5f19",
-      "mission-1-system.js": "8656e94a5729c97a087f64cc60ff915ba17f7a41cd517893e6960ff12f3d423f",
-      "menu-prologue-init.js": "dd2f9f89e505ebc8ac8a2d54d8bae7a2acb278c613e455d80729881fa5a863ab",
-      "menu-prologue-template.html": "23e17fb71afde591b5e4d602d5e6d012b2cb48050321985910cb8a3da8f226d6",
+      "LeFleauDuSangNoir-Mission1-30min.html": "93215e1afd7172158c274283c35aadeeda883b6eb664deb2d8cf9c664de01211",
+      "THREE-LICENSE.txt": "7dddf7c5b8fd10ee654db8857d75d104b5557889aa5a91fc4ca545ea7c07062f",
       "menu-prologue-style.css": "6b3dbf530ecd16fdeebf6a5302a2a429e8a80cf2acdfbdbbab78c34b25d7c710",
       "pixel-font.css": "a9d3ca4097413f1713de7958af7a2095c16271d9ea82cb1cd5dc24270bac59d8",
+      "arrival-system.js": "53dbe27d4f1779797c7c3081edc96681fdc396a84f2e91991711428abf37a25c",
+      "audio-system.js": "0dd160b948c35cf6f06b945c31eee95c2451a084ea04e59ee9a035d1ebf2f90a",
+      "menu-prologue-init.js": "a01d5d79d646f387daba49ac2c08c0c804124002a093fc06f1effe59e9a46f7d",
+      "mission-1-content.js": "2dd91b9534151c5af3e8db35697c731873976e6e73024b46b3a2e5323affac70",
+      "mission-1-system.js": "34c1a97feed0ce67e1b5c55cb1cdc1c75a9235f52bef3914f14ef7f630d551f8",
+      "prologue-draw.js": "aa3ff3f248c439b88eab8b82c47accd27d1e451085d00df38611526a7dc852db",
+      "prologue-frames.js": "934d0d5e43a8aa6246a057690f24bb9b799d794f688abc14e0344f4ef5fa0f00",
+      "rodeur-system.js": "f41f727dcfc81b1b225e6a5bcd93a6596be7a8d53c43f09c04298cfbaed434e0",
+      "standalone-app-prefix.js": "96189f1a8347f3cb5e497fc886ae9a695b33d0f3e66f2083bce638b91d68f4d4",
+      "standalone-helpers.js": "267a94956ae25fc1e5a6f3fec759c8988e7d609889fec307a72d1eb2665ae92c",
       "three.r128.min.js": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2",
-      "THREE-LICENSE.txt": "7dddf7c5b8fd10ee654db8857d75d104b5557889aa5a91fc4ca545ea7c07062f"
+      "village-interactions.js": "389fa8adc57fc56a42839748cf6ae32e9881df567a3f114bc2336694e4b51671"
     },
     "preservedAssets": {
       "validatedFrames": 33,
@@ -347,24 +347,11 @@
       "prologueFramesSha256": "934d0d5e43a8aa6246a057690f24bb9b799d794f688abc14e0344f4ef5fa0f00",
       "rodeurDesign": "EN ATTENTE DE VALIDATION PAR RYAN",
       "blackBlood": "#000000",
-      "humanBlood": "Réservé aux 6 frames de l’Aveugle non infecté"
+      "humanBlood": "Réservé aux 6 frames de l’Aveugle non infecté",
+      "dialogueAveugleUnchanged": true,
+      "killRequired": false
     },
     "newAssets": [
-      {
-        "key": "mission1-icons",
-        "source": "Dessin procédural dans mission-1-system.js",
-        "raster": [
-          128,
-          128
-        ],
-        "family": "surface",
-        "colors": [
-          "#000000",
-          "#302822",
-          "#90827e",
-          "#d2d0d0"
-        ]
-      },
       {
         "key": "mission1-mere-idle/windup/dead",
         "source": "Dessin procédural dans mission-1-system.js",
@@ -379,11 +366,12 @@
           "#454c52",
           "#90827e",
           "#d2d0d0"
-        ]
+        ],
+        "status": "CONSERVÉ HORS DU PÉRIMÈTRE DE CETTE PASSE, NON PLAYTESTÉ"
       },
       {
         "key": "mission1-zone-geometry",
-        "source": "Géométries Three.js et textures R2 réutilisées",
+        "source": "Géométries Three.js procédurales et textures R2 réutilisées dans les scripts Pages",
         "raster": null,
         "family": "surface",
         "colors": [
@@ -393,35 +381,43 @@
           "#58483a",
           "#646b6a",
           "#777d8c"
-        ]
+        ],
+        "status": "PROPOSITION 3D EN ATTENTE DU PLAYTEST DE RYAN"
       },
       {
         "key": "mission1-mill-path-geometry",
-        "source": "Chemin des cendres procédural dans mission-1-content.js et mission-1-system.js, textures R2 réutilisées",
+        "source": "Chemin extérieur procédural dans mission-1-content.js, mission-1-system.js et standalone-app-prefix.js, textures R2 réutilisées",
         "raster": null,
         "resolution": {
-          "largeurMetres": 20,
+          "largeurZoneMetres": 44,
+          "largeurSolMetres": 64,
           "profondeurMetres": 500,
-          "grilleCollisionMetres": 0.25
+          "grilleCollisionMetres": 0.25,
+          "ciblesTotales": 10,
+          "ciblesObligatoires": 1
         },
         "family": "surface",
         "colors": [
-          "#454c52",
+          "#302822",
+          "#4b5848",
           "#58483a",
-          "#777d8c",
+          "#626b55",
+          "#6f5040",
           "#8294b8"
-        ]
+        ],
+        "status": "PROPOSITION 3D EN ATTENTE DU PLAYTEST DE RYAN JUSQU’AU REFUGE"
       },
       {
         "key": "mission1-chimes-audio",
         "source": "Oscillateurs procéduraux dans audio-system.js : 146,83, 220 et 329,63 Hz, sans échantillon externe ni voix",
         "raster": null,
         "family": "audio-procedural",
-        "colors": []
+        "colors": [],
+        "status": "FACULTATIF, AUCUNE PORTE OU PROGRESSION CONDITIONNÉE"
       },
       {
         "key": "mission1-hud",
-        "source": "menu-prologue-template.html et menu-prologue-style.css",
+        "source": "LeFleauDuSangNoir-Mission1-30min.html et mission-1-30min/css/menu-prologue-style.css",
         "raster": null,
         "family": "interface-html-css",
         "colors": [
@@ -467,7 +463,63 @@
         ],
         "svgSha256": "9967893a9b591ceb05881ff572d92c86b1b743a573776c62c6265524c9a30f3c",
         "pngSha256": "f22d911ab3192f92b421aa2ecddcdcd6b3a1951c4ea7add0c7fb6988d7f277d9",
-        "status": "PLANCHE LOGICIELLE INSPECTEE, VALIDATION WEBGL ET PLAYTEST OUVERTS"
+        "status": "HISTORIQUE, NE DÉCRIT PLUS LA RÉVISION COURANTE",
+        "obsolete": true,
+        "note": "Cette planche représentait 21 interactions requises. Elle ne doit plus servir à valider le rythme ou la durée."
+      },
+      {
+        "key": "mission1-procedural-interactions",
+        "source": "Modèles volumétriques procéduraux dans standalone-app-prefix.js, sans atlas d’icônes flottantes",
+        "sourceSha256": "96189f1a8347f3cb5e497fc886ae9a695b33d0f3e66f2083bce638b91d68f4d4",
+        "raster": null,
+        "family": "surface+fire",
+        "colors": [
+          "#000000",
+          "#302822",
+          "#303741",
+          "#454c52",
+          "#4b5848",
+          "#58483a",
+          "#626b55",
+          "#646b6a",
+          "#6f5040",
+          "#747875",
+          "#7b8063",
+          "#90827e",
+          "#d2d0d0",
+          "#f07d28",
+          "#ffb34d"
+        ],
+        "status": "PROPOSITION 3D EN ATTENTE DU PLAYTEST DE RYAN"
+      },
+      {
+        "key": "mission1-interior-furniture",
+        "source": "Meubles procéduraux dans standalone-app-prefix.js, placements dans mission-1-content.js et collisions dans mission-1-system.js",
+        "sourceSha256": {
+          "standalone-app-prefix.js": "96189f1a8347f3cb5e497fc886ae9a695b33d0f3e66f2083bce638b91d68f4d4",
+          "mission-1-content.js": "2dd91b9534151c5af3e8db35697c731873976e6e73024b46b3a2e5323affac70",
+          "mission-1-system.js": "34c1a97feed0ce67e1b5c55cb1cdc1c75a9235f52bef3914f14ef7f630d551f8"
+        },
+        "raster": null,
+        "family": "surface+fire",
+        "colors": [
+          "#000000",
+          "#302822",
+          "#303741",
+          "#454c52",
+          "#4b5848",
+          "#58483a",
+          "#626b55",
+          "#646b6a",
+          "#6f5040",
+          "#747875",
+          "#7b8063",
+          "#90827e",
+          "#d2d0d0",
+          "#f07d28",
+          "#ffb34d"
+        ],
+        "status": "PROPOSITION 3D EN ATTENTE DU PLAYTEST DE RYAN"
       }
     ],
     "reusedR2MaterialColors": {
@@ -478,133 +530,59 @@
     "tests": {
       "system": {
         "status": "PASS",
-        "checks": 543
-      },
-      "runtimeSimulated": {
-        "status": "PASS",
-        "checks": 53,
-        "renderCount": 80
+        "checks": 757
       },
       "pagesRuntimeSimulated": {
         "status": "PASS",
-        "checks": 53,
-        "renderCount": 80
-      },
-      "build": {
-        "status": "PASS",
-        "checks": 34
+        "checks": 61,
+        "renderCount": 79
       },
       "pagesStatic": {
         "status": "PASS",
-        "checks": 165
+        "checks": 183
       },
       "remoteDeployment": {
         "status": "PASS",
+        "checks": 20,
         "files": 17,
         "passed": 17,
-        "commit": "4f287dbe2eedbb916093d886e83fca1ca0b98d1d"
+        "commit": "200eccd2adc595a257d40238e8fd8fb75e1d54d5"
+      },
+      "directRoutes": {
+        "villageToMill": {
+          "spawn": {
+            "x": 0,
+            "z": 38,
+            "yaw": 0
+          },
+          "millDoor": {
+            "x": 6.2,
+            "z": -27
+          },
+          "reachable": true,
+          "flagsForced": []
+        },
+        "millPathToExit": {
+          "spawn": {
+            "x": 40,
+            "z": 130,
+            "yaw": 0
+          },
+          "exit": {
+            "x": 40,
+            "z": -350
+          },
+          "reachable": true,
+          "flagsForced": []
+        }
       },
       "durationModel": {
-        "status": "CALCUL ABOUTI, HYPOTHÈSES NON MESURÉES",
-        "gridMeters": 0.25,
-        "collisionRadiusMeters": 0.34,
-        "directDistanceMeters": 842.41,
-        "withRegistryReturnDistanceMeters": 983.25,
-        "interactionCounts": {
-          "millPath": 21,
-          "direct": 64,
-          "directMill": 4,
-          "errorMill": 14,
-          "withError": 74,
-          "optional": 7,
-          "exploration": 81,
-          "note": "Comptage des cibles E des routes, +2 pour la sortie de cachette de la maison 1 et la formule du puits, +1 pour la sortie de cachette après erreur. Les déclencheurs automatiques de flaque et le coup du tutoriel sont exclus et couverts par les autres hypothèses."
-        }
-      },
-      "evidenceSha256": {
-        "final-system.log": "a3de33652fe383a37bbdc1bbbe109daa3511ad8319d5ef135ec0d12cccad6f3a",
-        "final-runtime.log": "90cdb30a0c143e70665ccdb01c6c638dc8ff414a6907d78bfc477eb71fb3fc70",
-        "final-pages-runtime.log": "5939649331e6198a50360732538757333e9d599ff36604c53485d4a102d16e44",
-        "final-duration.log": "b2bdd74e9c702cd68a7c8dfe70fda3cbdc7f7fd832bdd1ae97e34c0e4da761c9",
-        "final-build-audit.log": "c0f1b8d33aa31e6d39de8e7544a023208cc9e70e84bfe9f3b3925caea506eb4c",
-        "final-pages-audit.log": "4896a06084a12ffa76256cedb6c7000553b23220cdb9f516d671ee286aca49b1",
-        "system-test-results.json": "3c21fecbec1aa51956054fb7a70fe5eeeea7b1f5bd5c2af093d6a72a9c78ce43",
-        "runtime-test-results.json": "e25ef2f6e41e36f3d1652a1b8203f67491ace0c700ae7a8ce7ca04ccda2d1bef",
-        "pages-runtime-test-results.json": "e25ef2f6e41e36f3d1652a1b8203f67491ace0c700ae7a8ce7ca04ccda2d1bef",
-        "duration-audit-results.json": "1f85a92524d89d586992a24633462fff85d595ceffb36b0d017d5388678c132d",
-        "build-audit-results.json": "84396720e2f1860a37a4aa30831beee5973ba39c547ed6de4b4b0a30703c9c90",
-        "pages-audit-results.json": "ae9b58efa2e3113579df340c2a1b858e72fe727631b03b49b21b8742e52460b5",
-        "pages-manifest.json": "b695a4c0f1541c5553a2ce719b4b2236948f0c7fd1d2e2eb5e34a0db922af59b",
-        "pages-deployment-verification.json": "40c3873db09fc192063386406a39dc7ff4c67ac92d2e1683a3e4bc40ff6b66ec",
-        "audio-regeneration-verification.json": "723f0a7ac57d69f372c64920da7b8c2cee709fa245db2a65f67a3efc9a614dbb"
+        "status": "NON RECALCULÉ APRÈS LES CORRECTIONS",
+        "previousEstimatesApplicable": false,
+        "reason": "Les anciennes hypothèses contenaient des lectures obligatoires supprimées à la demande de Ryan."
       }
     },
-    "durationEstimatesMinutes": {
-      "speedrunInforme": {
-        "atBossDefeated": 9.22,
-        "throughRite": 9.42,
-        "fullMission": 9.93,
-        "meetsThirtyMinutesAtBoss": false,
-        "assumptions": {
-          "id": "speedrun-informe",
-          "label": "Speedrun informé, stress test avec boss à 90 s",
-          "route": "direct",
-          "routeFactor": 1,
-          "speed": 2.4,
-          "interactionSeconds": 1,
-          "interactions": 64,
-          "encounterSeconds": 8,
-          "encounters": 5,
-          "tutorialSeconds": 20,
-          "pursuitSeconds": 0,
-          "bossSeconds": 90,
-          "observationSeconds": 0
-        }
-      },
-      "premierePartieAttentiveAvecRetour": {
-        "atBossDefeated": 34.38,
-        "throughRite": 35.0,
-        "fullMission": 36.71,
-        "meetsThirtyMinutesAtBoss": true,
-        "assumptions": {
-          "id": "joueur-normal",
-          "label": "Première partie attentive, erreur de vanne et retour au registre",
-          "route": "withError",
-          "routeFactor": 1.55,
-          "speed": 1.35,
-          "interactionSeconds": 4,
-          "interactions": 74,
-          "encounterSeconds": 30,
-          "encounters": 5,
-          "tutorialSeconds": 60,
-          "pursuitSeconds": 45,
-          "bossSeconds": 300,
-          "observationSeconds": 120
-        }
-      },
-      "explorationPrudente": {
-        "atBossDefeated": 50.64,
-        "throughRite": 51.51,
-        "fullMission": 54.46,
-        "meetsThirtyMinutesAtBoss": true,
-        "assumptions": {
-          "id": "exploration",
-          "label": "Exploration prudente, retour au registre et secondaires",
-          "route": "withError",
-          "routeFactor": 2.1,
-          "speed": 1.2,
-          "interactionSeconds": 5,
-          "interactions": 81,
-          "encounterSeconds": 40,
-          "encounters": 5,
-          "tutorialSeconds": 90,
-          "pursuitSeconds": 75,
-          "bossSeconds": 360,
-          "observationSeconds": 240
-        }
-      }
-    },
-    "durationLimit": "Estimations de conception, pas des playtests. Le minimum de 30 minutes avant la fin du boss n’est pas garanti, le speedrun informé restant sous 10 minutes.",
+    "durationLimit": "Les anciennes estimations ne s’appliquent plus. Aucune durée humaine n’a été mesurée et aucun remplissage obligatoire ne doit être ajouté pour atteindre 30 minutes.",
     "canonDecisionRequired": "La bible vise 30 minutes pour la mission entière et une slice de 25 à 35 minutes. La nouvelle consigne place 30 minutes avant la fin du boss. Ne pas réécrire le canon sans arbitrage de Ryan et playtest.",
     "manualUpload": {
       "required": false,
@@ -612,20 +590,21 @@
       "autonomousHistoricalSha256": "807a8015013bd41d7a236905f9eb69b3a7b6f1249ef70dea79205d7ac7f12e59"
     },
     "validationLimits": [
-      "Aucun rendu WebGL navigateur validé à ce stade.",
-      "Aucun playtest humain ou mesure de durée humaine à ce stade.",
-      "Les nouveaux visuels sont des propositions et ne modifient pas les assets gelés.",
+      "Aucun rendu WebGL dans un vrai navigateur validé.",
+      "Aucun playtest humain, mesure de durée humaine ou validation du plaisir de jeu.",
       "DOM, renderer et Web Audio factices dans les tests runtime.",
       "Aucune écoute réelle, mesure de performance, validation tactile ou manette.",
-      "La planche est un schéma logiciel inspecté, pas une capture WebGL.",
-      "La page canonique et une CSS ont été ouvertes en HTTP, sans exécution WebGL.",
-      "Les 17 fichiers ont été comparés par taille et blob Git, pas joués dans un navigateur.",
-      "Aucun navigateur automatisé n’était disponible pour cette publication."
+      "Les modèles 3D sont des propositions en attente du jugement visuel de Ryan.",
+      "Le playtest demandé s’arrête au refuge, sans valider le boss, le rite ou la sortie.",
+      "La page a été ouverte en HTTP, sans exécution WebGL.",
+      "Les 17 fichiers ont été comparés par taille, SHA-256 et blob Git, pas joués dans un navigateur.",
+      "Les scripts de test ne sont pas encore publiés dans le dossier Pages.",
+      "Les anciennes estimations de durée et l’ancienne planche ne décrivent plus cette révision."
     ],
     "rootHtmlUpdatedScope": "Ancien LeFléauDuSangNoir.html uniquement, préservé à l’identique",
     "candidateRootHtmlAdded": true,
     "deploymentBaseCommit": "2424929bca2752a42af31d3c15b2c088cb8decab",
-    "deploymentCommit": "4f287dbe2eedbb916093d886e83fca1ca0b98d1d",
+    "deploymentCommit": "200eccd2adc595a257d40238e8fd8fb75e1d54d5",
     "deploymentCommits": [
       {
         "sha": "211001320621753d8645e8bd214317748ea2a96e",
@@ -651,27 +630,72 @@
         "sha": "4f287dbe2eedbb916093d886e83fca1ca0b98d1d",
         "message": "Active la mission 1 multi-fichiers sur GitHub Pages",
         "url": "https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/4f287dbe2eedbb916093d886e83fca1ca0b98d1d"
+      },
+      {
+        "sha": "27f3b48bbf442b6f3d01c4f15673f1a6b53bf9a8",
+        "message": "Synchronise la documentation et les empreintes de la mission 1 Pages",
+        "url": "https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/27f3b48bbf442b6f3d01c4f15673f1a6b53bf9a8"
+      },
+      {
+        "sha": "283da0f6071ed83c4b85a91e6dcb3fba8bd9aa79",
+        "message": "Fluidifie les dialogues sans clic de reprise",
+        "url": "https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/283da0f6071ed83c4b85a91e6dcb3fba8bd9aa79"
+      },
+      {
+        "sha": "82c01c197ea13db570e545828a4efb7d622c7441",
+        "message": "Rend l’exploration du village facultative",
+        "url": "https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/82c01c197ea13db570e545828a4efb7d622c7441"
+      },
+      {
+        "sha": "491944452f0682d1efa02f875e3120ede476025d",
+        "message": "Remplace les images flottantes par des modèles 3D",
+        "url": "https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/491944452f0682d1efa02f875e3120ede476025d"
+      },
+      {
+        "sha": "671732ec955f1d9e976dd414ef44e7e882d998cb",
+        "message": "Espace le village et sécurise les interactions des PNJ",
+        "url": "https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/671732ec955f1d9e976dd414ef44e7e882d998cb"
+      },
+      {
+        "sha": "aa76c2dcdde66d7dc5bae62b303ef197ddf2abce",
+        "message": "Répare le fichier mission 1 tronqué lors du déploiement",
+        "url": "https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/aa76c2dcdde66d7dc5bae62b303ef197ddf2abce"
+      },
+      {
+        "sha": "2583bc30577a5855b6baa9c0cd46d735376dcc22",
+        "message": "Meuble les maisons et la chapelle en 3D",
+        "url": "https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/2583bc30577a5855b6baa9c0cd46d735376dcc22"
+      },
+      {
+        "sha": "9ed022727387e205d8fad50dd1d44749b0def2d8",
+        "message": "Reconstruit le chemin du moulin en extérieur",
+        "url": "https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/9ed022727387e205d8fad50dd1d44749b0def2d8"
+      },
+      {
+        "sha": "200eccd2adc595a257d40238e8fd8fb75e1d54d5",
+        "message": "Documente les corrections de la mission 1 jusqu’au refuge",
+        "url": "https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/200eccd2adc595a257d40238e8fd8fb75e1d54d5"
       }
     ],
     "pagesBuild": {
       "file": "LeFleauDuSangNoir-Mission1-30min.html",
       "directory": "mission-1-30min",
       "url": "https://super-ryan-2.github.io/LeFleauDuSangNoir/LeFleauDuSangNoir-Mission1-30min.html",
-      "bytes": 11255,
-      "sha256": "648dbba0aca81b06dbdc79995fd94363c04d934fba1f3cddff4bd0bce4f986a5",
+      "bytes": 11287,
+      "sha256": "93215e1afd7172158c274283c35aadeeda883b6eb664deb2d8cf9c664de01211",
       "fileCountWithGuide": 17,
       "scriptCount": 12,
       "styleCount": 2,
       "files": {
         "LeFleauDuSangNoir-Mission1-30min.html": {
-          "bytes": 11255,
-          "sha256": "648dbba0aca81b06dbdc79995fd94363c04d934fba1f3cddff4bd0bce4f986a5",
-          "blobSha": "0b59a904ffc33fd692064b6f08fd61d094eef86d"
+          "bytes": 11287,
+          "sha256": "93215e1afd7172158c274283c35aadeeda883b6eb664deb2d8cf9c664de01211",
+          "blobSha": "329e8d74b205fc52bb28973fdf72b74655a99a65"
         },
         "mission-1-30min/README.md": {
-          "bytes": 3776,
-          "sha256": "bcbfa83d9cb5c7ff0c7e35b9c94e4c0f067fb00e01cb1cc5a6121f3ddd5a6cf3",
-          "blobSha": "0b41d4b78a45c447e32c45025beae706df87f6b0"
+          "bytes": 5922,
+          "sha256": "4960f7ceaf61b84ed587099b7092d9937a4a7de7f026e9a24600eee5b28b7d64",
+          "blobSha": "5e96dbd12a83a929be51889d3509f7a0df776b65"
         },
         "mission-1-30min/THREE-LICENSE.txt": {
           "bytes": 1081,
@@ -689,9 +713,9 @@
           "blobSha": "a18da048c114e8f7a556737fe894eac4a5f28115"
         },
         "mission-1-30min/js/arrival-system.js": {
-          "bytes": 7273,
-          "sha256": "ba1918fe1fe8544e306218466bc9fb5bd8338c8ccfe1b8e980df65481523990b",
-          "blobSha": "170dfe03464e121ffb44073429e7889ed67a9e3d"
+          "bytes": 7766,
+          "sha256": "53dbe27d4f1779797c7c3081edc96681fdc396a84f2e91991711428abf37a25c",
+          "blobSha": "06662a3c0f3ddb8140cf94bc07802ced5a3fedfe"
         },
         "mission-1-30min/js/audio-system.js": {
           "bytes": 11632,
@@ -699,19 +723,19 @@
           "blobSha": "adbf7fc9341d37affa99679914894b8403aab124"
         },
         "mission-1-30min/js/menu-prologue-init.js": {
-          "bytes": 37351,
-          "sha256": "dd2f9f89e505ebc8ac8a2d54d8bae7a2acb278c613e455d80729881fa5a863ab",
-          "blobSha": "fcd9f88a8a2d4a213e9c2c390353e9dfa1ee0954"
+          "bytes": 38343,
+          "sha256": "a01d5d79d646f387daba49ac2c08c0c804124002a093fc06f1effe59e9a46f7d",
+          "blobSha": "de6393f1b9cb7ad90e39ad7e4ea8c24cf4ffbda0"
         },
         "mission-1-30min/js/mission-1-content.js": {
-          "bytes": 35325,
-          "sha256": "921c63568a2d99bbda527d1949f9d1d1a593e2f455bd3f840e4c1f858fda5f19",
-          "blobSha": "fb003ca17d0202bae6d103c4145a6635587e8120"
+          "bytes": 34141,
+          "sha256": "2dd91b9534151c5af3e8db35697c731873976e6e73024b46b3a2e5323affac70",
+          "blobSha": "3fb2ea78b837659031e3e08edf695ffd9e085415"
         },
         "mission-1-30min/js/mission-1-system.js": {
-          "bytes": 81563,
-          "sha256": "8656e94a5729c97a087f64cc60ff915ba17f7a41cd517893e6960ff12f3d423f",
-          "blobSha": "fbcb339ecfa925754981eb94e446accbe4c794a7"
+          "bytes": 77688,
+          "sha256": "34c1a97feed0ce67e1b5c55cb1cdc1c75a9235f52bef3914f14ef7f630d551f8",
+          "blobSha": "4aea923b0d25e74964576257230e0b3407efbc86"
         },
         "mission-1-30min/js/prologue-draw.js": {
           "bytes": 4342,
@@ -729,14 +753,14 @@
           "blobSha": "1ac97b1dbf71ff3027de03172cee1c6a77287f64"
         },
         "mission-1-30min/js/standalone-app-prefix.js": {
-          "bytes": 20739,
-          "sha256": "22fe20102cc59ea1db4349ff654f9ebe7aad112bb7842ca93b2b06ca712f9af6",
-          "blobSha": "af12933c7e6a776b2c1e2109439e5dfaeebf3b9d"
+          "bytes": 51695,
+          "sha256": "96189f1a8347f3cb5e497fc886ae9a695b33d0f3e66f2083bce638b91d68f4d4",
+          "blobSha": "f85d5e8761b89c35e96dc8ae26224e0146f3f9cc"
         },
         "mission-1-30min/js/standalone-helpers.js": {
-          "bytes": 492228,
-          "sha256": "ed2355361d05eb38acead02f52294952c07f99ff8591cc7dc9e70277e056c978",
-          "blobSha": "d0799e79f28727c27bb7ec9ffbf3b387a0607a89"
+          "bytes": 492229,
+          "sha256": "267a94956ae25fc1e5a6f3fec759c8988e7d609889fec307a72d1eb2665ae92c",
+          "blobSha": "b9ac2bd1c55eb486d0335a8175440ad473e50922"
         },
         "mission-1-30min/js/three.r128.min.js": {
           "bytes": 603445,
@@ -744,9 +768,9 @@
           "blobSha": "b14f47c0908bab15e890b468d53bb07db0be3a18"
         },
         "mission-1-30min/js/village-interactions.js": {
-          "bytes": 6009,
-          "sha256": "7bf15a60716db9fcfcdc1badcae4c5fd7e4a3474c81e64ca18713a1106ca60f5",
-          "blobSha": "f49405acb32dd687692c4ac43dde5da0038bc46a"
+          "bytes": 6008,
+          "sha256": "389fa8adc57fc56a42839748cf6ae32e9881df567a3f114bc2336694e4b51671",
+          "blobSha": "d88e8f3ffe5b932597b18cd5a2ed50eb596dcbd1"
         }
       }
     },
@@ -767,7 +791,28 @@
         "Vérifier la console",
         "Tester dans un vrai navigateur"
       ],
-      "desktopHistorical": true
+      "desktopHistorical": true,
+      "testsPublishedInPages": false,
+      "playtestScope": "Village et chemin extérieur jusqu’au refuge",
+      "durationFillerPolicy": "Aucune lecture, attente ou répétition obligatoire ajoutée pour atteindre 30 minutes"
+    },
+    "correctionBaseCommit": "27f3b48bbf442b6f3d01c4f15673f1a6b53bf9a8",
+    "durationStatus": {
+      "status": "NON MESURÉE ET NON RECALCULÉE",
+      "humanPlaytestPerformed": false,
+      "fillerAdded": false,
+      "canonDecisionRequired": true
+    },
+    "colorAudit": {
+      "newColors": [],
+      "removedColorUsages": [
+        "#626b7d",
+        "#707684",
+        "#737b88",
+        "#8a8d99"
+      ],
+      "palettesChanged": false,
+      "method": "Comparaison des littéraux hexadécimaux des scripts Pages avant et après corrections, hors Three.js minifié."
     }
   }
 }

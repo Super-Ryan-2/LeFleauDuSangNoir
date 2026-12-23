@@ -1,179 +1,98 @@
-# Mission 1, candidat 30 minutes : audit final
+# Mission 1 : audit des corrections jusqu’au refuge
 
 **Date :** 23 décembre 2026  
 **Dépôt :** [Super-Ryan-2/LeFleauDuSangNoir](https://github.com/Super-Ryan-2/LeFleauDuSangNoir), branche `main`  
-**Base historique :** [commit `1224bfe203d1d3cdc2166f3ae622254d53fcebfb`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/1224bfe203d1d3cdc2166f3ae622254d53fcebfb)  
-**Déploiement Pages vérifié :** [commit `4f287dbe2eedbb916093d886e83fca1ca0b98d1d`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/4f287dbe2eedbb916093d886e83fca1ca0b98d1d)  
-**Build autonome audité :** `build/LeFleauDuSangNoir-Mission1-30min.html`, 2 405 201 octets  
-**SHA-256 du build autonome :** `807a8015013bd41d7a236905f9eb69b3a7b6f1249ef70dea79205d7ac7f12e59`  
-**Page GitHub Pages déployée :** `LeFleauDuSangNoir-Mission1-30min.html`, 11 255 octets, SHA-256 `648dbba0aca81b06dbdc79995fd94363c04d934fba1f3cddff4bd0bce4f986a5`
+**Révision runtime et guide vérifiée :** [`200eccd2adc595a257d40238e8fd8fb75e1d54d5`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/200eccd2adc595a257d40238e8fd8fb75e1d54d5)  
+**Dernière modification du code du chemin :** [`9ed022727387e205d8fad50dd1d44749b0def2d8`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/9ed022727387e205d8fad50dd1d44749b0def2d8)  
+**Page :** `LeFleauDuSangNoir-Mission1-30min.html`, 11 287 octets, SHA-256 `93215e1afd7172158c274283c35aadeeda883b6eb664deb2d8cf9c664de01211`
 
-> **Statut : candidat déployé sur GitHub Pages en version multi-fichiers, validation navigateur et playtest toujours requis.** [Ouvrir la mission 1](https://super-ryan-2.github.io/LeFleauDuSangNoir/LeFleauDuSangNoir-Mission1-30min.html). Les 17 fichiers de la page et de son guide correspondent aux sources locales par taille et blob Git. L’ancien `LeFléauDuSangNoir.html` est préservé à l’identique. L’URL canonique et une feuille de style ont été ouvertes en HTTP. Aucun navigateur automatisé n’était disponible : aucune réussite WebGL dans un vrai navigateur et aucun playtest humain ne sont revendiqués.
+> **Statut : corrections publiées sur GitHub Pages, validation dans un vrai navigateur et playtest humain toujours requis.** [Ouvrir la mission 1](https://super-ryan-2.github.io/LeFleauDuSangNoir/LeFleauDuSangNoir-Mission1-30min.html). Les 17 fichiers de la page et de son guide correspondent aux sources par taille, SHA-256 et blob Git. L’ouverture HTTP ne constitue pas un test WebGL.
 
-## 1. Résultat en bref
+## 1. Demande de Ryan et périmètre
 
-- Ajout d’une dixième zone, **« Chemin des cendres »** (`millPath`), entre Valmire et le moulin : parcours extérieur linéaire de **20 × 500 m**, avec **21 interactions requises** et **un raccourci**.
-- Le parcours critique reste réalisable avec **0 kill**. Aucun ennemi n’a été ajouté pour artificiellement allonger la mission.
-- Pour le profil hypothétique « première partie attentive », avec une erreur de vanne et un retour au registre, le temps estimé est de **34,38 min à la mort du boss**, **35,00 min jusqu’au rite** et **36,71 min avec la sortie**.
-- **Le minimum de 30 minutes n’est pas garanti.** Le stress test d’un speedrun informé descend à **9,22 min au boss** et **9,93 min avec la sortie**. Aucune attente forcée, jauge artificielle ou répétition obligatoire n’a été ajoutée pour masquer ce résultat.
-- Audits automatisés : **543 vérifications système**, **53 vérifications runtime simulé** sur le build autonome, **53 vérifications runtime Pages** avec scripts chargés séparément, **34 vérifications du build** et **165 vérifications statiques Pages**, toutes PASS. Chaque runtime simulé compte 80 rendus factices. Le calcul de durée et la planche logicielle ont également été produits ; la planche logicielle a été inspectée.
-- **17 fichiers sur 17** ont été réconciliés avec le dépôt distant par taille et blob Git. Les contrôles croisés des livrables sont consignés dans [le rapport de validation](mission-1-30min-validation.json).
-- **Arbitrage de canon nécessaire :** la bible vise actuellement 30 min pour toute la mission et une slice complète de 25 à 35 min. La nouvelle consigne place 30 min avant la fin du boss. Le profil attentif complet estime 36,71 min. La bible n’a pas été réécrite silencieusement.
+Ryan a refusé la précédente direction artistique et le rythme de la candidate. Il a demandé de corriger le village et le chemin **jusqu’au refuge avant de voir le reste** :
 
-## 2. Références et contraintes respectées
+- remplacer les images flottantes par des modèles 3D reconnaissables ;
+- aligner les portes sur leurs encadrements ;
+- sortir les PNJ des murs ;
+- meubler les intérieurs ;
+- empêcher les dialogues de faire perdre le contrôle à chaque lecture ;
+- rendre les maisons et les examens facultatifs, avec accès direct au chemin du moulin ;
+- élargir le village pour distinguer la cloche, le puits et les interactions ;
+- reconstruire le chemin en véritable extérieur ;
+- supprimer les arrêts de lecture répétés qui servaient de remplissage pour atteindre 30 minutes.
 
-Les sections relues sont la [bible canonique](bible-canonique.md), notamment la mission 1, la durée cible, le boss 1, le plan de Valmire et les critères de vertical slice, ainsi que [l’audit de cohérence](audit-synchronisation.md), le [pipeline DA](DA-PIPELINE.md) et `AGENTS.md`.
+Le présent audit ne valide pas le boss, le rite ou la sortie auprès de Ryan. Leur code n’a pas été playtesté dans un vrai navigateur.
 
-| Contrainte | Résultat sur le candidat |
-|---|---|
-| Nouvelle consigne : au moins 30 min de gameplay avant la fin du boss | **Estimée à 34,38 min pour le profil attentif, non garantie pour tous les joueurs.** Le speedrun reste sous 10 min. |
-| Bible : mission 1 de 30 min, map très linéaire | Le chemin ajouté est linéaire. La cible de 30 min pour la mission entière et la nouvelle cible avant le boss sont désormais à arbitrer. |
-| Slice de mission complète : 25 à 35 min | Le profil attentif estime **36,71 min avec la sortie**, donc au-dessus de cette fourchette. Playtest et rééquilibrage requis. |
-| Enquête, moulin, Cœur de cendre, rite puis dash | Ordre conservé. La formule « Que le sang ouvre la voie. » est inchangée. |
-| Cinq Rôdeurs principaux de 45 PV et deux invocations uniques | Conservés. Aucun kill ne conditionne un objectif ou une récompense. |
-| Mère des Cendres : 450 PV, cible de 4 à 6 min | Conservés. Les profils attentif et exploration utilisent 300 s et 360 s. Le speedrun à 90 s est seulement un stress test hors cible. |
-| Pas de FPS, d’arme à feu ou de voix | Aucun ajout de ce type. Les éclats sont des oscillateurs procéduraux sans échantillon ni voix. |
-| Sang Noir strictement `#000000` | Conservé. |
-| 33 frames gelées, palettes et assets R2 | Préservés. Le RLE du prologue conserve le SHA-256 `934d0d5e43a8aa6246a057690f24bb9b799d794f688abc14e0344f4ef5fa0f00`. |
-| Dialogue de l’Aveugle, clef de cire, continuité des reliques | Non réécrits et non arbitrés silencieusement. |
-| Anciennes couleurs | Comparaison avant/après des sources de contenu et de système : **0 couleur ajoutée et 0 couleur supprimée**. |
+## 2. Corrections publiées
 
-## 3. Contenu ajouté
+| Demande | Implémentation publiée | Preuve automatisée |
+|---|---|---|
+| Images flottantes | Modèles procéduraux 3D ancrés, sans billboard ni oscillation ; atlas des anciennes icônes supprimé | Contrôles de volumes et d’absence de plans dans les modèles |
+| Portes | Dormant, linteau, vantail et poignée alignés sur la cible ; ouverture par pivot | Ancrage au sol et alignement des portes contrôlés |
+| PNJ dans les murs | Village élargi, Aveugle et cloche déplacés, trajectoires et collisions des fuyards corrigées | Positions hors murs et props, trajectoires sans collision |
+| Intérieurs vides | Armoires, lits, tables, chaises, coffres, étagères, bancs, autel et colonnes 3D | Alignement de chaque meuble sur sa collision |
+| Dialogues avec clic de reprise | Lecture avec E sans sortie de la capture du pointeur ; Échap reste la pause volontaire | Runtime simulé : contrôle et déplacement repris sans clic |
+| Exploration obligatoire | Cible initiale vers le moulin ; maisons, puits, Aveugle et lectures facultatifs ; sorties de maisons ouvertes | Trajet village vers moulin avec `flagsForced: []` |
+| Village trop étroit | largeur jouable portée à 44 m sur une emprise de 60 m ; interactions espacées | Géométrie et positions des interactions contrôlées |
+| Chemin ressemblant à une grande maison | Sol extérieur, route de terre, ornières, barrières, arbres, rochers, herbes et éclairage nocturne | Constructeur dédié et rendu simulé sans erreur |
+| Lectures de remplissage | Dix cibles espacées sur le chemin ; seule `mill-path-exit` fait avancer la zone | Trajet direct du spawn à la sortie avec `flagsForced: []` |
+| Puzzle des éclats bloquant | Puzzle facultatif ; la phrase terminée n’ouvre plus de porte | Runtime simulé et audit statique |
 
-### 3.1 Chemin des cendres
+Le chemin conserve son centre `[40, -115]`, sa profondeur de 500 m, son spawn `[40, 130]` et sa sortie `[40, -350]`. Seules deux limites latérales existent, à `x=19.5` et `x=60.5`. Le couloir central reste libre et aucun mur traversier n’a été ajouté.
 
-La zone `millPath` est centrée sur `[40, -115]`, avec un départ à `[40, 130]`. Elle relie le puits au moulin sans modifier le twist, le dialogue de l’Aveugle ou la répartition des Rôdeurs.
+## 3. Commits de correction
 
-| Tronçon | Contenu requis |
-|---|---|
-| Approche du village | Traces, chariot renversé, porte des bois, corps du chemin |
-| Première flaque et éclats | Approche puis recul devant la flaque, écoute, énigme des trois éclats, passage des vannes |
-| Anciennes habitations | Mur de cendre, maison effondrée, prénoms effacés, seconde observation du Sang Noir, note du meunier |
-| Approche du moulin | Clocher sans corde, refuge des fuyards, enseigne du meunier, sortie vers le moulin |
-
-Le raccourci apparaît après `millPathComplete`. Il évite de refaire les 500 m lors du retour vers le registre ou du retour au puits. Les transitions entre zones restent instantanées dans le modèle de durée.
-
-### 3.2 Énigme sonore
-
-La solution est **grand → moyen → petit**, du plus grave au plus aigu :
-
-- grand éclat : **146,83 Hz** ;
-- éclat moyen : **220 Hz** ;
-- petit éclat : **329,63 Hz**.
-
-Une erreur réinitialise la séquence et affiche une consigne. Elle ne bloque pas le scénario. Les trois synthèses et les événements audio sont déclarés dans le manifeste candidat.
-
-### 3.3 Interface et correction de runtime
-
-- Le HUD distingue **le temps actif**, **la durée du combat du boss** et **l’horodatage du rite**.
-- Le message de poursuite, auparavant masqué par une branche `else if` dupliquée, est maintenant atteint avec son signal audio.
-- Les **21 interactions du chemin** et les **21 jalons du compteur « Objets »** sont deux comptages distincts. Leur nombre identique est une coïncidence.
+1. [`283da0f6071ed83c4b85a91e6dcb3fba8bd9aa79`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/283da0f6071ed83c4b85a91e6dcb3fba8bd9aa79) : dialogues sans clic de reprise.
+2. [`82c01c197ea13db570e545828a4efb7d622c7441`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/82c01c197ea13db570e545828a4efb7d622c7441) : exploration du village facultative.
+3. [`491944452f0682d1efa02f875e3120ede476025d`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/491944452f0682d1efa02f875e3120ede476025d) : remplacement des images flottantes par des modèles 3D.
+4. [`671732ec955f1d9e976dd414ef44e7e882d998cb`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/671732ec955f1d9e976dd414ef44e7e882d998cb) : village élargi et interactions des PNJ corrigées.
+5. [`aa76c2dcdde66d7dc5bae62b303ef197ddf2abce`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/aa76c2dcdde66d7dc5bae62b303ef197ddf2abce) : réparation du fichier `mission-1-system.js` tronqué lors d’un déploiement.
+6. [`2583bc30577a5855b6baa9c0cd46d735376dcc22`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/2583bc30577a5855b6baa9c0cd46d735376dcc22) : mobilier 3D des maisons et de la chapelle.
+7. [`9ed022727387e205d8fad50dd1d44749b0def2d8`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/9ed022727387e205d8fad50dd1d44749b0def2d8) : reconstruction du chemin du moulin en extérieur.
+8. [`200eccd2adc595a257d40238e8fd8fb75e1d54d5`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/200eccd2adc595a257d40238e8fd8fb75e1d54d5) : guide de test et workflow mis à jour.
 
 ## 4. Vérifications réalisées
 
-| Audit | Résultat | Périmètre |
+| Contrôle | Résultat | Limites |
 |---|---:|---|
-| Système | **543 PASS** | Reachabilité des dix zones, parcours intégral, énigme, mauvaise vanne, cachette, retour au registre, raccourci, nouvelle tentative sans softlock, 0 kill, boss, rite, dash, chronomètre |
-| Runtime autonome simulé | **53 PASS** | 80 rendus factices, transitions, HUD, éclats, poursuite, retour final au menu |
-| Runtime Pages simulé | **53 PASS** | Les mêmes contrôles avec les 12 scripts externes chargés séparément dans leur ordre, 80 rendus factices |
-| Build autonome | **34 PASS** | HTML effectivement construit, sources et manifeste, taille et SHA-256, absence de chargements média externes runtime |
-| Audit Pages | **165 PASS** | Présence, ordre, CSP, références locales, équivalence du code concaténé et préservation des sources |
-| Durée | **Calcul abouti** | Dijkstra sur grille de 0,25 m, collisions, huit directions sans coins coupés, trois profils et sortie |
-| Planche | **Inspectée logiciellement** | Quatre tronçons, 21 étapes numérotées, raccourci, flaques et collisions lisibles |
-| Déploiement | **17/17 PASS** | Tailles et blobs Git distants identiques, ancien HTML préservé, URL canonique ouverte |
-| Livrables | **Contrôles consignés** | [Rapport de validation JSON](mission-1-30min-validation.json), chiffres réconciliés et entrées R2 préservées |
+| Système Pages | **757 PASS** | Modèles, collisions, PNJ, progression et deux trajets directs simulés |
+| Runtime Pages avec scripts séparés | **61 PASS**, 79 rendus factices | DOM, renderer et Web Audio simulés |
+| Audit statique Pages | **183 PASS** | Syntaxe des 12 scripts, CSP, références, empreintes et invariants |
+| Déploiement | **20 PASS**, dont **17/17 fichiers** | Tailles, SHA-256 et blobs Git, pas un rendu navigateur |
+| Ancien HTML racine | **Préservé** | 2 273 754 octets, blob `04108eda0e7ccf1ba0ff60c20c33aaca65863a19` |
+| Build autonome historique | **Préservé** | 2 405 201 octets, SHA-256 `807a8015013bd41d7a236905f9eb69b3a7b6f1249ef70dea79205d7ac7f12e59` |
+| URL GitHub Pages | **Ouverte en HTTP** | Aucun WebGL exécuté par cette ouverture |
 
-Limites des tests : DOM, renderer et Web Audio sont factices. Les ouvertures HTTP et les comparaisons de blobs ne valident ni le rendu WebGL réel, ni l’écoute, ni les performances, ni le tactile, ni la manette, ni un playtest humain.
+Les trajets simulés vont du spawn du village à la porte du moulin, puis du spawn du chemin à sa sortie, sans forcer les flags de progression. Cela vérifie la reachabilité dans le modèle de collision, pas le confort réel du parcours.
 
-### Empreintes de la planche
+## 5. Invariants préservés
 
-- PNG inspecté : `f22d911ab3192f92b421aa2ecddcdcd6b3a1951c4ea7add0c7fb6988d7f277d9`.
-- SVG texte publiable : `9967893a9b591ceb05881ff572d92c86b1b743a573776c62c6265524c9a30f3c`.
+- Les **33 frames** validées et les cinq pages optionnelles de l’Aveugle sont inchangées.
+- Le Sang Noir reste strictement `#000000`.
+- Les cinq Rôdeurs principaux de **45 PV**, les deux invocations et le boss de **450 PV** sont conservés.
+- Aucun kill n’est requis. Aucun FPS, arme à feu ou narration vocale n’a été ajouté.
+- Les 12 scripts classiques conservent leur ordre. Aucun asset gelé n’a été recompressé.
+- Le dialogue de l’Aveugle, la clef de cire, les reliques et le conflit de durée canonique n’ont pas été arbitrés.
 
-![Planche logicielle du Chemin des cendres](../assets/images/Jeu/mission-1-chemin-cendres-planche.svg)
+## 6. Durée et rythme
 
-Cette image est un **schéma extrait des définitions du build**, pas une capture WebGL.
+Les anciennes estimations de **9,22 à 54,46 minutes** décrivaient une version avec 21 interactions requises dans le chemin et plusieurs chaînes de lectures. Elles **ne s’appliquent plus à cette révision** et ne doivent plus être utilisées pour valider la candidate.
 
-## 5. Audit de durée
+La durée n’a pas été recalculée après les corrections. Conformément à la demande de Ryan, aucune attente, répétition ou lecture obligatoire n’a été ajoutée pour atteindre 30 minutes. Le canon de durée reste ouvert et attend un vrai playtest ainsi qu’un arbitrage explicite.
 
-### 5.1 Géométrie et interactions
+## 7. Playtest demandé à Ryan
 
-- Distance directe jusqu’au rite : **842,41 m**.
-- Distance avec erreur de vanne, cachette, retour au registre et raccourci : **983,25 m**.
-- Partie `millPath` : **476,19 m**.
-- Segment du moulin en direct : **34,81 m** ; avec erreur et retour : **175,65 m**.
-- Interactions dérivées des routes : **21** dans `millPath`, **64** en direct, **74** avec l’erreur et le retour, **81** en exploration avec les sept secondaires.
-- Le comptage inclut les ressorties de cachette et le second usage du puits. Les déclencheurs automatiques de flaque et le coup du tutoriel sont couverts par les autres hypothèses.
+1. Ouvrir [la candidate Pages](https://super-ryan-2.github.io/LeFleauDuSangNoir/LeFleauDuSangNoir-Mission1-30min.html) et faire **Ctrl+F5**.
+2. Choisir **« Jouer la mission 1 »**, cliquer dans le jeu, puis suivre **« PRENDRE LE CHEMIN DU MOULIN »**.
+3. Vérifier que les maisons, le puits et l’Aveugle peuvent être ignorés. Explorer ensuite une maison pour juger les meubles, les portes et les collisions.
+4. Lire un dialogue avec **E** et vérifier que la souris reste capturée. Utiliser **Échap** seulement pour la pause volontaire.
+5. Revenir au marqueur du moulin et suivre la route centrale jusqu’au **refuge**. Juger les modèles 3D, les PNJ, la largeur des interactions, le sol, les barrières, les arbres et le rythme.
+6. Relever toute erreur de console, tout mur ou prop mal placé, toute collision gênante et toute lecture encore obligatoire. **S’arrêter au refuge pour cette passe**, sans évaluer le boss, le rite ou la sortie.
 
-### 5.2 Profils hypothétiques
+## 8. Verdict
 
-Les dialogues, menus, options, pauses et le cut final sont exclus. Les durées unitaires d’interaction, vitesses et facteurs de route sont des hypothèses de conception, pas des mesures de joueurs.
-
-| Profil | Hypothèses principales | Au boss vaincu | Jusqu’au rite | Sortie | Mission complète | 30 min au boss ? |
-|---|---|---:|---:|---:|---:|---|
-| Speedrun informé | Route directe, facteur 1,00, 2,4 m/s, 64 interactions × 1 s, 5 rencontres × 8 s, tutoriel 20 s, boss 90 s, observation 0 s | **9,22 min** | 9,42 min | 0,51 min | **9,93 min** | **Non** |
-| Première partie attentive | Erreur de vanne, cachette et retour au registre, facteur 1,55, 1,35 m/s, 74 interactions × 4 s, 5 rencontres × 30 s, tutoriel 60 s, poursuite 45 s, boss 300 s, observation 120 s | **34,38 min** | 35,00 min | 1,72 min | **36,71 min** | **Oui, estimé** |
-| Exploration prudente | Erreur, retour et 7 secondaires, facteur 2,10, 1,2 m/s, 81 interactions × 5 s, 5 rencontres × 40 s, tutoriel 90 s, poursuite 75 s, boss 360 s, observation 240 s | **50,64 min** | 51,51 min | 2,95 min | **54,46 min** | **Oui, estimé** |
-
-Formule : marche Dijkstra × facteur de route ÷ vitesse, plus interactions, rencontres, tutoriel, poursuite, boss et observation. Pour l’instant du boss vaincu, le calcul retire prudemment la marche post-boss et quatre interactions : Cœur, retour, dépôt et formule.
-
-La borne purement théorique du boss reste **12 coups de cœur × 0,65 s = 7,8 s**. Elle exclut déplacements, esquives, télégraphes, invocations, erreurs et morts. Ce n’est pas une durée humaine.
-
-### 5.3 Conclusion de durée
-
-La cible de **30 minutes avant la fin du boss est atteinte dans le profil attentif hypothétique**, avec une marge de **4,38 min**. Elle n’est **pas garantie** :
-
-1. un joueur informé peut terminer bien plus vite ;
-2. les dialogues et les pauses sont exclus du modèle ;
-3. les morts et erreurs répétées ne sont pas modélisées exhaustivement ;
-4. aucun playtest humain n’a mesuré le rythme réel ;
-5. le long parcours linéaire peut être perçu comme répétitif ou, au contraire, plus long selon le joueur.
-
-Garantir 30 minutes même pour un speedrun nécessiterait beaucoup plus de contenu obligatoire ou un verrouillage artificiel, ainsi qu’une révision explicite du canon de durée. Ce choix n’a pas été fait silencieusement.
-
-## 6. Audit qualité et cohérence
-
-### Points validés par les contrôles
-
-- Parcours critique accessible et réalisable sans kill.
-- Énigme des éclats et erreur de vanne sans softlock dans les tests.
-- Retour au registre après une erreur, puis raccourci et nouvelle tentative des vannes sans softlock.
-- Boss de 450 PV, deux phases, deux invocations uniques, relique, rite et dash fonctionnels dans le noyau simulé.
-- Sources et HTML construit identiques, empreintes vérifiées, aucun script ou média distant requis.
-- Aucun nouvel ennemi, aucune nouvelle couleur runtime et aucune modification des frames gelées.
-
-### Réserves importantes
-
-1. **Rythme :** 500 m et 21 interactions requises peuvent donner une impression de liste de tâches. Une passe humaine devra réduire, varier ou réorganiser le chemin si nécessaire.
-2. **Durée minimale :** le speedrun reste sous 30 minutes et la marge attentive n’est pas une mesure humaine.
-3. **Canon de durée :** la nouvelle cible avant le boss ne coïncide plus avec les 30 min pour la mission entière. Le profil attentif complet, 36,71 min, dépasse aussi la fourchette de 25 à 35 min de la slice. Ryan doit arbitrer la révision documentaire après playtest.
-4. **Exploration :** le profil avec secondaires atteint 54,46 min pour la mission complète. Le canon exclut l’exploration supplémentaire de sa cible principale, mais ce niveau devra être équilibré.
-5. **Sauvegarde :** les checkpoints sont des checkpoints de session. La persistance après rechargement exigée par les critères de mission terminée n’est pas validée.
-6. **Validation réelle :** navigateur, WebGL, audio, performance, lisibilité, téléphone, manette et playtest restent ouverts.
-7. **Validation du déploiement :** la nouvelle adresse Pages et les 17 fichiers sont publiés et vérifiés, mais aucun navigateur automatisé n’était disponible. Le rendu réel, les erreurs de console et le gameplay restent à tester par Ryan. L’ancienne adresse conserve l’ancien HTML partiel de 2 273 754 octets, SHA-256 `77b61510496ee0e326ea46e6a16cdeb4507a1a17f6dc377b8e430ad5fb359247`.
-
-## 7. Points ouverts et synchronisation
-
-- Emplacement précis de la **clef de cire**.
-- Réécriture et intégration du **dialogue de l’Aveugle** par Ryan.
-- **Continuité physique des reliques** entre les missions.
-- Les références obsolètes à `LISEZ-MOI.md` dans `AGENTS.md` et `SHA256SUMS.txt` sont corrigées explicitement dans cette mise à jour, avec `README.md` comme point d’entrée.
-- `AGENTS.md`, `README.md`, `SHA256SUMS.txt` et le Knowledge sont synchronisés avec la version Pages et la règle d’un commit après chaque modification. La bible de durée et l’audit de synchronisation ne sont pas réécrits sans arbitrage de Ryan après playtest.
-
-## 8. Déploiement effectué et workflow de test
-
-1. Ouvrir [la mission 1 sur GitHub Pages](https://super-ryan-2.github.io/LeFleauDuSangNoir/LeFleauDuSangNoir-Mission1-30min.html), puis forcer le rechargement avec Ctrl+F5 si une ancienne réponse est en cache.
-2. Cliquer sur **« Jouer la mission 1 »** pour commencer sans le prologue, ou sur **« Nouvelle partie »** pour le voir. Cliquer ensuite dans le jeu pour prendre le contrôle.
-3. Suivre le marqueur **« OUVRIR LA PORTE »** et utiliser E pour les interactions. Les kills ne sont pas nécessaires. En cas d’erreur, relever le message `#fatal`, la console et le commit chargé.
-4. Tester dans un vrai navigateur PC, puis sur téléphone si cette cible est souhaitée. Chronométrer notamment l’instant de la mort du boss, le rite et la sortie.
-5. Modifier les sources dans `mission-1-30min/js/`, `mission-1-30min/css/` ou la page racine. **Faire un commit sur `main` après chaque modification logique**, attendre Pages puis recharger et tester.
-6. Conserver l’ordre des 12 scripts classiques et ne pas recompresser les assets gelés. Le guide détaillé est dans [`mission-1-30min/README.md`](../mission-1-30min/README.md).
-7. Le build autonome de 2 405 201 octets reste une référence historique avec le SHA-256 `807a8015013bd41d7a236905f9eb69b3a7b6f1249ef70dea79205d7ac7f12e59`. Il n’est plus nécessaire de le téléverser manuellement pour tester la version Pages.
-8. Seulement après validation et arbitrage de la durée canonique, remplacer ou harmoniser l’ancien HTML principal et synchroniser les empreintes documentaires.
-
-## 9. Verdict
-
-- **Qualité logicielle :** PASS sur le périmètre simulé, avec les réserves listées.
-- **Cohérence scénario et DA :** candidat cohérent avec les contraintes relues, sans arbitrage narratif silencieux. La durée canonique nécessite un arbitrage explicite.
-- **Durée :** objectif de 30 min avant le boss atteint **uniquement comme estimation du profil attentif**, non comme minimum garanti.
-- **Livraison :** version multi-fichiers **déployée sur GitHub Pages et vérifiée par blobs Git**, mais pas encore validée dans un vrai navigateur ni par un playtest humain.
+- **Déploiement :** PASS, révision et blobs distants vérifiés.
+- **Tests simulés :** PASS sur le périmètre décrit.
+- **Direction artistique et gameplay réel :** non validés tant que Ryan n’a pas effectué le playtest.
+- **Prochaine action :** test navigateur jusqu’au refuge, puis corrections ciblées des défauts réellement observés.
