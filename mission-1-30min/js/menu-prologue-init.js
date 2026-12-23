@@ -486,7 +486,7 @@ function init() {
     yaw = spawn.yaw;
     pitch = 0;
     resetCombatState();
-    objective.textContent = "ENTRER DANS VALMIRE";
+    objective.textContent = "REJOINDRE LE MOULIN · EXPLORATION FACULTATIVE";
     mode = "playing";
     arrival.reset();
     interactions.reset();
@@ -565,7 +565,7 @@ function init() {
     prologueIndex = 0;
     prologuePanelTime = 0;
     prologueText.style.opacity = "0";
-    objective.textContent = "ENTRER DANS VALMIRE";
+    objective.textContent = "REJOINDRE LE MOULIN · EXPLORATION FACULTATIVE";
     view.weaponRoot.visible = false;
     view.lanternLight.intensity = 0;
     mode = "menu";
@@ -828,7 +828,7 @@ function init() {
     objective.textContent = state.objective;
     missionMarker.textContent = state.marker;
     missionTimer.textContent = `ACTIF ${state.activeTimeLabel} · COMBAT ${state.bossFightDurationLabel} · RITE ${state.riteTimeLabel}`;
-    missionProgress.textContent = `OBJETS ${state.progress.required}/${state.progress.requiredTotal} · SECONDAIRES ${state.progress.optional}/${state.progress.optionalTotal}`;
+    missionProgress.textContent = `PROGRESSION ${state.progress.required}/${state.progress.requiredTotal} · SECONDAIRES ${state.progress.optional}/${state.progress.optionalTotal}`;
     fioleStatus.textContent = `R · FIALES ${state.fioles}/2${state.healTimer > 0 ? ` · SOIN ${state.healTimer.toFixed(1)} S` : ""}`;
     dashStatus.textContent = state.dashUnlocked
       ? `MAJ · PAS DE CENDRE${state.dashCooldown > 0 ? ` · ${state.dashCooldown.toFixed(2)} S` : " · PRÊT"}`

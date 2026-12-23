@@ -6,10 +6,17 @@
 const MISSION1_DURATION_TARGET_SECONDS = 30 * 60;
 
 const MISSION1_REQUIRED_FLAGS = Object.freeze([
-  "gateOpen", "firstCorpse", "house1Complete", "house2Complete", "house3Complete",
-  "doorMan", "doorShadow", "doorBlood", "brokenBell", "placeTracks", "placeCorpse",
-  "chapelComplete", "wellReflection", "millExteriorComplete", "puzzleSolved",
-  "bossDefeated", "heartCollected", "heartDeposited", "riteDone", "holeCrossed", "flameCrossed"
+  "millPathComplete", "millBarricade1", "millBarricade2", "millExteriorComplete",
+  "puzzleSolved", "bossDefeated", "heartCollected", "heartDeposited", "riteDone",
+  "holeCrossed", "flameCrossed"
+]);
+
+// Seules ces cibles font avancer la mission. Les autres sont facultatives et
+// ne conservent pas les anciennes chaînes de prérequis de remplissage.
+const MISSION1_CORE_TARGET_IDS = Object.freeze([
+  "mill-door", "mill-path-exit", "mill-barricade-1", "mill-barricade-2",
+  "mill-exterior-door", "valve-eye", "valve-hand", "valve-heart", "mill-hide",
+  "arena-door", "heart-relic", "arena-return", "exit-path", "exit-finish"
 ]);
 
 const MISSION1_OPTIONAL_FLAGS = Object.freeze([
@@ -21,6 +28,9 @@ function m1Page(title, text) {
 }
 
 function m1Target(id, label, x, z, icon, options = {}) {
+  const previouslyOptional = Boolean(options.optional);
+  const exploration = !MISSION1_CORE_TARGET_IDS.includes(id);
+  const stripProgressionGates = exploration && !previouslyOptional;
   return Object.freeze({
     id,
     label,
@@ -30,10 +40,10 @@ function m1Target(id, label, x, z, icon, options = {}) {
     action: options.action || "flag",
     flag: options.flag || id,
     radius: options.radius || 2.15,
-    required: Boolean(options.required),
-    optional: Boolean(options.optional),
-    requires: Object.freeze(options.requires || []),
-    visibleIf: Object.freeze(options.visibleIf || []),
+    required: exploration ? false : Boolean(options.required),
+    optional: exploration || previouslyOptional,
+    requires: Object.freeze(stripProgressionGates ? [] : (options.requires || [])),
+    visibleIf: Object.freeze(stripProgressionGates ? [] : (options.visibleIf || [])),
     hiddenIf: Object.freeze(options.hiddenIf || []),
     pages: Object.freeze(options.pages || []),
     dialogueId: options.dialogueId || id,
@@ -128,8 +138,8 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
       }),
       m1Target("mill-door", "PRENDRE LE CHEMIN DU MOULIN", 6.2, -27.0, "door", {
         action: "transition", to: "millPath", required: true,
-        requires: ["wellReflection"], spawn: { x: 40, z: 130, yaw: 0 },
-        lockedMessage: "La chapelle et le reflet du puits doivent être examinés avant de suivre la trace du moulin."
+        spawn: { x: 40, z: 130, yaw: 0 },
+        lockedMessage: "Le chemin du moulin est directement accessible."
       }),
       m1Target("exit-path", "REJOINDRE LE CHEMIN DE SORTIE", 0, 6.4, "exit", {
         action: "transition", to: "exit", required: true, visibleIf: ["riteDone"],
@@ -454,12 +464,12 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
         pages: [m1Page("Enseigne du meunier", "[ une meule, un œil, une main et un cœur. Une flèche indique les vannes souterraines ]")]
       }),
       m1Target("mill-path-exit", "REJOINDRE L’EXTÉRIEUR DU MOULIN", 40, -350, "exit", {
-        action: "transition", to: "millExterior", required: true, requires: ["pathMillSign"], completeFlag: "millPathComplete",
+        action: "transition", to: "millExterior", required: true, completeFlag: "millPathComplete",
         spawn: { x: 80, z: 24, yaw: 0 },
-        lockedMessage: "Suis les derniers indices du chemin avant de rejoindre le moulin."
+        lockedMessage: "Le chemin reste ouvert, avec ou sans les lectures facultatives."
       }),
       m1Target("mill-path-shortcut", "PRENDRE LE RACCOURCI VERS LE MOULIN", 40, 130, "exit", {
-        action: "transition", to: "millExterior", visibleIf: ["millPathComplete"],
+        action: "transition", to: "millExterior", optional: true, visibleIf: ["millPathComplete"],
         spawn: { x: 80, z: 24, yaw: 0 }
       })
     ]),
@@ -487,8 +497,8 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
         ]
       }),
       m1Target("mill-barricade-1", "DÉPLACER LA PREMIÈRE BARRICADE", 76, 6, "barricade", {
-        flag: "millBarricade1", required: true, requires: ["millWheel"],
-        lockedMessage: "Examine d’abord la roue et son mécanisme.",
+        flag: "millBarricade1", required: true,
+        lockedMessage: "La barricade peut être déplacée directement.",
         pages: [m1Page("Première barricade", "[ les planches cèdent. Un couloir s’ouvre, mais un Rôdeur a entendu le bois craquer ]")]
       }),
       m1Target("mill-barricade-2", "DÉPLACER LA SECONDE BARRICADE", 84, -6, "barricade", {
@@ -502,9 +512,9 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
       }),
       m1Target("mill-exterior-door", "ENTRER DANS LE MOULIN", 80, -24, "door", {
         action: "transition", to: "millInterior", required: true, completeFlag: "millExteriorComplete",
-        requires: ["millWheel", "millBarricade1", "millBarricade2"],
+        requires: ["millBarricade1", "millBarricade2"],
         spawn: { x: 120, z: 12, yaw: 0 },
-        lockedMessage: "Examine la roue et déplace les deux barricades. Les Rôdeurs ne conditionnent pas la porte."
+        lockedMessage: "Déplace les deux barricades. La roue et les Rôdeurs ne conditionnent pas la porte."
       })
     ]),
     enemies: Object.freeze([
