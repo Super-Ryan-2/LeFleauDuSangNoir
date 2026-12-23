@@ -45,6 +45,7 @@ function m1Target(id, label, x, z, icon, options = {}) {
     requires: Object.freeze(stripProgressionGates ? [] : (options.requires || [])),
     visibleIf: Object.freeze(stripProgressionGates ? [] : (options.visibleIf || [])),
     hiddenIf: Object.freeze(options.hiddenIf || []),
+    hideIcon: Boolean(options.hideIcon),
     pages: Object.freeze(options.pages || []),
     dialogueId: options.dialogueId || id,
     lockedMessage: options.lockedMessage || "Cet élément appartient à une étape ultérieure de l’enquête.",
@@ -81,42 +82,34 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
     existingEnvironment: true,
     spawn: Object.freeze({ x: 0, z: 38, yaw: 0 }),
     targets: Object.freeze([
-      m1Target("gate", "OUVRIR LA PORTE DE VALMIRE", 0, 6.4, "door", {
-        action: "flag", flag: "gateOpen", required: true,
-        pages: [
-          m1Page("Femme derrière la porte", "Éteins ta lumière... il verrait..."),
-          m1Page("Seuil de Valmire", "[ elle referme brutalement la porte. Une cloche sonne au loin, alors que sa corde est immobile ]")
-        ]
-      }),
       m1Target("first-corpse", "EXAMINER LE CORPS AU SEUIL", 1.8, 5.0, "clue", {
-        flag: "firstCorpse", required: true, requires: ["gateOpen"], y: 0.35,
+        flag: "firstCorpse", required: true, y: 0.35,
         pages: [m1Page("Corps au seuil", "[ sous la peau, les veines du corps sont strictement noires. Les incendies brillent entre les maisons délabrées ]")]
       }),
       m1Target("house1-door", "ENTRER DANS LA PREMIÈRE MAISON", -3.0, 3.8, "door", {
-        action: "transition", to: "house1", required: true,
-        requires: ["gateOpen", "firstCorpse"], spawn: { x: -80, z: 9.5, yaw: 0 },
-        lockedMessage: "Examine d’abord la porte de Valmire et le corps au seuil."
+        action: "transition", to: "house1", required: true, hideIcon: true,
+        spawn: { x: -80, z: 9.5, yaw: 0 }
       }),
       m1Target("house2-door", "ENTRER DANS LA DEUXIÈME MAISON", 3.0, 1.8, "door", {
-        action: "transition", to: "house2", required: true,
+        action: "transition", to: "house2", required: true, hideIcon: true,
         requires: ["house1Complete"], spawn: { x: -120, z: 10.5, yaw: 0 },
         lockedMessage: "La première maison n’a pas encore été traversée."
       }),
       m1Target("house3-door", "ENTRER DANS LA TROISIÈME MAISON", -3.0, -3.4, "door", {
-        action: "transition", to: "house3", required: true,
+        action: "transition", to: "house3", required: true, hideIcon: true,
         requires: ["house2Complete"], spawn: { x: -160, z: 9.5, yaw: 0 },
         lockedMessage: "Les deux premières maisons gardent encore des traces à examiner."
       }),
       m1Target("door-man", "ÉCOUTER L’HOMME DERRIÈRE LA PORTE", 3.0, -6.2, "door", {
-        flag: "doorMan", required: true, visibleIf: ["house3Complete"],
+        flag: "doorMan", required: true, visibleIf: ["house3Complete"], hideIcon: true,
         pages: [m1Page("Homme derrière la porte", "Nous attendions le chevalier du roi. Pas toi.")]
       }),
       m1Target("door-shadow", "ÉCOUTER LA PORTE SANS LUMIÈRE", -3.0, -11.0, "door", {
-        flag: "doorShadow", required: true, visibleIf: ["house3Complete"],
+        flag: "doorShadow", required: true, visibleIf: ["house3Complete"], hideIcon: true,
         pages: [m1Page("Derrière la porte", "[ une femme retient sa respiration. Elle ne prononce aucun nom et ne donne aucune direction ]")]
       }),
       m1Target("door-blood", "EXAMINER LA PORTE MARQUÉE DE SANG NOIR", 3.0, -14.2, "door", {
-        flag: "doorBlood", required: true, visibleIf: ["house3Complete"],
+        flag: "doorBlood", required: true, visibleIf: ["house3Complete"], hideIcon: true,
         pages: [m1Page("Porte marquée", "[ trois entailles noires traversent le bois. Derrière la porte, une main frappe trois fois puis se tait ]")]
       }),
       m1Target("place-tracks", "SUIVRE LES TRACES VERS LA CHAPELLE", 2.0, -18.5, "clue", {
@@ -128,7 +121,7 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
         pages: [m1Page("Corps près du chariot", "[ la victime porte des veines noires. Une roue fumante a écrasé les traces autour d’elle ]")]
       }),
       m1Target("chapel-door", "ENTRER DANS LA CHAPELLE", -2.4, -25.8, "door", {
-        action: "transition", to: "chapel", required: true,
+        action: "transition", to: "chapel", required: true, hideIcon: true,
         requires: ["doorMan", "doorShadow", "doorBlood", "brokenBell", "placeTracks", "placeCorpse"],
         spawn: { x: -200, z: 12.5, yaw: 0 },
         lockedMessage: "La place doit être examinée : les portes, la cloche brisée, les traces et le corps."

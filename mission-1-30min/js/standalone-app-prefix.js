@@ -538,34 +538,23 @@ function createProceduralObjectModel(kind, options = {}) {
       proceduralCylinder(group, "sign-post", 0.09, 0.12, 1.85, 7, [0, 0.93, 0], wood);
       proceduralBox(group, "sign-board", [1.55, 0.38, 0.14], [0.35, 1.65, 0], lightMetal, [0, 0, -0.08]);
       proceduralCone(group, "sign-arrow", 0.28, 0.42, 4, [1.18, 1.65, 0], bone, [0, 0, -Math.PI / 2]);
-    } else if (fullDoor || id === "gate") {
-      const openGate = id === "gate";
+    } else if (fullDoor) {
       [-0.72, 0.72].forEach((x, index) => proceduralBox(group, `door-post-${index}`, [0.18, 2.35, 0.22], [x, 1.18, 0], darkWood));
       proceduralBox(group, "door-lintel", [1.65, 0.20, 0.25], [0, 2.30, 0], wood);
       const pivot = new THREE.Group();
       pivot.name = `${group.name}-door-pivot`;
-      pivot.position.set(openGate ? -0.62 : -0.58, 0, 0);
+      pivot.position.set(-0.58, 0, 0);
       group.add(pivot);
       proceduralBox(pivot, "door-slab", [1.16, 1.95, 0.14], [0.58, 1.02, 0], wood);
       proceduralSphere(pivot, "door-handle", 0.07, [1.02, 1.02, 0.12], lightMetal);
       group.userData.doorSlab = pivot;
-      pivot.rotation.y = openGate ? -1.18 : 0;
-      if (openGate) {
-        const second = new THREE.Group();
-        second.name = `${group.name}-door-pivot-right`;
-        second.position.set(0.62, 0, 0);
-        group.add(second);
-        proceduralBox(second, "door-slab-right", [1.16, 1.95, 0.14], [-0.58, 1.02, 0], wood);
-        group.userData.doorSlabRight = second;
-        second.rotation.y = 1.18;
-      }
     } else {
       // Les portes de maisons sont déjà portées par leur façade. On ne crée
       // qu’un seuil au sol, jamais une deuxième porte flottante devant elles.
       proceduralBox(group, "threshold", [1.45, 0.10, 0.42], [0, 0.05, 0], lightMetal);
       [-0.62, 0.62].forEach((x, index) => proceduralBox(group, `threshold-stone-${index}`, [0.22, 0.22, 0.32], [x, 0.11, 0], metal));
     }
-    if (kind === "exit" && !signpost && !fullDoor && id !== "gate") {
+    if (kind === "exit" && !signpost && !fullDoor) {
       proceduralBox(group, "exit-arrow-stem", [0.65, 0.035, 0.10], [0, 0.12, 0.42], bone);
       proceduralCone(group, "exit-arrow-head", 0.18, 0.32, 4, [0.42, 0.12, 0.42], bone, [Math.PI / 2, 0, -Math.PI / 2]);
     }
