@@ -482,6 +482,54 @@ noscript { position: fixed; inset: 20px; z-index: 200; padding: 20px; background
 #boss-health-fill { display: block; width: 100%; height: 100%; background: #90827e; }
 .pause-stats { margin: 16px 0 0; color: #90827e; font-size: 10px; line-height: 1.7; }
 
+/* Mode développement local, désactivé par défaut et sans asset distant. */
+.dev-world-labels { position: absolute; inset: 0; z-index: 15; overflow: hidden; pointer-events: none; }
+.dev-world-label {
+  position: absolute;
+  display: block;
+  padding: 2px 4px;
+  border: 1px solid #646b6a;
+  background: #000000;
+  color: #d2d0d0;
+  font-size: 9px;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-shadow: 1px 1px #000000;
+  transform: translate(8px, -50%);
+}
+.dev-panel {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 40;
+  width: min(350px, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  overflow-y: auto;
+  border: 1px solid #646b6a;
+  padding: 12px;
+  background: #11141b;
+  color: #d2d0d0;
+  font-size: 10px;
+  line-height: 1.5;
+  pointer-events: auto;
+}
+.dev-title { margin-bottom: 10px; color: #d2d0d0; font-size: 11px; letter-spacing: 0.10em; }
+.dev-range { display: block; margin: 8px 0; }
+.dev-range span, .dev-health-controls > span { display: block; color: #d2d0d0; }
+.dev-range output, .dev-health-controls output { float: right; color: #90827e; }
+.dev-range input { width: 100%; margin: 5px 0 0; accent-color: #90827e; }
+.dev-health-controls { margin: 10px 0 6px; }
+.dev-health-controls > div { display: flex; gap: 5px; margin-top: 5px; }
+.dev-health-controls button { flex: 1; padding: 3px; }
+.dev-health-exact { display: flex; align-items: center; gap: 6px; margin: 8px 0; }
+.dev-health-exact input { width: 64px; border: 1px solid #646b6a; padding: 3px; background: #000000; color: #d2d0d0; font: inherit; }
+.dev-checks { display: grid; gap: 4px; margin: 10px 0; }
+.dev-checks label { display: block; }
+.dev-checks input { margin: 0 5px 0 0; accent-color: #90827e; }
+.dev-reset { margin: 2px 0 8px; }
+.dev-stats { border-top: 1px solid #646b6a; padding-top: 8px; color: #90827e; font-size: 9px; white-space: pre-line; }
+.dev-note { margin: 8px 0 0; color: #90827e; font-size: 9px; }
+
 @media (max-width: 700px) {
   .menu-content { top: 46%; }
   .menu-button small { display: none; }

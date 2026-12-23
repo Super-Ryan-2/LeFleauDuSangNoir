@@ -1702,7 +1702,8 @@ function createMission1System(scene, camera, options = {}) {
         forward /= length;
         side /= length;
       }
-      let speed = GAME_SPEED;
+      const speedMultiplier = options.getSpeedMultiplier ? options.getSpeedMultiplier() : 1;
+      let speed = GAME_SPEED * (Number.isFinite(speedMultiplier) ? Math.max(0, speedMultiplier) : 1);
       if (player.healTimer > 0) speed *= 0.35;
       if (options.isAttacking && options.isAttacking()) speed *= 0.55;
       const dx = (-Math.sin(yaw) * forward + Math.cos(yaw) * side) * speed * step;

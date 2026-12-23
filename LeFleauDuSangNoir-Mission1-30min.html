@@ -47,7 +47,7 @@ THE SOFTWARE.
         <div id="mission-progress" class="mission-progress">PROGRESSION 0/11 · SECONDAIRES 0/7</div>
         <div id="zone-banner" class="zone-banner hidden"></div>
         <div id="reticle" class="reticle hidden" aria-hidden="true"><span id="interaction-prompt" class="interaction-prompt"></span></div>
-        <div id="help" class="overlay help hidden">WASD déplacer · Souris regarder · Clic épée · E interagir · F lanterne · R soin · Espace saut · Maj dash après le rite · M son · Échap pause</div>
+        <div id="help" class="overlay help hidden">WASD déplacer · Souris regarder · Clic épée · E interagir · F lanterne · R soin · Espace saut · Maj dash après le rite · M son · F3 dev · Échap pause</div>
         <div id="lantern-status" class="lantern-status">LANTERNE · ALLUMÉE</div>
         <div class="mission-resources"><span id="fiole-status">R · FIALES 2/2</span><span id="dash-status">MAJ · CAPACITÉ VERROUILLÉE</span></div>
         <div id="boss-hud" class="boss-hud hidden"><div id="boss-phase">MÈRE DES CENDRES · PHASE 1</div><span class="boss-health-track"><span id="boss-health-fill"></span></span></div>
@@ -55,10 +55,31 @@ THE SOFTWARE.
         <div id="combat-message" class="combat-message" aria-live="polite"></div>
       </div>
 
+      <div id="dev-world-labels" class="dev-world-labels hidden" aria-hidden="true"></div>
+
+      <aside id="dev-panel" class="dev-panel hidden" aria-label="Mode développement">
+        <div class="dev-title">MODE DÉVELOPPEMENT · F3</div>
+        <label class="dev-range" for="dev-speed"><span>Vitesse du joueur · <output id="dev-speed-value">×1.00</output></span><input id="dev-speed" type="range" min="0.25" max="4" step="0.05" value="1"></label>
+        <label class="dev-range" for="dev-lantern-power"><span>Puissance de la lanterne · <output id="dev-lantern-power-value">2.7</output></span><input id="dev-lantern-power" type="range" min="0" max="8" step="0.1" value="2.7"></label>
+        <label class="dev-range" for="dev-lantern-distance"><span>Portée de la lanterne · <output id="dev-lantern-distance-value">11</output></span><input id="dev-lantern-distance" type="range" min="1" max="30" step="1" value="11"></label>
+        <div class="dev-health-controls"><span>Vie · <output id="dev-health-value">100 / 100</output></span><div><button id="dev-health-minus-25" class="text-button" type="button">−25</button><button id="dev-health-minus-5" class="text-button" type="button">−5</button><button id="dev-health-plus-5" class="text-button" type="button">+5</button><button id="dev-health-plus-25" class="text-button" type="button">+25</button></div></div>
+        <label class="dev-health-exact" for="dev-health"><span>PV exacts</span><input id="dev-health" type="number" min="0" max="100" step="1" value="100"><button id="dev-health-apply" class="text-button" type="button">Appliquer</button></label>
+        <div class="dev-checks" aria-label="Repères de débogage">
+          <label><input id="dev-toggle-collisions" type="checkbox"> Collisions</label>
+          <label><input id="dev-toggle-interactions" type="checkbox" checked> Interactions et identifiants</label>
+          <label><input id="dev-toggle-attacks" type="checkbox"> Attaques des monstres</label>
+          <label><input id="dev-toggle-sword" type="checkbox"> Épée et zone de coup</label>
+          <label><input id="dev-toggle-pnjs" type="checkbox"> PNJ et ennemis</label>
+        </div>
+        <button id="dev-reset" class="text-button dev-reset" type="button">Réglages par défaut</button>
+        <div id="dev-stats" class="dev-stats" aria-live="polite"></div>
+        <p class="dev-note">F3 ferme le panneau. Clique ensuite dans le jeu pour reprendre. Les repères peuvent traverser le décor. Les réglages persistent après fermeture jusqu’à « Réglages par défaut » ou au rechargement de la page.</p>
+      </aside>
+
       <div id="start-overlay" class="overlay start hidden">
         <div class="start-card">
           Clique pour prendre ou reprendre le contrôle<br>
-          <span>WASD · Souris · Clic épée · E interagir · F lanterne · R soin · Espace saut · M son · Échap pause<br>Maj pour Pas de cendre après le rite. Aucun kill n’est requis pour progresser.</span>
+          <span>WASD · Souris · Clic épée · E interagir · F lanterne · R soin · Espace saut · M son · F3 dev · Échap pause<br>Maj pour Pas de cendre après le rite. Aucun kill n’est requis pour progresser.</span>
         </div>
       </div>
 
@@ -122,7 +143,7 @@ THE SOFTWARE.
             <button id="toggle-retro" class="toggle" type="button" aria-pressed="true"><span>Grain, scanlines et distorsion</span><span class="state">OUI</span></button>
             <button id="toggle-animation" class="toggle" type="button" aria-pressed="true"><span>Feux animés à 8 images/s</span><span class="state">OUI</span></button>
             <button id="toggle-lantern" class="toggle" type="button" aria-pressed="true"><span>Lanterne en sprite</span><span class="state">OUI</span></button>
-            <button id="toggle-shake" class="toggle" type="button" aria-pressed="true"><span>Tremblement de caméra</span><span class="state">OUI</span></button>
+            <button id="toggle-shake" class="toggle" type="button" aria-pressed="true"><span>Tremblements de caméra et de main</span><span class="state">OUI</span></button>
             <button id="toggle-flicker" class="toggle" type="button" aria-pressed="false"><span>Réduire les clignotements</span><span class="state">NON</span></button>
           </div>
           <label class="range-row" for="fov-range"><span>Champ de vision · <output id="fov-value">68</output>°</span><span class="range-line"><input id="fov-range" type="range" min="60" max="90" step="1" value="68"></span></label>

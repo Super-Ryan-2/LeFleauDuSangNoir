@@ -52,6 +52,27 @@ function init() {
   const bossPhase = byId("boss-phase");
   const bossHealthFill = byId("boss-health-fill");
   const pauseStats = byId("pause-stats");
+  const devPanel = byId("dev-panel");
+  const devWorldLabels = byId("dev-world-labels");
+  const devSpeed = byId("dev-speed");
+  const devSpeedValue = byId("dev-speed-value");
+  const devLanternPower = byId("dev-lantern-power");
+  const devLanternPowerValue = byId("dev-lantern-power-value");
+  const devLanternDistance = byId("dev-lantern-distance");
+  const devLanternDistanceValue = byId("dev-lantern-distance-value");
+  const devHealth = byId("dev-health");
+  const devHealthValue = byId("dev-health-value");
+  const devHealthApply = byId("dev-health-apply");
+  const devReset = byId("dev-reset");
+  const devStats = byId("dev-stats");
+  const devToggleInputs = {
+    collisions: byId("dev-toggle-collisions"),
+    interactions: byId("dev-toggle-interactions"),
+    attacks: byId("dev-toggle-attacks"),
+    sword: byId("dev-toggle-sword"),
+    pnjs: byId("dev-toggle-pnjs")
+  };
+  const defaultHelpText = helpOverlay.textContent;
 
   const renderer = new THREE.WebGLRenderer({
     antialias: false,
@@ -78,12 +99,30 @@ function init() {
   const view = createFirstPersonView(scene);
   view.weaponRoot.visible = false;
   const villageObjects = scene.children.filter((object) => object !== view.weaponRoot && object !== view.lanternLight);
+  const DEV_DEFAULTS = Object.freeze({ speed: 1, lanternPower: 2.7, lanternDistance: 11 });
+  let devSpeedMultiplier = DEV_DEFAULTS.speed;
   const mission = createMission1System(scene, camera, {
     villageObjects,
     rodeurs,
-    isAttacking: () => attackHitPending
+    isAttacking: () => attackHitPending,
+    getSpeedMultiplier: () => devSpeedMultiplier
   });
   arrival.attachInteriors(mission.getZoneGroups());
+
+  // Cette racine est créée après le snapshot du village : les transitions de zone
+  // ne peuvent donc pas masquer les repères de développement avec le décor.
+  const devDebugRoot = new THREE.Group();
+  devDebugRoot.name = "development-debug-root";
+  devDebugRoot.visible = false;
+  scene.add(devDebugRoot);
+  const devDebugGroups = {};
+  ["collisions", "interactions", "attacks", "sword", "pnjs"].forEach((name) => {
+    const group = new THREE.Group();
+    group.name = `development-${name}`;
+    group.visible = false;
+    devDebugRoot.add(group);
+    devDebugGroups[name] = group;
+  });
 
   const keys = {};
   let mode = "menu";
@@ -114,6 +153,7 @@ function init() {
   let prologueIndex = 0;
   let prologuePanelTime = 0;
   let prologueTime = 0;
+  let worldTime = 0;
   let lastPrologueDraw = -1;
   let blackoutRemaining = 0;
   let nextHeartbeat = 0;
@@ -122,6 +162,18 @@ function init() {
   let currentDialogueId = null;
   let missionComplete = false;
   let zoneBannerRemaining = 0;
+  let devOpen = false;
+  let devReturnStarted = false;
+  let devResumePending = false;
+  let devLanternIntensity = DEV_DEFAULTS.lanternPower;
+  let devLanternRange = DEV_DEFAULTS.lanternDistance;
+  let devRefreshRemaining = 0;
+  let devLabelEntries = [];
+  const devOverlayState = { collisions: false, interactions: true, attacks: false, sword: false, pnjs: false };
+  const devLabels = new Map();
+  const devProjectVector = new THREE.Vector3();
+  const devDirectionVector = new THREE.Vector3();
+  const devCameraForward = new THREE.Vector3();
 
   function updateToggle(button, active) {
     button.setAttribute("aria-pressed", String(active));
@@ -149,11 +201,13 @@ function init() {
     optionsScreen.classList.toggle("hidden", mode !== "options");
     blackout.classList.toggle("hidden", mode !== "blackout");
     hud.classList.toggle("hidden", mode !== "playing" && !(mode === "paused" && pauseReturnMode === "playing"));
-    startOverlay.classList.toggle("hidden", !(mode === "playing" && !started && !dialogue));
-    helpOverlay.classList.toggle("hidden", !(mode === "playing" && started && !dialogue));
+    startOverlay.classList.toggle("hidden", !(mode === "playing" && !started && !dialogue && !devOpen && !devResumePending));
+    const helpVisible = mode === "playing" && !dialogue && !devOpen && (started || devResumePending);
+    helpOverlay.classList.toggle("hidden", !helpVisible);
+    helpOverlay.textContent = devResumePending ? `Clique pour reprendre · ${defaultHelpText}` : defaultHelpText;
     dialogueElement.classList.toggle("hidden", !(mode === "playing" && dialogue));
-    if (mode !== "playing" || dialogue) attackWarning.classList.add("hidden");
-    const reticleVisible = mode === "playing" && started && !dialogue;
+    if (mode !== "playing" || dialogue || devOpen) attackWarning.classList.add("hidden");
+    const reticleVisible = mode === "playing" && started && !dialogue && !devOpen;
     reticle.classList.toggle("hidden", !reticleVisible);
     if (!reticleVisible) {
       reticle.classList.remove("is-interactable");
@@ -162,8 +216,12 @@ function init() {
     }
     grain.classList.toggle("hidden", !retroEnabled || mode === "blackout" || mode === "prologue");
     lanternStatus.textContent = lanternOn ? "LANTERNE · ALLUMÉE" : "LANTERNE · ÉTEINTE";
+    devPanel.classList.toggle("hidden", !devOpen);
+    devWorldLabels.classList.toggle("hidden", !devOpen);
+    devDebugRoot.visible = devOpen && mode === "playing";
     document.body.classList.toggle("large-subtitles", subtitleLarge);
     document.body.classList.toggle("reduced-flicker", reducedFlicker);
+    document.body.classList.toggle("dev-open", devOpen);
     document.body.setAttribute("data-mode", mode);
   }
 
@@ -195,6 +253,430 @@ function init() {
     view.updateBlood(playerHealth, maximum);
   }
 
+  function clearDevGroup(group) {
+    while (group.children.length > 0) {
+      const child = group.children[group.children.length - 1];
+      group.remove(child);
+      if (child.geometry) child.geometry.dispose();
+      if (child.material) {
+        const materials = Array.isArray(child.material) ? child.material : [child.material];
+        materials.forEach((material) => material.dispose());
+      }
+    }
+  }
+
+  function clearDevLabels() {
+    devLabels.forEach((label) => {
+      if (label.parentNode === devWorldLabels) devWorldLabels.removeChild(label);
+    });
+    devLabels.clear();
+    devLabelEntries = [];
+  }
+
+  function clearDevDebug() {
+    Object.values(devDebugGroups).forEach(clearDevGroup);
+    Object.values(devDebugGroups).forEach((group) => { group.visible = false; });
+    devDebugRoot.visible = false;
+    clearDevLabels();
+  }
+
+  function devLine(group, points, color) {
+    if (points.length < 2) return null;
+    const geometry = new THREE.BufferGeometry().setFromPoints(points);
+    const material = new THREE.LineBasicMaterial({
+      color,
+      transparent: true,
+      opacity: 0.88,
+      depthTest: false,
+      depthWrite: false,
+      toneMapped: false
+    });
+    const line = new THREE.Line(geometry, material);
+    line.frustumCulled = false;
+    line.renderOrder = 2002;
+    group.add(line);
+    return line;
+  }
+
+  function devCircle(group, x, z, radius, color, y = 0.09, segments = 32) {
+    const points = [];
+    for (let index = 0; index <= segments; index += 1) {
+      const angle = index / segments * Math.PI * 2;
+      points.push(new THREE.Vector3(x + Math.sin(angle) * radius, y, z + Math.cos(angle) * radius));
+    }
+    return devLine(group, points, color);
+  }
+
+  function devSector(group, x, z, direction, radius, halfAngle, color, y = 0.11) {
+    const length = Math.hypot(direction.x, direction.z);
+    if (length <= 0.0001 || radius <= 0) return null;
+    const centerAngle = Math.atan2(direction.x / length, direction.z / length);
+    const points = [new THREE.Vector3(x, y, z)];
+    for (let index = 0; index <= 20; index += 1) {
+      const angle = centerAngle - halfAngle + index / 20 * halfAngle * 2;
+      points.push(new THREE.Vector3(x + Math.sin(angle) * radius, y, z + Math.cos(angle) * radius));
+    }
+    points.push(new THREE.Vector3(x, y, z));
+    return devLine(group, points, color);
+  }
+
+  function devBox(group, x, y, z, width, height, depth, yaw, color) {
+    const material = new THREE.MeshBasicMaterial({
+      color,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.58,
+      depthTest: false,
+      depthWrite: false,
+      toneMapped: false
+    });
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(width, height, depth), material);
+    mesh.position.set(x, y, z);
+    mesh.rotation.y = yaw;
+    mesh.frustumCulled = false;
+    mesh.renderOrder = 2001;
+    group.add(mesh);
+    return mesh;
+  }
+
+  function devBoxHelper(group, object, color) {
+    const helper = new THREE.BoxHelper(object, color);
+    helper.material.transparent = true;
+    helper.material.opacity = 0.72;
+    helper.material.depthTest = false;
+    helper.material.depthWrite = false;
+    helper.renderOrder = 2003;
+    group.add(helper);
+    return helper;
+  }
+
+  function devTargetVisible(target, flags) {
+    const visible = (target.visibleIf || []).every((name) => Boolean(flags[name]));
+    const hidden = (target.hiddenIf || []).some((name) => Boolean(flags[name]));
+    return visible && !hidden;
+  }
+
+  function getDevSnapshot() {
+    const state = mission.getState();
+    const zone = MISSION1_ZONE_DEFINITIONS[state.zone];
+    const targets = [...mission.getTargetViews().values()]
+      .filter((view) => view.zone === state.zone && devTargetVisible(view.target, state.flags))
+      .map((view) => ({
+        id: view.target.id,
+        label: view.target.label,
+        x: view.target.x,
+        y: view.target.y,
+        z: view.target.z,
+        radius: view.target.radius,
+        size: view.target.size
+      }));
+    if (state.zone === "village") {
+      interactions.targets.forEach((target) => {
+        targets.push({
+          id: target.id,
+          label: target.label,
+          x: target.position[0],
+          y: 0.85,
+          z: target.position[2],
+          radius: target.radius,
+          size: 1.15
+        });
+      });
+    }
+    const enemies = [...mission.getEnemyViews().values()]
+      .filter((actor) => actor.zone === state.zone && actor.state !== "dormant")
+      .map((actor) => ({
+        actor,
+        id: actor.id,
+        living: actor.hp > 0 && actor.state !== "dead",
+        x: actor.mesh.position.x,
+        y: actor.mesh.position.y,
+        z: actor.mesh.position.z,
+        radius: actor.radius,
+        width: actor.width,
+        height: actor.height,
+        state: actor.state,
+        forward: actor.forward,
+        lockedForward: actor.lockedForward,
+        visible: actor.mesh.visible
+      }));
+    return { state, zone, targets, enemies, boss: state.boss };
+  }
+
+  function syncDevLabels(entries) {
+    const wanted = new Set(entries.map((entry) => entry.key));
+    devLabels.forEach((label, key) => {
+      if (wanted.has(key)) return;
+      if (label.parentNode === devWorldLabels) devWorldLabels.removeChild(label);
+      devLabels.delete(key);
+    });
+    entries.forEach((entry) => {
+      if (devLabels.has(entry.key)) return;
+      const label = document.createElement("span");
+      label.classList.add("dev-world-label");
+      label.textContent = `#${entry.id}`;
+      devWorldLabels.appendChild(label);
+      devLabels.set(entry.key, label);
+    });
+    devLabelEntries = entries;
+  }
+
+  function updateDevLabelPositions() {
+    if (!devOpen || devLabelEntries.length === 0) return;
+    const width = Math.max(1, mount.clientWidth);
+    const height = Math.max(1, mount.clientHeight);
+    camera.updateMatrixWorld();
+    devCameraForward.set(0, 0, -1).applyQuaternion(camera.quaternion);
+    devLabelEntries.forEach((entry) => {
+      const label = devLabels.get(entry.key);
+      if (!label) return;
+      devDirectionVector.set(entry.x - camera.position.x, entry.y - camera.position.y, entry.z - camera.position.z);
+      const distance = devDirectionVector.length();
+      devProjectVector.set(entry.x, entry.y, entry.z).project(camera);
+      const visible = distance <= entry.maxDistance && devDirectionVector.dot(devCameraForward) > 0
+        && devProjectVector.z > -1 && devProjectVector.z < 1
+        && Math.abs(devProjectVector.x) <= 1 && Math.abs(devProjectVector.y) <= 1;
+      label.style.display = visible ? "block" : "none";
+      if (!visible) return;
+      label.style.left = `${(devProjectVector.x * 0.5 + 0.5) * width}px`;
+      label.style.top = `${(-devProjectVector.y * 0.5 + 0.5) * height}px`;
+    });
+  }
+
+  function rebuildDevDebug() {
+    const snapshot = getDevSnapshot();
+    const { state, zone } = snapshot;
+    Object.values(devDebugGroups).forEach(clearDevGroup);
+    Object.entries(devDebugGroups).forEach(([name, group]) => { group.visible = Boolean(devOverlayState[name]); });
+    devDebugRoot.visible = true;
+    scene.updateMatrixWorld(true);
+    const labelEntries = [];
+
+    if (devOverlayState.collisions) {
+      const group = devDebugGroups.collisions;
+      if (zone.existingEnvironment) {
+        HOUSE_COLLIDERS.forEach((house) => {
+          devBox(group, house.x, 1.5, house.z, house.halfX * 2, 3, house.halfZ * 2, house.yaw, "#90827e");
+        });
+        OBSTACLES.forEach((obstacle) => devCircle(group, obstacle.x, obstacle.z, obstacle.r, "#90827e"));
+        devLine(group, [
+          new THREE.Vector3(PLAYER_BOUNDS.minX, 0.07, PLAYER_BOUNDS.minZ),
+          new THREE.Vector3(PLAYER_BOUNDS.maxX, 0.07, PLAYER_BOUNDS.minZ),
+          new THREE.Vector3(PLAYER_BOUNDS.maxX, 0.07, PLAYER_BOUNDS.maxZ),
+          new THREE.Vector3(PLAYER_BOUNDS.minX, 0.07, PLAYER_BOUNDS.maxZ),
+          new THREE.Vector3(PLAYER_BOUNDS.minX, 0.07, PLAYER_BOUNDS.minZ)
+        ], "#646b6a");
+        [-APPROACH_HALF_WIDTH, APPROACH_HALF_WIDTH].forEach((x) => {
+          devLine(group, [
+            new THREE.Vector3(x, 0.07, VILLAGE_ENTRY_Z),
+            new THREE.Vector3(x, 0.07, PLAYER_BOUNDS.maxZ)
+          ], "#646b6a");
+        });
+      } else {
+        const [cx, cz] = zone.center;
+        const wallHeight = zone.outdoor ? 1.6 : 2.5;
+        (zone.rects || []).forEach((rect) => {
+          devBox(group, rect.x, wallHeight / 2, rect.z, rect.w, wallHeight, rect.d, 0, "#90827e");
+        });
+        (zone.obstacles || []).forEach((obstacle) => devCircle(group, obstacle.x, obstacle.z, obstacle.r, "#90827e"));
+        devLine(group, [
+          new THREE.Vector3(cx - zone.width / 2, 0.07, cz - zone.depth / 2),
+          new THREE.Vector3(cx + zone.width / 2, 0.07, cz - zone.depth / 2),
+          new THREE.Vector3(cx + zone.width / 2, 0.07, cz + zone.depth / 2),
+          new THREE.Vector3(cx - zone.width / 2, 0.07, cz + zone.depth / 2),
+          new THREE.Vector3(cx - zone.width / 2, 0.07, cz - zone.depth / 2)
+        ], "#646b6a");
+        if (zone.arenaRadius) devCircle(group, cx, cz, zone.arenaRadius, "#646b6a", 0.08);
+      }
+      snapshot.enemies.filter((entry) => entry.living).forEach((entry) => {
+        devCircle(group, entry.x, entry.z, entry.radius, "#90827e");
+      });
+      if (state.zone === "arena" && state.boss.state !== "dormant" && !state.flags.bossDefeated) {
+        devCircle(group, state.boss.x, state.boss.z, 0.62, "#90827e");
+      }
+      devCircle(group, camera.position.x, camera.position.z, PLAYER_COLLISION_RADIUS, "#d2d0d0", 0.12);
+    }
+
+    if (devOverlayState.interactions) {
+      snapshot.targets.forEach((target) => {
+        devCircle(devDebugGroups.interactions, target.x, target.z, target.radius, "#afafb5", 0.10);
+        labelEntries.push({
+          key: `interaction:${target.id}`,
+          id: target.id,
+          x: target.x,
+          y: target.y + target.size + 0.35,
+          z: target.z,
+          maxDistance: 40
+        });
+      });
+    }
+
+    if (devOverlayState.attacks) {
+      const group = devDebugGroups.attacks;
+      snapshot.enemies.filter((entry) => entry.living).forEach((entry) => {
+        devCircle(group, entry.x, entry.z, RODEUR_AGGRO_RANGE, "#646b6a", 0.075);
+        devCircle(group, entry.x, entry.z, RODEUR_ATTACK_RANGE, "#c84c1d", 0.12);
+        if (entry.state === "telegraph") {
+          devSector(group, entry.x, entry.z, entry.lockedForward, RODEUR_ATTACK_RANGE, Math.PI / 3, "#c84c1d", 0.13);
+        }
+      });
+      if (state.zone === "arena" && state.boss.state === "windup" && state.boss.attack) {
+        const attack = state.boss.attack;
+        if (attack.type === "sweep") {
+          devSector(group, state.boss.x, state.boss.z, { x: attack.nx, z: attack.nz }, attack.range, 0.95, "#c84c1d", 0.14);
+        } else if (attack.type === "rain") {
+          attack.circles.forEach((circle) => devCircle(group, circle.x, circle.z, circle.r, "#c84c1d", 0.14));
+        } else if (attack.type === "embrace") {
+          devCircle(group, state.boss.x, state.boss.z, attack.range, "#c84c1d", 0.14);
+        } else if (attack.type === "fireline") {
+          const dx = attack.x2 - attack.x1;
+          const dz = attack.z2 - attack.z1;
+          const length = Math.hypot(dx, dz) || 1;
+          const nx = -dz / length * 0.65;
+          const nz = dx / length * 0.65;
+          [-1, 0, 1].forEach((side) => {
+            devLine(group, [
+              new THREE.Vector3(attack.x1 + nx * side, 0.14, attack.z1 + nz * side),
+              new THREE.Vector3(attack.x2 + nx * side, 0.14, attack.z2 + nz * side)
+            ], "#c84c1d");
+          });
+        }
+      }
+      if (state.pursuit) devCircle(group, state.pursuit.x, state.pursuit.z, 0.72, "#c84c1d", 0.14);
+    }
+
+    if (devOverlayState.sword) {
+      const group = devDebugGroups.sword;
+      devBoxHelper(group, view.sword, "#d2d0d0");
+      devSector(group, camera.position.x, camera.position.z,
+        { x: -Math.sin(yaw), z: -Math.cos(yaw) },
+        PLAYER_SWORD_RANGE, PLAYER_SWORD_ARC_DEGREES * Math.PI / 360, "#d2d0d0", 0.15);
+    }
+
+    if (devOverlayState.pnjs) {
+      const group = devDebugGroups.pnjs;
+      if (state.zone === "village") {
+        arrival.actors.forEach((actor, index) => {
+          if (actor.hidden || !actor.mesh.visible) return;
+          const position = actor.mesh.position;
+          devBox(group, position.x, position.y, position.z, actor.width, actor.height, 0.24, actor.mesh.rotation.y, "#90827e");
+          labelEntries.push({ key: `pnj:arrival-${index}`, id: `arrival-villager-${index}`, x: position.x, y: position.y + actor.height / 2 + 0.25, z: position.z, maxDistance: 28 });
+        });
+        const maelPosition = interactions.mael.mesh.position;
+        devBox(group, maelPosition.x, maelPosition.y, maelPosition.z, 1.30, 1.62, 0.24, interactions.mael.mesh.rotation.y, "#90827e");
+        labelEntries.push({ key: "pnj:mael", id: "mael", x: maelPosition.x, y: maelPosition.y + 1.05, z: maelPosition.z, maxDistance: 28 });
+      }
+      arrival.getInteriorActors().forEach((entry) => {
+        if (!entry.actor.hidden || !entry.mesh.visible || entry.parent !== mission.getZoneGroups()[state.zone]) return;
+        const position = entry.mesh.position;
+        devBox(group, position.x, position.y, position.z, entry.actor.width, entry.actor.height, 0.24, entry.mesh.rotation.y, "#90827e");
+        labelEntries.push({ key: `pnj:${entry.interiorZone}`, id: `arrival-interior-${entry.interiorZone}`, x: position.x, y: position.y + entry.actor.height / 2 + 0.25, z: position.z, maxDistance: 28 });
+      });
+      snapshot.enemies.forEach((entry) => {
+        if (!entry.visible) return;
+        devBox(group, entry.x, entry.y, entry.z, entry.width, entry.height, 0.24, entry.actor.mesh.rotation.y, "#90827e");
+        labelEntries.push({ key: `pnj:${entry.id}`, id: entry.id, x: entry.x, y: entry.y + entry.height / 2 + 0.25, z: entry.z, maxDistance: 28 });
+      });
+      const bossMesh = mission.getBossMesh();
+      if (state.zone === "arena" && bossMesh.visible) {
+        devBoxHelper(group, bossMesh, "#90827e");
+        labelEntries.push({ key: "pnj:mere", id: "mere-des-cendres", x: state.boss.x, y: 4.6, z: state.boss.z, maxDistance: 32 });
+      }
+    }
+
+    syncDevLabels(labelEntries);
+    syncDevPanel(snapshot);
+  }
+
+  function syncDevPanel(snapshot = getDevSnapshot()) {
+    const maximum = mission.getMaxHp();
+    const nearest = getCurrentInteraction();
+    devSpeed.value = String(devSpeedMultiplier);
+    devSpeedValue.textContent = `×${devSpeedMultiplier.toFixed(2)}`;
+    devLanternPower.value = String(devLanternIntensity);
+    devLanternPowerValue.textContent = devLanternIntensity.toFixed(1);
+    devLanternDistance.value = String(devLanternRange);
+    devLanternDistanceValue.textContent = String(Math.round(devLanternRange));
+    devHealth.max = String(maximum);
+    devHealthValue.textContent = `${Math.round(playerHealth)} / ${maximum}`;
+    if (document.activeElement !== devHealth) devHealth.value = String(Math.round(playerHealth));
+    const livingEnemies = snapshot.enemies.filter((entry) => entry.living).length;
+    devStats.textContent = `Zone : ${snapshot.state.zone}\nPosition : ${camera.position.x.toFixed(2)}, ${camera.position.z.toFixed(2)}\nPV : ${Math.round(playerHealth)} / ${maximum} · Ennemis vivants : ${livingEnemies}\nInteraction : ${nearest ? `#${nearest.id}` : "aucune"}\nVitesse : ×${devSpeedMultiplier.toFixed(2)} · Lanterne : ${devLanternIntensity.toFixed(1)} / ${Math.round(devLanternRange)} m`;
+  }
+
+  function setDevHealth(value) {
+    if (value === null || value === undefined || (typeof value === "string" && value.trim() === "")) return;
+    const numeric = Number(value);
+    const maximum = mission.getMaxHp();
+    playerHealth = clampNumber(Number.isFinite(numeric) ? numeric : playerHealth, 0, maximum);
+    updateHealthView();
+    syncDevPanel();
+    if (playerHealth <= 0 && mode === "playing") {
+      clearDevModeState();
+      triggerDeath();
+    }
+  }
+
+  function resetDevSettings() {
+    devSpeedMultiplier = DEV_DEFAULTS.speed;
+    devLanternIntensity = DEV_DEFAULTS.lanternPower;
+    devLanternRange = DEV_DEFAULTS.lanternDistance;
+    Object.keys(devOverlayState).forEach((name) => {
+      devOverlayState[name] = name === "interactions";
+      devToggleInputs[name].checked = devOverlayState[name];
+    });
+    devRefreshRemaining = 0;
+    syncDevPanel();
+  }
+
+  function clearDevModeState() {
+    devOpen = false;
+    devReturnStarted = false;
+    devResumePending = false;
+    devRefreshRemaining = 0;
+    clearDevDebug();
+  }
+
+  function openDevMode() {
+    if (mode !== "playing" || dialogue || devOpen) return;
+    devReturnStarted = started;
+    devOpen = true;
+    devResumePending = false;
+    devRefreshRemaining = 0;
+    clearInput();
+    exitPointerLock();
+    syncDevPanel();
+    syncScreens();
+  }
+
+  function closeDevMode(allowResume = true) {
+    if (!devOpen) return;
+    const resume = allowResume && devReturnStarted;
+    devOpen = false;
+    devReturnStarted = false;
+    devResumePending = resume;
+    started = false;
+    clearInput();
+    exitPointerLock();
+    clearDevDebug();
+    syncScreens();
+  }
+
+  function toggleDevMode() {
+    if (devOpen) closeDevMode(true);
+    else openDevMode();
+  }
+
+  function updateDevMode(step) {
+    if (!devOpen || mode !== "playing") return;
+    devRefreshRemaining -= step;
+    if (devRefreshRemaining <= 0) {
+      rebuildDevDebug();
+      devRefreshRemaining = 0.1;
+    }
+    updateDevLabelPositions();
+  }
+
   function missionTimeLabel(seconds) {
     if (!Number.isFinite(seconds)) return "--:--";
     const value = Math.max(0, Math.floor(seconds));
@@ -208,6 +690,7 @@ function init() {
 
   function triggerDeath() {
     if (mode !== "playing") return;
+    clearDevModeState();
     audio.playDeath();
     mode = "blackout";
     blackoutNext = "respawn";
@@ -220,6 +703,7 @@ function init() {
   }
 
   function respawnPlayer() {
+    clearDevModeState();
     const value = mission.respawn();
     camera.position.set(value.x, 1.6, value.z);
     yaw = value.yaw;
@@ -412,7 +896,7 @@ function init() {
   }
 
   function updateReticle(target) {
-    const visible = mode === "playing" && started && !dialogue;
+    const visible = mode === "playing" && started && !dialogue && !devOpen;
     const active = visible ? (target || null) : null;
     reticle.classList.toggle("hidden", !visible);
     reticle.classList.toggle("is-interactable", Boolean(active));
@@ -421,7 +905,7 @@ function init() {
   }
 
   function handleInteract() {
-    if (mode !== "playing" || !started || dialogue) return false;
+    if (mode !== "playing" || !started || dialogue || devOpen || devResumePending) return false;
     const choice = getInteractionChoice();
     const value = choice.mission
       ? mission.interact(camera.position)
@@ -474,6 +958,7 @@ function init() {
   }
 
   function startPrologue() {
+    clearDevModeState();
     ensureAudio();
     playBell();
     clearInput();
@@ -496,12 +981,14 @@ function init() {
   }
 
   function startPlaying() {
+    clearDevModeState();
     clearInput();
     dialogue = null;
     dialoguePages = [];
     dialoguePageIndex = 0;
     started = false;
     arrivalSeen = false;
+    worldTime = 0;
     const spawn = mission.reset();
     currentDialogueId = null;
     missionComplete = false;
@@ -543,6 +1030,7 @@ function init() {
 
   function pauseGame() {
     if ((mode !== "playing" && mode !== "prologue") || dialogue) return;
+    clearDevModeState();
     pauseReturnMode = mode;
     mode = "paused";
     clearInput();
@@ -575,6 +1063,7 @@ function init() {
   }
 
   function returnToMenu() {
+    clearDevModeState();
     clearInput();
     exitPointerLock();
     dialogue = null;
@@ -638,6 +1127,19 @@ function init() {
       return;
     }
     if (mode !== "playing") return;
+    if (event.code === "F3" && !event.repeat && !dialogue) {
+      event.preventDefault();
+      toggleDevMode();
+      return;
+    }
+    if (devOpen) {
+      if (event.code === "Escape") {
+        event.preventDefault();
+        closeDevMode(true);
+      }
+      // Les flèches restent disponibles sur les reglages du panneau.
+      return;
+    }
     if (dialogue) {
       if (event.code === "Escape") {
         event.preventDefault();
@@ -685,7 +1187,9 @@ function init() {
   function onMouseDown(event) {
     if (mode !== "playing" || dialogue || event.button !== 0) return;
     ensureAudio();
-    const resumeOnly = !started;
+    if (devOpen) closeDevMode(true);
+    const resumeOnly = !started || devResumePending;
+    devResumePending = false;
     started = true;
     syncScreens();
     dragging = true;
@@ -708,7 +1212,7 @@ function init() {
   }
 
   function onMouseMove(event) {
-    if (mode !== "playing" || !started || dialogue) return;
+    if (mode !== "playing" || !started || dialogue || devOpen || devResumePending) return;
     let dx = 0;
     let dy = 0;
     if (document.pointerLockElement === renderer.domElement) {
@@ -735,7 +1239,7 @@ function init() {
   }
 
   function onPointerLockChange() {
-    if (!document.pointerLockElement && mode === "playing" && started && !dialogue) {
+    if (!document.pointerLockElement && mode === "playing" && started && !dialogue && !devOpen && !devResumePending) {
       pauseGame();
     }
   }
@@ -771,7 +1275,7 @@ function init() {
     camera.rotation.z = 0;
     const previousX = camera.position.x;
     const previousZ = camera.position.z;
-    const controlActive = started && !dialogue;
+    const controlActive = started && !dialogue && !devOpen && !devResumePending;
     const next = mission.movePlayer(camera.position, yaw, keys, controlActive ? step : 0, !controlActive);
     const traveled = Math.hypot(next.x - previousX, next.z - previousZ);
     camera.position.set(next.x, next.y, next.z);
@@ -782,13 +1286,13 @@ function init() {
         audio.playStep();
       }
     }
-    if (!arrivalSeen && mission.getState().zone === "village" && next.z <= VILLAGE_ENTRY_Z) {
+    if (controlActive && !arrivalSeen && mission.getState().zone === "village" && next.z <= VILLAGE_ENTRY_Z) {
       arrivalSeen = true;
       arrival.trigger();
       playBell();
     }
 
-    if (attackRequested && started && !dialogue) {
+    if (attackRequested && controlActive) {
       attackRequested = false;
       if (time - attackTime >= PLAYER_SWORD_COOLDOWN) {
         attackTime = time;
@@ -833,7 +1337,9 @@ function init() {
     view.weaponRoot.quaternion.copy(camera.quaternion);
     view.lanternMesh.visible = lanternOn && !mission.getState().player.hidden;
     view.lanternLight.position.copy(camera.position);
-    view.lanternLight.intensity = lanternOn && !mission.getState().player.hidden ? 2.7 + noise(tick + 907) * 0.55 : 0;
+    view.lanternLight.distance = devLanternRange;
+    const lanternFlicker = noise(tick + 907) * 0.55 * (devLanternIntensity / DEV_DEFAULTS.lanternPower);
+    view.lanternLight.intensity = lanternOn && !mission.getState().player.hidden ? devLanternIntensity + lanternFlicker : 0;
   }
 
   function updateCombatHud(step) {
@@ -846,7 +1352,7 @@ function init() {
       fireline: "! · LIGNE DE FEU · CHANGE D’AXE"
     };
     attackWarning.textContent = telegraph ? labels[telegraph.type] || labels.rodeur : "";
-    attackWarning.classList.toggle("hidden", !(mode === "playing" && started && !dialogue && telegraph));
+    attackWarning.classList.toggle("hidden", !(mode === "playing" && started && !dialogue && !devOpen && !devResumePending && telegraph));
     if (combatMessageRemaining > 0) {
       combatMessageRemaining = Math.max(0, combatMessageRemaining - step);
       if (combatMessageRemaining === 0) combatMessage.textContent = "";
@@ -947,6 +1453,33 @@ function init() {
     syncScreens();
   });
 
+  devSpeed.addEventListener("input", () => {
+    devSpeedMultiplier = clampNumber(Number(devSpeed.value) || DEV_DEFAULTS.speed, 0.25, 4);
+    syncDevPanel();
+  });
+  devLanternPower.addEventListener("input", () => {
+    devLanternIntensity = clampNumber(Number(devLanternPower.value) || 0, 0, 8);
+    syncDevPanel();
+  });
+  devLanternDistance.addEventListener("input", () => {
+    devLanternRange = clampNumber(Number(devLanternDistance.value) || DEV_DEFAULTS.lanternDistance, 1, 30);
+    syncDevPanel();
+  });
+  devHealthApply.addEventListener("click", () => setDevHealth(devHealth.value));
+  [["dev-health-minus-25", -25], ["dev-health-minus-5", -5], ["dev-health-plus-5", 5], ["dev-health-plus-25", 25]].forEach(([id, delta]) => {
+    byId(id).addEventListener("click", () => setDevHealth(playerHealth + delta));
+  });
+  Object.entries(devToggleInputs).forEach(([name, input]) => {
+    input.addEventListener("change", () => {
+      devOverlayState[name] = input.checked;
+      devRefreshRemaining = 0;
+    });
+  });
+  devReset.addEventListener("click", () => {
+    resetDevSettings();
+    if (devOpen) rebuildDevDebug();
+  });
+
   window.addEventListener("keydown", onKeyDown);
   window.addEventListener("keyup", onKeyUp);
   window.addEventListener("mousemove", onMouseMove);
@@ -996,9 +1529,12 @@ function init() {
         else startPlaying();
       }
     } else if (mode === "playing") {
-      updatePlayer(step, time);
-      const timerActive = started && !dialogue;
-      const missionEvents = mission.update(step, time, {
+      const worldRunning = !devOpen && !devResumePending;
+      const timerActive = started && !dialogue && worldRunning;
+      const worldStep = worldRunning ? step : 0;
+      worldTime += worldStep;
+      updatePlayer(worldStep, worldTime);
+      const missionEvents = mission.update(worldStep, worldTime, {
         active: timerActive,
         mode,
         timerActive,
@@ -1014,14 +1550,15 @@ function init() {
       // Les fuyards poursuivent leur course hors écran. Leurs sprites extérieurs
       // restent masqués dans les autres zones, mais leurs états intérieur/extérieur
       // restent cohérents si le joueur entre avant la fin de la fuite.
-      const closedDoors = arrival.update(step, time, inVillage, inVillage);
+      const closedDoors = arrival.update(worldStep, worldTime, inVillage && worldRunning, inVillage);
       if (inVillage && closedDoors > 0) playDoorSlam(closedDoors);
-      arrival.updateInteriors(time, animationEnabled);
-      if (inVillage) interactions.update(time, animationEnabled);
+      arrival.updateInteriors(worldTime, animationEnabled);
+      if (inVillage) interactions.update(worldTime, animationEnabled);
       updateReticle(getCurrentInteraction());
-      updateCombatHud(step);
+      updateCombatHud(worldStep);
       updateMissionHud();
-      if (inVillage) environment.update(camera, time, animationEnabled);
+      if (inVillage) environment.update(camera, worldTime, animationEnabled);
+      updateDevMode(step);
       renderer.render(scene, camera);
     } else if ((mode === "paused" || mode === "options") && pauseReturnMode === "playing") {
       mission.update(0, time, { active: false, mode, timerActive: false, lanternOn, animationEnabled });
