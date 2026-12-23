@@ -143,6 +143,8 @@ function init() {
   let retroEnabled = true;
   let soundEnabled = true;
   let shakeEnabled = true;
+  const BOSS_SHAKE_DURATION = 0.32;
+  let bossShakeRemaining = 0;
   let reducedFlicker = false;
   let subtitleLarge = false;
   let dialogue = null;
@@ -612,7 +614,7 @@ function init() {
       const bossMesh = mission.getBossMesh();
       if (state.zone === "arena" && bossMesh.visible) {
         devBoxHelper(group, bossMesh, "#90827e");
-        labelEntries.push({ key: "pnj:mere", id: "mere-des-cendres", x: state.boss.x, y: 4.6, z: state.boss.z, maxDistance: 32 });
+        labelEntries.push({ key: "pnj:mere", id: "mere-des-cendres", x: state.boss.x, y: 5.4, z: state.boss.z, maxDistance: 32 });
       }
     }
 
@@ -763,6 +765,7 @@ function init() {
     attackTime = -10;
     attackHitPending = false;
     attackRequested = false;
+    bossShakeRemaining = 0;
     mode = "playing";
     started = false;
     blackoutNext = "start";
@@ -782,8 +785,14 @@ function init() {
     events.forEach((event) => {
       if (event.type === "alert" || event.type === "bossPhase") audio.playRodeurAlert();
       else if (event.type === "telegraph" || event.type === "bossTelegraph") audio.playRodeurTelegraph();
-      else if (event.type === "attack" || event.type === "bossStrike") audio.playRodeurAttack();
-      else if (event.type === "playerHit") {
+      else if (event.type === "attack") audio.playRodeurAttack();
+      else if (event.type === "bossStrike") {
+        audio.playRodeurAttack();
+        // Remplacer l’impulsion, jamais l’additionner, borne le tremblement.
+        bossShakeRemaining = BOSS_SHAKE_DURATION;
+      } else if (event.type === "bossEvaded" && event.reason === "jump") {
+        showCombatMessage("BALAYAGE ÉVITÉ · SAUT", 0.65);
+      } else if (event.type === "playerHit") {
         if (mission.canTakeDamage()) {
           incomingDamage += event.damage;
           mission.notifyDamage(event.damage);
@@ -1019,6 +1028,7 @@ function init() {
     stepDistance = 0;
     combatMessageRemaining = 0;
     nearestFireDistance = 99;
+    bossShakeRemaining = 0;
     rodeurs.reset();
     attackWarning.classList.add("hidden");
     combatMessage.textContent = "";
@@ -1410,6 +1420,14 @@ function init() {
       camera.rotation.z = (noise(tick + 71) - 0.5) * (0.002 + dread * 0.008 + attackPose.shake * 0.012);
       camera.rotation.x = pitch + (noise(tick + 91) - 0.5) * dread * 0.004;
     }
+    if (shakeEnabled && bossShakeRemaining > 0) {
+      const envelope = Math.pow(bossShakeRemaining / BOSS_SHAKE_DURATION, 2);
+      const bossTick = Math.floor(time * 36);
+      camera.rotation.z += (noise(bossTick + 1301) - 0.5) * 0.12 * envelope;
+      camera.rotation.x += (noise(bossTick + 1319) - 0.5) * 0.07 * envelope;
+      camera.rotation.y += (noise(bossTick + 1327) - 0.5) * 0.05 * envelope;
+    }
+    bossShakeRemaining = shakeEnabled ? Math.max(0, bossShakeRemaining - step) : 0;
     view.weaponRoot.visible = true;
     view.weaponRoot.position.copy(camera.position);
     view.weaponRoot.quaternion.copy(camera.quaternion);
@@ -1424,7 +1442,7 @@ function init() {
     const telegraph = mission.getNearestTelegraph();
     const labels = {
       rodeur: "! · BRAS LEVÉ · RECULE",
-      sweep: "! · BALAYAGE · SORS DU CONE",
+      sweep: "! · BALAYAGE · SAUTE OU SORS DU CONE",
       rain: "! · PLUIE DE CENDRE · QUITTE LES ANNEAUX",
       embrace: "! · ÉTREINTE · ÉLOIGNE-TOI",
       fireline: "! · LIGNE DE FEU · CHANGE D’AXE"

@@ -227,7 +227,7 @@ function createMission1System(scene, camera, options = {}) {
       return "Le Cœur de cendre est déjà exposé. Entre dans l’arène.";
     }
     if (target.action === "valve" && state.valves.includes(target.valve)) {
-      return "Cette vanne est déjà actionnée. Relis la note du meunier et choisis la vanne suivante.";
+      return "Cette vanne est déjà actionnée. Relis le registre de la chapelle et choisis la vanne suivante.";
     }
     if (target.action === "chime" && flag("pathChimeSolved")) {
       return "Les trois éclats ont déjà répondu. La route reste libre.";
@@ -327,7 +327,6 @@ function createMission1System(scene, camera, options = {}) {
         return hide ? { ...hide, label: state.lanternOn ? "ÉTEINDRE LA LANTERNE PUIS SE CACHER" : "SE CACHER SOUS LE PLANCHER" } : null;
       }
       if (!f.puzzleSolved) {
-        if (!f.millNoteRead) return target("mill-puzzle-note");
         const expected = solution[state.valves.length] || solution[0];
         const valve = target(`valve-${expected}`);
         return valve ? { ...valve, label: `${valve.label} · ${state.valves.length + 1}/3` } : null;
@@ -375,8 +374,7 @@ function createMission1System(scene, camera, options = {}) {
     }
     if (state.zone === "millInterior") {
       if (state.pursuit) return "ÉTEINS TA LANTERNE [F] ET CACHE-TOI SOUS LE PLANCHER";
-      if (!f.puzzleSolved && !f.millNoteRead) return "LIRE LA NOTE DU MEUNIER POSÉE SUR LA TABLE";
-      if (!f.puzzleSolved) return "ORDRE DES VANNES : ŒIL → MAIN → CŒUR · AUCUN KILL REQUIS";
+      if (!f.puzzleSolved) return "VANNES DU REGISTRE : 1 ŒIL → 2 MAIN → 3 CŒUR · AUCUN KILL REQUIS";
       return "ENTRER DANS L’ARÈNE DE LA MÈRE DES CENDRES";
     }
     if (state.zone === "arena") {
@@ -1256,47 +1254,25 @@ function createMission1System(scene, camera, options = {}) {
 
   // ---------- Mère des Cendres et télégraphes ----------
 
-  function drawMere(context, variant) {
-    const black = "#000000";
-    const char = "#1c1816";
-    const ash = "#454c52";
-    const bone = "#90827e";
-    const signal = "#d2d0d0";
-    pixelCircle(context, char, 32, 42, 20);
-    px(context, char, 18, 40, 28, 42);
-    pixelCircle(context, ash, 32, 24, 13);
-    px(context, black, 25, 20, 5, 4);
-    px(context, black, 35, 20, 5, 4);
-    const armY = variant === "windup" ? 4 : 30;
-    pixelLine(context, ash, 18, 42, 4, armY, 7);
-    pixelLine(context, ash, 46, 42, 60, armY, 7);
-    pixelLine(context, black, 20, 44, 7, armY + 4, 2);
-    pixelLine(context, black, 44, 44, 57, armY + 4, 2);
-    for (let index = 0; index < 5; index += 1) {
-      pixelLine(context, black, 22 + index * 5, 42, 18 + index * 7, 78, 2);
-      pixelLine(context, ash, 24 + index * 4, 48, 28 + index * 3, 74, 1);
-    }
-    pixelCircle(context, black, 32, 52, 12);
-    pixelCircle(context, variant === "windup" ? signal : bone, 32, 52, 7);
-    px(context, black, 29, 48, 6, 9);
-    if (variant === "dead") {
-      px(context, black, 8, 82, 48, 8);
-      pixelLine(context, ash, 12, 84, 52, 88, 4);
-    }
-  }
-
+  const MERE_BILLBOARD = Object.freeze({
+    width: 4.0,
+    height: 5.0,
+    heartPixelX: MISSION1_MERE_HEART_PIXEL[0],
+    heartPixelY: MISSION1_MERE_HEART_PIXEL[1]
+  });
+  const BOSS_SWEEP_JUMP_MIN_HEIGHT = 0.35;
   const mereFrames = {
-    idle: pixelTexture("mission1-mere-idle", 64, 96, (context) => drawMere(context, "idle")),
-    windup: pixelTexture("mission1-mere-windup", 64, 96, (context) => drawMere(context, "windup")),
-    dead: pixelTexture("mission1-mere-dead", 64, 96, (context) => drawMere(context, "dead"))
+    idle: mission1MerePixelTexture("idle"),
+    windup: mission1MerePixelTexture("windup"),
+    dead: mission1MerePixelTexture("dead")
   };
   const mereRegistry = [];
   const mereMesh = createBillboard(scene, mereRegistry, {
     frames: [mereFrames.idle],
     position: [160, 0, -2],
-    width: 3.2,
-    height: 4.8,
-    tint: "#afafb5",
+    width: MERE_BILLBOARD.width,
+    height: MERE_BILLBOARD.height,
+    tint: "#ffffff",
     unlit: true,
     billboard: true,
     parent: zoneGroups.arena,
@@ -1457,7 +1433,10 @@ function createMission1System(scene, camera, options = {}) {
     const distance = Math.hypot(dx, dz);
     if (attack.type === "sweep") {
       const dot = distance > 0 ? (dx * attack.nx + dz * attack.nz) / distance : 1;
-      hit = distance <= attack.range && dot >= Math.cos(0.95) && hasLineOfSight(boss, camera.position);
+      const inSweep = distance <= attack.range && dot >= Math.cos(0.95) && hasLineOfSight(boss, camera.position);
+      const jumpedSweep = state.player.jumpHeight >= BOSS_SWEEP_JUMP_MIN_HEIGHT;
+      hit = inSweep && !jumpedSweep;
+      if (inSweep && jumpedSweep) emit("bossEvaded", { attack: attack.type, reason: "jump" });
     } else if (attack.type === "rain") {
       hit = attack.circles.some((circle) => Math.hypot(camera.position.x - circle.x, camera.position.z - circle.z) <= circle.r);
     } else if (attack.type === "embrace") {
@@ -1893,7 +1872,7 @@ function createMission1System(scene, camera, options = {}) {
         emit("pursuit", { valve: target.valve });
         return {
           id: "valve-error",
-          pages: [m1Page("Flux de Sang Noir", "[ un flux noir jaillit et te repère. Éteins la lanterne avec F, puis cache-toi sous le plancher. Tu pourras revenir lire la note du meunier ]")]
+          pages: [m1Page("Flux de Sang Noir", "[ un flux noir jaillit et te repère. Éteins la lanterne avec F, puis cache-toi sous le plancher. Tu pourras revenir lire le registre de la chapelle ]")]
         };
       }
       state.valves.push(target.valve);
@@ -2285,23 +2264,31 @@ function createMission1System(scene, camera, options = {}) {
 
     const boss = state.boss;
     const bossVisible = state.zone === "arena";
+    const deadProgress = flag("bossDefeated") ? clampNumber(boss.deathTimer / 1.2, 0, 1) : 0;
     mereMesh.visible = bossVisible && (!flag("bossDefeated") || boss.deathTimer < 2.5);
-    mereHeart.visible = bossVisible && (!flag("heartCollected")) && (flag("puzzleSolved") || flag("bossDefeated"));
+    mereHeart.visible = bossVisible && (!flag("heartCollected")) && (flag("puzzleSolved") || flag("bossDefeated")) && deadProgress < 1;
     if (bossVisible) {
+      const mereYaw = billboardYaw(camera.position, boss.x, boss.z);
       mereMesh.position.x = boss.x;
       mereMesh.position.z = boss.z;
-      mereMesh.rotation.y = billboardYaw(camera.position, boss.x, boss.z);
-      const deadProgress = flag("bossDefeated") ? clampNumber(boss.deathTimer / 1.2, 0, 1) : 0;
-      mereMesh.rotation.z = deadProgress * 1.35;
-      mereMesh.position.y = 2.4 - deadProgress * 1.5;
+      mereMesh.rotation.y = mereYaw;
+      // La frame de mort est déjà affaissée dans son raster 64 × 80.
+      mereMesh.rotation.z = deadProgress * 0.08;
+      mereMesh.position.y = MERE_BILLBOARD.height / 2;
       const frame = flag("bossDefeated") ? mereFrames.dead : boss.state === "windup" ? mereFrames.windup : mereFrames.idle;
       if (mereMesh.material.map !== frame) {
         mereMesh.material.map = frame;
         mereMesh.material.needsUpdate = true;
       }
-      mereMesh.material.color.set(boss.flash > 0 ? "#d2d0d0" : "#afafb5");
-      mereHeart.position.set(boss.x, 1.55 - deadProgress, boss.z + 0.15);
-      mereHeart.material.opacity = animationEnabled ? 0.72 + Math.sin(time * 5) * 0.16 : 0.82;
+      mereMesh.material.color.set(boss.flash > 0 ? "#d2d0d0" : "#ffffff");
+      const heartLocalX = (MERE_BILLBOARD.heartPixelX + 0.5 - 32) / 64 * MERE_BILLBOARD.width;
+      const heartLocalY = (0.5 - (MERE_BILLBOARD.heartPixelY + 0.5) / 80) * MERE_BILLBOARD.height;
+      mereHeart.position.set(
+        boss.x + Math.cos(mereYaw) * heartLocalX + Math.sin(mereYaw) * 0.08,
+        mereMesh.position.y + heartLocalY - deadProgress * 0.35,
+        boss.z - Math.sin(mereYaw) * heartLocalX + Math.cos(mereYaw) * 0.08
+      );
+      mereHeart.material.opacity = (1 - deadProgress) * (animationEnabled ? 0.72 + Math.sin(time * 5) * 0.16 : 0.82);
       updateTelegraphVisuals();
     } else {
       hideTelegraphs();
@@ -2453,6 +2440,9 @@ function createMission1System(scene, camera, options = {}) {
     getTargetViews: () => targetViews,
     getEnemyViews: () => enemyViews,
     getBossMesh: () => mereMesh,
+    getBossHeart: () => mereHeart,
+    getMereFrames: () => mereFrames,
+    getMereBillboard: () => MERE_BILLBOARD,
     getTelegraphs: () => telegraphs
   };
 

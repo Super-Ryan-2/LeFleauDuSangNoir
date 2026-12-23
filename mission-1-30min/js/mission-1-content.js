@@ -189,6 +189,7 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
       }),
       m1Target("house1-exit", "SORTIR DE LA MAISON", -80, 10.5, "exit", {
         action: "transition", to: "village", required: true, completeFlag: "house1Complete",
+        data: { doorScale: 0.5 },
         requires: ["house1Hearth", "house1Lamp", "house1Hit", "lanternTutorial", "house1Hidden"],
         spawn: { x: -3.0, z: 4.8, yaw: 0 },
         lockedMessage: "Examine le foyer et la lampe, touche le Rôdeur sans obligation de le tuer, éteins la lanterne et utilise la cachette."
@@ -250,6 +251,7 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
       }),
       m1Target("house2-exit", "SORTIR DE LA MAISON", -120, 11.5, "exit", {
         action: "transition", to: "village", required: true, completeFlag: "house2Complete",
+        data: { doorScale: 0.5 },
         requires: ["house2Table", "house2Window", "house2Door", "house2Barricade"],
         spawn: { x: 3.0, z: 3.0, yaw: 0 },
         lockedMessage: "Les trois traces et la barricade doivent être examinées."
@@ -290,6 +292,7 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
       }),
       m1Target("house3-exit", "SORTIR DE LA MAISON", -160, 10.5, "exit", {
         action: "transition", to: "village", required: true, completeFlag: "house3Complete",
+        data: { doorScale: 0.5 },
         requires: ["house3Bed", "house3Pool", "house3Mark"],
         spawn: { x: -3.0, z: -2.2, yaw: 0 },
         lockedMessage: "Examine le lit, approche puis recule devant la flaque, et suis la trace qu’elle laisse."
@@ -349,6 +352,7 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
       }),
       m1Target("chapel-exit", "REJOINDRE LE PUITS", -200, 13.5, "exit", {
         action: "transition", to: "village", required: true, completeFlag: "chapelComplete",
+        data: { doorScale: 0.5 },
         requires: ["frescoRead", "registryRead", "chapelPews"],
         spawn: { x: -2.4, z: -24.8, yaw: 0 },
         lockedMessage: "La fresque, le registre et les bancs doivent être examinés."
@@ -438,7 +442,7 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
       m1Target("path-mill-sign", "EXAMINER LES MARQUES SUR LA BARRIÈRE", 25, -108, "letter", {
         flag: "pathMillSign", optional: true, size: 1, presentation: "existingR2",
         data: { accessX: 28, accessZ: -108, interactionRadius: 2.4, aimY: 1.0 },
-        pages: [m1Page("Marques sur la barrière", "[ des entailles régulières traversent le bois. Quelqu’un a compté les jours de fuite, puis a dessiné une meule ]")]
+        pages: [m1Page("Marques sur la barrière", "[ une meule, un œil, une main et un cœur sont gravés dans le bois. Une flèche indique les vannes souterraines ]")]
       }),
       m1Target("mill-path-exit", "REJOINDRE L’EXTÉRIEUR DU MOULIN", 40, -147, "exit", {
         action: "transition", to: "millExterior", required: true, completeFlag: "millPathComplete",
@@ -540,18 +544,9 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
     rects: Object.freeze([]),
     obstacles: Object.freeze([
       Object.freeze({ x: 114, z: 1, r: 0.55 }), Object.freeze({ x: 126, z: 1, r: 0.55 }),
-      Object.freeze({ x: 114, z: -4, r: 0.55 }), Object.freeze({ x: 126, z: -4, r: 0.55 }),
-      Object.freeze({ x: 120, z: -5, r: 0.85, targetId: "mill-puzzle-note" })
+      Object.freeze({ x: 114, z: -4, r: 0.55 }), Object.freeze({ x: 126, z: -4, r: 0.55 })
     ]),
     targets: Object.freeze([
-      m1Target("mill-puzzle-note", "LIRE LA NOTE DU MEUNIER", 120, -5, "letter", {
-        flag: "millNoteRead", optional: true, y: 0.95, presentation: "procedural",
-        data: { accessX: 120, accessZ: -3.2, interactionRadius: 2, aimY: 1.0 },
-        pages: [
-          m1Page("Ordre des vannes", "[ 1. ŒIL. 2. MAIN. 3. CŒUR. Actionne les vannes dans cet ordre, sans tenir compte de leur position dans la pièce ]"),
-          m1Page("Consigne de service", "[ une erreur réveille le flux et réinitialise la séquence : éteins la lanterne avec F et cache-toi sous le plancher avant de recommencer au 1. ŒIL ]")
-        ]
-      }),
       m1Target("valve-eye", "ACTIONNER LA VANNE DE L’ŒIL", 112, -9, "eye", {
         action: "valve", valve: "eye", required: true, data: { aimY: 1.28 },
         pages: [m1Page("Vanne de l’œil", "L’œil voit.")]
@@ -570,18 +565,18 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
       }),
       m1Target("mill-return", "REVENIR À VALMIRE", 114, 14.55, "exit", {
         action: "transition", to: "village", presentation: "fullDoor", staticDoor: true, yaw: Math.PI,
-        data: { doorScale: 0.5, accessX: 114, accessZ: 13.1, interactionRadius: 1.2, aimY: 1.2 },
+        data: { doorScale: 0.5, accessX: 114, accessZ: 13.1, interactionRadius: 1.075, aimY: 1.2 },
         spawn: { x: 6.2, z: -26, yaw: 0 }
       }),
       m1Target("arena-door", "ENTRER DANS L’ARÈNE", 120, -14.55, "door", {
         action: "transition", to: "arena", required: true, requires: ["puzzleSolved"],
         presentation: "fullDoor", yaw: 0,
-        data: { doorScale: 0.5, accessX: 120, accessZ: -13.1, interactionRadius: 1.2, aimY: 1.2, openIf: ["puzzleSolved"] },
+        data: { doorScale: 0.5, accessX: 120, accessZ: -13.1, interactionRadius: 1.075, aimY: 1.2, openIf: ["puzzleSolved"] },
         spawn: { x: 160, z: 10, yaw: 0 }, dialogueId: "boss-intro",
         lockedMessage: "Le bon enchaînement des vannes doit couper le Sang Noir et exposer le Cœur.",
         pages: [
           m1Page("Mère des Cendres", "[ la créature déplie ses bras calcinés. Son Cœur de cendre brûle dans sa cage thoracique ]"),
-          m1Page("Signaux de combat", "[ bras lumineux : balayage. Anneaux : pluie de cendre. Inspiration : étreinte. Les piliers arrêtent certaines attaques ]")
+          m1Page("Signaux de combat", "[ bras lumineux : balayage, saute à l’impact ou sors du cône. Anneaux : pluie de cendre. Inspiration : étreinte. Le saut ne neutralise pas les autres attaques ]")
         ]
       })
     ]),
@@ -603,7 +598,7 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
       m1Target("arena-return", "RAPPORTER LE CŒUR AU PUITS", 160, 11.55, "exit", {
         action: "transition", to: "village", required: true, requires: ["heartCollected"],
         visibleIf: ["heartCollected"], presentation: "fullDoor", yaw: Math.PI,
-        data: { doorScale: 0.5, accessX: 160, accessZ: 10.2, interactionRadius: 1.2, aimY: 1.2, openIf: ["heartCollected"] },
+        data: { doorScale: 0.5, accessX: 160, accessZ: 10.2, interactionRadius: 1.075, aimY: 1.2, openIf: ["heartCollected"] },
         spawn: { x: 2.8, z: -20.5, yaw: 0 },
         lockedMessage: "Récupère le Cœur de cendre avant de quitter l’arène."
       })
