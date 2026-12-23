@@ -1,17 +1,51 @@
 {
   "ok": true,
-  "scope": "Revert sélectif de la DA R2 extérieure et corrections conservées jusqu’au refuge",
-  "checkCount": 75,
+  "scope": "Retrait des portes flottantes et révision des matières intérieures, playtest demandé jusqu’au refuge",
+  "checkCount": 139,
   "checks": [
-    "660 contrôles système PASS",
+    "845 contrôles système PASS",
     "Village vers moulin direct sans flag forcé",
     "Chemin vers sortie direct sans flag forcé",
-    "61 contrôles runtime Pages PASS",
-    "79 rendus factices du runtime Pages",
-    "186 contrôles statiques Pages PASS",
+    "33 frames préservées et identiques",
+    "Dialogue de l’Aveugle inchangé",
+    "Aucun avertissement Three.js dans les tests système et runtime",
+    "66 contrôles runtime Pages simulé PASS",
+    "80 rendus factices du runtime Pages",
+    "203 contrôles statiques Pages PASS",
+    "12 scripts classiques dans leur ordre, sans doublon",
+    "Syntaxe JavaScript PASS : mission-1-30min/js/three.r128.min.js",
+    "Syntaxe JavaScript PASS : mission-1-30min/js/standalone-helpers.js",
+    "Syntaxe JavaScript PASS : mission-1-30min/js/prologue-frames.js",
+    "Syntaxe JavaScript PASS : mission-1-30min/js/standalone-app-prefix.js",
+    "Syntaxe JavaScript PASS : mission-1-30min/js/audio-system.js",
+    "Syntaxe JavaScript PASS : mission-1-30min/js/rodeur-system.js",
+    "Syntaxe JavaScript PASS : mission-1-30min/js/arrival-system.js",
+    "Syntaxe JavaScript PASS : mission-1-30min/js/village-interactions.js",
+    "Syntaxe JavaScript PASS : mission-1-30min/js/prologue-draw.js",
+    "Syntaxe JavaScript PASS : mission-1-30min/js/mission-1-content.js",
+    "Syntaxe JavaScript PASS : mission-1-30min/js/mission-1-system.js",
+    "Syntaxe JavaScript PASS : mission-1-30min/js/menu-prologue-init.js",
+    "33 contrôles de planche logicielle PASS",
+    "Inspection logicielle distinguée d’une validation artistique",
+    "Empreinte de la planche intérieure réconciliée",
+    "Taille de la planche intérieure réconciliée",
+    "Cinq textures intérieures extraites des scripts réels",
+    "Texture native 16 × 16, linéaire et nearest sans mipmaps : mission1-interior-stone",
+    "Texture native 16 × 16, linéaire et nearest sans mipmaps : mission1-interior-charred",
+    "Texture native 16 × 16, linéaire et nearest sans mipmaps : mission1-interior-wood",
+    "Texture native 16 × 16, linéaire et nearest sans mipmaps : mission1-interior-metal",
+    "Texture native 16 × 16, linéaire et nearest sans mipmaps : mission1-interior-fabric",
+    "Géométrie exportée réconciliée : house1-hearth",
+    "Compteurs de planche réconciliés : house1-hearth",
+    "Géométrie exportée réconciliée : house1-hide",
+    "Compteurs de planche réconciliés : house1-hide",
+    "Géométrie exportée réconciliée : house2-table",
+    "Compteurs de planche réconciliés : house2-table",
+    "Géométrie exportée réconciliée : house3-names",
+    "Compteurs de planche réconciliés : house3-names",
     "20 contrôles de réconciliation GitHub PASS",
     "17 fichiers Pages sur 17 réconciliés avec GitHub",
-    "Révision distante réconciliée",
+    "Révision du guide distante réconciliée",
     "Fichier distant réconcilié : LeFleauDuSangNoir-Mission1-30min.html",
     "Fichier distant réconcilié : mission-1-30min/README.md",
     "Fichier distant réconcilié : mission-1-30min/THREE-LICENSE.txt",
@@ -47,40 +81,74 @@
     "Entrée R2 préservée : futureAssetRule",
     "Entrée R2 préservée : visualRevision",
     "Entrée R2 préservée : assets",
-    "Commit du guide et de la réconciliation rattaché au manifeste",
-    "Commit du revert runtime rattaché au manifeste",
-    "Proposition refusée identifiée dans le manifeste",
+    "Commit rattaché au manifeste : runtimeRevertCommit",
+    "Commit rattaché au manifeste : doorRemovalCommit",
+    "Commit rattaché au manifeste : doorPublicationFixCommit",
+    "Commit rattaché au manifeste : runtimeMaterialsCommit",
+    "Commit rattaché au manifeste : guideCommit",
+    "Commit de réconciliation rattaché au manifeste",
     "Coquille Pages rattachée au manifeste",
     "Comptage système du manifeste réconcilié",
     "Comptage runtime du manifeste réconcilié",
     "Comptage statique du manifeste réconcilié",
+    "Comptage de planche du manifeste réconcilié",
+    "Comptage GitHub du manifeste réconcilié",
     "Limite des blobs GitHub explicitée",
-    "Proposition 3D extérieure retirée des assets courants",
     "Designs extérieurs R2 déclarés comme assets courants",
     "Restauration R2 sans nouvelle couleur",
+    "Mobilier intérieur révisé déclaré dans le manifeste",
+    "Portes flottantes marquées refusées et obsolètes",
     "Proposition 3D extérieure marquée refusée et obsolète",
-    "Décorations 3D ajoutées marquées supprimées et obsolètes",
-    "Dix cibles du chemin dont une seule obligatoire",
-    "Aucune nouvelle décoration 3D sur le chemin",
-    "Empreinte R2 courante réconciliée : standalone-app-prefix.js",
-    "Empreinte R2 courante réconciliée : arrival-system.js",
-    "Empreinte R2 courante réconciliée : mission-1-system.js",
-    "Empreinte R2 courante réconciliée : mission-1-content.js",
-    "Anciennes estimations explicitement obsolètes",
-    "Anciennes estimations retirées du manifeste courant",
-    "Absence de tests portables publiée explicitement",
-    "Interdit de nouvelle 3D extérieure sans arbitrage consigné",
-    "Aucune nouvelle couleur déclarée",
-    "Refus du design extérieur consigné",
-    "Refus des barrières 3D non demandées consigné",
-    "Correctif de souris confirmé par Ryan consigné",
-    "Retour humain partiel distingué du playtest complet",
+    "Décorations ajoutées marquées supprimées et obsolètes",
+    "30 couleurs de mobilier uniques et dédupliquées",
+    "Mobilier limité aux sources précédentes et aux palettes existantes",
+    "Anciens littéraux hors palettes explicitement distingués",
+    "Aucun nouveau littéral de couleur dans les scripts comparés aux sources précédentes",
+    "Pixels de texture limités aux palettes existantes",
+    "Pixels de texture limités aux palettes existantes",
+    "Pixels de texture limités aux palettes existantes",
+    "Pixels de texture limités aux palettes existantes",
+    "Pixels de texture limités aux palettes existantes",
+    "Audit statique sans nouvelle couleur ni palette modifiée",
+    "Manifeste sans nouvelle couleur",
+    "Correction sRGB limitée aux quatre intérieurs",
+    "Textures de détail déclarées linéaires",
+    "Branche extérieure et correction sRGB séparées dans le code",
+    "Empreinte courante réconciliée : standalone-app-prefix.js",
+    "Source de la planche réconciliée : standalone-app-prefix.js",
+    "Empreinte courante réconciliée : mission-1-system.js",
+    "Source de la planche réconciliée : mission-1-system.js",
+    "Empreinte courante réconciliée : mission-1-content.js",
+    "Source de la planche réconciliée : mission-1-content.js",
+    "Collisions, obstacles et spawns identiques à avant le retrait des portes",
+    "Sept interactions de façade masquées",
+    "Les quatre entrées de maisons conservent leur transition E",
+    "Sept drapeaux hideIcon dans le contenu",
+    "Mesh et anneau masqués dans updateVisuals",
+    "hideIcon ne désactive pas getNearestInteraction",
+    "Porte de Valmire et drapeau gateOpen supprimés",
+    "Aucune entrée physique continue déclarée",
+    "La passe matériaux n’a pas modifié les interactions",
+    "Cinq Rôdeurs principaux de 45 PV préservés",
+    "Deux invocations préservées",
+    "Boss de 450 PV préservé",
+    "Compteurs de portes du manifeste réconciliés",
+    "Refus des portes flottantes consigné",
+    "Refus initial des objets et couleurs consigné",
+    "Révision courante non déclarée validée par Ryan",
     "Aucun playtest humain complet déclaré",
+    "Absence de tests portables publiée explicitement",
     "Contenu JavaScript servi par Pages non survalidé",
-    "Limite de lecture des JavaScript Pages consignée"
+    "Limite de lecture des JavaScript Pages consignée",
+    "Anciennes estimations explicitement obsolètes",
+    "Aucun tiret cadratin dans les documents courants"
   ],
-  "runtimeVerifiedCommit": "e318f0cbc149aebabae200325e5be30a5a383710",
-  "guideVerifiedCommit": "44723699cd9269f4c3549e535e401cd6a7ddcd7c",
+  "runtimeRevertCommit": "e318f0cbc149aebabae200325e5be30a5a383710",
+  "doorRemovalCommit": "6d0001dae54ea6f18f32f5d8c7cbcf2a4f4abf51",
+  "doorPublicationFixCommit": "68974e69b0c6b28ce5d6765c2f9727ca08f928a0",
+  "runtimeMaterialsCommit": "8639703783e382a4a2d67844afc0cbcc996c1266",
+  "guideCommit": "63fb5012f29d57e91c0a659b7ce0dfe954e887f5",
+  "guideVerifiedCommit": "63fb5012f29d57e91c0a659b7ce0dfe954e887f5",
   "pagesBuild": {
     "bytes": 11287,
     "sha256": "93215e1afd7172158c274283c35aadeeda883b6eb664deb2d8cf9c664de01211",
@@ -88,19 +156,22 @@
     "url": "https://super-ryan-2.github.io/LeFleauDuSangNoir/LeFleauDuSangNoir-Mission1-30min.html"
   },
   "guide": {
-    "bytes": 7093,
-    "sha256": "ea002bd070da60ecdd073e98e0b5708f88bcbfe2d87f3f87230d77ec3ffbd996"
+    "bytes": 7785,
+    "sha256": "44e79b1b93dcc7a7c9340278de5dd5a3430f8bc6b4457e8ee6bb8c36901570dd",
+    "blobSha": "95176401ad5f7451a827f2c6504d2dd087363f3c"
   },
   "report": {
-    "bytes": 8502,
-    "sha256": "de4043a03abaf1d7b48b6fa19c7ad810ba914842ffe5a1b94325b401029fe087"
+    "bytes": 10207,
+    "sha256": "f2e0c4184100dd82ee0b54c5531699adbfc4eaac6ae1a77830848d70b78b3989",
+    "blobSha": "172c38252bdd72b69f9e3d5b6a38e4fadf82c4f8"
   },
   "mergedManifest": {
-    "bytes": 35176,
-    "sha256": "c4f3b7652772811c37283fbc9b41611e34188c671712d0800e430ca6045504a2"
+    "bytes": 44330,
+    "sha256": "b37ffc80eeb1e71eab6ccec7e64874a5e216ff7288b8698b4b79d52b3349346d",
+    "blobSha": "db250bb10e2563090bb5f43bcee97b12fd1ecf5f"
   },
   "deployment": {
-    "commit": "44723699cd9269f4c3549e535e401cd6a7ddcd7c",
+    "commit": "63fb5012f29d57e91c0a659b7ce0dfe954e887f5",
     "checks": 20,
     "files": 17,
     "passed": 17,
@@ -108,11 +179,119 @@
     "oldRootPreserved": true
   },
   "tests": {
-    "system": 660,
-    "pagesRuntimeSimulated": 61,
-    "pagesRuntimeRenders": 79,
-    "pagesStatic": 186,
-    "deployment": 20
+    "system": 845,
+    "pagesRuntimeSimulated": 66,
+    "pagesRuntimeRenders": 80,
+    "pagesStatic": 203,
+    "interiorSoftwarePreview": 33,
+    "deployment": 20,
+    "javascriptSyntax": 12
+  },
+  "hiddenDoorInteractions": {
+    "count": 7,
+    "targets": [
+      "chapel-door",
+      "door-blood",
+      "door-man",
+      "door-shadow",
+      "house1-door",
+      "house2-door",
+      "house3-door"
+    ],
+    "interactionKey": "E",
+    "meshAndRingHidden": true,
+    "nearestInteractionPreserved": true,
+    "houseTransitions": [
+      "chapel-door",
+      "house1-door",
+      "house2-door",
+      "house3-door"
+    ]
+  },
+  "continuousPhysicalHouseEntrancesAdded": false,
+  "geometryComparison": {
+    "baseline": "revision-backup-before-doors/mission-1-content.js",
+    "fields": [
+      "center",
+      "width",
+      "depth",
+      "spawn",
+      "rects",
+      "obstacles"
+    ],
+    "identical": true,
+    "differences": []
+  },
+  "interiorMaterials": {
+    "srgbCorrectionScope": [
+      "house1",
+      "house2",
+      "house3",
+      "chapel"
+    ],
+    "linearDetailTextures": true,
+    "textureNames": [
+      "mission1-interior-charred",
+      "mission1-interior-fabric",
+      "mission1-interior-metal",
+      "mission1-interior-stone",
+      "mission1-interior-wood"
+    ],
+    "textureResolution": [
+      16,
+      16
+    ],
+    "furnitureColors": 30,
+    "newColors": [],
+    "preExistingNonPaletteColors": [
+      "#11141d",
+      "#777d8c"
+    ],
+    "preExistingNonPalettePolicy": "Conservés depuis les sources précédentes, non étendus",
+    "models": {
+      "before": {
+        "house1-hearth": {
+          "meshes": 7,
+          "triangles": 340
+        },
+        "house1-hide": {
+          "meshes": 7,
+          "triangles": 264
+        },
+        "house2-table": {
+          "meshes": 6,
+          "triangles": 72
+        },
+        "house3-names": {
+          "meshes": 10,
+          "triangles": 120
+        }
+      },
+      "current": {
+        "house1-hearth": {
+          "meshes": 44,
+          "triangles": 1552
+        },
+        "house1-hide": {
+          "meshes": 21,
+          "triangles": 432
+        },
+        "house2-table": {
+          "meshes": 15,
+          "triangles": 180
+        },
+        "house3-names": {
+          "meshes": 10,
+          "triangles": 120
+        }
+      }
+    },
+    "planche": {
+      "path": "interior-materials-planche.png",
+      "bytes": 377043,
+      "sha256": "4e6dfec9da34a5e77cac309b0ae4dd913565b2813720cbffe0a9afddf2033c23"
+    },
+    "softwareInspection": "INSPECTÉE LOGICIELLEMENT : l’avant est gris/blanc et simpliste ; l’après distingue mieux le bois brun, le tissu vert, la pierre et le métal sombre, avec davantage de détails. Cette inspection ne valide ni les couleurs sous la lanterne, ni le rendu WebGL, ni l’acceptation artistique de Ryan."
   },
   "directRoutes": {
     "villageToMill": {
@@ -142,6 +321,16 @@
       "flagsForced": []
     }
   },
+  "invariants": {
+    "validatedFrames": 33,
+    "maelDialogueIdentical": true,
+    "mainRodeurs": 5,
+    "mainRodeurHp": 45,
+    "summons": 2,
+    "bossHp": 450,
+    "scriptCount": 12,
+    "blackBlood": "#000000"
+  },
   "duration": {
     "status": "NON RECALCULÉE ET NON MESURÉE",
     "previousEstimatesApplicable": false,
@@ -156,18 +345,21 @@
   "gitHubPagesHttpOpened": true,
   "pagesServedJavascriptVerified": false,
   "realBrowserValidated": false,
+  "realWebglValidated": false,
   "humanPlaytestPerformed": false,
+  "currentRevisionArtisticallyValidated": false,
   "partialHumanFeedback": true,
   "validationLimits": [
     "Aucun rendu WebGL dans un vrai navigateur validé.",
+    "Aucune validation artistique de Ryan sur la révision publiée des portes et des matériaux.",
     "Aucun playtest humain complet, mesure de durée humaine ou validation du plaisir de jeu.",
     "DOM, renderer et Web Audio factices dans les tests runtime.",
-    "Aucune écoute réelle, mesure de performance, validation tactile ou manette.",
-    "Ryan a confirmé la disparition du bug de souris et trouvé les intérieurs meilleurs, sans valider le reste.",
-    "L’ancienne proposition 3D extérieure est refusée ; la restauration R2 doit être retestée visuellement.",
-    "Le playtest demandé s’arrête au refuge, sans valider le boss, le rite ou la sortie.",
+    "La planche intérieure est un rendu logiciel à lumière neutre, pas les couleurs réelles sous la lanterne ni le shader Three.js.",
+    "Ryan a confirmé la disparition de l’ancien bug de souris. Son retour sur la capture précédente refusait les portes flottantes et la qualité des objets ; la révision publiée attend son playtest.",
+    "L’ancienne proposition 3D extérieure est refusée ; les designs extérieurs R2 restent à retester visuellement.",
+    "Le playtest demandé commence par la première maison et s’arrête au refuge, sans valider le boss, le rite ou la sortie.",
     "La coquille a été ouverte en HTTP, sans exécution WebGL ni lecture directe des JavaScript servis.",
-    "Les 17 fichiers ont été comparés par taille, SHA-256 et blob Git dans le dépôt, pas joués dans un navigateur.",
+    "Les 17 fichiers ont été comparés par taille, SHA-256 et blob Git au guide 63fb501, pas joués dans un navigateur.",
     "Les scripts de test ne sont pas encore publiés dans le dossier Pages.",
     "Les anciennes estimations de durée et l’ancienne planche ne décrivent plus cette révision."
   ]

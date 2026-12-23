@@ -308,7 +308,7 @@
     }
   },
   "mission1Candidate": {
-    "status": "DA R2 EXTÉRIEURE RESTAURÉE SUR main, AJOUTS 3D REFUSÉS RETIRÉS, PLAYTEST NAVIGATEUR REQUIS",
+    "status": "PORTES FLOTTANTES RETIRÉES ET MATIÈRES INTÉRIEURES RÉVISÉES SUR main, VALIDATION ARTISTIQUE ET WEBGL REQUISES",
     "rootHtmlUpdated": false,
     "gitHubPagesUpdated": null,
     "baseCommit": "1224bfe203d1d3cdc2166f3ae622254d53fcebfb",
@@ -320,8 +320,8 @@
     },
     "auditReport": {
       "path": "docs/mission-1-30min-audit.md",
-      "bytes": 8502,
-      "sha256": "de4043a03abaf1d7b48b6fa19c7ad810ba914842ffe5a1b94325b401029fe087"
+      "bytes": 10207,
+      "sha256": "f2e0c4184100dd82ee0b54c5531699adbfc4eaac6ae1a77830848d70b78b3989"
     },
     "sourceSha256": {
       "LeFleauDuSangNoir-Mission1-30min.html": "93215e1afd7172158c274283c35aadeeda883b6eb664deb2d8cf9c664de01211",
@@ -331,12 +331,12 @@
       "arrival-system.js": "ca0c4249c83662056e07130eabd28f12a2110fd7a6c20975161af434d5bd2da5",
       "audio-system.js": "0dd160b948c35cf6f06b945c31eee95c2451a084ea04e59ee9a035d1ebf2f90a",
       "menu-prologue-init.js": "a01d5d79d646f387daba49ac2c08c0c804124002a093fc06f1effe59e9a46f7d",
-      "mission-1-content.js": "49818e7099e403b6ec0203ada7978508b58daf124f20502a1805cf021cd235a0",
-      "mission-1-system.js": "37908ef1e66e21752390ba4af90d0989b2b051e372f7713b203acb61f3b85997",
+      "mission-1-content.js": "50bbab440b1e4fb537eefb892227d94e5afa0b047dd4c6334871d1d7f3fb66fb",
+      "mission-1-system.js": "0c571f3d861434beb0c5092c68f31d6ab5bb803e553e1cd13d53dc3a10b326f4",
       "prologue-draw.js": "aa3ff3f248c439b88eab8b82c47accd27d1e451085d00df38611526a7dc852db",
       "prologue-frames.js": "934d0d5e43a8aa6246a057690f24bb9b799d794f688abc14e0344f4ef5fa0f00",
       "rodeur-system.js": "f41f727dcfc81b1b225e6a5bcd93a6596be7a8d53c43f09c04298cfbaed434e0",
-      "standalone-app-prefix.js": "8c4517300b34f0318791396eeb486add1b6683cdf7257c1a11c2e2ee0147e7d8",
+      "standalone-app-prefix.js": "269e74f49a480b820ce729591199f3ac6611deff4b2ed79402ffabc783330ad3",
       "standalone-helpers.js": "267a94956ae25fc1e5a6f3fec759c8988e7d609889fec307a72d1eb2665ae92c",
       "three.r128.min.js": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2",
       "village-interactions.js": "389fa8adc57fc56a42839748cf6ae32e9881df567a3f114bc2336694e4b51671"
@@ -353,7 +353,10 @@
       "menuPrologueInitUnchanged": true,
       "standaloneHelpersUnchanged": true,
       "prologueFramesUnchanged": true,
-      "htmlShellSha256": "93215e1afd7172158c274283c35aadeeda883b6eb664deb2d8cf9c664de01211"
+      "htmlShellSha256": "93215e1afd7172158c274283c35aadeeda883b6eb664deb2d8cf9c664de01211",
+      "gateTargetPresent": false,
+      "hiddenDoorInteractionCount": 7,
+      "continuousPhysicalHouseEntrancesAdded": false
     },
     "newAssets": [
       {
@@ -375,7 +378,7 @@
       },
       {
         "key": "mission1-zone-geometry",
-        "source": "Intérieurs procéduraux conservés et décors extérieurs R2 restaurés dans les scripts Pages",
+        "source": "Intérieurs procéduraux révisés et décors extérieurs R2 conservés dans les scripts Pages",
         "raster": null,
         "family": "surface",
         "colors": [
@@ -386,7 +389,7 @@
           "#646b6a",
           "#777d8c"
         ],
-        "status": "INTÉRIEURS CONSERVÉS APRÈS RETOUR DE RYAN, EXTÉRIEUR R2 RESTAURÉ, RENDU RÉEL À RETESTER"
+        "status": "MATIÈRES INTÉRIEURES RÉVISÉES, EXTÉRIEUR R2 CONSERVÉ, RENDU RÉEL ET VALIDATION ARTISTIQUE REQUIS"
       },
       {
         "key": "mission1-mill-path-geometry",
@@ -474,41 +477,194 @@
       },
       {
         "key": "mission1-interior-furniture",
-        "source": "Meubles procéduraux dans standalone-app-prefix.js, placements dans mission-1-content.js et collisions dans mission-1-system.js",
+        "source": "Meubles et matières procéduraux dans standalone-app-prefix.js et mission-1-system.js, placements dans mission-1-content.js",
         "sourceSha256": {
-          "standalone-app-prefix.js": "96189f1a8347f3cb5e497fc886ae9a695b33d0f3e66f2083bce638b91d68f4d4",
-          "mission-1-content.js": "2dd91b9534151c5af3e8db35697c731873976e6e73024b46b3a2e5323affac70",
-          "mission-1-system.js": "34c1a97feed0ce67e1b5c55cb1cdc1c75a9235f52bef3914f14ef7f630d551f8"
+          "standalone-app-prefix.js": "269e74f49a480b820ce729591199f3ac6611deff4b2ed79402ffabc783330ad3",
+          "mission-1-system.js": "0c571f3d861434beb0c5092c68f31d6ab5bb803e553e1cd13d53dc3a10b326f4",
+          "mission-1-content.js": "50bbab440b1e4fb537eefb892227d94e5afa0b047dd4c6334871d1d7f3fb66fb"
         },
         "raster": null,
         "family": "surface+fire",
         "colors": [
           "#000000",
-          "#302822",
+          "#11141b",
+          "#1c1d25",
+          "#293039",
           "#303741",
           "#454c52",
-          "#4b5848",
-          "#58483a",
-          "#626b55",
+          "#565c60",
           "#646b6a",
-          "#6f5040",
           "#747875",
-          "#7b8063",
           "#90827e",
+          "#afafb5",
           "#d2d0d0",
+          "#1c1816",
+          "#302822",
+          "#44382e",
+          "#58483a",
+          "#6f5040",
+          "#886a58",
+          "#ac8368",
+          "#d3bdae",
+          "#1d2424",
+          "#293330",
+          "#38453d",
+          "#4b5848",
+          "#626b55",
+          "#7b8063",
           "#f07d28",
-          "#ffb34d"
+          "#ffb34d",
+          "#11141d",
+          "#777d8c"
         ],
-        "status": "CONSERVÉ APRÈS RETOUR DE RYAN QUI LE JUGE MEILLEUR, RENDU RÉEL À RETESTER"
+        "status": "RÉVISÉ APRÈS REFUS DES PORTES FLOTTANTES ET DES COULEURS TROP CLAIRES, PUBLIÉ DANS 8639703, VALIDATION ARTISTIQUE ET WEBGL REQUISES",
+        "commit": "8639703783e382a4a2d67844afc0cbcc996c1266",
+        "resolution": {
+          "texturesNatives": [
+            16,
+            16
+          ],
+          "textureCount": 5,
+          "encoding": "THREE.LinearEncoding pour les multiplicateurs de détail, couleurs de base corrigées de sRGB vers linéaire",
+          "srgbCorrectionScope": [
+            "house1",
+            "house2",
+            "house3",
+            "chapel"
+          ],
+          "nearestNeighbor": true,
+          "mipmaps": false
+        },
+        "palette": "Aucun nouveau littéral par rapport aux sources précédentes et aux palettes surface/fire ; anciens littéraux hors palettes conservés",
+        "newColors": [],
+        "textures": {
+          "mission1-interior-stone": {
+            "resolution": [
+              16,
+              16
+            ],
+            "colors": [
+              "#646b6a",
+              "#90827e",
+              "#afafb5",
+              "#d2d0d0"
+            ],
+            "encoding": "THREE.LinearEncoding",
+            "role": "Multiplicateur de détail, pas un albedo sRGB"
+          },
+          "mission1-interior-charred": {
+            "resolution": [
+              16,
+              16
+            ],
+            "colors": [
+              "#646b6a",
+              "#90827e",
+              "#afafb5",
+              "#d2d0d0"
+            ],
+            "encoding": "THREE.LinearEncoding",
+            "role": "Multiplicateur de détail, pas un albedo sRGB"
+          },
+          "mission1-interior-wood": {
+            "resolution": [
+              16,
+              16
+            ],
+            "colors": [
+              "#90827e",
+              "#afafb5",
+              "#d2d0d0"
+            ],
+            "encoding": "THREE.LinearEncoding",
+            "role": "Multiplicateur de détail, pas un albedo sRGB"
+          },
+          "mission1-interior-metal": {
+            "resolution": [
+              16,
+              16
+            ],
+            "colors": [
+              "#646b6a",
+              "#90827e",
+              "#afafb5",
+              "#d2d0d0"
+            ],
+            "encoding": "THREE.LinearEncoding",
+            "role": "Multiplicateur de détail, pas un albedo sRGB"
+          },
+          "mission1-interior-fabric": {
+            "resolution": [
+              16,
+              16
+            ],
+            "colors": [
+              "#90827e",
+              "#afafb5",
+              "#d2d0d0"
+            ],
+            "encoding": "THREE.LinearEncoding",
+            "role": "Multiplicateur de détail, pas un albedo sRGB"
+          }
+        },
+        "models": {
+          "before": {
+            "house1-hearth": {
+              "meshes": 7,
+              "triangles": 340
+            },
+            "house1-hide": {
+              "meshes": 7,
+              "triangles": 264
+            },
+            "house2-table": {
+              "meshes": 6,
+              "triangles": 72
+            },
+            "house3-names": {
+              "meshes": 10,
+              "triangles": 120
+            }
+          },
+          "current": {
+            "house1-hearth": {
+              "meshes": 44,
+              "triangles": 1552
+            },
+            "house1-hide": {
+              "meshes": 21,
+              "triangles": 432
+            },
+            "house2-table": {
+              "meshes": 15,
+              "triangles": 180
+            },
+            "house3-names": {
+              "meshes": 10,
+              "triangles": 120
+            }
+          }
+        },
+        "softwarePreview": {
+          "sha256": "4e6dfec9da34a5e77cac309b0ae4dd913565b2813720cbffe0a9afddf2033c23",
+          "bytes": 377043,
+          "inspection": "INSPECTÉE LOGICIELLEMENT : l’avant est gris/blanc et simpliste ; l’après distingue mieux le bois brun, le tissu vert, la pierre et le métal sombre, avec davantage de détails. Cette inspection ne valide ni les couleurs sous la lanterne, ni le rendu WebGL, ni l’acceptation artistique de Ryan.",
+          "webglValidated": false,
+          "humanArtisticValidation": false
+        },
+        "preExistingNonPaletteColors": [
+          "#11141d",
+          "#777d8c"
+        ]
       },
       {
         "key": "mission1-legacy-exterior-r2",
         "source": "Blocs arbres, props, feux, portes et atlas d’icônes restaurés à l’identique depuis 27f3b48bbf442b6f3d01c4f15673f1a6b53bf9a8",
         "sourceSha256": {
-          "standalone-app-prefix.js": "8c4517300b34f0318791396eeb486add1b6683cdf7257c1a11c2e2ee0147e7d8",
+          "standalone-app-prefix.js": "269e74f49a480b820ce729591199f3ac6611deff4b2ed79402ffabc783330ad3",
           "arrival-system.js": "ca0c4249c83662056e07130eabd28f12a2110fd7a6c20975161af434d5bd2da5",
-          "mission-1-system.js": "37908ef1e66e21752390ba4af90d0989b2b051e372f7713b203acb61f3b85997",
-          "mission-1-content.js": "49818e7099e403b6ec0203ada7978508b58daf124f20502a1805cf021cd235a0"
+          "mission-1-system.js": "0c571f3d861434beb0c5092c68f31d6ab5bb803e553e1cd13d53dc3a10b326f4",
+          "mission-1-content.js": "50bbab440b1e4fb537eefb892227d94e5afa0b047dd4c6334871d1d7f3fb66fb"
         },
         "raster": "Sprites et atlas pixel R2 existants, restaurés sans recompression",
         "resolution": "Résolutions natives R2 inchangées",
@@ -516,7 +672,7 @@
         "palette": "Palettes R2 déjà déclarées hors mission1Candidate",
         "colors": [],
         "newColors": [],
-        "status": "RESTAURATION PUBLIÉE APRÈS REFUS EXPLICITE DE RYAN, VALIDATION VISUELLE RÉELLE REQUISE"
+        "status": "RESTAURATION R2 CONSERVÉE PENDANT LE RETRAIT DES PORTES ET LA RÉVISION DES INTÉRIEURS, VALIDATION VISUELLE RÉELLE REQUISE"
       }
     ],
     "reusedR2MaterialColors": {
@@ -527,16 +683,24 @@
     "tests": {
       "system": {
         "status": "PASS",
-        "checks": 660
+        "checks": 845
       },
       "pagesRuntimeSimulated": {
         "status": "PASS",
-        "checks": 61,
-        "renderCount": 79
+        "checks": 66,
+        "renderCount": 80
       },
       "pagesStatic": {
         "status": "PASS",
-        "checks": 186
+        "checks": 203
+      },
+      "interiorSoftwarePreview": {
+        "status": "PASS",
+        "checks": 33,
+        "softwareInspection": "INSPECTÉE LOGICIELLEMENT : l’avant est gris/blanc et simpliste ; l’après distingue mieux le bois brun, le tissu vert, la pierre et le métal sombre, avec davantage de détails. Cette inspection ne valide ni les couleurs sous la lanterne, ni le rendu WebGL, ni l’acceptation artistique de Ryan.",
+        "plancheSha256": "4e6dfec9da34a5e77cac309b0ae4dd913565b2813720cbffe0a9afddf2033c23",
+        "webglValidated": false,
+        "humanArtisticValidation": false
       },
       "remoteDeployment": {
         "status": "PASS",
@@ -544,7 +708,7 @@
         "checks": 20,
         "files": 17,
         "passed": 17,
-        "commit": "44723699cd9269f4c3549e535e401cd6a7ddcd7c"
+        "commit": "63fb5012f29d57e91c0a659b7ce0dfe954e887f5"
       },
       "directRoutes": {
         "villageToMill": {
@@ -589,21 +753,22 @@
     },
     "validationLimits": [
       "Aucun rendu WebGL dans un vrai navigateur validé.",
+      "Aucune validation artistique de Ryan sur la révision publiée des portes et des matériaux.",
       "Aucun playtest humain complet, mesure de durée humaine ou validation du plaisir de jeu.",
       "DOM, renderer et Web Audio factices dans les tests runtime.",
-      "Aucune écoute réelle, mesure de performance, validation tactile ou manette.",
-      "Ryan a confirmé la disparition du bug de souris et trouvé les intérieurs meilleurs, sans valider le reste.",
-      "L’ancienne proposition 3D extérieure est refusée ; la restauration R2 doit être retestée visuellement.",
-      "Le playtest demandé s’arrête au refuge, sans valider le boss, le rite ou la sortie.",
+      "La planche intérieure est un rendu logiciel à lumière neutre, pas les couleurs réelles sous la lanterne ni le shader Three.js.",
+      "Ryan a confirmé la disparition de l’ancien bug de souris. Son retour sur la capture précédente refusait les portes flottantes et la qualité des objets ; la révision publiée attend son playtest.",
+      "L’ancienne proposition 3D extérieure est refusée ; les designs extérieurs R2 restent à retester visuellement.",
+      "Le playtest demandé commence par la première maison et s’arrête au refuge, sans valider le boss, le rite ou la sortie.",
       "La coquille a été ouverte en HTTP, sans exécution WebGL ni lecture directe des JavaScript servis.",
-      "Les 17 fichiers ont été comparés par taille, SHA-256 et blob Git dans le dépôt, pas joués dans un navigateur.",
+      "Les 17 fichiers ont été comparés par taille, SHA-256 et blob Git au guide 63fb501, pas joués dans un navigateur.",
       "Les scripts de test ne sont pas encore publiés dans le dossier Pages.",
       "Les anciennes estimations de durée et l’ancienne planche ne décrivent plus cette révision."
     ],
     "rootHtmlUpdatedScope": "Ancien LeFléauDuSangNoir.html uniquement, préservé à l’identique",
     "candidateRootHtmlAdded": true,
-    "deploymentBaseCommit": "2424929bca2752a42af31d3c15b2c088cb8decab",
-    "deploymentCommit": "44723699cd9269f4c3549e535e401cd6a7ddcd7c",
+    "deploymentBaseCommit": "8639703783e382a4a2d67844afc0cbcc996c1266",
+    "deploymentCommit": "63fb5012f29d57e91c0a659b7ce0dfe954e887f5",
     "deploymentCommits": [
       {
         "sha": "211001320621753d8645e8bd214317748ea2a96e",
@@ -689,6 +854,31 @@
         "sha": "44723699cd9269f4c3549e535e401cd6a7ddcd7c",
         "message": "Corrige le guide de test après le retour à la DA R2",
         "url": "https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/44723699cd9269f4c3549e535e401cd6a7ddcd7c"
+      },
+      {
+        "sha": "a71dbc5dcb388e8506b07d10d8c492a419c5eb31",
+        "message": "Synchronise la documentation après le revert DA R2",
+        "url": "https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/a71dbc5dcb388e8506b07d10d8c492a419c5eb31"
+      },
+      {
+        "sha": "6d0001dae54ea6f18f32f5d8c7cbcf2a4f4abf51",
+        "message": "Retire les portes flottantes des façades de Valmire",
+        "url": "https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/6d0001dae54ea6f18f32f5d8c7cbcf2a4f4abf51"
+      },
+      {
+        "sha": "68974e69b0c6b28ce5d6765c2f9727ca08f928a0",
+        "message": "Répare la publication complète du système de mission 1",
+        "url": "https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/68974e69b0c6b28ce5d6765c2f9727ca08f928a0"
+      },
+      {
+        "sha": "8639703783e382a4a2d67844afc0cbcc996c1266",
+        "message": "Améliore les matières des intérieurs de Valmire",
+        "url": "https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/8639703783e382a4a2d67844afc0cbcc996c1266"
+      },
+      {
+        "sha": "63fb5012f29d57e91c0a659b7ce0dfe954e887f5",
+        "message": "Actualise le guide des portes et matières intérieures",
+        "url": "https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/63fb5012f29d57e91c0a659b7ce0dfe954e887f5"
       }
     ],
     "pagesBuild": {
@@ -707,9 +897,9 @@
           "blobSha": "329e8d74b205fc52bb28973fdf72b74655a99a65"
         },
         "mission-1-30min/README.md": {
-          "bytes": 7093,
-          "sha256": "ea002bd070da60ecdd073e98e0b5708f88bcbfe2d87f3f87230d77ec3ffbd996",
-          "blobSha": "7ba6a7ff3b5b574117f779dec5979691f73cba3e"
+          "bytes": 7785,
+          "sha256": "44e79b1b93dcc7a7c9340278de5dd5a3430f8bc6b4457e8ee6bb8c36901570dd",
+          "blobSha": "95176401ad5f7451a827f2c6504d2dd087363f3c"
         },
         "mission-1-30min/THREE-LICENSE.txt": {
           "bytes": 1081,
@@ -742,14 +932,14 @@
           "blobSha": "de6393f1b9cb7ad90e39ad7e4ea8c24cf4ffbda0"
         },
         "mission-1-30min/js/mission-1-content.js": {
-          "bytes": 32472,
-          "sha256": "49818e7099e403b6ec0203ada7978508b58daf124f20502a1805cf021cd235a0",
-          "blobSha": "efd3c5291cb28e77e4a07383f030978e6b64bd13"
+          "bytes": 32087,
+          "sha256": "50bbab440b1e4fb537eefb892227d94e5afa0b047dd4c6334871d1d7f3fb66fb",
+          "blobSha": "3ac9908a86fff6b2b8b5e90e16650f7adc0c03c6"
         },
         "mission-1-30min/js/mission-1-system.js": {
-          "bytes": 80581,
-          "sha256": "37908ef1e66e21752390ba4af90d0989b2b051e372f7713b203acb61f3b85997",
-          "blobSha": "fc7c6274716fbc8960bdc93b5998694d48da89bb"
+          "bytes": 81282,
+          "sha256": "0c571f3d861434beb0c5092c68f31d6ab5bb803e553e1cd13d53dc3a10b326f4",
+          "blobSha": "860be3a3b721a0eb6e50fed095873bcd99e2114b"
         },
         "mission-1-30min/js/prologue-draw.js": {
           "bytes": 4342,
@@ -767,9 +957,9 @@
           "blobSha": "1ac97b1dbf71ff3027de03172cee1c6a77287f64"
         },
         "mission-1-30min/js/standalone-app-prefix.js": {
-          "bytes": 49328,
-          "sha256": "8c4517300b34f0318791396eeb486add1b6683cdf7257c1a11c2e2ee0147e7d8",
-          "blobSha": "ba68f5019cc8e6d8d9fe5e0925de0120ad5c0316"
+          "bytes": 61579,
+          "sha256": "269e74f49a480b820ce729591199f3ac6611deff4b2ed79402ffabc783330ad3",
+          "blobSha": "80282a5c3fb6aacc4a7003cd9331626428add348"
         },
         "mission-1-30min/js/standalone-helpers.js": {
           "bytes": 492229,
@@ -807,16 +997,18 @@
       ],
       "desktopHistorical": true,
       "testsPublishedInPages": false,
-      "playtestScope": "Même zone que la capture refusée, village et chemin extérieur jusqu’au refuge",
+      "playtestScope": "Première maison, absence de porte flottante, entrée E et foyer sous la lanterne, puis village et chemin jusqu’au refuge",
       "durationFillerPolicy": "Aucune lecture, attente ou répétition obligatoire ajoutée pour atteindre 30 minutes",
-      "designPolicy": "Conserver les anciens designs extérieurs R2 et ne plus ajouter de modèles, barrières ou décorations 3D extérieurs sans demande explicite de Ryan."
+      "designPolicy": "Conserver les anciens designs extérieurs R2 et ne plus ajouter de modèles, barrières ou décorations 3D extérieurs sans demande explicite de Ryan.",
+      "doorPolicy": "Ne pas réintroduire d’image de porte flottante, conserver E avec hideIcon: true et ne pas ajouter d’entrée physique continue sans arbitrage.",
+      "interiorPolicy": "Conserver l’approche procédurale, réviser les matières avec les palettes existantes et faire valider les couleurs et les volumes par Ryan."
     },
     "correctionBaseCommit": "27f3b48bbf442b6f3d01c4f15673f1a6b53bf9a8",
     "durationStatus": {
       "status": "NON MESURÉE ET NON RECALCULÉE",
       "humanPlaytestPerformed": false,
       "partialHumanFeedback": true,
-      "partialFeedbackScope": "Capture et retour de Ryan sur la proposition précédente, pas un playtest complet jusqu’au refuge.",
+      "partialFeedbackScope": "Capture de la première maison et refus des portes flottantes, des volumes trop simples et des couleurs manquantes, pas un playtest complet jusqu’au refuge.",
       "fillerAdded": false,
       "canonDecisionRequired": true
     },
@@ -824,14 +1016,22 @@
       "newColors": [],
       "removedColorUsages": [],
       "palettesChanged": false,
-      "method": "Restauration exacte des blocs R2 depuis 27f3b48 et comparaison des littéraux hexadécimaux des scripts Pages, hors Three.js minifié.",
+      "method": "Littéraux des scripts comparés aux sources avant matériaux et aux palettes surface/fire existantes, hors Three.js minifié.",
       "restoredFromCommit": "27f3b48bbf442b6f3d01c4f15673f1a6b53bf9a8",
-      "revertedProposalCommit": "13777d4841dd9754189873c6e5a939317fde0e17"
+      "revertedProposalCommit": "13777d4841dd9754189873c6e5a939317fde0e17",
+      "materialsCommit": "8639703783e382a4a2d67844afc0cbcc996c1266",
+      "linearDetailTextures": true,
+      "srgbCorrectionScope": [
+        "house1",
+        "house2",
+        "house3",
+        "chapel"
+      ]
     },
-    "guideCommit": "44723699cd9269f4c3549e535e401cd6a7ddcd7c",
+    "guideCommit": "63fb5012f29d57e91c0a659b7ce0dfe954e887f5",
     "runtimeRevertCommit": "e318f0cbc149aebabae200325e5be30a5a383710",
     "revertedProposalCommit": "13777d4841dd9754189873c6e5a939317fde0e17",
-    "gitHubPagesState": "Coquille ouverte en HTTP avec le bon titre ; JavaScript effectivement servis non relus par l’outil.",
+    "gitHubPagesState": "Coquille ouverte en HTTP avec le bon titre ; JavaScript effectivement servis non relus par l’outil et aucun rendu WebGL validé.",
     "revertedAssets": [
       {
         "key": "mission1-procedural-interactions",
@@ -879,6 +1079,22 @@
         "colors": [],
         "status": "AJOUTS NON DEMANDÉS SUPPRIMÉS DANS e318f0cbc149aebabae200325e5be30a5a383710",
         "obsolete": true
+      },
+      {
+        "key": "mission1-floating-door-images",
+        "source": "Cible gate, drapeau gateOpen et images ou anneaux de porte flottants avant leur refus par Ryan",
+        "sourceSha256": {
+          "standalone-app-prefix.js": "8c4517300b34f0318791396eeb486add1b6683cdf7257c1a11c2e2ee0147e7d8",
+          "mission-1-system.js": "37908ef1e66e21752390ba4af90d0989b2b051e372f7713b203acb61f3b85997",
+          "mission-1-content.js": "49818e7099e403b6ec0203ada7978508b58daf124f20502a1805cf021cd235a0"
+        },
+        "raster": "Icônes procédurales existantes, aucune nouvelle texture numérisée",
+        "family": "surface",
+        "colors": [],
+        "newColors": [],
+        "status": "REFUSÉ PAR RYAN, SUPPRIMÉ DANS 6d0001dae54ea6f18f32f5d8c7cbcf2a4f4abf51, PUBLICATION CORRIGÉE DANS 68974e69b0c6b28ce5d6765c2f9727ca08f928a0",
+        "replacedBy": "Sept interactions E avec hideIcon: true, sans image flottante ni entrée physique continue ajoutée",
+        "obsolete": true
       }
     ],
     "ryanFeedback": {
@@ -886,10 +1102,18 @@
       "exteriorDesignRejected": true,
       "unrequested3dFencesRejected": true,
       "mousePointerBugResolved": true,
-      "interiorFurnitureImpression": "Semble meilleur, à confirmer par un nouveau test",
+      "floatingDoorImagesRejected": true,
+      "valmireDoorRemovalRequested": true,
+      "interiorQualityRejected": true,
+      "missingColorsReported": true,
+      "interiorFurnitureImpression": "Refusée en l’état : volumes trop simples et couleurs manquantes, révision publiée en attente de son jugement",
+      "currentRevisionValidated": false,
       "remainingScopeTested": false,
       "partialHumanFeedback": true,
       "fullHumanPlaytestPerformed": false
-    }
+    },
+    "runtimeMaterialsCommit": "8639703783e382a4a2d67844afc0cbcc996c1266",
+    "doorRemovalCommit": "6d0001dae54ea6f18f32f5d8c7cbcf2a4f4abf51",
+    "doorPublicationFixCommit": "68974e69b0c6b28ce5d6765c2f9727ca08f928a0"
   }
 }
