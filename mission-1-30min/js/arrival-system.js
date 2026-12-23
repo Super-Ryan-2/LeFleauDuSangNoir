@@ -1,8 +1,10 @@
 const VILLAGER_ARRIVAL = [
-  { variant: 0, start: [-1.4, 0, 5.4], houseIndex: 0, delay: 0, speed: 3.2, phase: 0 },
-  { variant: 1, start: [0.8, 0, 2.8], houseIndex: 1, delay: 0.3, speed: 3.0, phase: 1 },
-  { variant: 1, start: [-1.8, 0, -1.8], houseIndex: 2, delay: 0.65, speed: 3.3, phase: 2 },
-  { variant: 0, start: [2.0, 0, -4.4], houseIndex: 3, delay: 1.0, speed: 3.1, phase: 3 }
+  { variant: 0, start: [-1.4, 0, 5.4], houseIndex: 0, delay: 0, speed: 3.2, phase: 0, interiorZone: "house1", interiorPosition: [-83.2, 0, 6.8] },
+  { variant: 1, start: [0.8, 0, 2.8], houseIndex: 1, delay: 0.3, speed: 3.0, phase: 1, interiorZone: "house2", interiorPosition: [-122.5, 0, 7.2] },
+  { variant: 1, start: [-1.8, 0, -1.8], houseIndex: 2, delay: 0.65, speed: 3.3, phase: 2, interiorZone: "house3", interiorPosition: [-161.5, 0, 6.8] },
+  // Ce quatrième fuyard rejoint une façade sans intérieur accessible : il ne
+  // doit pas être téléporté dans une autre maison pour remplir artificiellement.
+  { variant: 0, start: [2.0, 0, -4.4], houseIndex: 3, delay: 1.0, speed: 3.1, phase: 3, interiorZone: null, interiorPosition: null }
 ];
 
 function createArrivalSystem(scene, camera, environment) {
@@ -84,6 +86,67 @@ function createArrivalSystem(scene, camera, environment) {
       lastFrameKey: ""
     };
   });
+  const interiorActors = [];
+
+  // Les trois fuyards qui rejoignent une maison accessible y restent après
+  // leur entrée. Ces sprites sont créés après le snapshot villageObjects et
+  // parentés à la zone : la transition ne les confond donc pas avec le décor
+  // extérieur à masquer. Le quatrième fuyard n'a pas d'intérieur accessible.
+  function attachInteriors(zoneGroups) {
+    if (interiorActors.length > 0) return;
+    actors.forEach((actor) => {
+      const { interiorZone, interiorPosition } = actor.config;
+      if (!interiorZone || !interiorPosition) return;
+      const parent = zoneGroups[interiorZone];
+      if (!parent) throw new Error(`Zone intérieure absente : ${interiorZone}`);
+      const interiorRegistry = [];
+      const mesh = createBillboard(scene, interiorRegistry, {
+        frames: actor.views.front,
+        position: interiorPosition,
+        width: actor.width,
+        height: actor.height,
+        tint: actor.config.variant === 1 ? "#b7adb9" : "#aeb8c4",
+        animation: false,
+        billboard: false,
+        alphaTest: 0.25,
+        parent,
+        name: `arrival-interior-${interiorZone}`
+      });
+      mesh.visible = false;
+      interiorActors.push({
+        actor,
+        mesh,
+        item: interiorRegistry[interiorRegistry.length - 1],
+        parent,
+        interiorZone
+      });
+    });
+  }
+
+  function updateInteriors(time, animationEnabled = true) {
+    // setZoneVisibility restaure les objets du village à la sortie. Un fuyard
+    // dont l’entrée est terminée doit malgré tout rester masqué dehors.
+    actors.forEach((actor) => {
+      if (actor.hidden) actor.mesh.visible = false;
+    });
+    interiorActors.forEach(({ actor, mesh, item }) => {
+      // hidden est atteint seulement lorsque la course extérieure est finie :
+      // aucune copie intérieure n'apparaît pendant la fuite.
+      mesh.visible = actor.hidden;
+      if (!actor.hidden) return;
+      const [x, , z] = actor.config.interiorPosition;
+      const bob = animationEnabled ? Math.sin(time * 1.7 + actor.config.phase) * 0.012 : 0;
+      mesh.position.set(x, actor.height / 2 + bob, z);
+      mesh.rotation.y = billboardYaw(camera.position, x, z);
+      item.x = x;
+      item.z = z;
+      item.lastFrame = 0;
+      if (mesh.material.map !== actor.views.front[0]) {
+        mesh.material.map = actor.views.front[0];
+        mesh.material.needsUpdate = true;
+      }
+    });
+  }
 
   let mode = "waiting";
   let elapsed = 0;
@@ -136,6 +199,14 @@ function createArrivalSystem(scene, camera, environment) {
       actor.mesh.material.map = actor.views.front[0];
       actor.mesh.material.needsUpdate = true;
     });
+    interiorActors.forEach(({ mesh, item, actor }) => {
+      mesh.visible = false;
+      const [x, , z] = actor.config.interiorPosition;
+      mesh.position.set(x, actor.height / 2, z);
+      item.x = x;
+      item.z = z;
+      item.lastFrame = -1;
+    });
     doors.forEach((door) => {
       door.material.map = openDoor;
       door.material.needsUpdate = true;
@@ -172,7 +243,10 @@ function createArrivalSystem(scene, camera, environment) {
     if (mode === "fleeing") elapsed += step;
 
     actors.forEach((actor, index) => {
-      if (actor.hidden) return;
+      if (actor.hidden) {
+        actor.mesh.visible = false;
+        return;
+      }
       const config = actor.config;
       let running = false;
       if (mode === "fleeing") {
@@ -218,10 +292,13 @@ function createArrivalSystem(scene, camera, environment) {
   reset();
   return {
     update,
+    updateInteriors,
+    attachInteriors,
     trigger,
     reset,
     actors,
     doors,
+    getInteriorActors: () => interiorActors,
     getMode: () => mode,
     getElapsed: () => elapsed
   };

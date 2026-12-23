@@ -85,6 +85,7 @@ function init() {
     rodeurs,
     isAttacking: () => attackHitPending
   });
+  arrival.attachInteriors(mission.getZoneGroups());
 
   const keys = {};
   let mode = "menu";
@@ -520,6 +521,7 @@ function init() {
     view.lanternMesh.visible = lanternOn;
     updatePlayer(0, 0);
     arrival.update(0, 0);
+    arrival.updateInteriors(0, animationEnabled);
     interactions.update(0, animationEnabled);
     updateReticle(getCurrentInteraction());
     updateCombatHud(0);
@@ -976,6 +978,7 @@ function init() {
       interactions.update(time, animationEnabled);
       mission.update(0, time, { active: false, mode: "menu", timerActive: false, lanternOn, animationEnabled });
       mission.drainEvents();
+      arrival.updateInteriors(time, animationEnabled);
       environment.update(camera, time, animationEnabled);
       renderer.render(scene, camera);
     } else if (mode === "prologue") {
@@ -1006,6 +1009,7 @@ function init() {
         const closedDoors = arrival.update(step, time, true);
         if (closedDoors > 0) playDoorSlam(closedDoors);
       }
+      arrival.updateInteriors(time, animationEnabled);
       if (inVillage) interactions.update(time, animationEnabled);
       updateReticle(getCurrentInteraction());
       updateCombatHud(step);
@@ -1015,6 +1019,7 @@ function init() {
     } else if ((mode === "paused" || mode === "options") && pauseReturnMode === "playing") {
       mission.update(0, time, { active: false, mode, timerActive: false, lanternOn, animationEnabled });
       mission.drainEvents();
+      arrival.updateInteriors(time, animationEnabled);
       if (mission.getState().zone === "village") {
         interactions.update(time, animationEnabled);
         environment.update(camera, time, animationEnabled);
