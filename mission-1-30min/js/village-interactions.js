@@ -76,7 +76,7 @@ function createVillageInteractionSystem(scene, camera, environment) {
       kind: "object",
       label: "EXAMINER LA CLOCHE",
       position: BROKEN_BELL_POSITION,
-      radius: 2.15,
+      radius: 1.8,
       pages: [Object.freeze({
         title: "Cloche brisée · prototype",
         text: "Le battant est arraché. Une trace noire court du métal jusqu’aux marches de la chapelle. L’impact semble récent."

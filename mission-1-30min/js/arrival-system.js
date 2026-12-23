@@ -1,6 +1,6 @@
 const VILLAGER_ARRIVAL = [
   { variant: 0, start: [-1.4, 0, 5.4], houseIndex: 0, delay: 0, speed: 3.2, phase: 0 },
-  { variant: 1, start: [1.6, 0, 2.8], houseIndex: 1, delay: 0.3, speed: 3.0, phase: 1 },
+  { variant: 1, start: [0.8, 0, 2.8], houseIndex: 1, delay: 0.3, speed: 3.0, phase: 1 },
   { variant: 1, start: [-1.8, 0, -1.8], houseIndex: 2, delay: 0.65, speed: 3.3, phase: 2 },
   { variant: 0, start: [2.0, 0, -4.4], houseIndex: 3, delay: 1.0, speed: 3.1, phase: 3 }
 ];
@@ -136,6 +136,18 @@ function createArrivalSystem(scene, camera, environment) {
     elapsed = 0;
   }
 
+  function constrainActorPosition(actor) {
+    const next = { x: actor.mesh.position.x, z: actor.mesh.position.z };
+    for (let iteration = 0; iteration < 4; iteration += 1) {
+      resolveCircleCollisions(next, 0.22);
+      resolveHouseCollisions(next, 0.22);
+    }
+    next.x = clampNumber(next.x, PLAYER_BOUNDS.minX + 0.22, PLAYER_BOUNDS.maxX - 0.22);
+    next.z = clampNumber(next.z, PLAYER_BOUNDS.minZ + 0.22, PLAYER_BOUNDS.maxZ - 0.22);
+    actor.mesh.position.x = next.x;
+    actor.mesh.position.z = next.z;
+  }
+
   function update(step, time, proximityEnabled = false) {
     let closedDoors = 0;
     if (mode === "waiting" && proximityEnabled && camera.position.z <= VILLAGE_ENTRY_Z) {
@@ -167,6 +179,7 @@ function createArrivalSystem(scene, camera, environment) {
         }
       }
 
+      constrainActorPosition(actor);
       actor.mesh.visible = true;
       actor.item.x = actor.mesh.position.x;
       actor.item.z = actor.mesh.position.z;

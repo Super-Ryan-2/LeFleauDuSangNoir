@@ -564,7 +564,7 @@ function buildEnvironment(scene) {
   groundTexture.wrapT = THREE.RepeatWrapping;
   groundTexture.repeat.set(10, 24);
   const ground = new THREE.Mesh(
-    new THREE.PlaneGeometry(46, 100),
+    new THREE.PlaneGeometry(60, 100),
     new THREE.MeshLambertMaterial({ map: groundTexture, color: "#777d8c" })
   );
   ground.rotation.x = -Math.PI / 2;
@@ -582,6 +582,19 @@ function buildEnvironment(scene) {
   road.rotation.x = -Math.PI / 2;
   road.position.set(0, -0.03, -2);
   scene.add(road);
+
+  // La rue du village s’élargit sans modifier le chemin d’approche canonique.
+  const villageRoadTexture = roadTexture.clone();
+  villageRoadTexture.repeat.set(2, 12);
+  villageRoadTexture.needsUpdate = true;
+  const villageSquare = new THREE.Mesh(
+    new THREE.PlaneGeometry(14, 44),
+    new THREE.MeshLambertMaterial({ map: villageRoadTexture, color: "#9298a6" })
+  );
+  villageSquare.name = "village-square-road";
+  villageSquare.rotation.x = -Math.PI / 2;
+  villageSquare.position.set(0, -0.025, -14);
+  scene.add(villageSquare);
 
   const approachShade = new THREE.Mesh(
     new THREE.PlaneGeometry(7.4, 34),
@@ -814,7 +827,7 @@ function buildEnvironment(scene) {
     });
   }
 
-  return { update, billboards, fireLights, fireModels, houses, ground, road, approachShade };
+  return { update, billboards, fireLights, fireModels, houses, ground, road, villageSquare, approachShade };
 }
 
 const SWORD_ATTACK_DURATION = 0.62;

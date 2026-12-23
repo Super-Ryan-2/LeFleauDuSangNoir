@@ -6,14 +6,14 @@ function noise(seed) {
 
 const clampNumber = (value, min, max) => Math.max(min, Math.min(max, value));
 
-const PLAYER_BOUNDS = { minX: -16, maxX: 16, minZ: -36, maxZ: 40 };
+const PLAYER_BOUNDS = { minX: -22, maxX: 22, minZ: -36, maxZ: 40 };
 const PLAYER_START = [0, 1.6, 38];
 const PLAYER_COLLISION_RADIUS = 0.34;
 const VILLAGE_ENTRY_Z = 7.2;
 const APPROACH_HALF_WIDTH = 3;
-const MAEL_POSITION = [0.8, 0, -24.3];
-const BROKEN_BELL_POSITION = [1.85, 0, -24.7];
-const MAEL_INTERACTION_DISTANCE = 2.6;
+const MAEL_POSITION = [-1.5, 0, -21.5];
+const BROKEN_BELL_POSITION = [-7.8, 0, -30.5];
+const MAEL_INTERACTION_DISTANCE = 2.0;
 const INTERACTION_DISTANCE = 2.4;
 
 const HOUSE_SPRITES = [
@@ -29,10 +29,10 @@ const HOUSE_SPRITES = [
   { x: 6.2, z: -31.5, w: 6.2, h: 8.4, variant: 4, r: 0, solid: false },
   // Extension de la mission 1 : ajout après les indices existants pour préserver
   // les quatre portes et les trajectoires de fuite des villageois.
-  { x: -12.2, z: -7.5, w: 5.4, h: 5.2, variant: 2, r: 1.30 },
-  { x: 12.4, z: -13.5, w: 5.8, h: 5.5, variant: 0, r: 1.35 },
-  { x: -12.4, z: -21.5, w: 5.6, h: 5.4, variant: 1, r: 1.30, ruined: true },
-  { x: 12.8, z: -29.5, w: 6.0, h: 6.2, variant: 2, r: 1.35 }
+  { x: -17.2, z: -7.5, w: 5.4, h: 5.2, variant: 2, r: 1.30 },
+  { x: 17.4, z: -13.5, w: 5.8, h: 5.5, variant: 0, r: 1.35 },
+  { x: -17.4, z: -21.5, w: 5.6, h: 5.4, variant: 1, r: 1.30, ruined: true },
+  { x: 17.8, z: -29.5, w: 6.0, h: 6.2, variant: 2, r: 1.35 }
 ];
 
 const TREE_SPRITES = [
@@ -58,11 +58,11 @@ const TREE_SPRITES = [
   { x: 6.3, z: 28.5, w: 3.7, h: 6.8 },
   { x: -7.2, z: 32.5, w: 3.4, h: 6.5 },
   { x: 7.4, z: 35.5, w: 3.6, h: 6.9 },
-  { x: -14.2, z: 2.0, w: 3.4, h: 6.6 },
-  { x: 14.4, z: -4.0, w: 3.2, h: 6.2 },
-  { x: -14.5, z: -14.5, w: 3.5, h: 6.8 },
-  { x: 14.3, z: -22.0, w: 3.3, h: 6.4 },
-  { x: -13.8, z: -33.5, w: 3.8, h: 7.2 }
+  { x: -19.5, z: 2.0, w: 3.4, h: 6.6 },
+  { x: 19.6, z: -4.0, w: 3.2, h: 6.2 },
+  { x: -19.8, z: -14.5, w: 3.5, h: 6.8 },
+  { x: 19.5, z: -22.0, w: 3.3, h: 6.4 },
+  { x: -19.2, z: -33.5, w: 3.8, h: 7.2 }
 ];
 
 const PROP_SPRITES = [

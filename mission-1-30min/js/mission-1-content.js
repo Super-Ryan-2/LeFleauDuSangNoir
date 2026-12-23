@@ -127,14 +127,14 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
         flag: "placeCorpse", required: true, visibleIf: ["doorMan", "doorShadow", "doorBlood"], y: 0.30,
         pages: [m1Page("Corps près du chariot", "[ la victime porte des veines noires. Une roue fumante a écrasé les traces autour d’elle ]")]
       }),
-      m1Target("chapel-door", "ENTRER DANS LA CHAPELLE", -2.4, -24.2, "door", {
+      m1Target("chapel-door", "ENTRER DANS LA CHAPELLE", -2.4, -25.8, "door", {
         action: "transition", to: "chapel", required: true,
         requires: ["doorMan", "doorShadow", "doorBlood", "brokenBell", "placeTracks", "placeCorpse"],
         spawn: { x: -200, z: 12.5, yaw: 0 },
         lockedMessage: "La place doit être examinée : les portes, la cloche brisée, les traces et le corps."
       }),
       m1Target("well", "EXAMINER LE PUITS", 2.8, -22.0, "well", {
-        action: "well", required: true, radius: 2.45, y: 0.85
+        action: "well", required: true, radius: 2.0, y: 0.85
       }),
       m1Target("mill-door", "PRENDRE LE CHEMIN DU MOULIN", 6.2, -27.0, "door", {
         action: "transition", to: "millPath", required: true,
@@ -326,7 +326,7 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
       m1Target("chapel-exit", "REJOINDRE LE PUITS", -200, 13.5, "exit", {
         action: "transition", to: "village", required: true, completeFlag: "chapelComplete",
         requires: ["frescoRead", "registryRead", "chapelPews"],
-        spawn: { x: -2.4, z: -23.0, yaw: 0 },
+        spawn: { x: -2.4, z: -24.8, yaw: 0 },
         lockedMessage: "La fresque, le registre et les bancs doivent être examinés."
       })
     ]),

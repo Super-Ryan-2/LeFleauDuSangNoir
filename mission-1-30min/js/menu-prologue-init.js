@@ -389,6 +389,30 @@ function init() {
     finishDialogue();
   }
 
+  function getInteractionChoice() {
+    const missionTarget = mission.getNearestInteraction(camera.position);
+    const legacyTarget = mission.getState().zone === "village"
+      ? interactions.getNearestInteraction(camera.position)
+      : null;
+    if (!missionTarget) return { mission: null, legacy: legacyTarget };
+    if (!legacyTarget) return { mission: missionTarget, legacy: null };
+    const legacyDistance = Math.hypot(
+      camera.position.x - legacyTarget.position[0],
+      camera.position.z - legacyTarget.position[2]
+    );
+    // À distance égale, la cible de mission reste prioritaire. Une cible déjà
+    // exploitée cède toutefois la place à un PNJ ou à un prop plus proche.
+    const missionScore = missionTarget.distance + (missionTarget.done ? 0.65 : 0);
+    return legacyDistance < missionScore
+      ? { mission: null, legacy: legacyTarget }
+      : { mission: missionTarget, legacy: null };
+  }
+
+  function getCurrentInteraction() {
+    const choice = getInteractionChoice();
+    return choice.mission || choice.legacy;
+  }
+
   function updateReticle(target) {
     const visible = mode === "playing" && started && !dialogue;
     const active = visible ? (target || null) : null;
@@ -400,12 +424,14 @@ function init() {
 
   function handleInteract() {
     if (mode !== "playing" || !started || dialogue) return false;
-    const missionTarget = mission.getNearestInteraction(camera.position);
-    const value = missionTarget
+    const choice = getInteractionChoice();
+    const value = choice.mission
       ? mission.interact(camera.position)
-      : interactions.interact(camera.position);
+      : choice.legacy
+        ? interactions.interact(camera.position)
+        : null;
     if (!value) return false;
-    if (!missionTarget && value.id) mission.notifyVillageInteraction(value.id);
+    if (!choice.mission && value.id) mission.notifyVillageInteraction(value.id);
     if (value.locked) {
       showCombatMessage(value.message, 2.2);
       handleGameEvents(mission.drainEvents());
@@ -494,7 +520,8 @@ function init() {
     view.lanternMesh.visible = lanternOn;
     updatePlayer(0, 0);
     arrival.update(0, 0);
-    updateReticle(mission.getNearestInteraction(camera.position) || interactions.update(0, animationEnabled));
+    interactions.update(0, animationEnabled);
+    updateReticle(getCurrentInteraction());
     updateCombatHud(0);
     updateMissionHud();
     environment.update(camera, 0, animationEnabled);
@@ -979,8 +1006,8 @@ function init() {
         const closedDoors = arrival.update(step, time, true);
         if (closedDoors > 0) playDoorSlam(closedDoors);
       }
-      const legacyTarget = inVillage ? interactions.update(time, animationEnabled) : null;
-      updateReticle(mission.getNearestInteraction(camera.position) || legacyTarget);
+      if (inVillage) interactions.update(time, animationEnabled);
+      updateReticle(getCurrentInteraction());
       updateCombatHud(step);
       updateMissionHud();
       if (inVillage) environment.update(camera, time, animationEnabled);
