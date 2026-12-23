@@ -223,7 +223,7 @@ function createMission1System(scene, camera, options = {}) {
 
     if (state.player.hidden) {
       const hide = zone.targets.find((candidate) => candidate.action === "hide");
-      return hide ? { ...hide, label: "RESSORTIR DE LA CACHETTE [E]" } : null;
+      return hide ? { ...hide, label: "RESSORTIR DE LA CACHETTE" } : null;
     }
     if (state.zone === "village") {
       if (f.riteDone) return target("exit-path");
@@ -238,7 +238,7 @@ function createMission1System(scene, camera, options = {}) {
     if (state.zone === "millInterior") {
       if (state.pursuit) {
         const hide = target("mill-hide");
-        return hide ? { ...hide, label: state.lanternOn ? "ÉTEINDRE LA LANTERNE [F] PUIS SE CACHER" : "SE CACHER SOUS LE PLANCHER [E]" } : null;
+        return hide ? { ...hide, label: state.lanternOn ? "ÉTEINDRE LA LANTERNE PUIS SE CACHER" : "SE CACHER SOUS LE PLANCHER" } : null;
       }
       if (!f.puzzleSolved) {
         const expected = solution[state.valves.length] || solution[0];

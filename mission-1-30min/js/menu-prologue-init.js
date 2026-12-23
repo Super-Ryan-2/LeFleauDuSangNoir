@@ -901,7 +901,7 @@ function init() {
     reticle.classList.toggle("hidden", !visible);
     reticle.classList.toggle("is-interactable", Boolean(active));
     reticle.setAttribute("data-interaction", active ? active.id : "");
-    interactionPrompt.textContent = active ? `E · ${active.label}${active.locked ? " · VERROUILLÉ" : ""}` : "";
+    interactionPrompt.textContent = active ? `${active.label}${active.locked ? " · VERROUILLÉ" : ""}` : "";
   }
 
   function handleInteract() {

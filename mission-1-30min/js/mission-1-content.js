@@ -82,20 +82,16 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
     existingEnvironment: true,
     spawn: Object.freeze({ x: 0, z: 38, yaw: 0 }),
     targets: Object.freeze([
-      m1Target("first-corpse", "EXAMINER LE CORPS AU SEUIL", 1.8, 5.0, "clue", {
-        flag: "firstCorpse", required: true, y: 0.35,
-        pages: [m1Page("Corps au seuil", "[ sous la peau, les veines du corps sont strictement noires. Les incendies brillent entre les maisons délabrées ]")]
-      }),
-      m1Target("house1-door", "ENTRER DANS LA PREMIÈRE MAISON", -3.0, 3.8, "door", {
+      m1Target("house1-door", "ENTRER DANS LA MAISON", -3.0, 3.8, "door", {
         action: "transition", to: "house1", required: true, hideIcon: true,
         spawn: { x: -80, z: 9.5, yaw: 0 }
       }),
-      m1Target("house2-door", "ENTRER DANS LA DEUXIÈME MAISON", 3.0, 1.8, "door", {
+      m1Target("house2-door", "ENTRER DANS LA MAISON", 3.0, 1.8, "door", {
         action: "transition", to: "house2", required: true, hideIcon: true,
         requires: ["house1Complete"], spawn: { x: -120, z: 10.5, yaw: 0 },
         lockedMessage: "La première maison n’a pas encore été traversée."
       }),
-      m1Target("house3-door", "ENTRER DANS LA TROISIÈME MAISON", -3.0, -3.4, "door", {
+      m1Target("house3-door", "ENTRER DANS LA MAISON", -3.0, -3.4, "door", {
         action: "transition", to: "house3", required: true, hideIcon: true,
         requires: ["house2Complete"], spawn: { x: -160, z: 9.5, yaw: 0 },
         lockedMessage: "Les deux premières maisons gardent encore des traces à examiner."
@@ -186,7 +182,7 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
         action: "hide", required: true, requires: ["house1Hit", "lanternTutorial"],
         lockedMessage: "Touche le Rôdeur avec l’épée et éteins la lanterne avant d’utiliser ta cachette."
       }),
-      m1Target("house1-exit", "SORTIR DE LA PREMIÈRE MAISON", -80, 10.5, "exit", {
+      m1Target("house1-exit", "SORTIR DE LA MAISON", -80, 10.5, "exit", {
         action: "transition", to: "village", required: true, completeFlag: "house1Complete",
         requires: ["house1Hearth", "house1Lamp", "house1Hit", "lanternTutorial", "house1Hidden"],
         spawn: { x: -3.0, z: 4.8, yaw: 0 },
@@ -253,7 +249,7 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
         flag: "dollReturned", optional: true, visibleIf: ["dollPicked"], hiddenIf: ["dollReturned"], y: 0.45,
         pages: [m1Page("Jouet remplacé", "[ tu poses le chevalier près des cinq bols. Ce geste facultatif ne débloque ni clef ni capacité ]")]
       }),
-      m1Target("house2-exit", "SORTIR DE LA DEUXIÈME MAISON", -120, 11.5, "exit", {
+      m1Target("house2-exit", "SORTIR DE LA MAISON", -120, 11.5, "exit", {
         action: "transition", to: "village", required: true, completeFlag: "house2Complete",
         requires: ["house2Table", "house2Window", "house2Door", "house2Barricade"],
         spawn: { x: 3.0, z: 3.0, yaw: 0 },
@@ -293,7 +289,7 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
         flag: "house3Names", optional: true, y: 0.45,
         pages: [m1Page("Noms sur une poutre", "[ sept prénoms sont gravés. Le dernier a été recouvert de cendre. Cette trace facultative ne donne aucune direction ]")]
       }),
-      m1Target("house3-exit", "SORTIR DE LA TROISIÈME MAISON", -160, 10.5, "exit", {
+      m1Target("house3-exit", "SORTIR DE LA MAISON", -160, 10.5, "exit", {
         action: "transition", to: "village", required: true, completeFlag: "house3Complete",
         requires: ["house3Bed", "house3Pool", "house3Mark"],
         spawn: { x: -3.0, z: -2.2, yaw: 0 },
@@ -454,12 +450,12 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
           m1Page("Mécanisme", "[ deux barricades retiennent les vannes. Elles peuvent être déplacées sans tuer les créatures qui rôdent ]")
         ]
       }),
-      m1Target("mill-barricade-1", "DÉPLACER LA PREMIÈRE BARRICADE", 76, 6, "barricade", {
+      m1Target("mill-barricade-1", "DÉPLACER LA BARRICADE", 76, 6, "barricade", {
         flag: "millBarricade1", required: true,
         lockedMessage: "La barricade peut être déplacée directement.",
         pages: [m1Page("Première barricade", "[ les planches cèdent. Un couloir s’ouvre, mais un Rôdeur a entendu le bois craquer ]")]
       }),
-      m1Target("mill-barricade-2", "DÉPLACER LA SECONDE BARRICADE", 84, -6, "barricade", {
+      m1Target("mill-barricade-2", "DÉPLACER LA BARRICADE", 84, -6, "barricade", {
         flag: "millBarricade2", required: true, requires: ["millBarricade1"],
         lockedMessage: "La première barricade doit être déplacée.",
         pages: [m1Page("Seconde barricade", "[ le second passage s’ouvre. Les deux Rôdeurs restent évitables : aucun kill n’est compté pour ouvrir le moulin ]")]
