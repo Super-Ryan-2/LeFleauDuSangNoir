@@ -1,108 +1,72 @@
+# Audit de la mission 1, candidate Pages
 
-**Date :** 23 décembre 2026  
-**Dépôt :** [Super-Ryan-2/LeFleauDuSangNoir](https://github.com/Super-Ryan-2/LeFleauDuSangNoir), branche `main`  
-**Portes flottantes :** [`6d0001dae54ea6f18f32f5d8c7cbcf2a4f4abf51`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/6d0001dae54ea6f18f32f5d8c7cbcf2a4f4abf51)  
-**Correction de publication :** [`68974e69b0c6b28ce5d6765c2f9727ca08f928a0`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/68974e69b0c6b28ce5d6765c2f9727ca08f928a0)  
-**Matériaux intérieurs :** [`8639703783e382a4a2d67844afc0cbcc996c1266`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/8639703783e382a4a2d67844afc0cbcc996c1266)  
-**Guide réconcilié :** [`63fb5012f29d57e91c0a659b7ce0dfe954e887f5`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/63fb5012f29d57e91c0a659b7ce0dfe954e887f5)  
-**Page :** `LeFleauDuSangNoir-Mission1-30min.html`, 11 287 octets, SHA-256 `93215e1afd7172158c274283c35aadeeda883b6eb664deb2d8cf9c664de01211`
+## Version et statut
 
-> **Statut : portes flottantes retirées et matières intérieures révisées sur `main`. Le rendu réel et les couleurs sous la lanterne restent à valider par Ryan.** [Ouvrir la mission 1](https://super-ryan-2.github.io/LeFleauDuSangNoir/LeFleauDuSangNoir-Mission1-30min.html), puis faire **Ctrl+F5**. Les comparaisons de blobs prouvent le contenu du dépôt GitHub, pas le rendu WebGL ni les JavaScript effectivement rechargés dans le navigateur.
+- Runtime audité : [`ed031892eb92e8a21225f3895f60592941d36974`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/ed031892eb92e8a21225f3895f60592941d36974), « Fluidifie le relais des villageois vers les intérieurs ».
+- Guide audité : [`a80ea079a31180c38ec88671deea53b97fd395f1`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/a80ea079a31180c38ec88671deea53b97fd395f1), « Actualise le guide du relais des villageois ».
+- Base du présent commit documentaire : `a80ea079a31180c38ec88671deea53b97fd395f1`. Le HEAD et les blobs du commit documentaire sont vérifiés séparément après publication.
+- Page : `LeFleauDuSangNoir-Mission1-30min.html`, **13 721 octets**, SHA-256 `1a84822725093b1f50f0477039667edeae883abbbf6086af70a1d1466856a3c5`.
+- Statut : contrôles automatiques PASS, publication Pages **PARTIELLE**, vrai navigateur et validation humaine **NON RÉALISÉS**.
 
-## 1. Retour explicite de Ryan
+## Conformité à la demande de Ryan
 
-Sur la capture de la première maison, Ryan a indiqué :
+| Demande | Implémentation publiée | Preuve automatique | Limite |
+| --- | --- | --- | --- |
+| Villageois cohérents entre extérieur et intérieur | Trois fuyards reliés à `house1`, `house2`, `house3` ; états `idle/entering/inside`, seuil, zone active et `worldTime` | Assertions système et runtime sur entrées, sorties, pause, réentrées et respawns | Continuité perçue non validée dans un vrai navigateur |
+| Supprimer la jauge de vie | HTML, CSS et mises à jour de l’ancienne jauge supprimés | 262 contrôles statiques et tests runtime | Lisibilité réelle du Sang Noir à juger |
+| Sang Noir sur l’épée | 21 paliers `#000000`, de la pointe vers le manche, manche seulement à 0 PV | 21 paliers système, runtime et planche logicielle 21 PASS | Rendu WebGL et ressenti non validés |
+| Tremblement avant la mort | Tremblement progressif sous 25 % de vie, option de confort respectée | Contrôles système et runtime | Amplitude et confort à juger en jeu |
+| Mode développement complet | F3, vitesse 0,25 à 4, lanterne puissance 0 à 8 et portée 1 à 30, PV exacts et ±5/±25 | Contrôles statiques, runtime et contre-tests dédiés | Ergonomie réelle du panneau à juger |
+| Repères et identifiants | Collisions, interactions, attaques, épée, PNJ ; labels `#id` | Cinq familles créées et testées, identifiants uniques | Visibilité et utilité réelles à juger |
+| Supprimer le corps au seuil | Cible `first-corpse`, drapeau et libellé supprimés ; cadavre décoratif conservé | Contrôles statiques, système, runtime et contre-test | Confirmation visuelle humaine |
+| Prompts nettoyés | Plus de préfixe `E ·`, plus d’ordinal ; entrées et sorties disent `MAISON` | Libellés exacts et contre-tests | Ne retire pas les touches de l’aide et des dialogues |
 
-- « Enlève la porte de Valmir » ;
-- que le système avec une image de porte qui vole devant la façade est « nul » ;
-- que la qualité des objets procéduraux est insuffisante et que les couleurs manquent clairement, avec un foyer presque blanc et des volumes trop simples.
+## Continuité des villageois
 
-Il s’agit d’un **refus visuel confirmé** sur les portes flottantes et le mobilier intérieur. La capture ne permet pas de déduire un bug WebGL précis ni de valider le reste du village. Le correctif de souris confirmé précédemment reste conservé.
+Le relais exige à la fois **distance ≤ 2,4** et **progression ≥ 0,75**, car le trajet de `house1` ne fait que **2,247 m**. Une entrée très anticipée ne crée aucune présence. Au relais, le sprite extérieur est masqué et la présence intérieure commence au seuil, puis traverse pendant **1,1 s** avant de rejoindre sa place finale. Le quatrième fuyard n’est téléporté dans aucun intérieur.
 
-## 2. Portes et entrées publiées
+Les tests couvrent les trois maisons, les entrées anticipées et tardives, les courts trajets, la traversée échantillon par échantillon, les collisions avec les murs et meubles, les sorties pendant le relais, les réentrées, la pause, le menu, les respawns et le reset. Ils vérifient aussi l’absence de copie au snapshot extérieur, de pop direct à la place finale, de doublon et de réapparition extérieure. Le temps monde figé empêche la traversée d’avancer en menu, pause ou F3.
 
-Le commit `6d0001d` supprime la cible `gate`, le drapeau `gateOpen` et les représentations flottantes des portes. Le commit `68974e6` répare ensuite la publication complète du système de mission.
+Ces résultats sont des simulations et assertions sur les sources. Ils ne prouvent pas que la transition paraît continue à l’œil dans WebGL.
 
-Sept cibles conservent une interaction avec **E** et portent `hideIcon: true` :
+## Sang Noir et mode développement
 
-- `house1-door`, `house2-door`, `house3-door` et `chapel-door` ;
-- `door-man`, `door-shadow` et `door-blood`.
+Le calque `first-person-sword-blood` est procédural, natif **64 × 96**, strictement `#000000`, avec **21 textures mutualisées**, nearest-neighbor et sans mipmaps. Il suit l’épée et ses attaques. À vie pleine, une petite trace reste à la pointe. Les PV intermédiaires font descendre le sang vers la garde ; seul **0 PV** atteint le manche et conserve la mort existante. Le soin et le reset ramènent la trace initiale. Le tremblement commence progressivement sous **25 %** et peut être désactivé par le confort.
 
-`updateVisuals()` masque le mesh et l’anneau sans désactiver `getNearestInteraction()`. Les tests simulés vérifient que **E** reste disponible. Les vraies portes R2 des villageois sont conservées. Aucune entrée physique continue à travers les façades n’a été ajoutée.
+**F3** est désactivé au démarrage. Il gèle le chronomètre, le monde, les PNJ et les ennemis, y compris pendant la reprise. La fermeture demande un clic sans attaque involontaire. Les réglages persistent après fermeture jusqu’au reset ou au rechargement. Le reset restaure vitesse `1`, puissance `2,7`, portée `11` sans modifier les PV. Les valeurs de vie vides ou invalides sont ignorées ; 0 PV déclenche la mort et ferme F3.
 
-## 3. Matériaux et géométries intérieurs publiés
+## Interactions et préservation
 
-Le commit `8639703` limite la correction `convertSRGBToLinear()` à `house1`, `house2`, `house3` et `chapel`. La branche extérieure de `proceduralMaterial()` et les matériaux du chemin conservent leur ancien comportement.
+- `first-corpse`, `firstCorpse` et « EXAMINER LE CORPS AU SEUIL » sont absents du runtime. Les autres cadavres et le cadavre décoratif restent.
+- Les prompts monde ne répètent pas la touche. Les trois entrées disent `ENTRER DANS LA MAISON`, les trois sorties `SORTIR DE LA MAISON`, sans ordinal. Les barricades ne sont plus numérotées dans leur libellé.
+- Les boutons `Continuer [E]` et `Fermer [E]`, l’aide générale et les tutoriels conservent leurs indications de touches.
+- Les sept façades masquées conservent **E** avec `hideIcon: true`. Aucune entrée physique continue n’a été ajoutée.
+- Les 33 frames, le dialogue de l’Aveugle, les 12 scripts dans leur ordre, les cinq Rôdeurs de 45 PV, les deux invocations et le boss de 450 PV sont préservés. Aucun kill obligatoire, FPS, arme à feu ou voix n’a été ajouté.
+- Aucun nouveau littéral de couleur n’a été trouvé dans les 14 fichiers HTML/CSS/JavaScript hors vendor par rapport à `261707` et aux palettes existantes.
 
-Cinq textures natives **16 × 16** mutualisées sont dessinées avec `pixelTexture()` et `px()` : `wood`, `stone`, `metal`, `fabric` et `charred`. Elles utilisent `NearestFilter`, sans mipmaps, et servent de multiplicateurs de détail en `THREE.LinearEncoding`. Les couleurs de base sont corrigées en sRGB. Aucun nouveau littéral de couleur par rapport aux sources précédentes et aux palettes `surface` et `fire` n’est déclaré. Les anciens littéraux hors palettes sont conservés, pas étendus.
+## Tests exécutés sur les sources courantes
 
-Les constructions éclairées utilisent `toNonIndexed()` puis `computeVertexNormals()`. `flatShading` a été retiré des constructions `MeshLambertMaterial`, incompatibles avec Three.js r128 dans ce contexte. Les détails ajoutés comprennent planches, pieds, pierres, bûches carbonisées, sections de bois, cendres, intérieur noir du chaudron, anses et trois pieds.
+| Catégorie | Résultat | Ce que le compteur mesure |
+| --- | --- | --- |
+| Système | **1 020 PASS** | Assertions sur les dix zones, collisions, routes, PNJ, Sang Noir, F3, progression et libellés |
+| Runtime Pages simulé | **132 PASS**, **143 rendus factices** | Scénarios Node avec DOM, renderer et Web Audio factices, retour final au menu |
+| Audit statique | **262 PASS**, **17 fichiers**, **12 scripts** | Empreintes, structure, CSP, invariants, couleurs et `node --check` |
+| Contre-tests | **13 PASS** | Treize défauts réintroduits détectés, plus le candidat rejoué séparément à 132 contrôles |
+| Planche intérieure | **33 PASS** | Export logiciel inspecté, PNG SHA-256 `4e6dfec9da34a5e77cac309b0ae4dd913565b2813720cbffe0a9afddf2033c23` |
+| Planche Sang Noir | **21 PASS** | Export logiciel inspecté, PNG SHA-256 `a71f67e585382c3f653e8ebd17afda27c493b2709369e102669d60c294bb5999` |
 
-| Modèle exporté | Avant | Après |
-|---|---:|---:|
-| Foyer `house1-hearth` | 7 volumes, 340 triangles | 44 volumes, 1 552 triangles |
-| Lit `house1-hide` | 7 volumes, 264 triangles | 21 volumes, 432 triangles |
-| Table `house2-table` | 6 volumes, 72 triangles | 15 volumes, 180 triangles |
-| Poutre des noms `house3-names` | 10 volumes, 120 triangles | 10 volumes, 120 triangles, inchangée |
+Les compteurs ne sont **pas additionnés**. Les rapports sont `pages-system-test-results.json`, `pages-runtime-test-results.json`, `pages-audit-results.json` et `pages-runtime-countertests.json`. Les avertissements Node `UNDICI-EHPA` sont environnementaux. Aucun avertissement Three.js n’a été produit dans les tests système et runtime.
 
-La planche logicielle a été inspectée : l’avant est gris/blanc et simpliste ; l’après distingue mieux le bois brun, le tissu vert, la pierre et le métal sombre. **Cette inspection logicielle ne valide ni les couleurs sous la lanterne, ni le shader Three.js, ni l’acceptation artistique de Ryan.**
+## Publication et limites
 
-## 4. Commits et historique
+À `a80ea079`, le HEAD, le diff d’un seul fichier, le blob et le contenu du guide ont été vérifiés. Les 17 fichiers de la candidate avaient été réconciliés à `ed031892`, puis le guide seul a été vérifié à `a80ea079` et les 16 autres fichiers sont restés inchangés. L’ancien HTML racine reste préservé à **2 273 754 octets**, blob `04108eda0e7ccf1ba0ff60c20c33aaca65863a19`.
 
-1. [`e318f0cbc149aebabae200325e5be30a5a383710`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/e318f0cbc149aebabae200325e5be30a5a383710) : restauration des designs extérieurs R2 et retrait des ajouts 3D refusés.
-2. [`6d0001dae54ea6f18f32f5d8c7cbcf2a4f4abf51`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/6d0001dae54ea6f18f32f5d8c7cbcf2a4f4abf51) : suppression des portes flottantes.
-3. [`68974e69b0c6b28ce5d6765c2f9727ca08f928a0`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/68974e69b0c6b28ce5d6765c2f9727ca08f928a0) : correction de la publication tronquée.
-4. [`8639703783e382a4a2d67844afc0cbcc996c1266`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/8639703783e382a4a2d67844afc0cbcc996c1266) : matières et géométries intérieures. Les deux blobs distants correspondent exactement aux sources locales testées.
-5. [`63fb5012f29d57e91c0a659b7ce0dfe954e887f5`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/63fb5012f29d57e91c0a659b7ce0dfe954e887f5) : guide de test actualisé et 17 fichiers Pages réconciliés.
-6. La documentation, le manifeste DA et les empreintes sont synchronisés dans un commit documentaire séparé.
+La coquille Pages avec `?v=a80ea079` a été ouverte : titre et marqueurs F3 présents, ancienne vie absente. La CSS servie correspond exactement au local, **18 186 octets**, SHA-256 `92c8267987051054c80bbbeec3109cc9633f371170753f61c61d9521913e2f70`. En revanche, `arrival-system.js` et `menu-prologue-init.js` servis ont été refusés par l’outil comme types non lisibles. Les autres JavaScript servis n’ont pas été comparés. Il ne faut donc pas déclarer la publication Pages entièrement validée.
 
-## 5. Vérifications réalisées
+Aucun vrai navigateur automatisé, WebGL réel, console, capture navigateur, audio réel, mesure de chargement, FPS, frame time, mémoire ou playtest humain n’a été validé. Les planches logicielles ne sont pas des captures WebGL. Les blobs prouvent le dépôt, pas les fichiers rechargés par le navigateur.
 
-| Contrôle | Résultat | Limites |
-|---|---:|---|
-| Syntaxe des 12 JavaScript Pages | **PASS** avec `node --check` | Ne prouve pas le rendu |
-| Système Pages | **845 PASS** | Dix zones, collisions, PNJ, progression, interactions et trajets simulés |
-| Runtime Pages avec scripts séparés | **66 PASS**, 80 rendus factices | DOM, renderer et Web Audio simulés |
-| Audit statique Pages | **203 PASS** | Syntaxe, CSP, références, cache, encodage, compatibilité r128 et invariants |
-| Réconciliation GitHub au guide `63fb501` | **20 PASS**, dont **17/17 fichiers** | Tailles, SHA-256 et blobs Git du dépôt |
-| Export de la planche intérieure | **33 PASS** | Géométries, matériaux et pixels exportés des scripts réels |
-| Avertissements Three.js | **0** dans les tests système et runtime | Les avertissements Node `UNDICI-EHPA` sont environnementaux |
-| Village vers moulin | **Atteignable**, `flagsForced: []` | Reachabilité simulée, pas confort réel |
-| Spawn du chemin vers sortie | **Atteignable**, `flagsForced: []` | Reachabilité simulée, pas confort réel |
-| Interaction des seuils | **E conservé**, mesh et anneau masqués | Transition réelle dans le navigateur à tester |
-| URL GitHub Pages | **Ouverte en HTTP**, bon titre | Aucun WebGL exécuté ; JavaScript servis non relus |
+## Test humain demandé et évolution de l’audit
 
-## 6. Invariants préservés
+Faire **Ctrl+F5** sur https://super-ryan-2.github.io/LeFleauDuSangNoir/LeFleauDuSangNoir-Mission1-30min.html, choisir **« Jouer la mission 1 »**, tester les trois relais et leurs cas limites, F3, le Sang Noir, le tremblement et les prompts. Continuer dans le village et le chemin **jusqu’au refuge seulement**, avec les identifiants `#id` pour signaler précisément un défaut.
 
-- Les **33 frames** validées et les cinq pages optionnelles de l’Aveugle sont inchangées.
-- `standalone-helpers.js`, `prologue-frames.js`, `menu-prologue-init.js` et la coquille HTML sont inchangés dans cette passe.
-- Le Sang Noir reste strictement `#000000`.
-- Les cinq Rôdeurs principaux de **45 PV**, les deux invocations et le boss de **450 PV** sont conservés.
-- Les 12 scripts classiques conservent leur ordre. Aucun asset gelé n’a été recompressé.
-- Aucun kill n’est requis. Aucun FPS, arme à feu ou narration vocale n’a été ajouté.
-- Les anciens designs extérieurs R2, le correctif de souris, les PNJ et l’exploration facultative sont conservés.
-- Le dialogue de l’Aveugle, la clef de cire, les reliques et le canon de durée n’ont pas été arbitrés.
-
-## 7. Durée et rythme
-
-Les anciennes estimations de **9,22 à 54,46 minutes** décrivaient une version avec des lectures obligatoires. Elles **ne s’appliquent plus à cette révision**. La durée n’a pas été recalculée et aucune durée humaine n’a été mesurée.
-
-Aucune attente, répétition ou lecture obligatoire n’a été ajoutée pour atteindre 30 minutes. Le canon de durée reste ouvert et attend un vrai playtest ainsi qu’un arbitrage explicite.
-
-## 8. Playtest demandé à Ryan
-
-1. Ouvrir [la candidate Pages](https://super-ryan-2.github.io/LeFleauDuSangNoir/LeFleauDuSangNoir-Mission1-30min.html) et faire **Ctrl+F5**.
-2. Choisir **« Jouer la mission 1 »**, cliquer dans le jeu et approcher la première maison.
-3. Vérifier qu’aucune image de porte ne flotte devant la façade, puis appuyer sur **E** devant le seuil. Ne pas présumer que l’entrée fonctionne avant ce contrôle.
-4. Examiner le foyer froid avec **E** et juger les couleurs réelles du bois, de la pierre, du métal et des bûches sous la lanterne. Vérifier les collisions du mobilier.
-5. Suivre **« PRENDRE LE CHEMIN DU MOULIN »** et tester le village et le chemin **jusqu’au refuge seulement**. Les lectures restent facultatives et aucun kill n’est requis.
-6. Relever toute erreur de console, tout prop mal placé, toute collision gênante et toute lecture encore obligatoire. **S’arrêter au refuge**, sans évaluer le boss, le rite ou la sortie.
-
-## 9. Verdict
-
-- **Portes flottantes :** suppression publiée, blobs distants vérifiés, interaction **E** à confirmer dans le navigateur.
-- **Matériaux intérieurs :** révision publiée dans `8639703`, blobs distants identiques aux sources testées.
-- **Tests simulés et statiques :** PASS sur le périmètre décrit.
-- **Réconciliation du guide :** PASS, 17/17 fichiers au commit `63fb501`.
-- **Validation artistique réelle :** non acquise. Le retour sur la capture précédente refusait les portes flottantes et la qualité des objets ; la révision publiée attend le jugement de Ryan.
-- **Prochaine action :** playtest de Ryan sur la première maison, puis jusqu’au refuge, avant toute nouvelle passe de design.
+Il est proposé à Ryan, sans modifier unilatéralement le skill validé, d’ajouter explicitement à l’audit les **entrées anticipées et tardives, courts trajets, sorties pendant le relais, réentrées, respawns, pauses et absence de pop ou de doublon des PNJ**. Ces cas sont déjà couverts par les tests de cette passe ; l’ajout demandé concerne leur présence permanente dans la checklist.

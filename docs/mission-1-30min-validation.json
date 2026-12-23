@@ -1,297 +1,142 @@
 {
-  "ok": true,
-  "scope": "Retrait des portes flottantes et révision des matières intérieures, playtest demandé jusqu’au refuge",
-  "checkCount": 139,
-  "checks": [
-    "845 contrôles système PASS",
-    "Village vers moulin direct sans flag forcé",
-    "Chemin vers sortie direct sans flag forcé",
-    "33 frames préservées et identiques",
-    "Dialogue de l’Aveugle inchangé",
-    "Aucun avertissement Three.js dans les tests système et runtime",
-    "66 contrôles runtime Pages simulé PASS",
-    "80 rendus factices du runtime Pages",
-    "203 contrôles statiques Pages PASS",
-    "12 scripts classiques dans leur ordre, sans doublon",
-    "Syntaxe JavaScript PASS : mission-1-30min/js/three.r128.min.js",
-    "Syntaxe JavaScript PASS : mission-1-30min/js/standalone-helpers.js",
-    "Syntaxe JavaScript PASS : mission-1-30min/js/prologue-frames.js",
-    "Syntaxe JavaScript PASS : mission-1-30min/js/standalone-app-prefix.js",
-    "Syntaxe JavaScript PASS : mission-1-30min/js/audio-system.js",
-    "Syntaxe JavaScript PASS : mission-1-30min/js/rodeur-system.js",
-    "Syntaxe JavaScript PASS : mission-1-30min/js/arrival-system.js",
-    "Syntaxe JavaScript PASS : mission-1-30min/js/village-interactions.js",
-    "Syntaxe JavaScript PASS : mission-1-30min/js/prologue-draw.js",
-    "Syntaxe JavaScript PASS : mission-1-30min/js/mission-1-content.js",
-    "Syntaxe JavaScript PASS : mission-1-30min/js/mission-1-system.js",
-    "Syntaxe JavaScript PASS : mission-1-30min/js/menu-prologue-init.js",
-    "33 contrôles de planche logicielle PASS",
-    "Inspection logicielle distinguée d’une validation artistique",
-    "Empreinte de la planche intérieure réconciliée",
-    "Taille de la planche intérieure réconciliée",
-    "Cinq textures intérieures extraites des scripts réels",
-    "Texture native 16 × 16, linéaire et nearest sans mipmaps : mission1-interior-stone",
-    "Texture native 16 × 16, linéaire et nearest sans mipmaps : mission1-interior-charred",
-    "Texture native 16 × 16, linéaire et nearest sans mipmaps : mission1-interior-wood",
-    "Texture native 16 × 16, linéaire et nearest sans mipmaps : mission1-interior-metal",
-    "Texture native 16 × 16, linéaire et nearest sans mipmaps : mission1-interior-fabric",
-    "Géométrie exportée réconciliée : house1-hearth",
-    "Compteurs de planche réconciliés : house1-hearth",
-    "Géométrie exportée réconciliée : house1-hide",
-    "Compteurs de planche réconciliés : house1-hide",
-    "Géométrie exportée réconciliée : house2-table",
-    "Compteurs de planche réconciliés : house2-table",
-    "Géométrie exportée réconciliée : house3-names",
-    "Compteurs de planche réconciliés : house3-names",
-    "20 contrôles de réconciliation GitHub PASS",
-    "17 fichiers Pages sur 17 réconciliés avec GitHub",
-    "Révision du guide distante réconciliée",
-    "Fichier distant réconcilié : LeFleauDuSangNoir-Mission1-30min.html",
-    "Fichier distant réconcilié : mission-1-30min/README.md",
-    "Fichier distant réconcilié : mission-1-30min/THREE-LICENSE.txt",
-    "Fichier distant réconcilié : mission-1-30min/css/menu-prologue-style.css",
-    "Fichier distant réconcilié : mission-1-30min/css/pixel-font.css",
-    "Fichier distant réconcilié : mission-1-30min/js/arrival-system.js",
-    "Fichier distant réconcilié : mission-1-30min/js/audio-system.js",
-    "Fichier distant réconcilié : mission-1-30min/js/menu-prologue-init.js",
-    "Fichier distant réconcilié : mission-1-30min/js/mission-1-content.js",
-    "Fichier distant réconcilié : mission-1-30min/js/mission-1-system.js",
-    "Fichier distant réconcilié : mission-1-30min/js/prologue-draw.js",
-    "Fichier distant réconcilié : mission-1-30min/js/prologue-frames.js",
-    "Fichier distant réconcilié : mission-1-30min/js/rodeur-system.js",
-    "Fichier distant réconcilié : mission-1-30min/js/standalone-app-prefix.js",
-    "Fichier distant réconcilié : mission-1-30min/js/standalone-helpers.js",
-    "Fichier distant réconcilié : mission-1-30min/js/three.r128.min.js",
-    "Fichier distant réconcilié : mission-1-30min/js/village-interactions.js",
-    "Ancien HTML racine préservé",
-    "Build autonome historique préservé",
-    "Coquille Pages ouverte en HTTP sans prétendre à un test WebGL",
-    "Empreinte du guide réconciliée",
-    "Rapport rattaché au manifeste",
-    "Taille du manifeste recalculée",
-    "Entrée R2 préservée : version",
-    "Entrée R2 préservée : status",
-    "Entrée R2 préservée : pipeline",
-    "Entrée R2 préservée : bayer4x4",
-    "Entrée R2 préservée : ditherStrength",
-    "Entrée R2 préservée : families",
-    "Entrée R2 préservée : selection",
-    "Entrée R2 préservée : preservedAssets",
-    "Entrée R2 préservée : prologue",
-    "Entrée R2 préservée : futureAssetRule",
-    "Entrée R2 préservée : visualRevision",
-    "Entrée R2 préservée : assets",
-    "Commit rattaché au manifeste : runtimeRevertCommit",
-    "Commit rattaché au manifeste : doorRemovalCommit",
-    "Commit rattaché au manifeste : doorPublicationFixCommit",
-    "Commit rattaché au manifeste : runtimeMaterialsCommit",
-    "Commit rattaché au manifeste : guideCommit",
-    "Commit de réconciliation rattaché au manifeste",
-    "Coquille Pages rattachée au manifeste",
-    "Comptage système du manifeste réconcilié",
-    "Comptage runtime du manifeste réconcilié",
-    "Comptage statique du manifeste réconcilié",
-    "Comptage de planche du manifeste réconcilié",
-    "Comptage GitHub du manifeste réconcilié",
-    "Limite des blobs GitHub explicitée",
-    "Designs extérieurs R2 déclarés comme assets courants",
-    "Restauration R2 sans nouvelle couleur",
-    "Mobilier intérieur révisé déclaré dans le manifeste",
-    "Portes flottantes marquées refusées et obsolètes",
-    "Proposition 3D extérieure marquée refusée et obsolète",
-    "Décorations ajoutées marquées supprimées et obsolètes",
-    "30 couleurs de mobilier uniques et dédupliquées",
-    "Mobilier limité aux sources précédentes et aux palettes existantes",
-    "Anciens littéraux hors palettes explicitement distingués",
-    "Aucun nouveau littéral de couleur dans les scripts comparés aux sources précédentes",
-    "Pixels de texture limités aux palettes existantes",
-    "Pixels de texture limités aux palettes existantes",
-    "Pixels de texture limités aux palettes existantes",
-    "Pixels de texture limités aux palettes existantes",
-    "Pixels de texture limités aux palettes existantes",
-    "Audit statique sans nouvelle couleur ni palette modifiée",
-    "Manifeste sans nouvelle couleur",
-    "Correction sRGB limitée aux quatre intérieurs",
-    "Textures de détail déclarées linéaires",
-    "Branche extérieure et correction sRGB séparées dans le code",
-    "Empreinte courante réconciliée : standalone-app-prefix.js",
-    "Source de la planche réconciliée : standalone-app-prefix.js",
-    "Empreinte courante réconciliée : mission-1-system.js",
-    "Source de la planche réconciliée : mission-1-system.js",
-    "Empreinte courante réconciliée : mission-1-content.js",
-    "Source de la planche réconciliée : mission-1-content.js",
-    "Collisions, obstacles et spawns identiques à avant le retrait des portes",
-    "Sept interactions de façade masquées",
-    "Les quatre entrées de maisons conservent leur transition E",
-    "Sept drapeaux hideIcon dans le contenu",
-    "Mesh et anneau masqués dans updateVisuals",
-    "hideIcon ne désactive pas getNearestInteraction",
-    "Porte de Valmire et drapeau gateOpen supprimés",
-    "Aucune entrée physique continue déclarée",
-    "La passe matériaux n’a pas modifié les interactions",
-    "Cinq Rôdeurs principaux de 45 PV préservés",
-    "Deux invocations préservées",
-    "Boss de 450 PV préservé",
-    "Compteurs de portes du manifeste réconciliés",
-    "Refus des portes flottantes consigné",
-    "Refus initial des objets et couleurs consigné",
-    "Révision courante non déclarée validée par Ryan",
-    "Aucun playtest humain complet déclaré",
-    "Absence de tests portables publiée explicitement",
-    "Contenu JavaScript servi par Pages non survalidé",
-    "Limite de lecture des JavaScript Pages consignée",
-    "Anciennes estimations explicitement obsolètes",
-    "Aucun tiret cadratin dans les documents courants"
-  ],
-  "runtimeRevertCommit": "e318f0cbc149aebabae200325e5be30a5a383710",
-  "doorRemovalCommit": "6d0001dae54ea6f18f32f5d8c7cbcf2a4f4abf51",
-  "doorPublicationFixCommit": "68974e69b0c6b28ce5d6765c2f9727ca08f928a0",
-  "runtimeMaterialsCommit": "8639703783e382a4a2d67844afc0cbcc996c1266",
-  "guideCommit": "63fb5012f29d57e91c0a659b7ce0dfe954e887f5",
-  "guideVerifiedCommit": "63fb5012f29d57e91c0a659b7ce0dfe954e887f5",
-  "pagesBuild": {
-    "bytes": 11287,
-    "sha256": "93215e1afd7172158c274283c35aadeeda883b6eb664deb2d8cf9c664de01211",
-    "fileCountWithGuide": 17,
-    "url": "https://super-ryan-2.github.io/LeFleauDuSangNoir/LeFleauDuSangNoir-Mission1-30min.html"
+  "schema": "mission-1-pages-validation-v2",
+  "date": "2026-12-23",
+  "status": "PASS_PARTIAL",
+  "automaticChecksOk": true,
+  "publicationFullyVerified": false,
+  "countsAdditive": false,
+  "runtimeCommit": "ed031892eb92e8a21225f3895f60592941d36974",
+  "guideCommit": "a80ea079a31180c38ec88671deea53b97fd395f1",
+  "documentaryBaseCommit": "a80ea079a31180c38ec88671deea53b97fd395f1",
+  "page": {
+    "path": "LeFleauDuSangNoir-Mission1-30min.html",
+    "bytes": 13721,
+    "sha256": "1a84822725093b1f50f0477039667edeae883abbbf6086af70a1d1466856a3c5",
+    "blobSha": "09000537bca3f7a79b1653c521297d8a141e72f2"
   },
-  "guide": {
-    "bytes": 7785,
-    "sha256": "44e79b1b93dcc7a7c9340278de5dd5a3430f8bc6b4457e8ee6bb8c36901570dd",
-    "blobSha": "95176401ad5f7451a827f2c6504d2dd087363f3c"
-  },
-  "report": {
-    "bytes": 10207,
-    "sha256": "f2e0c4184100dd82ee0b54c5531699adbfc4eaac6ae1a77830848d70b78b3989",
-    "blobSha": "172c38252bdd72b69f9e3d5b6a38e4fadf82c4f8"
-  },
-  "mergedManifest": {
-    "bytes": 44330,
-    "sha256": "b37ffc80eeb1e71eab6ccec7e64874a5e216ff7288b8698b4b79d52b3349346d",
-    "blobSha": "db250bb10e2563090bb5f43bcee97b12fd1ecf5f"
-  },
-  "deployment": {
-    "commit": "63fb5012f29d57e91c0a659b7ce0dfe954e887f5",
-    "checks": 20,
-    "files": 17,
-    "passed": 17,
-    "scope": "Dépôt GitHub réconcilié, pas JavaScript servis par Pages",
-    "oldRootPreserved": true
-  },
-  "tests": {
-    "system": 845,
-    "pagesRuntimeSimulated": 66,
-    "pagesRuntimeRenders": 80,
-    "pagesStatic": 203,
-    "interiorSoftwarePreview": 33,
-    "deployment": 20,
-    "javascriptSyntax": 12
-  },
-  "hiddenDoorInteractions": {
-    "count": 7,
-    "targets": [
-      "chapel-door",
-      "door-blood",
-      "door-man",
-      "door-shadow",
-      "house1-door",
-      "house2-door",
-      "house3-door"
-    ],
-    "interactionKey": "E",
-    "meshAndRingHidden": true,
-    "nearestInteractionPreserved": true,
-    "houseTransitions": [
-      "chapel-door",
-      "house1-door",
-      "house2-door",
-      "house3-door"
-    ]
-  },
-  "continuousPhysicalHouseEntrancesAdded": false,
-  "geometryComparison": {
-    "baseline": "revision-backup-before-doors/mission-1-content.js",
-    "fields": [
-      "center",
-      "width",
-      "depth",
-      "spawn",
-      "rects",
-      "obstacles"
-    ],
-    "identical": true,
-    "differences": []
-  },
-  "interiorMaterials": {
-    "srgbCorrectionScope": [
-      "house1",
-      "house2",
-      "house3",
-      "chapel"
-    ],
-    "linearDetailTextures": true,
-    "textureNames": [
-      "mission1-interior-charred",
-      "mission1-interior-fabric",
-      "mission1-interior-metal",
-      "mission1-interior-stone",
-      "mission1-interior-wood"
-    ],
-    "textureResolution": [
-      16,
-      16
-    ],
-    "furnitureColors": 30,
-    "newColors": [],
-    "preExistingNonPaletteColors": [
-      "#11141d",
-      "#777d8c"
-    ],
-    "preExistingNonPalettePolicy": "Conservés depuis les sources précédentes, non étendus",
-    "models": {
-      "before": {
-        "house1-hearth": {
-          "meshes": 7,
-          "triangles": 340
-        },
-        "house1-hide": {
-          "meshes": 7,
-          "triangles": 264
-        },
-        "house2-table": {
-          "meshes": 6,
-          "triangles": 72
-        },
-        "house3-names": {
-          "meshes": 10,
-          "triangles": 120
-        }
-      },
-      "current": {
-        "house1-hearth": {
-          "meshes": 44,
-          "triangles": 1552
-        },
-        "house1-hide": {
-          "meshes": 21,
-          "triangles": 432
-        },
-        "house2-table": {
-          "meshes": 15,
-          "triangles": 180
-        },
-        "house3-names": {
-          "meshes": 10,
-          "triangles": 120
-        }
-      }
+  "pagesFiles": {
+    "LeFleauDuSangNoir-Mission1-30min.html": {
+      "bytes": 13721,
+      "sha256": "1a84822725093b1f50f0477039667edeae883abbbf6086af70a1d1466856a3c5"
     },
-    "planche": {
-      "path": "interior-materials-planche.png",
-      "bytes": 377043,
-      "sha256": "4e6dfec9da34a5e77cac309b0ae4dd913565b2813720cbffe0a9afddf2033c23"
+    "mission-1-30min/README.md": {
+      "bytes": 11098,
+      "sha256": "4fd9d77ee0555451557261fd10d93228e4c8f7ca6c76861ca53233832603b289"
     },
-    "softwareInspection": "INSPECTÉE LOGICIELLEMENT : l’avant est gris/blanc et simpliste ; l’après distingue mieux le bois brun, le tissu vert, la pierre et le métal sombre, avec davantage de détails. Cette inspection ne valide ni les couleurs sous la lanterne, ni le rendu WebGL, ni l’acceptation artistique de Ryan."
+    "mission-1-30min/THREE-LICENSE.txt": {
+      "bytes": 1081,
+      "sha256": "7dddf7c5b8fd10ee654db8857d75d104b5557889aa5a91fc4ca545ea7c07062f"
+    },
+    "mission-1-30min/css/menu-prologue-style.css": {
+      "bytes": 18186,
+      "sha256": "92c8267987051054c80bbbeec3109cc9633f371170753f61c61d9521913e2f70"
+    },
+    "mission-1-30min/css/pixel-font.css": {
+      "bytes": 73011,
+      "sha256": "a9d3ca4097413f1713de7958af7a2095c16271d9ea82cb1cd5dc24270bac59d8"
+    },
+    "mission-1-30min/js/arrival-system.js": {
+      "bytes": 14085,
+      "sha256": "87d0508fc04da5fc5f401909b13d0ee33afea862e4a83a7adf19093d20eefe79"
+    },
+    "mission-1-30min/js/audio-system.js": {
+      "bytes": 11632,
+      "sha256": "0dd160b948c35cf6f06b945c31eee95c2451a084ea04e59ee9a035d1ebf2f90a"
+    },
+    "mission-1-30min/js/menu-prologue-init.js": {
+      "bytes": 61853,
+      "sha256": "4782560010e1d9187cfecc2d799750583dde693712d34705ea7a1c03cfb1d1a2"
+    },
+    "mission-1-30min/js/mission-1-content.js": {
+      "bytes": 31701,
+      "sha256": "7393529963a4abf89add8c9716fab53d5ee8ab5f0d1376b5bf44b1f6f6168679"
+    },
+    "mission-1-30min/js/mission-1-system.js": {
+      "bytes": 81435,
+      "sha256": "7e6ccebc3977838cc1add284c917985635d7c245b87d8c85ae796c0d9eae4cac"
+    },
+    "mission-1-30min/js/prologue-draw.js": {
+      "bytes": 4342,
+      "sha256": "aa3ff3f248c439b88eab8b82c47accd27d1e451085d00df38611526a7dc852db"
+    },
+    "mission-1-30min/js/prologue-frames.js": {
+      "bytes": 990552,
+      "sha256": "934d0d5e43a8aa6246a057690f24bb9b799d794f688abc14e0344f4ef5fa0f00"
+    },
+    "mission-1-30min/js/rodeur-system.js": {
+      "bytes": 14764,
+      "sha256": "f41f727dcfc81b1b225e6a5bcd93a6596be7a8d53c43f09c04298cfbaed434e0"
+    },
+    "mission-1-30min/js/standalone-app-prefix.js": {
+      "bytes": 64207,
+      "sha256": "750d8f2e4613c590a64778cbd2e602961eac34b8d1cf09411c4f5d75768e3649"
+    },
+    "mission-1-30min/js/standalone-helpers.js": {
+      "bytes": 492884,
+      "sha256": "3fb32bd9c5a0ec0f91e3e5af87a48f67918e6ad908d5538c4bf9c9f517aa5e4a"
+    },
+    "mission-1-30min/js/three.r128.min.js": {
+      "bytes": 603445,
+      "sha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2"
+    },
+    "mission-1-30min/js/village-interactions.js": {
+      "bytes": 6008,
+      "sha256": "389fa8adc57fc56a42839748cf6ae32e9881df567a3f114bc2336694e4b51671"
+    }
+  },
+  "categories": {
+    "system": {
+      "status": "PASS",
+      "checks": 1020,
+      "zones": 10,
+      "threeWarnings": []
+    },
+    "runtimeSimulated": {
+      "status": "PASS",
+      "checks": 132,
+      "renderCount": 143,
+      "finalMode": "menu",
+      "threeWarnings": []
+    },
+    "static": {
+      "status": "PASS",
+      "checks": 262,
+      "files": 17,
+      "scriptsSyntaxChecked": 12,
+      "newColorLiterals": []
+    },
+    "countertests": {
+      "status": "PASS",
+      "checks": 13,
+      "candidateReplayChecks": 132
+    },
+    "interiorSoftwarePreview": {
+      "status": "PASS",
+      "checks": 33,
+      "sha256": "4e6dfec9da34a5e77cac309b0ae4dd913565b2813720cbffe0a9afddf2033c23",
+      "webgl": false
+    },
+    "swordBloodSoftwarePreview": {
+      "status": "PASS",
+      "checks": 21,
+      "sha256": "a71f67e585382c3f653e8ebd17afda27c493b2709369e102669d60c294bb5999",
+      "webgl": false
+    },
+    "githubRepository": {
+      "status": "PASS",
+      "runtimeCommit": "ed031892eb92e8a21225f3895f60592941d36974",
+      "guideCommit": "a80ea079a31180c38ec88671deea53b97fd395f1",
+      "candidateFiles": 17,
+      "runtimeFilesExcludingGuide": 16,
+      "guideFiles": 1
+    },
+    "pagesServed": {
+      "status": "PASS_PARTIAL",
+      "commit": "a80ea079a31180c38ec88671deea53b97fd395f1",
+      "htmlExtracted": true,
+      "cssExact": true,
+      "javascriptFullyCompared": false
+    }
   },
   "directRoutes": {
     "villageToMill": {
@@ -321,46 +166,145 @@
       "flagsForced": []
     }
   },
+  "preservation": {
+    "generatedFramesIdentical": true,
+    "validatedFrames": 33,
+    "maelPagesIdentical": true
+  },
   "invariants": {
     "validatedFrames": 33,
-    "maelDialogueIdentical": true,
-    "mainRodeurs": 5,
-    "mainRodeurHp": 45,
+    "blackBlood": "#000000",
+    "scriptCount": 12,
+    "scriptOrder": [
+      "mission-1-30min/js/three.r128.min.js",
+      "mission-1-30min/js/standalone-helpers.js",
+      "mission-1-30min/js/prologue-frames.js",
+      "mission-1-30min/js/standalone-app-prefix.js",
+      "mission-1-30min/js/audio-system.js",
+      "mission-1-30min/js/rodeur-system.js",
+      "mission-1-30min/js/arrival-system.js",
+      "mission-1-30min/js/village-interactions.js",
+      "mission-1-30min/js/prologue-draw.js",
+      "mission-1-30min/js/mission-1-content.js",
+      "mission-1-30min/js/mission-1-system.js",
+      "mission-1-30min/js/menu-prologue-init.js"
+    ],
+    "rodeurCount": 5,
+    "rodeurHp": 45,
     "summons": 2,
     "bossHp": 450,
-    "scriptCount": 12,
-    "blackBlood": "#000000"
+    "killRequired": false,
+    "fpsAdded": false,
+    "firearmAdded": false,
+    "voiceAdded": false,
+    "legacyRootHtml": {
+      "bytes": 2273754,
+      "blobSha": "04108eda0e7ccf1ba0ff60c20c33aaca65863a19",
+      "unchanged": true
+    }
   },
-  "duration": {
-    "status": "NON RECALCULÉE ET NON MESURÉE",
-    "previousEstimatesApplicable": false,
-    "humanPlaytestPerformed": false,
-    "partialHumanFeedback": true,
-    "fillerAdded": false
+  "featureCommits": {
+    "documentation precedente": "385a00f76f783961775f69ee07f7816a76e2e467",
+    "continuite PNJ": "1aa0bc1042eefde6edf35ee2579c84eaaeeb0812",
+    "sang noir": "4369d992b8d68ba296460459fdf40de92fd36a6d",
+    "reparation publication": "261707942371e6c66e681d0f1ecc08c78e7fac1b",
+    "fuite hors ecran": "f509a2ebc49527681d2b093314de82c703edb801",
+    "mode F3": "85def2aa1dc6d308577be6d706142f600f3bcef0",
+    "interactions": "378863e1f61c579c1f506bb6098d896b69954fd7",
+    "guide precedent": "8b283d7930fd080678fa4b8b206b30f9e74da913",
+    "relais PNJ": "ed031892eb92e8a21225f3895f60592941d36974",
+    "guide courant": "a80ea079a31180c38ec88671deea53b97fd395f1"
   },
-  "remoteR2EntriesPreserved": true,
-  "portableTestsPublished": false,
-  "legacyRootHtmlUpdated": false,
-  "candidateRootHtmlAdded": true,
-  "gitHubPagesHttpOpened": true,
-  "pagesServedJavascriptVerified": false,
+  "audit": {
+    "path": "docs/mission-1-30min-audit.md",
+    "bytes": 9320,
+    "sha256": "20047be9ced0d5411ebf901a7346c85d3f81f8372e1a6d581a0dc0decebe8b3e",
+    "blobSha": "c26dbd70cf61438ff13d39dbe1348f5bb86194f7"
+  },
+  "manifest": {
+    "path": "docs/da-manifest.json",
+    "bytes": 59689,
+    "sha256": "c3cca8837097ec7a211fa76389a7e084ac79c18b7c86c53d8904d237ef41286f",
+    "blobSha": "dc697e12159910602cc34a7a2e3b4e4ef348a25d"
+  },
+  "evidence": {
+    "pages-manifest.json": {
+      "bytes": 3960,
+      "sha256": "8cfb769bd44a0d81cf4a32edcc2657dc6cc5a59fd248396fadb92d4e29e0b787",
+      "blobSha": "4a569530e38cb1b79f537c090e6355aedcc5f6f5"
+    },
+    "pages-system-test-results.json": {
+      "bytes": 66904,
+      "sha256": "f7461def39e50419848f4a8baf165e53a7aad134b2d47b08791ead2f2a38a9b1",
+      "blobSha": "748c2e5365fa86d082fd7898c57e270d447b08cb"
+    },
+    "pages-runtime-test-results.json": {
+      "bytes": 8770,
+      "sha256": "6e57850c6fa465265a6073865c26576a576d299ffbe5e9e1504afb218aa2a128",
+      "blobSha": "2a8190703c9668a5a83136e8f5924f4b288a127c"
+    },
+    "pages-audit-results.json": {
+      "bytes": 18948,
+      "sha256": "629fa7b207e1d3a52a52a8a2edc2675613cc2fe35e595fe5756394ab5658cfc1",
+      "blobSha": "acb2e74746b72af5dd518bee7abb8c345c1e13ff"
+    },
+    "pages-runtime-countertests.json": {
+      "bytes": 5291,
+      "sha256": "0a672baccd9da61253d545c57ba4341bf2c9285f6b2b972e931c06cff1775ccc",
+      "blobSha": "fffe84c63f6640daa62a546b2140f6a684543a16"
+    },
+    "github-verification-final-guide.json": {
+      "bytes": 1091,
+      "sha256": "672c1b334beffe8e5ff2a8230a6a49d6226b31e1185f678d28bc81ae5bbc796f",
+      "blobSha": "46e9846dc0bd7c27a99843d093f0e776ed731bd3"
+    },
+    "pages-served-verification-a80ea079.json": {
+      "bytes": 1593,
+      "sha256": "bccb1e3930e85ab842752d00179213d49d496c112f025b38485e97df38251a42",
+      "blobSha": "7b538847f416dab944fb263e9a40a04c1281f368"
+    },
+    "final-guide-system.log": {
+      "bytes": 440,
+      "sha256": "ea62d28f1f8ba7fbe4cf165ba674586dec88709d1038118f84f4526716e77a56",
+      "blobSha": "0b15e1dda151466edcd22c71e376c975d0d7138d"
+    },
+    "final-guide-runtime.log": {
+      "bytes": 278,
+      "sha256": "5084555f21040d8548b69c374539240ecc558383fa85984bff4ed9dcac924065",
+      "blobSha": "ac8b46d693152de6ca60ccdfb6f4b9ece864f0d0"
+    },
+    "final-documentary-static.log": {
+      "bytes": 635,
+      "sha256": "696f7573ef2de3ec279805e4a999546915ac02ea53ffd5cfc48c223ed659cb26",
+      "blobSha": "256107d809258c76428814dd686ed63a7979aeb9"
+    },
+    "final-guide-countertests.log": {
+      "bytes": 5291,
+      "sha256": "0a672baccd9da61253d545c57ba4341bf2c9285f6b2b972e931c06cff1775ccc",
+      "blobSha": "fffe84c63f6640daa62a546b2140f6a684543a16"
+    }
+  },
+  "limits": [
+    "Aucun navigateur réel automatisé ni rendu WebGL validé.",
+    "DOM, renderer et Web Audio factices dans les tests runtime.",
+    "Aucune inspection visuelle réelle avant/après dans un navigateur.",
+    "Aucune validation artistique de Ryan sur cette révision.",
+    "Aucun playtest humain complet, mesure de durée humaine ou validation du plaisir de jeu.",
+    "Aucune écoute réelle, mesure de chargement, FPS, frame time ou mémoire.",
+    "Les planches intérieure et Sang Noir sont des rendus logiciels, pas des captures WebGL.",
+    "La continuité perçue des PNJ reste à juger malgré les tests d’état simulés.",
+    "À a80ea079, HTML extrait et CSS servie vérifiés ; deux JavaScript servis refusés et les autres non comparés.",
+    "Les blobs prouvent le contenu du dépôt GitHub, pas les JavaScript effectivement servis ou rechargés par Pages.",
+    "Les scripts de test ne sont pas publiés dans le dossier Pages.",
+    "Le playtest demandé reste limité au village et au chemin jusqu’au refuge.",
+    "Les anciennes estimations de durée et planches ne décrivent plus cette révision."
+  ],
   "realBrowserValidated": false,
   "realWebglValidated": false,
+  "realAudioValidated": false,
+  "performanceMeasured": false,
   "humanPlaytestPerformed": false,
-  "currentRevisionArtisticallyValidated": false,
-  "partialHumanFeedback": true,
-  "validationLimits": [
-    "Aucun rendu WebGL dans un vrai navigateur validé.",
-    "Aucune validation artistique de Ryan sur la révision publiée des portes et des matériaux.",
-    "Aucun playtest humain complet, mesure de durée humaine ou validation du plaisir de jeu.",
-    "DOM, renderer et Web Audio factices dans les tests runtime.",
-    "La planche intérieure est un rendu logiciel à lumière neutre, pas les couleurs réelles sous la lanterne ni le shader Three.js.",
-    "Ryan a confirmé la disparition de l’ancien bug de souris. Son retour sur la capture précédente refusait les portes flottantes et la qualité des objets ; la révision publiée attend son playtest.",
-    "L’ancienne proposition 3D extérieure est refusée ; les designs extérieurs R2 restent à retester visuellement.",
-    "Le playtest demandé commence par la première maison et s’arrête au refuge, sans valider le boss, le rite ou la sortie.",
-    "La coquille a été ouverte en HTTP, sans exécution WebGL ni lecture directe des JavaScript servis.",
-    "Les 17 fichiers ont été comparés par taille, SHA-256 et blob Git au guide 63fb501, pas joués dans un navigateur.",
-    "Les scripts de test ne sont pas encore publiés dans le dossier Pages.",
-    "Les anciennes estimations de durée et l’ancienne planche ne décrivent plus cette révision."
-  ]
+  "humanArtisticValidation": false,
+  "playtestScope": "Village et chemin jusqu’au refuge seulement",
+  "documentaryCommitPolicy": "Le journal local des 18 contrôles est lié au HEAD documentaire après push ; ce fichier évite toute auto-référence de hash."
 }
