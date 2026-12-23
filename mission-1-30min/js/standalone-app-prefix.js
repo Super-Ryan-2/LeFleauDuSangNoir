@@ -228,24 +228,127 @@ function createHouseRoofMesh(group, options) {
   return mesh;
 }
 
-// Modèles procéduraux partagés. Aucune image, aucun asset réseau et aucune
-// nouvelle couleur : les volumes réutilisent la palette pixel validée.
-function proceduralMaterial(color, unlit = false) {
-  if (unlit || color === "#000000") return new THREE.MeshBasicMaterial({ color, toneMapped: false });
+// Modèles procéduraux partagés. Les textures internes sont dessinées avec
+// pixelTexture/px et réutilisent uniquement les palettes déjà déclarées.
+function proceduralInteriorEnabled(group) {
+  let current = group;
+  while (current) {
+    if (current.userData && current.userData.interior === true) return true;
+    current = current.parent;
+  }
+  return false;
+}
+
+function proceduralSurfaceFor(name, color) {
+  const label = name.toLowerCase();
+  if (/(flame|glow|black|water|pupil|vein|ink|shadow|darkness|footprint|carved-name)/.test(label)) return null;
+  if (/charred/.test(label)) return "charred";
+  if (/(rug|blanket|mattress|pillow|cloth|doll|book|paper|curtain|banner|corpse|evidence-tag)/.test(label)) return "fabric";
+  if (/(candle|wax)/.test(label) && !/(candle-stand|candle-tray|candle-bracket|stand-flame)/.test(label)) return "fabric";
+  if (/(hearth|well-wall|well-rim|stone|column|altar-base|altar-top|fresco-slab|threshold|rock|foundation|wall)/.test(label)) return "stone";
+  if (/(pot|rim|band|handle|hinge|metal|tray|bowl|bucket|bell|halo|valve|stand|bracket|axle|lamp-base|lamp-cap|lamp-frame)/.test(label)) return "metal";
+  if (/(log|wood|table|chair|cabinet|shelf|pew|crate|bed|frame|headboard|door|post|beam|plank|barrel|cart|wheel|hatch|barricade|sign|crossbar)/.test(label)) return "wood";
+  if (["#1c1816", "#302822", "#44382e", "#58483a", "#6f5040", "#886a58", "#ac8368", "#d3bdae"].includes(color)) return "wood";
+  if (["#1d2424", "#293330", "#38453d", "#4b5848", "#626b55", "#7b8063"].includes(color)) return "fabric";
+  return "stone";
+}
+
+const INTERIOR_DETAIL_TEXTURES = new Map();
+
+function interiorDetailTexture(surface) {
+  if (INTERIOR_DETAIL_TEXTURES.has(surface)) return INTERIOR_DETAIL_TEXTURES.get(surface);
+  const key = `mission1-interior-${surface}`;
+  const texture = pixelTexture(key, 16, 16, (context) => {
+    for (let y = 0; y < 16; y += 1) {
+      for (let x = 0; x < 16; x += 1) {
+        const bayer = DA_MANIFEST.bayer4x4[y & 3][x & 3];
+        let color = "#d2d0d0";
+        if (surface === "wood") {
+          if (x % 5 === 0) color = "#afafb5";
+          if (x % 7 === 0) color = "#90827e";
+          if ((x === 4 && y >= 4 && y <= 6) || (x === 12 && y >= 10 && y <= 12)) color = "#90827e";
+          if (bayer === 0 && (x + y) % 3 === 0) color = "#afafb5";
+        } else if (surface === "stone") {
+          const row = Math.floor(y / 4);
+          const joint = (x + (row % 2) * 4) % 8;
+          if (y % 4 === 0 || joint === 0) color = "#90827e";
+          else if ((x + y) % 5 === 0) color = "#afafb5";
+          if (bayer === 15 && (x * 3 + y) % 7 === 0) color = "#646b6a";
+        } else if (surface === "metal") {
+          if (x % 4 === 0) color = "#afafb5";
+          if (y % 8 === 0) color = "#d2d0d0";
+          if ((x === 3 || x === 12) && (y === 3 || y === 12)) color = "#646b6a";
+          if (bayer === 0 && (x + y) % 2 === 0) color = "#90827e";
+        } else if (surface === "fabric") {
+          if ((x + y) % 2 === 0) color = "#afafb5";
+          if (x % 4 === 0 || y % 4 === 0) color = "#d2d0d0";
+          if (bayer === 0 && (x * y) % 5 === 0) color = "#90827e";
+        } else if (surface === "charred") {
+          if (x % 6 === 0 || y % 7 === 0) color = "#646b6a";
+          else if ((x + y) % 4 === 0) color = "#afafb5";
+          if (bayer === 0 && (x * y) % 3 === 0) color = "#90827e";
+        }
+        px(context, color, x, y);
+      }
+    }
+  });
+  texture.name = key;
+  // Ces gris sont des multiplicateurs de détail, pas des couleurs albedo.
+  // Le linéaire évite une seconde correction qui assombrirait map × color.
+  texture.encoding = THREE.LinearEncoding;
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.wrapT = THREE.RepeatWrapping;
+  texture.needsUpdate = true;
+  INTERIOR_DETAIL_TEXTURES.set(surface, texture);
+  return texture;
+}
+
+function proceduralLinearColor(color) {
+  return new THREE.Color(color).convertSRGBToLinear();
+}
+
+function proceduralMaterial(color, unlit = false, interior = false, surface = null) {
+  if (!interior) {
+    if (unlit || color === "#000000") return new THREE.MeshBasicMaterial({ color, toneMapped: false });
+    return new THREE.MeshLambertMaterial({
+      color,
+      emissive: "#11141d",
+      emissiveIntensity: 0.22,
+      toneMapped: false
+    });
+  }
+  const linear = proceduralLinearColor(color);
+  if (unlit || color === "#000000") return new THREE.MeshBasicMaterial({ color: linear, toneMapped: false });
   return new THREE.MeshLambertMaterial({
-    color,
-    emissive: "#11141d",
-    emissiveIntensity: 0.22,
+    color: linear,
+    map: surface ? interiorDetailTexture(surface) : null,
+    emissive: proceduralLinearColor(color),
+    emissiveIntensity: surface === "metal" ? 0.08 : 0.10,
     toneMapped: false
   });
 }
 
 function proceduralPart(group, geometry, color, name, position = [0, 0, 0], rotation = [0, 0, 0], unlit = false) {
-  const mesh = new THREE.Mesh(geometry, proceduralMaterial(color, unlit));
+  const interior = proceduralInteriorEnabled(group);
+  const surface = interior && !unlit && color !== "#000000" ? proceduralSurfaceFor(name, color) : null;
+  let renderGeometry = geometry;
+  if (interior && !unlit && color !== "#000000" && geometry.index) {
+    // Three r128 ne gère pas flatShading sur MeshLambertMaterial. Des normales
+    // par face conservent les facettes 16 bits sans changer de matériau.
+    renderGeometry = geometry.toNonIndexed();
+    renderGeometry.computeVertexNormals();
+    geometry.dispose();
+  }
+  const mesh = new THREE.Mesh(renderGeometry, proceduralMaterial(color, unlit, interior, surface));
   mesh.name = `${group.name}-${name}`;
   mesh.position.set(position[0], position[1], position[2]);
   mesh.rotation.set(rotation[0], rotation[1], rotation[2]);
   mesh.userData.procedural3D = true;
+  if (interior) {
+    mesh.userData.interior = true;
+    mesh.userData.surface = surface;
+    mesh.userData.baseColor = color;
+  }
   group.add(mesh);
   return mesh;
 }
@@ -277,7 +380,15 @@ function proceduralCircle(group, name, radius, position, color, rotation = [-Mat
 }
 
 function proceduralTable(group, x, z, width = 2.2, depth = 1.1, color = "#58483a") {
-  proceduralBox(group, "table-top", [width, 0.16, depth], [x, 0.82, z], color);
+  for (let index = 0; index < 4; index += 1) {
+    const plankDepth = depth / 4 - 0.015;
+    proceduralBox(group, `table-top-plank-${index}`, [width, 0.14, plankDepth], [x, 0.82, z + (index - 1.5) * depth / 4], color);
+  }
+  [-1, 1].forEach((side) => {
+    proceduralBox(group, `table-end-${side}`, [0.12, 0.18, depth + 0.08], [x + side * (width / 2 - 0.06), 0.82, z], "#44382e");
+    proceduralBox(group, `table-brace-x-${side}`, [width - 0.36, 0.10, 0.10], [x, 0.64, z + side * (depth / 2 - 0.16)], "#44382e");
+    proceduralBox(group, `table-brace-z-${side}`, [0.10, 0.10, depth - 0.32], [x + side * (width / 2 - 0.18), 0.64, z], "#44382e");
+  });
   [[-1, -1], [-1, 1], [1, -1], [1, 1]].forEach(([sx, sz], index) => {
     proceduralBox(group, `table-leg-${index}`, [0.14, 0.78, 0.14], [x + sx * (width / 2 - 0.18), 0.39, z + sz * (depth / 2 - 0.16)], "#302822");
   });
@@ -289,89 +400,182 @@ function proceduralBed(group, x, z, yaw = 0) {
   bed.position.set(x, 0, z);
   bed.rotation.y = yaw;
   group.add(bed);
-  proceduralBox(bed, "frame", [2.5, 0.28, 1.35], [0, 0.28, 0], "#58483a");
+  proceduralBox(bed, "bed-frame", [2.5, 0.28, 1.35], [0, 0.28, 0], "#58483a");
+  [-1, 1].forEach((side) => {
+    proceduralBox(bed, `bed-side-rail-${side}`, [2.55, 0.18, 0.12], [0, 0.38, side * 0.68], "#6f5040");
+    proceduralBox(bed, `bed-end-rail-${side}`, [0.12, 0.18, 1.35], [side * 1.25, 0.38, 0], "#6f5040");
+  });
   proceduralBox(bed, "mattress", [2.35, 0.22, 1.25], [0, 0.52, 0], "#90827e");
   proceduralBox(bed, "blanket", [1.45, 0.08, 1.28], [0.35, 0.66, 0], "#4b5848");
+  proceduralBox(bed, "blanket-fold", [0.20, 0.10, 1.30], [-0.36, 0.70, 0], "#626b55");
+  [-0.42, 0.42].forEach((offset, index) => proceduralBox(bed, `blanket-stripe-${index}`, [1.45, 0.025, 0.08], [0.35, 0.715, offset], "#626b55"));
   proceduralBox(bed, "pillow", [0.55, 0.16, 0.85], [-0.82, 0.68, 0], "#d2d0d0");
+  proceduralBox(bed, "pillow-seam", [0.58, 0.025, 0.06], [-0.82, 0.77, 0], "#afafb5");
   proceduralBox(bed, "headboard", [0.16, 1.15, 1.45], [-1.28, 0.58, 0], "#302822");
+  proceduralBox(bed, "headboard-top", [0.20, 0.12, 1.55], [-1.28, 1.18, 0], "#6f5040");
+  proceduralBox(bed, "footboard", [0.14, 0.55, 1.45], [1.28, 0.45, 0], "#302822");
+  [-1, 1].forEach((side) => {
+    proceduralBox(bed, `bed-post-head-${side}`, [0.20, 1.35, 0.20], [-1.28, 0.68, side * 0.72], "#44382e");
+    proceduralBox(bed, `bed-post-foot-${side}`, [0.18, 0.82, 0.18], [1.28, 0.41, side * 0.72], "#44382e");
+  });
 }
 
 function proceduralHearth(group, x, z) {
-  proceduralBox(group, "hearth-base", [2.2, 0.35, 1.25], [x, 0.18, z], "#646b6a");
-  proceduralBox(group, "hearth-back", [2.2, 1.35, 0.28], [x, 0.82, z - 0.52], "#454c52");
-  [-0.65, 0, 0.65].forEach((offset, index) => {
-    proceduralCylinder(group, `log-${index}`, 0.13, 0.13, 1.25, 7, [x + offset, 0.43, z + 0.12], "#58483a", [Math.PI / 2, 0, 0]);
+  for (let index = 0; index < 5; index += 1) {
+    proceduralBox(group, `hearth-base-${index}`, [0.42, 0.34, 1.25], [x + (index - 2) * 0.44, 0.17, z], index % 2 ? "#454c52" : "#565c60");
+  }
+  [-0.72, 0, 0.72].forEach((offset, index) => {
+    proceduralBox(group, `hearth-top-slab-${index}`, [0.70, 0.10, 1.32], [x + offset, 0.39, z], index === 1 ? "#646b6a" : "#565c60");
   });
-  proceduralCylinder(group, "pot", 0.34, 0.28, 0.42, 10, [x, 0.72, z + 0.1], "#302822");
-  proceduralTorus(group, "pot-rim", 0.34, 0.045, [x, 0.94, z + 0.1], "#90827e", [Math.PI / 2, 0, 0]);
+  for (let row = 0; row < 3; row += 1) {
+    for (let column = 0; column < 4; column += 1) {
+      const colors = ["#303741", "#454c52", "#565c60", "#454c52"];
+      proceduralBox(group, `hearth-back-${row}-${column}`, [0.52, 0.36, 0.28], [x + (column - 1.5) * 0.54, 0.55 + row * 0.38, z - 0.52], colors[(column + row) % colors.length]);
+    }
+  }
+  proceduralBox(group, "hearth-back-cap", [2.20, 0.14, 0.34], [x, 1.47, z - 0.52], "#646b6a");
+  proceduralBox(group, "hearth-firebox", [1.60, 0.92, 0.08], [x, 0.83, z - 0.34], "#000000", [0, 0, 0], true);
+  [-1, 1].forEach((side) => {
+    proceduralBox(group, `hearth-side-${side}`, [0.26, 1.00, 1.00], [x + side * 0.97, 0.82, z - 0.10], "#454c52");
+  });
+  const logs = [
+    { name: "charred-log-a", length: 1.35, position: [x - 0.25, 0.50, z + 0.10], rotation: [Math.PI / 2, 0, 0.20], color: "#1c1816" },
+    { name: "charred-log-b", length: 1.35, position: [x + 0.25, 0.50, z + 0.10], rotation: [Math.PI / 2, 0, -0.20], color: "#302822" },
+    { name: "charred-log-c", length: 1.20, position: [x, 0.64, z + 0.28], rotation: [0, 0, Math.PI / 2], color: "#44382e" }
+  ];
+  logs.forEach((spec, index) => {
+    const log = proceduralCylinder(group, spec.name, 0.13, 0.13, spec.length, 8, spec.position, spec.color, spec.rotation);
+    [-1, 1].forEach((side) => {
+      proceduralCylinder(log, `log-cut-end-${index}-${side}`, 0.105, 0.105, 0.025, 8, [0, side * (spec.length / 2 + 0.012), 0], index === 2 ? "#ac8368" : "#886a58");
+    });
+  });
+  [[-0.72, 0.40, 0.42], [0.68, 0.40, 0.46], [0.02, 0.42, -0.10]].forEach((offset, index) => {
+    proceduralSphere(group, `hearth-ash-${index}`, 0.16, [x + offset[0], offset[1], z + offset[2]], index % 2 ? "#646b6a" : "#90827e", [1.2, 0.45, 0.8]);
+  });
+  proceduralCylinder(group, "pot-body", 0.34, 0.25, 0.38, 12, [x, 0.78, z + 0.10], "#293039");
+  proceduralTorus(group, "pot-rim", 0.34, 0.035, [x, 0.98, z + 0.10], "#646b6a", [Math.PI / 2, 0, 0]);
+  proceduralCircle(group, "pot-black-interior", 0.29, [x, 0.985, z + 0.10], "#000000");
+  [-1, 1].forEach((side) => {
+    proceduralTorus(group, `pot-handle-${side}`, 0.11, 0.025, [x + side * 0.36, 0.80, z + 0.10], "#454c52", [0, Math.PI / 2, 0]);
+  });
+  for (let index = 0; index < 3; index += 1) {
+    const angle = index * Math.PI * 2 / 3;
+    proceduralCylinder(group, `pot-leg-${index}`, 0.045, 0.065, 0.22, 8, [x + Math.cos(angle) * 0.20, 0.50, z + 0.10 + Math.sin(angle) * 0.20], "#1c1d25", [0, 0, Math.cos(angle) * 0.18]);
+  }
 }
 
 function proceduralChair(group, x, z) {
-  proceduralBox(group, "chair-seat", [0.72, 0.14, 0.68], [x, 0.50, z], "#6f5040");
+  for (let index = 0; index < 3; index += 1) {
+    proceduralBox(group, `chair-seat-plank-${index}`, [0.72, 0.12, 0.20], [x, 0.50, z + (index - 1) * 0.22], "#6f5040");
+  }
   [[-0.27, -0.24], [-0.27, 0.24], [0.27, -0.24], [0.27, 0.24]].forEach(([dx, dz], index) => {
     proceduralBox(group, `chair-leg-${index}`, [0.10, 0.48, 0.10], [x + dx, 0.24, z + dz], "#302822");
   });
-  proceduralBox(group, "chair-back", [0.72, 0.82, 0.12], [x, 0.94, z - 0.29], "#58483a");
+  [-0.29, 0.29].forEach((dx, index) => proceduralBox(group, `chair-back-post-${index}`, [0.10, 0.82, 0.10], [x + dx, 0.94, z - 0.29], "#302822"));
+  [-0.18, 0, 0.18].forEach((dx, index) => proceduralBox(group, `chair-back-slat-${index}`, [0.10, 0.68, 0.08], [x + dx, 0.94, z - 0.29], "#58483a"));
+  proceduralBox(group, "chair-back-top", [0.72, 0.12, 0.12], [x, 1.32, z - 0.29], "#6f5040");
+  proceduralBox(group, "chair-brace", [0.58, 0.08, 0.08], [x, 0.20, z + 0.24], "#44382e");
 }
 
 function proceduralCabinet(group, x, z) {
-  proceduralBox(group, "cabinet-body", [1.35, 1.45, 0.58], [x, 0.74, z], "#58483a");
+  proceduralBox(group, "cabinet-body", [1.35, 1.34, 0.58], [x, 0.82, z], "#58483a");
   proceduralBox(group, "cabinet-top", [1.52, 0.14, 0.72], [x, 1.50, z], "#6f5040");
+  [-0.52, 0.52].forEach((dx) => [-0.22, 0.22].forEach((dz, index) => {
+    proceduralBox(group, `cabinet-foot-${dx}-${index}`, [0.14, 0.20, 0.14], [x + dx, 0.10, z + dz], "#302822");
+  }));
   [-0.34, 0.34].forEach((dx, index) => {
-    proceduralBox(group, `cabinet-door-${index}`, [0.60, 1.12, 0.07], [x + dx, 0.76, z + 0.32], "#6f5040");
-    proceduralSphere(group, `cabinet-handle-${index}`, 0.045, [x + dx * 0.35, 0.78, z + 0.38], "#90827e");
+    proceduralBox(group, `cabinet-door-${index}`, [0.60, 1.10, 0.07], [x + dx, 0.84, z + 0.32], "#6f5040");
+    proceduralBox(group, `cabinet-panel-${index}`, [0.44, 0.82, 0.035], [x + dx, 0.84, z + 0.365], "#58483a");
+    proceduralSphere(group, `cabinet-handle-${index}`, 0.045, [x + dx * 0.35, 0.84, z + 0.41], "#90827e");
+    [0.55, 1.10].forEach((y, hinge) => proceduralBox(group, `cabinet-hinge-${index}-${hinge}`, [0.10, 0.08, 0.05], [x + Math.sign(dx) * 0.60, y, z + 0.37], "#303741"));
   });
 }
 
 function proceduralShelf(group, x, z) {
+  proceduralBox(group, "shelf-back", [1.55, 1.85, 0.08], [x, 0.93, z - 0.23], "#44382e");
   [-0.72, 0.72].forEach((dx, index) => proceduralBox(group, `shelf-side-${index}`, [0.14, 1.85, 0.48], [x + dx, 0.93, z], "#302822"));
   [0.18, 0.72, 1.26, 1.80].forEach((y, index) => {
     proceduralBox(group, `shelf-board-${index}`, [1.55, 0.12, 0.52], [x, y, z], "#58483a");
+    [-0.62, 0.62].forEach((dx, bracket) => proceduralBox(group, `shelf-bracket-${index}-${bracket}`, [0.10, 0.18, 0.40], [x + dx, y - 0.13, z], "#303741"));
     if (index < 3) {
       for (let book = 0; book < 4; book += 1) {
-        proceduralBox(group, `shelf-book-${index}-${book}`, [0.18, 0.34 + (book % 2) * 0.08, 0.30], [x - 0.48 + book * 0.30, y + 0.23, z], book % 2 ? "#4b5848" : "#646b6a");
+        const bookY = y + 0.23;
+        const bookX = x - 0.48 + book * 0.30;
+        const bookColor = ["#4b5848", "#646b6a", "#6f5040", "#454c52"][book];
+        proceduralBox(group, `shelf-book-${index}-${book}`, [0.18, 0.34 + (book % 2) * 0.08, 0.30], [bookX, bookY, z], bookColor);
+        proceduralBox(group, `shelf-book-band-${index}-${book}`, [0.19, 0.035, 0.025], [bookX, bookY + 0.08, z + 0.16], book % 2 ? "#ac8368" : "#90827e");
       }
     }
   });
 }
 
 function proceduralPew(group, x, z, width = 4.6) {
-  proceduralBox(group, "pew-seat", [width, 0.18, 0.62], [x, 0.55, z], "#6f5040");
-  proceduralBox(group, "pew-back", [width, 0.88, 0.14], [x, 0.96, z - 0.34], "#58483a");
+  for (let index = 0; index < 3; index += 1) {
+    proceduralBox(group, `pew-seat-plank-${index}`, [width, 0.14, 0.19], [x, 0.55, z + (index - 1) * 0.21], "#6f5040");
+  }
+  [0.72, 0.98, 1.24].forEach((y, index) => proceduralBox(group, `pew-back-rail-${index}`, [width, 0.14, 0.12], [x, y, z - 0.34], "#58483a"));
   [-width / 2 + 0.28, width / 2 - 0.28].forEach((dx, index) => {
     proceduralBox(group, `pew-leg-${index}`, [0.18, 0.54, 0.50], [x + dx, 0.27, z], "#302822");
+    proceduralBox(group, `pew-back-post-${index}`, [0.14, 1.00, 0.14], [x + dx, 0.86, z - 0.34], "#302822");
   });
+  proceduralBox(group, "pew-kneeler", [width - 0.50, 0.10, 0.28], [x, 0.18, z + 0.48], "#44382e");
 }
 
 function proceduralAltar(group, x, z) {
-  proceduralBox(group, "altar-base", [2.35, 0.92, 1.10], [x, 0.46, z], "#646b6a");
-  proceduralBox(group, "altar-top", [2.65, 0.18, 1.30], [x, 1.00, z], "#90827e");
-  proceduralBox(group, "altar-cloth", [1.20, 0.035, 1.34], [x, 1.11, z], "#d2d0d0");
-  [-0.82, 0.82].forEach((dx, index) => {
-    proceduralCylinder(group, `altar-candle-${index}`, 0.07, 0.08, 0.48, 8, [x + dx, 1.32, z], "#d2d0d0");
-    proceduralCone(group, `altar-flame-${index}`, 0.09, 0.26, 7, [x + dx, 1.68, z], "#ffb34d", [0, 0, 0], true);
+  [-0.78, 0, 0.78].forEach((dx, index) => {
+    proceduralBox(group, `altar-base-${index}`, [0.75, 0.92, 1.10], [x + dx, 0.46, z], index === 1 ? "#565c60" : "#454c52");
   });
-  proceduralTorus(group, "altar-broken-halo", 0.38, 0.055, [x, 1.75, z + 0.40], "#90827e");
+  proceduralBox(group, "altar-top", [2.65, 0.18, 1.30], [x, 1.00, z], "#747875");
+  proceduralBox(group, "altar-cloth", [1.20, 0.035, 1.34], [x, 1.11, z], "#4b5848");
+  [-1, 1].forEach((side) => proceduralBox(group, `altar-cloth-trim-${side}`, [1.22, 0.020, 0.08], [x, 1.135, z + side * 0.60], "#886a58"));
+  [-0.82, 0.82].forEach((dx, index) => {
+    proceduralCylinder(group, `altar-candle-${index}`, 0.07, 0.08, 0.48, 8, [x + dx, 1.32, z], "#d3bdae");
+    proceduralCone(group, `altar-flame-outer-${index}`, 0.09, 0.26, 8, [x + dx, 1.68, z], "#f07d28", [0, 0, 0], true);
+    proceduralCone(group, `altar-flame-inner-${index}`, 0.045, 0.16, 8, [x + dx, 1.66, z + 0.01], "#ffb34d", [0, 0, 0], true);
+  });
+  proceduralTorus(group, "altar-broken-halo", 0.38, 0.055, [x, 1.75, z + 0.40], "#886a58");
   proceduralBox(group, "altar-halo-break", [0.26, 0.20, 0.10], [x + 0.28, 1.98, z + 0.40], "#000000", [0, 0, 0], true);
 }
 
 function proceduralCrate(group, x, z) {
   proceduralBox(group, "crate-body", [0.90, 0.78, 0.82], [x, 0.39, z], "#6f5040");
-  proceduralBox(group, "crate-cross-a", [1.02, 0.10, 0.08], [x, 0.42, z + 0.45], "#302822", [0, 0, 0.62]);
-  proceduralBox(group, "crate-cross-b", [1.02, 0.10, 0.08], [x, 0.42, z + 0.46], "#58483a", [0, 0, -0.62]);
+  [0.18, 0.39, 0.60].forEach((y, index) => {
+    proceduralBox(group, `crate-front-plank-${index}`, [0.86, 0.20, 0.04], [x, y, z + 0.43], index % 2 ? "#58483a" : "#6f5040");
+    proceduralBox(group, `crate-lid-plank-${index}`, [0.86, 0.06, 0.24], [x, 0.81, z + (index - 1) * 0.27], index % 2 ? "#58483a" : "#6f5040");
+  });
+  [-0.30, 0, 0.30].forEach((dx, index) => proceduralBox(group, `crate-seam-${index}`, [0.025, 0.72, 0.025], [x + dx, 0.39, z + 0.46], "#302822"));
+  proceduralBox(group, "crate-cross-a", [1.02, 0.10, 0.08], [x, 0.42, z + 0.47], "#302822", [0, 0, 0.62]);
+  proceduralBox(group, "crate-cross-b", [1.02, 0.10, 0.08], [x, 0.42, z + 0.48], "#58483a", [0, 0, -0.62]);
+  [-0.40, 0.40].forEach((dx) => [0.12, 0.66].forEach((y, index) => {
+    proceduralBox(group, `crate-hinge-${dx}-${index}`, [0.12, 0.08, 0.05], [x + dx, y, z + 0.48], "#303741");
+  }));
 }
 
 function proceduralColumn(group, x, z) {
-  proceduralCylinder(group, "column-base", 0.48, 0.56, 0.28, 8, [x, 0.14, z], "#646b6a");
-  proceduralCylinder(group, "column-shaft", 0.34, 0.40, 3.30, 8, [x, 1.93, z], "#747875");
-  proceduralCylinder(group, "column-cap", 0.52, 0.40, 0.30, 8, [x, 3.70, z], "#646b6a");
+  proceduralBox(group, "column-plinth-low", [1.10, 0.18, 1.10], [x, 0.09, z], "#454c52");
+  proceduralCylinder(group, "column-base", 0.48, 0.56, 0.28, 12, [x, 0.25, z], "#565c60");
+  proceduralCylinder(group, "column-shaft", 0.34, 0.40, 3.30, 12, [x, 1.93, z], "#646b6a");
+  for (let index = 0; index < 8; index += 1) {
+    const angle = index * Math.PI / 4;
+    proceduralBox(group, `column-flute-${index}`, [0.035, 3.10, 0.035], [x + Math.cos(angle) * 0.35, 1.93, z + Math.sin(angle) * 0.35], "#565c60");
+  }
+  [0.48, 3.42].forEach((y, index) => proceduralTorus(group, `column-ring-${index}`, 0.39, 0.04, [x, y, z], "#454c52", [Math.PI / 2, 0, 0]));
+  proceduralCylinder(group, "column-cap", 0.52, 0.40, 0.30, 12, [x, 3.70, z], "#565c60");
+  proceduralBox(group, "column-plinth-high", [1.00, 0.16, 1.00], [x, 3.93, z], "#454c52");
 }
 
 function proceduralRug(group, x, z, width = 3.2, depth = 4.2, color = "#4b5848") {
+  const border = color === "#4b5848" ? "#626b55" : "#886a58";
   proceduralBox(group, "rug-center", [width, 0.035, depth], [x, 0.025, z], color);
   [-1, 1].forEach((side) => {
-    proceduralBox(group, `rug-border-x-${side}`, [0.12, 0.042, depth], [x + side * (width / 2 - 0.10), 0.030, z], "#90827e");
-    proceduralBox(group, `rug-border-z-${side}`, [width, 0.042, 0.12], [x, 0.030, z + side * (depth / 2 - 0.10)], "#90827e");
+    proceduralBox(group, `rug-border-x-${side}`, [0.12, 0.042, depth], [x + side * (width / 2 - 0.10), 0.030, z], border);
+    proceduralBox(group, `rug-border-z-${side}`, [width, 0.042, 0.12], [x, 0.030, z + side * (depth / 2 - 0.10)], border);
+    for (let index = 0; index < 8; index += 1) {
+      proceduralBox(group, `rug-fringe-${side}-${index}`, [0.08, 0.025, 0.18], [x - width / 2 + 0.20 + index * (width - 0.40) / 7, 0.030, z + side * (depth / 2 + 0.08)], border);
+    }
+  });
+  [-0.25, 0, 0.25].forEach((amount, index) => {
+    proceduralBox(group, `rug-pattern-${index}`, [0.55, 0.018, 0.55], [x, 0.052, z + depth * amount], border, [0, Math.PI / 4, 0]);
   });
 }
 
@@ -469,6 +673,7 @@ function createProceduralObjectModel(kind, options = {}) {
   group.userData.procedural3D = true;
   group.userData.kind = kind;
   group.userData.targetId = id;
+  group.userData.interior = Boolean(options.interior);
   const wood = "#58483a";
   const darkWood = "#302822";
   const metal = "#646b6a";

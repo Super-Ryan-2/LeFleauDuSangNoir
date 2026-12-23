@@ -415,18 +415,18 @@ function createMission1System(scene, camera, options = {}) {
     return texture;
   }
 
-  function makeLambert(color, map = null) {
+  function makeLambert(color, map = null, interior = false) {
     return new THREE.MeshLambertMaterial({
-      color,
+      color: interior ? proceduralLinearColor(color) : color,
       map,
-      emissive: "#11141d",
-      emissiveIntensity: 0.25,
+      emissive: interior ? proceduralLinearColor(color) : "#11141d",
+      emissiveIntensity: interior ? 0.10 : 0.25,
       toneMapped: false
     });
   }
 
-  function addBox(group, rect, height, color = "#454c52", y = null) {
-    const mesh = new THREE.Mesh(new THREE.BoxGeometry(rect.w, height, rect.d), makeLambert(color, getHouseSideTexture(1)));
+  function addBox(group, rect, height, color = "#454c52", y = null, interior = false) {
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(rect.w, height, rect.d), makeLambert(color, getHouseSideTexture(1), interior));
     mesh.position.set(rect.x, y === null ? height / 2 : y, rect.z);
     group.add(mesh);
     return mesh;
@@ -444,7 +444,8 @@ function createMission1System(scene, camera, options = {}) {
       scale: options.scale,
       color: options.color,
       overturned: options.overturned,
-      broken: options.broken
+      broken: options.broken,
+      interior: ["house1", "house2", "house3", "chapel"].includes(zone.id)
     });
     model.position.set(x, options.y || 0, z);
     group.add(model);
@@ -481,18 +482,19 @@ function createMission1System(scene, camera, options = {}) {
     const [cx, cz] = zone.center;
     const outdoorPath = zone.id === "millPath";
     const furnishedInterior = ["house1", "house2", "house3", "chapel"].includes(zone.id);
+    group.userData.interior = furnishedInterior;
     const floorTexture = getGroundTexture().clone();
     floorTexture.wrapS = THREE.RepeatWrapping;
     floorTexture.wrapT = THREE.RepeatWrapping;
     floorTexture.repeat.set(Math.max(1, zone.width / 5), Math.max(1, zone.depth / 5));
     floorTexture.needsUpdate = true;
-    const floor = new THREE.Mesh(new THREE.PlaneGeometry(zone.width, zone.depth), makeLambert("#777d8c", floorTexture));
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(zone.width, zone.depth), makeLambert("#777d8c", floorTexture, furnishedInterior));
     floor.rotation.x = -Math.PI / 2;
     floor.position.set(cx, -0.06, cz);
     group.add(floor);
 
     if (!zone.outdoor) {
-      const ceiling = new THREE.Mesh(new THREE.PlaneGeometry(zone.width, zone.depth), new THREE.MeshBasicMaterial({ color: "#11141b", side: THREE.DoubleSide, toneMapped: false }));
+      const ceiling = new THREE.Mesh(new THREE.PlaneGeometry(zone.width, zone.depth), new THREE.MeshBasicMaterial({ color: furnishedInterior ? proceduralLinearColor("#11141b") : "#11141b", side: THREE.DoubleSide, toneMapped: false }));
       ceiling.rotation.x = Math.PI / 2;
       ceiling.position.set(cx, 4.2, cz);
       group.add(ceiling);
@@ -501,10 +503,10 @@ function createMission1System(scene, camera, options = {}) {
     const wallColor = zone.id === "chapel" ? "#4b5848" : "#454c52";
     const wallHeight = zone.outdoor ? 1.4 : 4.2;
     if (!outdoorPath) {
-      addBox(group, { x: cx, z: cz - zone.depth / 2, w: zone.width + 1, d: 0.5 }, wallHeight, wallColor);
-      addBox(group, { x: cx, z: cz + zone.depth / 2, w: zone.width + 1, d: 0.5 }, wallHeight, wallColor);
-      addBox(group, { x: cx - zone.width / 2, z: cz, w: 0.5, d: zone.depth }, wallHeight, wallColor);
-      addBox(group, { x: cx + zone.width / 2, z: cz, w: 0.5, d: zone.depth }, wallHeight, wallColor);
+      addBox(group, { x: cx, z: cz - zone.depth / 2, w: zone.width + 1, d: 0.5 }, wallHeight, wallColor, null, furnishedInterior);
+      addBox(group, { x: cx, z: cz + zone.depth / 2, w: zone.width + 1, d: 0.5 }, wallHeight, wallColor, null, furnishedInterior);
+      addBox(group, { x: cx - zone.width / 2, z: cz, w: 0.5, d: zone.depth }, wallHeight, wallColor, null, furnishedInterior);
+      addBox(group, { x: cx + zone.width / 2, z: cz, w: 0.5, d: zone.depth }, wallHeight, wallColor, null, furnishedInterior);
     }
     (zone.rects || []).forEach((rect, index) => {
       if (rect.visual === false) return;
@@ -520,7 +522,7 @@ function createMission1System(scene, camera, options = {}) {
           return;
         }
       }
-      addBox(group, rect, zone.outdoor ? 1.6 : 2.5, wallColor);
+      addBox(group, rect, zone.outdoor ? 1.6 : 2.5, wallColor, null, furnishedInterior);
     });
 
     (zone.obstacles || []).forEach((obstacle, index) => {
@@ -544,7 +546,7 @@ function createMission1System(scene, camera, options = {}) {
       const geometry = pillar
         ? new THREE.CylinderGeometry(obstacle.r * 0.88, obstacle.r, 4.2, 8)
         : new THREE.BoxGeometry(obstacle.r * 1.7, 1.25, obstacle.r * 1.7);
-      const mesh = new THREE.Mesh(geometry, makeLambert(pillar ? "#646b6a" : "#58483a", getHouseSideTexture(index % 3)));
+      const mesh = new THREE.Mesh(geometry, makeLambert(pillar ? "#646b6a" : "#58483a", getHouseSideTexture(index % 3), furnishedInterior));
       mesh.position.set(obstacle.x, pillar ? 2.1 : 0.625, obstacle.z);
       mesh.name = `mission1-${zone.id}-obstacle-${index}`;
       group.add(mesh);
@@ -600,12 +602,13 @@ function createMission1System(scene, camera, options = {}) {
       const furnishedInterior = ["house1", "house2", "house3", "chapel"].includes(zone.id);
       let mesh;
       if (furnishedInterior) {
-        // Les intérieurs conservent le mobilier validé par Ryan lors de ce playtest.
+        // Les intérieurs conservent le mobilier procédural, sans le déclarer validé visuellement.
         mesh = createProceduralObjectModel(target.icon, {
           name: `mission1-target-${target.id}`,
           target,
           scale: target.size,
-          yaw: target.yaw
+          yaw: target.yaw,
+          interior: true
         });
         mesh.position.set(target.x, 0, target.z);
       } else {
