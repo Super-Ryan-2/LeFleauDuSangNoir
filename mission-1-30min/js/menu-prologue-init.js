@@ -379,25 +379,34 @@ function init() {
     const zone = MISSION1_ZONE_DEFINITIONS[state.zone];
     const targets = [...mission.getTargetViews().values()]
       .filter((view) => view.zone === state.zone && devTargetVisible(view.target, state.flags))
-      .map((view) => ({
-        id: view.target.id,
-        label: view.target.label,
-        x: view.target.x,
-        y: view.target.y,
-        z: view.target.z,
-        radius: view.target.radius,
-        size: view.target.size
-      }));
+      .map((view) => {
+        const transform = mission.getTargetTransform(view.target);
+        return {
+          id: view.target.id,
+          label: view.target.label,
+          x: transform.x,
+          y: transform.aimY,
+          z: transform.z,
+          radius: transform.radius,
+          size: view.target.size,
+          accessX: transform.accessX,
+          accessZ: transform.accessZ,
+          automatic: transform.automatic
+        };
+      });
     if (state.zone === "village") {
       interactions.targets.forEach((target) => {
         targets.push({
           id: target.id,
           label: target.label,
           x: target.position[0],
-          y: 0.85,
+          y: target.aimY,
           z: target.position[2],
           radius: target.radius,
-          size: 1.15
+          size: 1.15,
+          accessX: target.position[0],
+          accessZ: target.position[2],
+          automatic: false
         });
       });
     }
@@ -418,7 +427,7 @@ function init() {
         lockedForward: actor.lockedForward,
         visible: actor.mesh.visible
       }));
-    return { state, zone, targets, enemies, boss: state.boss };
+    return { state, zone, targets, enemies, boss: state.boss, geometry: mission.getZoneGeometry() };
   }
 
   function syncDevLabels(entries) {
@@ -493,17 +502,22 @@ function init() {
       } else {
         const [cx, cz] = zone.center;
         const wallHeight = zone.outdoor ? 1.6 : 2.5;
-        (zone.rects || []).forEach((rect) => {
+        snapshot.geometry.rects.forEach((rect) => {
           devBox(group, rect.x, wallHeight / 2, rect.z, rect.w, wallHeight, rect.d, 0, "#90827e");
         });
-        (zone.obstacles || []).forEach((obstacle) => devCircle(group, obstacle.x, obstacle.z, obstacle.r, "#90827e"));
-        devLine(group, [
-          new THREE.Vector3(cx - zone.width / 2, 0.07, cz - zone.depth / 2),
-          new THREE.Vector3(cx + zone.width / 2, 0.07, cz - zone.depth / 2),
-          new THREE.Vector3(cx + zone.width / 2, 0.07, cz + zone.depth / 2),
-          new THREE.Vector3(cx - zone.width / 2, 0.07, cz + zone.depth / 2),
-          new THREE.Vector3(cx - zone.width / 2, 0.07, cz - zone.depth / 2)
-        ], "#646b6a");
+        snapshot.geometry.obstacles.forEach((obstacle) => devCircle(group, obstacle.x, obstacle.z, obstacle.r, "#90827e"));
+        const boundaryRects = snapshot.geometry.walkableRects.length
+          ? snapshot.geometry.walkableRects
+          : [{ x: cx, z: cz, w: zone.width, d: zone.depth }];
+        boundaryRects.forEach((rect) => {
+          devLine(group, [
+            new THREE.Vector3(rect.x - rect.w / 2, 0.07, rect.z - rect.d / 2),
+            new THREE.Vector3(rect.x + rect.w / 2, 0.07, rect.z - rect.d / 2),
+            new THREE.Vector3(rect.x + rect.w / 2, 0.07, rect.z + rect.d / 2),
+            new THREE.Vector3(rect.x - rect.w / 2, 0.07, rect.z + rect.d / 2),
+            new THREE.Vector3(rect.x - rect.w / 2, 0.07, rect.z - rect.d / 2)
+          ], "#646b6a");
+        });
         if (zone.arenaRadius) devCircle(group, cx, cz, zone.arenaRadius, "#646b6a", 0.08);
       }
       snapshot.enemies.filter((entry) => entry.living).forEach((entry) => {
@@ -517,12 +531,12 @@ function init() {
 
     if (devOverlayState.interactions) {
       snapshot.targets.forEach((target) => {
-        devCircle(devDebugGroups.interactions, target.x, target.z, target.radius, "#afafb5", 0.10);
+        devCircle(devDebugGroups.interactions, target.accessX, target.accessZ, target.radius, "#afafb5", 0.10);
         labelEntries.push({
           key: `interaction:${target.id}`,
           id: target.id,
           x: target.x,
-          y: target.y + target.size + 0.35,
+          y: target.y + 0.35,
           z: target.z,
           maxDistance: 40
         });
@@ -804,6 +818,12 @@ function init() {
       } else if (event.type === "zone") {
         zoneChanged = true;
         devRefreshRemaining = 0;
+        if (Number.isFinite(event.x) && Number.isFinite(event.z)) camera.position.set(event.x, 1.6, event.z);
+        if (Number.isFinite(event.yaw)) {
+          yaw = event.yaw;
+          pitch = Number.isFinite(event.pitch) ? event.pitch : 0;
+          clearInput();
+        }
         zoneBanner.textContent = event.title.toUpperCase();
         zoneBannerRemaining = 2.2;
       } else if (event.type === "dialogue") {
@@ -928,9 +948,10 @@ function init() {
   }
 
   function getInteractionChoice() {
-    const missionTarget = mission.getNearestInteraction(camera.position);
+    const view = { yaw, pitch };
+    const missionTarget = mission.getNearestInteraction(camera.position, view);
     const legacyTarget = mission.getState().zone === "village"
-      ? interactions.getNearestInteraction(camera.position)
+      ? interactions.getNearestInteraction(camera.position, view)
       : null;
     if (!missionTarget) return { mission: null, legacy: legacyTarget };
     if (!legacyTarget) return { mission: missionTarget, legacy: null };
@@ -963,10 +984,11 @@ function init() {
   function handleInteract() {
     if (mode !== "playing" || !started || dialogue || devOpen || devResumePending) return false;
     const choice = getInteractionChoice();
+    const view = { yaw, pitch };
     const value = choice.mission
-      ? mission.interact(camera.position)
+      ? mission.interact(camera.position, view, choice.mission.id)
       : choice.legacy
-        ? interactions.interact(camera.position)
+        ? interactions.interact(camera.position, view, choice.legacy.id)
         : null;
     if (!value) return false;
     if (!choice.mission && value.id) mission.notifyVillageInteraction(value.id);

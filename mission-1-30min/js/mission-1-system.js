@@ -117,6 +117,7 @@ function createMission1System(scene, camera, options = {}) {
     seen: [],
     relicLocation: null,
     ritualStep: 0,
+    automaticTransitionLocked: false,
     stats: { distance: 0, enemyKills: 0, bossHits: 0, damageTaken: 0, healing: 0, dashes: 0, clues: 0 }
   };
 
@@ -131,6 +132,66 @@ function createMission1System(scene, camera, options = {}) {
 
   function allRequirements(names) {
     return names.every((name) => flag(name));
+  }
+
+  function getTargetTransform(target) {
+    const data = target.data || {};
+    const moved = Number.isFinite(data.movedX) && Number.isFinite(data.movedZ) && flag(data.moveFlag || target.flag);
+    const x = moved ? data.movedX : target.x;
+    const z = moved ? data.movedZ : target.z;
+    const initialAccessX = Number.isFinite(data.accessX) ? data.accessX : target.x;
+    const initialAccessZ = Number.isFinite(data.accessZ) ? data.accessZ : target.z;
+    const accessX = moved
+      ? (Number.isFinite(data.movedAccessX) ? data.movedAccessX : x)
+      : initialAccessX;
+    const accessZ = moved
+      ? (Number.isFinite(data.movedAccessZ) ? data.movedAccessZ : z)
+      : initialAccessZ;
+    const defaultDoorScale = target.icon === "door" ? 0.5 : 1;
+    const doorScale = Number.isFinite(data.doorScale) ? data.doorScale : defaultDoorScale;
+    const radius = Number.isFinite(data.interactionRadius) ? data.interactionRadius : target.radius * doorScale;
+    return {
+      x,
+      z,
+      yaw: moved && Number.isFinite(data.movedYaw) ? data.movedYaw : target.yaw,
+      accessX,
+      accessZ,
+      aimY: Number.isFinite(data.aimY) ? data.aimY : target.y + target.size / 2,
+      radius,
+      automatic: Boolean(data.automatic),
+      automaticHalfWidth: Number.isFinite(data.automaticHalfWidth) ? Math.max(0, data.automaticHalfWidth) : 0
+    };
+  }
+
+  function getZoneRects(zone) {
+    return (zone.rects || []).map((rect) => {
+      if (!rect.targetId) return rect;
+      const target = zone.targets.find((candidate) => candidate.id === rect.targetId);
+      const data = target ? target.data || {} : {};
+      if (!target || !Number.isFinite(data.movedX) || !Number.isFinite(data.movedZ) || !flag(data.moveFlag || target.flag)) return rect;
+      return {
+        ...rect,
+        x: data.movedX,
+        z: data.movedZ,
+        w: Number.isFinite(data.movedW) ? data.movedW : rect.w,
+        d: Number.isFinite(data.movedD) ? data.movedD : rect.d
+      };
+    });
+  }
+
+  function getZoneObstacles(zone) {
+    return (zone.obstacles || []).map((obstacle) => {
+      if (!obstacle.targetId) return obstacle;
+      const target = zone.targets.find((candidate) => candidate.id === obstacle.targetId);
+      const data = target ? target.data || {} : {};
+      if (!target || !Number.isFinite(data.movedX) || !Number.isFinite(data.movedZ) || !flag(data.moveFlag || target.flag)) return obstacle;
+      return {
+        ...obstacle,
+        x: data.movedX,
+        z: data.movedZ,
+        r: Number.isFinite(data.movedR) ? data.movedR : obstacle.r
+      };
+    });
   }
 
   function isTargetVisible(target) {
@@ -166,7 +227,7 @@ function createMission1System(scene, camera, options = {}) {
       return "Le Cœur de cendre est déjà exposé. Entre dans l’arène.";
     }
     if (target.action === "valve" && state.valves.includes(target.valve)) {
-      return "Cette vanne est déjà actionnée. Consulte le registre et choisis la vanne suivante.";
+      return "Cette vanne est déjà actionnée. Relis la note du meunier et choisis la vanne suivante.";
     }
     if (target.action === "chime" && flag("pathChimeSolved")) {
       return "Les trois éclats ont déjà répondu. La route reste libre.";
@@ -186,30 +247,55 @@ function createMission1System(scene, camera, options = {}) {
     return allRequirements(target.requires);
   }
 
-  function getNearestInteraction(position) {
+  function getNearestInteraction(position, view = null, expectedId = null) {
     const zone = MISSION1_ZONE_DEFINITIONS[state.zone];
     let nearest = null;
     let nearestDistance = Infinity;
     let nearestPriority = Infinity;
+    let nearestAimDot = 1;
     zone.targets.forEach((target) => {
-      if (!isTargetVisible(target)) return;
-      const distance = Math.hypot(position.x - target.x, position.z - target.z);
-      if (distance > target.radius) return;
-      // Une cible déjà exploitée ne doit jamais masquer une nouvelle interaction
-      // au même endroit, comme la porte d’entrée et le chemin de sortie.
+      if (!isTargetVisible(target) || (expectedId !== null && target.id !== expectedId)) return;
+      const transform = getTargetTransform(target);
+      // Les transitions automatiques conservent leur repère F3, mais ne peuvent
+      // pas être déclenchées par E ni masquer une interaction manuelle voisine.
+      if (transform.automatic) return;
+      const distance = Math.hypot(position.x - transform.accessX, position.z - transform.accessZ);
+      if (distance > transform.radius) return;
+      let aimDot = 1;
+      if (view) {
+        const aim = getInteractionAim(position, view.yaw || 0, view.pitch || 0, {
+          x: transform.x,
+          z: transform.z,
+          aimY: transform.aimY
+        });
+        aimDot = aim.dot;
+        if (aimDot < INTERACTION_AIM_COSINE) return;
+      }
+      // Une cible déjà exploitée ne masque pas une nouvelle interaction. À statut
+      // égal, la cible la plus centrée dans le cône gagne, puis la plus proche.
       const priority = state.player.hidden && target.action === "hide" ? 0 : isTargetDone(target) ? 1 : 0;
-      if (priority < nearestPriority || (priority === nearestPriority && distance < nearestDistance)) {
+      const preferred = nearest === null || priority < nearestPriority || (priority === nearestPriority && (
+        aimDot > nearestAimDot + 0.000001 ||
+        (Math.abs(aimDot - nearestAimDot) <= 0.000001 && distance < nearestDistance)
+      ));
+      if (preferred) {
         nearest = target;
         nearestDistance = distance;
         nearestPriority = priority;
+        nearestAimDot = aimDot;
       }
     });
     if (!nearest) return null;
+    const transform = getTargetTransform(nearest);
     return {
       target: nearest,
       id: nearest.id,
       label: nearest.label,
       distance: nearestDistance,
+      aimDot: nearestAimDot,
+      radius: transform.radius,
+      accessX: transform.accessX,
+      accessZ: transform.accessZ,
       locked: !isTargetEnabled(nearest),
       done: isTargetDone(nearest)
     };
@@ -234,15 +320,17 @@ function createMission1System(scene, camera, options = {}) {
     if (state.zone === "house2") return target("house2-exit");
     if (state.zone === "house3") return target("house3-exit");
     if (state.zone === "chapel") return target("chapel-exit");
-    if (state.zone === "millPath") return f.millPathComplete ? target("mill-path-shortcut") : target("mill-path-exit");
+    if (state.zone === "millPath") return target("mill-path-exit");
     if (state.zone === "millInterior") {
       if (state.pursuit) {
         const hide = target("mill-hide");
         return hide ? { ...hide, label: state.lanternOn ? "ÉTEINDRE LA LANTERNE PUIS SE CACHER" : "SE CACHER SOUS LE PLANCHER" } : null;
       }
       if (!f.puzzleSolved) {
+        if (!f.millNoteRead) return target("mill-puzzle-note");
         const expected = solution[state.valves.length] || solution[0];
-        return target(`valve-${expected}`);
+        const valve = target(`valve-${expected}`);
+        return valve ? { ...valve, label: `${valve.label} · ${state.valves.length + 1}/3` } : null;
       }
       return target("arena-door");
     }
@@ -279,7 +367,7 @@ function createMission1System(scene, camera, options = {}) {
       return "EXPLORATION FACULTATIVE · SORTIE TOUJOURS OUVERTE";
     }
     if (state.zone === "millPath") {
-      return f.millPathComplete ? "PRENDRE LE RACCOURCI VERS LE MOULIN" : "SUIVRE LE CHEMIN DU MOULIN · LECTURES FACULTATIVES";
+      return "SUIVRE LE CHEMIN JUSQU’À SA FIN · LA TRANSITION EST AUTOMATIQUE";
     }
     if (state.zone === "millExterior") {
       if (!f.millBarricade1 || !f.millBarricade2) return "DÉPLACER LES DEUX BARRICADES · AUTRES LECTURES FACULTATIVES";
@@ -287,7 +375,8 @@ function createMission1System(scene, camera, options = {}) {
     }
     if (state.zone === "millInterior") {
       if (state.pursuit) return "ÉTEINS TA LANTERNE [F] ET CACHE-TOI SOUS LE PLANCHER";
-      if (!f.puzzleSolved) return "ACTIONNER LES VANNES DANS L’ORDRE DU REGISTRE";
+      if (!f.puzzleSolved && !f.millNoteRead) return "LIRE LA NOTE DU MEUNIER POSÉE SUR LA TABLE";
+      if (!f.puzzleSolved) return "ORDRE DES VANNES : ŒIL → MAIN → CŒUR · AUCUN KILL REQUIS";
       return "ENTRER DANS L’ARÈNE DE LA MÈRE DES CENDRES";
     }
     if (state.zone === "arena") {
@@ -447,17 +536,20 @@ function createMission1System(scene, camera, options = {}) {
     return mesh;
   }
 
-  function createR2CrossedTargetModel(zone, target, texture, presentation, width, height, tints = ["#9298a6", "#737b88"]) {
+  function createR2CrossedTargetModel(zone, target, texture, presentation, width, height, tints = ["#9298a6", "#737b88"], planeCount = 2) {
     const group = createEmptyTargetModel(zone, target, presentation);
     group.userData.r2Pattern = true;
-    for (let plane = 0; plane < 2; plane += 1) {
+    // Le yaw est porté une seule fois par le groupe. Les plans croisés restent
+    // locaux, ce qui permet aux barricades de tourner sans double rotation.
+    group.rotation.y = target.yaw;
+    for (let plane = 0; plane < planeCount; plane += 1) {
       createBillboard(group, [], {
         texture,
         position: [0, 0, 0],
         width,
         height,
         tint: tints[plane],
-        yaw: target.yaw + plane * Math.PI / 2,
+        yaw: plane * Math.PI / 2,
         parent: group,
         name: `${group.name}-plane-${plane}`
       });
@@ -542,11 +634,17 @@ function createMission1System(scene, camera, options = {}) {
     const height = data.ruined ? data.h * 0.58 : data.h;
     const wallHeight = roofMetrics ? height * (roofMetrics.rasterHeight - roofMetrics.eaveCanvasY) / roofMetrics.rasterHeight : height;
     const ridgeHeight = roofMetrics ? height * (roofMetrics.rasterHeight - roofMetrics.ridgeCanvasY) / roofMetrics.rasterHeight : height;
-    const texture = data.ruined ? getCollapsedHouseTexture(data.variant) : getHouseTexture(data.variant);
+    const texture = data.ruined
+      ? getCollapsedHouseTexture(data.variant)
+      : data.variant === 3
+        ? getChapelTexture()
+        : data.variant === 4
+          ? getMillTexture()
+          : getHouseTexture(data.variant);
     const sideTexture = data.ruined
       ? getCollapsedHouseSideTexture(data.variant)
       : roofMetrics ? getHouseWallSideTexture(data.variant) : getHouseSideTexture(data.variant);
-    const tint = data.ruined ? "#737983" : "#a2a5b0";
+    const tint = data.ruined ? "#737983" : data.variant === 4 ? "#777f91" : data.variant === 3 ? "#c2c5cd" : "#a2a5b0";
     group.rotation.y = target.yaw;
     createBillboard(group, [], { texture, position: [0, 0, depth / 2], width: data.w, height, tint, parent: group, name: `${group.name}-front` });
     createBillboard(group, [], { texture: roofMetrics ? texture : sideTexture, position: [0, 0, -depth / 2], width: data.w, height, tint: data.ruined ? "#555d67" : "#737983", yaw: Math.PI, parent: group, name: `${group.name}-back` });
@@ -572,6 +670,42 @@ function createMission1System(scene, camera, options = {}) {
     return group;
   }
 
+  function addZoneStructure(group, zone, structure, index) {
+    if (structure.kind === "r2House") {
+      const target = {
+        id: `${zone.id}-structure-${index}`,
+        x: structure.x,
+        z: structure.z,
+        yaw: structure.yaw || 0,
+        size: Number.isFinite(structure.scale) ? structure.scale : 1
+      };
+      const mesh = createR2HousePatternModel(zone, target, {
+        w: structure.w,
+        h: structure.h,
+        variant: structure.variant,
+        ruined: Boolean(structure.ruined)
+      }, `r2:house:${structure.variant}`);
+      const previousName = mesh.name;
+      mesh.name = structure.name || `mission1-${zone.id}-structure-${index}`;
+      mesh.children.forEach((child) => {
+        if (child.name.startsWith(previousName)) child.name = mesh.name + child.name.slice(previousName.length);
+      });
+      group.add(mesh);
+      return mesh;
+    }
+    if (structure.kind === "r2Prop") {
+      return addR2ZoneProp(group, zone, structure.prop, structure.x, structure.z, {
+        index,
+        name: structure.name || `mission1-${zone.id}-${structure.prop}-${index}`,
+        width: structure.width,
+        height: structure.height,
+        yaw: structure.yaw || 0,
+        scale: structure.scale
+      });
+    }
+    return null;
+  }
+
   function createProceduralTargetModel(zone, target, presentation) {
     const furnishedInterior = ["house1", "house2", "house3", "chapel"].includes(zone.id);
     const kind = presentation === "signpost" || presentation === "fullDoor" ? "door" : presentation === "pew" ? "pew" : target.icon;
@@ -595,10 +729,12 @@ function createMission1System(scene, camera, options = {}) {
 
   function createTargetModel(zone, target) {
     const furnishedInterior = ["house1", "house2", "house3", "chapel"].includes(zone.id);
+    const proceduralAllowed = furnishedInterior || ["millInterior", "arena"].includes(zone.id);
     const requested = target.hideIcon ? "existingFacade" : target.presentation;
-    // Le procédural reste réservé aux intérieurs. Tout extérieur non explicitement
-    // corrigé retrouve son icône R2 d'origine au lieu d'hériter d'une nouvelle 3D.
-    const presentation = requested === "procedural" && !furnishedInterior ? "legacyIcon" : requested;
+    // Les extérieurs utilisent leurs assets R2 ou une façade existante. Seuls
+    // les intérieurs aménagés et les deux salles techniques du moulin recoivent
+    // les supports procéduraux nécessaires à des interactions physiques.
+    const presentation = requested === "procedural" && !proceduralAllowed ? "legacyIcon" : requested;
     if (presentation === "existingFacade" || presentation === "existingR2") {
       return { mesh: createEmptyTargetModel(zone, target, presentation), presentation };
     }
@@ -613,6 +749,12 @@ function createMission1System(scene, camera, options = {}) {
     }
     if (presentation === "r2Bell") {
       return { mesh: createR2CrossedTargetModel(zone, target, getBellTexture(), presentation, 0.85, 1.0), presentation };
+    }
+    if (presentation === "r2Barrel") {
+      return { mesh: createR2CrossedTargetModel(zone, target, getBarrelTexture(), presentation, 0.85, 1.25), presentation };
+    }
+    if (presentation === "r2Barricade") {
+      return { mesh: createR2CrossedTargetModel(zone, target, getBrokenFenceTexture(), presentation, 5.8, 1.45, ["#9298a6", "#737b88"], 1), presentation };
     }
     if (presentation === "r2CollapsedHouse") {
       const mesh = createR2HousePatternModel(zone, target, { w: 5.8, h: 5.5, variant: 0, ruined: true }, presentation);
@@ -732,7 +874,7 @@ function createMission1System(scene, camera, options = {}) {
 
     const wallColor = zone.id === "chapel" ? "#4b5848" : "#454c52";
     const wallHeight = zone.outdoor ? 1.4 : 4.2;
-    if (!outdoorPath) {
+    if (!outdoorPath && !(zone.walkableRects || []).length) {
       addBox(group, { x: cx, z: cz - zone.depth / 2, w: zone.width + 1, d: 0.5 }, wallHeight, wallColor, null, furnishedInterior);
       addBox(group, { x: cx, z: cz + zone.depth / 2, w: zone.width + 1, d: 0.5 }, wallHeight, wallColor, null, furnishedInterior);
       addBox(group, { x: cx - zone.width / 2, z: cz, w: 0.5, d: zone.depth }, wallHeight, wallColor, null, furnishedInterior);
@@ -756,6 +898,8 @@ function createMission1System(scene, camera, options = {}) {
       }
       addBox(group, rect, zone.outdoor ? 1.6 : 2.5, wallColor, null, furnishedInterior);
     });
+
+    (zone.structures || []).forEach((structure, index) => addZoneStructure(group, zone, structure, index));
 
     (zone.obstacles || []).forEach((obstacle, index) => {
       const pillar = zone.id === "arena" || zone.id === "millInterior";
@@ -804,10 +948,11 @@ function createMission1System(scene, camera, options = {}) {
       const roadTexture = getRoadTexture().clone();
       roadTexture.wrapS = THREE.RepeatWrapping;
       roadTexture.wrapT = THREE.RepeatWrapping;
-      roadTexture.repeat.set(1, 75);
+      roadTexture.repeat.set(1, Math.max(1, zone.depth / 8));
       roadTexture.needsUpdate = true;
-      const road = new THREE.Mesh(new THREE.PlaneGeometry(7.4, 600), makeLambert("#777d8c", roadTexture));
+      const road = new THREE.Mesh(new THREE.PlaneGeometry(7.4, zone.depth), makeLambert("#777d8c", roadTexture));
       road.name = "mission1-mill-road";
+      road.userData.logicalLength = zone.depth;
       road.rotation.x = -Math.PI / 2;
       road.position.set(cx, -0.025, cz);
       group.add(road);
@@ -994,6 +1139,30 @@ function createMission1System(scene, camera, options = {}) {
     else position.z = rect.z + (dz < 0 ? -1 : 1) * maximumZ;
   }
 
+  function clampToWalkableRects(position, rects, radius) {
+    let bestX = position.x;
+    let bestZ = position.z;
+    let bestDistance = Infinity;
+    rects.forEach((rect) => {
+      const minX = rect.x - rect.w / 2 + radius;
+      const maxX = rect.x + rect.w / 2 - radius;
+      const minZ = rect.z - rect.d / 2 + radius;
+      const maxZ = rect.z + rect.d / 2 - radius;
+      const x = clampNumber(position.x, Math.min(minX, maxX), Math.max(minX, maxX));
+      const z = clampNumber(position.z, Math.min(minZ, maxZ), Math.max(minZ, maxZ));
+      const distance = Math.hypot(position.x - x, position.z - z);
+      if (distance < bestDistance) {
+        bestDistance = distance;
+        bestX = x;
+        bestZ = z;
+      }
+    });
+    if (Number.isFinite(bestDistance) && bestDistance > 0.000001) {
+      position.x = bestX;
+      position.z = bestZ;
+    }
+  }
+
   function clampToZone(position, radius = PLAYER_COLLISION_RADIUS) {
     const zone = MISSION1_ZONE_DEFINITIONS[state.zone];
     if (zone.existingEnvironment) {
@@ -1015,14 +1184,15 @@ function createMission1System(scene, camera, options = {}) {
         position.z = cz + (dz / distance) * maximum;
       }
     }
+    if ((zone.walkableRects || []).length) clampToWalkableRects(position, zone.walkableRects, radius);
   }
 
   function constrainZone(position, radius = PLAYER_COLLISION_RADIUS) {
     const zone = MISSION1_ZONE_DEFINITIONS[state.zone];
     for (let iteration = 0; iteration < 4; iteration += 1) {
       clampToZone(position, radius);
-      (zone.rects || []).forEach((rect) => resolveRect(position, rect, radius));
-      (zone.obstacles || []).forEach((obstacle) => resolveCircle(position, obstacle, radius));
+      getZoneRects(zone).forEach((rect) => resolveRect(position, rect, radius));
+      getZoneObstacles(zone).forEach((obstacle) => resolveCircle(position, obstacle, radius));
     }
     clampToZone(position, radius);
     return position;
@@ -1070,8 +1240,8 @@ function createMission1System(scene, camera, options = {}) {
       const x = a.x + dx * amount;
       const z = a.z + dz * amount;
       if (HOUSE_COLLIDERS.some((house) => houseContainsPosition(house, x, z, 0))) return false;
-      if ((zone.rects || []).some((rect) => Math.abs(x - rect.x) < rect.w / 2 && Math.abs(z - rect.z) < rect.d / 2)) return false;
-      if ((zone.obstacles || []).some((obstacle) => Math.hypot(x - obstacle.x, z - obstacle.z) < obstacle.r * 0.88)) return false;
+      if (getZoneRects(zone).some((rect) => Math.abs(x - rect.x) < rect.w / 2 && Math.abs(z - rect.z) < rect.d / 2)) return false;
+      if (getZoneObstacles(zone).some((obstacle) => Math.hypot(x - obstacle.x, z - obstacle.z) < obstacle.r * 0.88)) return false;
     }
     return true;
   }
@@ -1234,7 +1404,7 @@ function createMission1System(scene, camera, options = {}) {
       const z = originZ + dz * distance;
       const zone = MISSION1_ZONE_DEFINITIONS.arena;
       if (Math.hypot(x - 160, z) > zone.arenaRadius - 0.3) return Math.max(0.3, distance - 0.2);
-      if (zone.obstacles.some((obstacle) => Math.hypot(x - obstacle.x, z - obstacle.z) < obstacle.r + 0.15)) return Math.max(0.3, distance - 0.2);
+      if (getZoneObstacles(zone).some((obstacle) => Math.hypot(x - obstacle.x, z - obstacle.z) < obstacle.r + 0.15)) return Math.max(0.3, distance - 0.2);
     }
     return maximum;
   }
@@ -1552,7 +1722,9 @@ function createMission1System(scene, camera, options = {}) {
 
   function transitionTo(zoneId, spawn, yaw = 0, options = {}) {
     if (!MISSION1_ZONE_DEFINITIONS[zoneId]) return false;
+    const spawnYaw = Number.isFinite(spawn.yaw) ? spawn.yaw : (Number.isFinite(yaw) ? yaw : 0);
     state.zone = zoneId;
+    state.automaticTransitionLocked = true;
     state.player.hidden = false;
     state.player.dashTimer = 0;
     state.player.dashRequested = false;
@@ -1561,10 +1733,17 @@ function createMission1System(scene, camera, options = {}) {
     state.pursuit = null;
     camera.position.set(spawn.x, 1.6, spawn.z);
     setZoneVisibility();
-    emit("zone", { zone: zoneId, title: MISSION1_ZONE_DEFINITIONS[zoneId].title });
+    emit("zone", {
+      zone: zoneId,
+      title: MISSION1_ZONE_DEFINITIONS[zoneId].title,
+      x: spawn.x,
+      z: spawn.z,
+      yaw: spawnYaw,
+      pitch: 0
+    });
 
-    if (zoneId === "millExterior" && !options.respawn) setCheckpoint("porte-moulin", zoneId, spawn, yaw);
-    if (zoneId === "millInterior" && !options.respawn) setCheckpoint("moulin", zoneId, spawn, yaw);
+    if (zoneId === "millExterior" && !options.respawn) setCheckpoint("porte-moulin", zoneId, spawn, spawnYaw);
+    if (zoneId === "millInterior" && !options.respawn) setCheckpoint("moulin", zoneId, spawn, spawnYaw);
     if (zoneId === "arena" && !options.respawn) {
       if (!flag("bossDefeated")) {
         resetBoss();
@@ -1572,13 +1751,64 @@ function createMission1System(scene, camera, options = {}) {
         state.bossStartedTime = state.activeTime;
         state.bossFightDuration = null;
       }
-      setCheckpoint("arene", zoneId, spawn, yaw);
+      setCheckpoint("arene", zoneId, spawn, spawnYaw);
     }
-    if (zoneId === "exit" && !options.respawn) setCheckpoint("sortie", zoneId, spawn, yaw);
+    if (zoneId === "exit" && !options.respawn) setCheckpoint("sortie", zoneId, spawn, spawnYaw);
     if (zoneId === "village" && flag("heartCollected") && !flag("riteDone") && !options.respawn) {
-      setCheckpoint("retour-puits", zoneId, spawn, yaw);
+      setCheckpoint("retour-puits", zoneId, spawn, spawnYaw);
     }
     return true;
+  }
+
+  function performTransition(target) {
+    if (!target || target.action !== "transition" || !target.to || !target.spawn) return null;
+    if (target.completeFlag) setFlag(target.completeFlag);
+    const spawn = target.spawn;
+    const spawnYaw = Number.isFinite(spawn.yaw) ? spawn.yaw : 0;
+    transitionTo(target.to, spawn, spawnYaw);
+    if (target.completeFlag) setCheckpoint(target.completeFlag, state.zone, spawn, spawnYaw);
+    return {
+      id: target.dialogueId,
+      pages: target.pages,
+      teleport: true,
+      x: spawn.x,
+      z: spawn.z,
+      yaw: spawnYaw,
+      pitch: 0,
+      zone: target.to
+    };
+  }
+
+  function getAutomaticTransitionDistance(position, transform) {
+    // Une transition peut couvrir toute la largeur du chemin. Hors de ce segment,
+    // la distance redevient euclidienne autour de son accès, comme pour une zone ronde.
+    const outsideX = Math.max(Math.abs(position.x - transform.accessX) - transform.automaticHalfWidth, 0);
+    const dz = position.z - transform.accessZ;
+    return Math.hypot(outsideX, dz);
+  }
+
+  function updateAutomaticTransitions() {
+    const zone = MISSION1_ZONE_DEFINITIONS[state.zone];
+    const automaticTargets = zone.targets.filter((target) => (
+      getTargetTransform(target).automatic && isTargetVisible(target)
+    ));
+    if (state.automaticTransitionLocked) {
+      const remainsInside = automaticTargets.some((target) => {
+        const transform = getTargetTransform(target);
+        return getAutomaticTransitionDistance(camera.position, transform) <= transform.radius;
+      });
+      if (!remainsInside) state.automaticTransitionLocked = false;
+      return;
+    }
+    for (const target of automaticTargets) {
+      const transform = getTargetTransform(target);
+      const distance = getAutomaticTransitionDistance(camera.position, transform);
+      if (distance > transform.radius || !isTargetEnabled(target)) continue;
+      state.automaticTransitionLocked = true;
+      const value = performTransition(target);
+      if (value) emit("automaticTransition", { id: target.id, zone: value.zone, x: value.x, z: value.z, yaw: value.yaw });
+      return;
+    }
   }
 
   function performRite() {
@@ -1594,25 +1824,14 @@ function createMission1System(scene, camera, options = {}) {
     emit("reward", { ability: "Pas de cendre", maxHp: 125, heal: 25, activeTime: state.activeTime });
   }
 
-  function interact(position) {
-    const nearest = getNearestInteraction(position);
+  function interact(position, view = null, expectedId = null) {
+    const nearest = getNearestInteraction(position, view, expectedId);
     if (!nearest) return null;
     const target = nearest.target;
     if (nearest.locked) return { id: target.id, locked: true, message: lockedMessage(target) };
 
     if (target.action === "transition") {
-      if (target.completeFlag) setFlag(target.completeFlag);
-      transitionTo(target.to, target.spawn, target.yaw);
-      if (target.completeFlag) setCheckpoint(target.completeFlag, state.zone, target.spawn, target.yaw);
-      return {
-        id: target.dialogueId,
-        pages: target.pages,
-        teleport: true,
-        x: target.spawn.x,
-        z: target.spawn.z,
-        yaw: target.yaw,
-        zone: target.to
-      };
+      return performTransition(target);
     }
 
     if (target.action === "hide") {
@@ -1674,7 +1893,7 @@ function createMission1System(scene, camera, options = {}) {
         emit("pursuit", { valve: target.valve });
         return {
           id: "valve-error",
-          pages: [m1Page("Flux de Sang Noir", "[ un flux noir jaillit et te repère. Éteins la lanterne avec F, puis cache-toi sous le plancher. Tu pourras revenir lire le registre ]")]
+          pages: [m1Page("Flux de Sang Noir", "[ un flux noir jaillit et te repère. Éteins la lanterne avec F, puis cache-toi sous le plancher. Tu pourras revenir lire la note du meunier ]")]
         };
       }
       state.valves.push(target.valve);
@@ -1773,6 +1992,7 @@ function createMission1System(scene, camera, options = {}) {
     const checkpoint = state.checkpoint;
     state.deaths += 1;
     state.zone = checkpoint.zone;
+    state.automaticTransitionLocked = true;
     state.player = freshPlayer();
     state.player.maxHp = flag("riteDone") ? 125 : 100;
     state.player.dashUnlocked = flag("riteDone");
@@ -1802,6 +2022,7 @@ function createMission1System(scene, camera, options = {}) {
 
   function reset() {
     state.zone = "village";
+    state.automaticTransitionLocked = false;
     state.flags = defaultFlags();
     state.player = freshPlayer();
     state.boss = freshBoss();
@@ -2021,6 +2242,7 @@ function createMission1System(scene, camera, options = {}) {
       updateEnemies(step, time, animationEnabled);
       updateBoss(step);
       updatePursuit(step);
+      updateAutomaticTransitions();
     }
 
     updateVisuals(time, animationEnabled);
@@ -2031,25 +2253,28 @@ function createMission1System(scene, camera, options = {}) {
     const guidance = getGuidanceTarget();
     targetViews.forEach((view) => {
       const visible = view.zone === state.zone && isTargetVisible(view.target);
-      // hideIcon masque une icône, jamais le meuble ou la porte physique qui
-      // porte l'interaction. Les façades existantes restent ainsi visibles.
-      view.mesh.visible = visible && !(view.legacyIcon && view.target.hideIcon);
-      view.ring.visible = Boolean(visible && !view.target.hideIcon && guidance && guidance.id === view.target.id && isTargetEnabled(view.target));
-      if (!visible) return;
+      const transform = getTargetTransform(view.target);
       const done = isTargetDone(view.target);
       const enabled = isTargetEnabled(view.target);
-      view.ring.material.color.set(done || !enabled ? "#646b6a" : view.target.optional ? "#90827e" : "#d2d0d0");
-      view.ring.material.opacity = done || !enabled ? 0.22 : 0.46;
+      // hideIcon masque une icône, jamais le meuble ou la porte physique qui
+      // porte l'interaction. Les anciens anneaux de guidage ne sont plus affichés.
+      view.mesh.visible = visible && !(view.legacyIcon && view.target.hideIcon);
+      view.ring.visible = false;
+      view.mesh.position.x = transform.x;
+      view.mesh.position.z = transform.z;
+      if (Number.isFinite((view.target.data || {}).movedYaw)) view.mesh.rotation.y = transform.yaw;
+      if (!visible) return;
       if (view.legacyIcon) {
         if (!view.mesh.visible) return;
-        view.mesh.rotation.y = billboardYaw(camera.position, view.target.x, view.target.z);
+        view.mesh.rotation.y = billboardYaw(camera.position, transform.x, transform.z);
         view.mesh.material.color.set(done || !enabled ? "#646b6a" : view.target.optional ? "#90827e" : "#d2d0d0");
         view.mesh.position.y = view.target.y + view.target.size / 2;
-        if (animationEnabled && guidance && guidance.id === view.target.id) {
-          view.mesh.position.y += Math.sin(time * 2.4) * 0.035;
-        }
       } else if (view.mesh.userData.doorSlab) {
-        setProceduralDoorOpen(view.mesh, done);
+        const openIf = (view.target.data || {}).openIf || [];
+        setProceduralDoorOpen(view.mesh, done || (openIf.length > 0 && allRequirements(openIf)));
+      }
+      if (view.mesh.userData.hatchPivot) {
+        view.mesh.userData.hatchPivot.rotation.z = state.player.hidden && view.zone === state.zone ? 1.25 : 0;
       }
     });
 
@@ -2195,6 +2420,15 @@ function createMission1System(scene, camera, options = {}) {
     completeDialogue,
     notifyVillageInteraction,
     getNearestInteraction,
+    getTargetTransform,
+    getZoneGeometry: () => {
+      const zone = MISSION1_ZONE_DEFINITIONS[state.zone];
+      return {
+        rects: getZoneRects(zone),
+        obstacles: getZoneObstacles(zone),
+        walkableRects: zone.walkableRects || []
+      };
+    },
     getObjective,
     getProgress,
     getStats,

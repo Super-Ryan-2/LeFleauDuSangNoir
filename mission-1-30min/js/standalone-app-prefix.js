@@ -771,7 +771,7 @@ function createProceduralObjectModel(kind, options = {}) {
     proceduralCone(group, "flame-inner", 0.23, 0.78, 7, [0, 0.67, 0.03], "#ffb34d", [0, 0, 0], true);
     group.userData.flameParts = group.children.filter((child) => child.name.includes("flame-"));
   } else if (kind === "door" || kind === "exit") {
-    const signpost = !options.forceFullDoor && (options.forceSignpost || ["mill-door", "exit-path", "mill-path-exit", "mill-path-shortcut", "arena-return", "mill-return"].includes(id));
+    const signpost = !options.forceFullDoor && (options.forceSignpost || ["mill-door", "exit-path", "mill-path-exit", "arena-return", "mill-return"].includes(id));
     const fullDoor = Boolean(options.forceFullDoor) || ["mill-exterior-door", "arena-door", "path-door", "path-refuge", "exit-finish"].includes(id);
     if (signpost) {
       proceduralCylinder(group, "sign-post", 0.09, 0.12, 1.85, 7, [0, 0.93, 0], wood);
@@ -814,9 +814,19 @@ function createProceduralObjectModel(kind, options = {}) {
       proceduralBox(group, "under-bed-darkness", [1.35, 0.16, 0.82], [0, 0.12, 0], black, [0, 0, 0], true);
       proceduralTorus(group, "hatch-handle", 0.14, 0.035, [0.72, 0.20, 0], lightMetal, [Math.PI / 2, 0, 0]);
     } else {
-      proceduralBox(group, "hatch-door", [1.55, 0.12, 1.10], [0, 0.08, 0], wood);
-      for (let index = 0; index < 4; index += 1) proceduralBox(group, `hatch-plank-${index}`, [0.06, 0.03, 1.02], [-0.55 + index * 0.36, 0.15, 0], darkWood);
-      proceduralTorus(group, "hatch-handle", 0.14, 0.035, [0.42, 0.18, 0], lightMetal, [Math.PI / 2, 0, 0]);
+      // Trappe intégrée à un vrai cadre de plancher. Le pivot est sur une
+      // charnière latérale et le dessus reste au contact du sol une fois fermé.
+      proceduralBox(group, "hatch-opening", [1.65, 0.05, 1.25], [0, 0.025, 0], black);
+      [-0.86, 0.86].forEach((x, index) => proceduralBox(group, `hatch-frame-side-${index}`, [0.16, 0.14, 1.45], [x, 0.07, 0], darkWood));
+      [-0.65, 0.65].forEach((z, index) => proceduralBox(group, `hatch-frame-end-${index}`, [1.85, 0.14, 0.16], [0, 0.07, z], darkWood));
+      const pivot = new THREE.Group();
+      pivot.name = `${group.name}-hatch-pivot`;
+      pivot.position.set(-0.72, 0.13, 0);
+      group.add(pivot);
+      proceduralBox(pivot, "hatch-door", [1.44, 0.10, 1.10], [0.72, 0, 0], wood);
+      for (let index = 0; index < 4; index += 1) proceduralBox(pivot, `hatch-plank-${index}`, [0.06, 0.03, 1.02], [0.17 + index * 0.36, 0.065, 0], darkWood);
+      proceduralTorus(pivot, "hatch-handle", 0.14, 0.035, [1.14, 0.10, 0], lightMetal, [Math.PI / 2, 0, 0]);
+      group.userData.hatchPivot = pivot;
     }
   } else if (kind === "barricade") {
     [-0.72, 0.72].forEach((x, index) => proceduralBox(group, `barricade-post-${index}`, [0.18, 1.55, 0.18], [x, 0.78, 0], darkWood));

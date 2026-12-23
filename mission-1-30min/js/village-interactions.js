@@ -69,6 +69,7 @@ function createVillageInteractionSystem(scene, camera, environment) {
       label: "PARLER AU VILLAGEOIS AVEUGLE",
       position: MAEL_POSITION,
       radius: MAEL_INTERACTION_DISTANCE,
+      aimY: 0.9,
       pages: MAEL_DIALOGUE_PAGES
     },
     {
@@ -77,6 +78,7 @@ function createVillageInteractionSystem(scene, camera, environment) {
       label: "EXAMINER LA CLOCHE",
       position: BROKEN_BELL_POSITION,
       radius: 1.8,
+      aimY: 1.0,
       pages: [Object.freeze({
         title: "Cloche brisée · prototype",
         text: "Le battant est arraché. Une trace noire court du métal jusqu’aux marches de la chapelle. L’impact semble récent."
@@ -88,6 +90,7 @@ function createVillageInteractionSystem(scene, camera, environment) {
       label: "EXAMINER LE CHARIOT",
       position: propPosition("brokenCart"),
       radius: 2.25,
+      aimY: 0.8,
       pages: [Object.freeze({
         title: "Chariot brisé · prototype",
         text: "Le chariot a été renversé pendant l’attaque. Une roue est encore fumante et les débris encombrent la rue."
@@ -98,15 +101,23 @@ function createVillageInteractionSystem(scene, camera, environment) {
   let current = null;
   const cameraRight = new THREE.Vector3();
 
-  function getNearestInteraction(position) {
+  function getNearestInteraction(position, view = null, expectedId = null) {
     let nearest = null;
     let nearestDistance = Infinity;
     targets.forEach((target) => {
+      if (expectedId !== null && target.id !== expectedId) return;
       const distance = Math.hypot(position.x - target.position[0], position.z - target.position[2]);
-      if (distance <= target.radius && distance < nearestDistance) {
-        nearest = target;
-        nearestDistance = distance;
+      if (distance > target.radius || distance >= nearestDistance) return;
+      if (view) {
+        const aim = getInteractionAim(position, view.yaw || 0, view.pitch || 0, {
+          x: target.position[0],
+          z: target.position[2],
+          aimY: target.aimY
+        });
+        if (aim.dot < INTERACTION_AIM_COSINE) return;
       }
+      nearest = target;
+      nearestDistance = distance;
     });
     return nearest;
   }
@@ -141,12 +152,12 @@ function createVillageInteractionSystem(scene, camera, environment) {
     mael.item.x = MAEL_POSITION[0];
     mael.item.z = MAEL_POSITION[2];
     setMaelFrame(view, frame);
-    current = getNearestInteraction(camera.position);
+    current = getNearestInteraction(camera.position, { yaw: camera.rotation.y, pitch: camera.rotation.x });
     return current;
   }
 
-  function interact(position) {
-    const target = getNearestInteraction(position);
+  function interact(position, view = null, expectedId = null) {
+    const target = getNearestInteraction(position, view, expectedId);
     if (!target) return null;
     return {
       id: target.id,

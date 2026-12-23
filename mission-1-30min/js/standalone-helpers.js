@@ -15,6 +15,26 @@ const MAEL_POSITION = [-1.5, 0, -21.5];
 const BROKEN_BELL_POSITION = [-7.8, 0, -30.5];
 const MAEL_INTERACTION_DISTANCE = 2.0;
 const INTERACTION_DISTANCE = 2.4;
+const INTERACTION_AIM_COSINE = Math.cos(Math.PI / 6);
+
+// Cône commun aux cibles de mission et aux interactions historiques du village.
+// Le rayon reste horizontal ; le dot produit tient aussi compte de la hauteur
+// réelle de l'objet afin de distinguer la porte de la roue sur une même façade.
+function getInteractionAim(position, yaw, pitch, target) {
+  const dx = target.x - position.x;
+  const dz = target.z - position.z;
+  const originY = Number.isFinite(position.y) ? position.y : 1.6;
+  const aimY = Number.isFinite(target.aimY) ? target.aimY : 1.0;
+  const dy = aimY - originY;
+  const distance = Math.hypot(dx, dy, dz);
+  if (distance <= 0.0001) return { dot: 1, distance: 0 };
+  const cosPitch = Math.cos(pitch);
+  const forwardX = -Math.sin(yaw) * cosPitch;
+  const forwardY = Math.sin(pitch);
+  const forwardZ = -Math.cos(yaw) * cosPitch;
+  const dot = (dx * forwardX + dy * forwardY + dz * forwardZ) / distance;
+  return { dot, distance: Math.hypot(dx, dz) };
+}
 
 const HOUSE_SPRITES = [
   { x: -5.4, z: 3.8, w: 5.8, h: 5.4, variant: 0, r: 1.35 },

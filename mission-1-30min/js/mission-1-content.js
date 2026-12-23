@@ -69,7 +69,8 @@ function m1Target(id, label, x, z, icon, options = {}) {
     valve: options.valve || null,
     chime: options.chime || null,
     y: Number.isFinite(options.y) ? options.y : 0.85,
-    size: options.size || 1.15
+    size: options.size || 1.15,
+    data: Object.freeze({ ...(options.data || {}) })
   });
 }
 
@@ -130,11 +131,12 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
       m1Target("well", "EXAMINER LE PUITS", 2.8, -22.0, "well", {
         action: "well", required: true, radius: 2.0, y: 0.85, presentation: "existingR2"
       }),
-      m1Target("mill-door", "PRENDRE LE CHEMIN DU MOULIN", MILL_FACADE_POINT.x, MILL_FACADE_POINT.z, "door", {
+      m1Target("mill-door", "REJOINDRE LE CHEMIN DU MOULIN", MILL_FACADE_POINT.x, MILL_FACADE_POINT.z, "door", {
         action: "transition", to: "millPath", required: true, hideIcon: true,
         presentation: "existingFacade", radius: 2.6,
+        data: { automatic: true, aimY: 1.95 },
         spawn: { x: 40, z: 100, yaw: 0 },
-        lockedMessage: "Le chemin du moulin est directement accessible."
+        lockedMessage: "Approche de la façade du moulin : le chemin commence automatiquement."
       }),
       m1Target("exit-path", "REJOINDRE LE CHEMIN DE SORTIE", 0, 6.4, "exit", {
         action: "transition", to: "exit", required: true, visibleIf: ["riteDone"], presentation: "existingR2",
@@ -362,7 +364,11 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
     // Deux limites latérales seulement. Aucun mur ne traverse la route.
     rects: Object.freeze([
       Object.freeze({ x: 19.5, z: -20, w: 0.8, d: 260, visual: false }),
-      Object.freeze({ x: 60.5, z: -20, w: 0.8, d: 260, visual: false })
+      Object.freeze({ x: 60.5, z: -20, w: 0.8, d: 260, visual: false }),
+      // Empreinte au sol du refuge doublé : 4,8 × 2 × 0,48 en profondeur
+      // et 4,8 × 2 en largeur après sa rotation. Le toit déborde sans collision.
+      Object.freeze({ x: 50, z: -70, w: 4.608, d: 9.6, targetId: "path-refuge", visual: false }),
+      Object.freeze({ x: 40, z: -148.2, w: 7.4, d: 0.4, visual: false })
     ]),
     obstacles: Object.freeze([
       Object.freeze({ x: 46, z: 72, r: 1.51, targetId: "path-cart" }),
@@ -371,8 +377,6 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
       Object.freeze({ x: 52, z: 20, r: 0.65, targetId: "path-chime-medium" }),
       Object.freeze({ x: 52, z: 4, r: 0.65, targetId: "path-chime-small" }),
       Object.freeze({ x: 50, z: -20, r: 3.22, targetId: "path-collapsed-house" }),
-      Object.freeze({ x: 50, z: -70, r: 3.07, targetId: "path-refuge" }),
-      Object.freeze({ x: 28, z: -95, r: 0.55, targetId: "path-mill-sign" }),
       Object.freeze({ x: 25, z: 88, r: 1.80, kind: "brokenCart", yaw: Math.PI / 2 }),
       Object.freeze({ x: 55, z: 60, r: 0.65, kind: "barrel", yaw: 0 }),
       Object.freeze({ x: 24, z: 36, r: 1.51, kind: "brokenFence", yaw: Math.PI / 2, width: 3 }),
@@ -385,6 +389,11 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
       Object.freeze({ x: 55, z: -132, r: 1.80, kind: "brokenCart", yaw: -Math.PI / 2 }),
       Object.freeze({ x: 24, z: -144, r: 0.65, kind: "brokenBarrel", yaw: 0 }),
       Object.freeze({ x: 56, z: 96, r: 0.65, kind: "barrel", yaw: 0 })
+    ]),
+    structures: Object.freeze([
+      Object.freeze({ kind: "r2Prop", prop: "fence", x: 37, z: -148, yaw: 0, width: 3.2, height: 1.4, name: "mill-path-end-fence-left" }),
+      Object.freeze({ kind: "r2Prop", prop: "fence", x: 40, z: -148, yaw: 0, width: 3.2, height: 1.4, name: "mill-path-end-fence-center" }),
+      Object.freeze({ kind: "r2Prop", prop: "fence", x: 43, z: -148, yaw: 0, width: 3.2, height: 1.4, name: "mill-path-end-fence-right" })
     ]),
     hazards: Object.freeze([
       Object.freeze({ type: "blackPool", x: 36, z: 34, radius: 1.55, retreatRadius: 3.0 }),
@@ -417,75 +426,111 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
         pages: [m1Page("Maison effondrée", "[ le toit est tombé vers l’intérieur. Les habitants ont barricadé la porte avant de fuir par l’arrière ]")]
       }),
       m1Target("path-refuge", "EXAMINER LE REFUGE DES FUYARDS", 50, -70, "door", {
-        flag: "pathRefuge", optional: true, size: 1, radius: 4.2, presentation: "r2Refuge", yaw: -Math.PI / 2,
+        flag: "pathRefuge", optional: true, size: 2, radius: 4.2, presentation: "r2Refuge", yaw: -Math.PI / 2,
+        // Le volume double, mais la hitbox d’interaction est divisée par deux
+        // et reste sur le seuil avant, pas au milieu de la route.
+        data: { accessX: 47.2, accessZ: -70, interactionRadius: 2.1, aimY: 1.8 },
         pages: [
           m1Page("Refuge des fuyards", "[ des couvertures sont encore tièdes. Les survivants sont partis avant toi, vers le moulin ]"),
           m1Page("Marques de peur", "[ toutes les ouvertures sont tournées vers le chemin. Personne ne surveillait la forêt ]")
         ]
       }),
-      // Au-delà du refuge, hors du périmètre de playtest demandé, l'ancienne
-      // présentation R2 est conservée au lieu d'introduire un nouveau panneau 3D.
-      m1Target("path-mill-sign", "LIRE L’ENSEIGNE DU MEUNIER", 28, -95, "letter", {
-        flag: "pathMillSign", optional: true, size: 1, presentation: "legacyIcon",
-        pages: [m1Page("Enseigne du meunier", "[ une meule, un œil, une main et un cœur. Une flèche indique les vannes souterraines ]")]
+      m1Target("path-mill-sign", "EXAMINER LES MARQUES SUR LA BARRIÈRE", 25, -108, "letter", {
+        flag: "pathMillSign", optional: true, size: 1, presentation: "existingR2",
+        data: { accessX: 28, accessZ: -108, interactionRadius: 2.4, aimY: 1.0 },
+        pages: [m1Page("Marques sur la barrière", "[ des entailles régulières traversent le bois. Quelqu’un a compté les jours de fuite, puis a dessiné une meule ]")]
       }),
-      m1Target("mill-path-exit", "REJOINDRE L’EXTÉRIEUR DU MOULIN", 46, -120, "exit", {
-        action: "transition", to: "millExterior", required: true, completeFlag: "millPathComplete", presentation: "legacyIcon",
-        spawn: { x: 80, z: 24, yaw: 0 },
-        lockedMessage: "Le chemin reste ouvert, avec ou sans les lectures facultatives."
-      }),
-      m1Target("mill-path-shortcut", "PRENDRE LE RACCOURCI VERS LE MOULIN", 46, 100, "exit", {
-        action: "transition", to: "millExterior", optional: true, visibleIf: ["millPathComplete"], presentation: "existingR2",
-        spawn: { x: 80, z: 24, yaw: 0 }
+      m1Target("mill-path-exit", "REJOINDRE L’EXTÉRIEUR DU MOULIN", 40, -147, "exit", {
+        action: "transition", to: "millExterior", required: true, completeFlag: "millPathComplete",
+        presentation: "existingR2", hideIcon: true,
+        data: { automatic: true, automaticHalfWidth: 21.5, interactionRadius: 1.2, aimY: 1.0 },
+        spawn: { x: 80, z: 16, yaw: 0 },
+        lockedMessage: "La barrière de fin du chemin déclenche la transition automatiquement."
       })
     ]),
     enemies: Object.freeze([])
   }),
 
   millExterior: Object.freeze({
-    id: "millExterior", title: "Moulin, extérieur", center: Object.freeze([80, 0]), width: 14, depth: 54,
-    spawn: Object.freeze({ x: 80, z: 24, yaw: 0 }),
+    id: "millExterior", title: "Moulin, extérieur", center: Object.freeze([80, 0]), width: 36, depth: 40,
+    outdoor: true,
+    spawn: Object.freeze({ x: 80, z: 16, yaw: 0 }),
+    // Union de deux vrais couloirs extérieurs. Les limites ne sont plus les
+    // quatre murs d'une maison étirée et le plafond est supprimé.
+    walkableRects: Object.freeze([
+      Object.freeze({ x: 80, z: 4, w: 6, d: 28 }),
+      Object.freeze({ x: 85, z: -7, w: 16, d: 6 })
+    ]),
     rects: Object.freeze([
-      Object.freeze({ x: 74, z: 12, w: 8, d: 0.6 }),
-      Object.freeze({ x: 86, z: 0, w: 8, d: 0.6 }),
-      Object.freeze({ x: 74, z: -12, w: 8, d: 0.6 })
+      Object.freeze({ x: 89, z: -1.5, w: 14, d: 4.2, visual: false }),
+      Object.freeze({ x: 69.5, z: -13, w: 14, d: 4.2, visual: false }),
+      Object.freeze({ x: 80, z: 8, w: 5.8, d: 0.55, visual: false, targetId: "mill-barricade-1" }),
+      Object.freeze({ x: 85, z: -7, w: 0.55, d: 5.8, visual: false, targetId: "mill-barricade-2" })
+    ]),
+    structures: Object.freeze([
+      Object.freeze({ kind: "r2House", name: "mill-exterior-native-mill", x: 89, z: -1.5, yaw: Math.PI, scale: 1.4, w: 10, h: 7, variant: 4 }),
+      Object.freeze({ kind: "r2House", name: "mill-exterior-second-wing", x: 69.5, z: -13, yaw: 0, scale: 1.4, w: 10, h: 6, variant: 1 }),
+      Object.freeze({ kind: "r2Prop", prop: "fence", x: 76.6, z: 12, yaw: Math.PI / 2, width: 5.5, height: 1.4 }),
+      Object.freeze({ kind: "r2Prop", prop: "fence", x: 76.6, z: 4, yaw: Math.PI / 2, width: 5.5, height: 1.4 }),
+      Object.freeze({ kind: "r2Prop", prop: "brokenFence", x: 76.6, z: -4, yaw: Math.PI / 2, width: 5.5, height: 1.2 }),
+      Object.freeze({ kind: "r2Prop", prop: "fence", x: 83.4, z: 12, yaw: Math.PI / 2, width: 5.5, height: 1.4 }),
+      Object.freeze({ kind: "r2Prop", prop: "fence", x: 83.4, z: 4, yaw: Math.PI / 2, width: 5.5, height: 1.4 }),
+      Object.freeze({ kind: "r2Prop", prop: "brokenFence", x: 80, z: -10.4, yaw: 0, width: 5.5, height: 1.2 }),
+      Object.freeze({ kind: "r2Prop", prop: "fence", x: 85, z: -10.4, yaw: 0, width: 5.5, height: 1.4 }),
+      Object.freeze({ kind: "r2Prop", prop: "fence", x: 90, z: -10.4, yaw: 0, width: 5.5, height: 1.4 }),
+      Object.freeze({ kind: "r2Prop", prop: "brokenFence", x: 78.5, z: -3.8, yaw: 0, width: 3, height: 1.2 }),
+      Object.freeze({ kind: "r2Prop", prop: "barrel", x: 78.2, z: -8.6, yaw: 0, width: 0.85, height: 1.25, name: "mill-token-physical-barrel" }),
+      Object.freeze({ kind: "r2Prop", prop: "brokenCart", x: 72, z: -2, yaw: Math.PI / 2, width: 2.5, height: 1.2 }),
+      Object.freeze({ kind: "r2Prop", prop: "brokenBarrel", x: 94.5, z: -8, yaw: 0, width: 0.85, height: 1.25 })
     ]),
     obstacles: Object.freeze([
-      Object.freeze({ x: 84, z: 18, r: 0.70 }), Object.freeze({ x: 76, z: 6, r: 0.65 }),
-      Object.freeze({ x: 84, z: -6, r: 0.65 }), Object.freeze({ x: 76, z: -18, r: 0.45 })
+      Object.freeze({ x: 78.2, z: -8.6, r: 0.48 })
     ]),
     targets: Object.freeze([
-      m1Target("mill-wheel", "EXAMINER LA ROUE DU MOULIN", 84, 18, "clue", {
-        flag: "millWheel", required: true,
+      m1Target("mill-wheel", "EXAMINER LA ROUE DU MOULIN", 88.78, -3.62, "clue", {
+        flag: "millWheel", required: true, presentation: "existingR2",
+        data: { accessX: 88.8, accessZ: -5.2, interactionRadius: 2, aimY: 6.5 },
         pages: [
           m1Page("Roue du moulin", "[ la roue tourne par à-coups alors que le courant est faible. Des veines noires serrent son axe ]"),
           m1Page("Mécanisme", "[ deux barricades retiennent les vannes. Elles peuvent être déplacées sans tuer les créatures qui rôdent ]")
         ]
       }),
-      m1Target("mill-barricade-1", "DÉPLACER LA BARRICADE", 76, 6, "barricade", {
-        flag: "millBarricade1", required: true,
+      m1Target("mill-barricade-1", "DÉPLACER LA BARRICADE", 80, 8, "barricade", {
+        flag: "millBarricade1", required: true, presentation: "r2Barricade", size: 1, yaw: 0,
+        data: {
+          accessX: 80, accessZ: 10.8, interactionRadius: 2.4, aimY: 0.9,
+          movedX: 77.2, movedZ: 8, movedYaw: Math.PI / 2, movedW: 0.55, movedD: 5.8,
+          movedAccessX: 78.5, movedAccessZ: 10.8
+        },
         lockedMessage: "La barricade peut être déplacée directement.",
         pages: [m1Page("Première barricade", "[ les planches cèdent. Un couloir s’ouvre, mais un Rôdeur a entendu le bois craquer ]")]
       }),
-      m1Target("mill-barricade-2", "DÉPLACER LA BARRICADE", 84, -6, "barricade", {
-        flag: "millBarricade2", required: true, requires: ["millBarricade1"],
+      m1Target("mill-barricade-2", "DÉPLACER LA BARRICADE", 85, -7, "barricade", {
+        flag: "millBarricade2", required: true, requires: ["millBarricade1"], presentation: "r2Barricade", size: 1, yaw: Math.PI / 2,
+        data: {
+          accessX: 81.8, accessZ: -7, interactionRadius: 2.4, aimY: 0.9,
+          movedX: 85, movedZ: -4, movedYaw: 0, movedW: 5.8, movedD: 0.55,
+          movedAccessX: 81.8, movedAccessZ: -5.5
+        },
         lockedMessage: "La première barricade doit être déplacée.",
         pages: [m1Page("Seconde barricade", "[ le second passage s’ouvre. Les deux Rôdeurs restent évitables : aucun kill n’est compté pour ouvrir le moulin ]")]
       }),
-      m1Target("mill-token", "RAMASSER LE JETON OPTIONNEL", 76, -18, "clue", {
-        flag: "millToken", optional: true, y: 0.35,
-        pages: [m1Page("Jeton de meunier", "[ un jeton porte une meule et trois gouttes. Il s’agit d’un repère de travail, pas d’une clef ]")]
+      m1Target("mill-token", "RAMASSER LE JETON OPTIONNEL", 78.2, -8.6, "clue", {
+        flag: "millToken", optional: true, y: 0.35, size: 0.85, presentation: "existingR2",
+        data: { accessX: 79.2, accessZ: -7.6, interactionRadius: 1.6, aimY: 0.75 },
+        pages: [m1Page("Jeton de meunier", "[ un jeton porte une meule et trois gouttes. Il est posé sur le tonneau, pas suspendu en l’air ]")]
       }),
-      m1Target("mill-exterior-door", "ENTRER DANS LE MOULIN", 80, -24, "door", {
+      m1Target("mill-exterior-door", "ENTRER DANS LE MOULIN", 89, -3.62, "door", {
         action: "transition", to: "millInterior", required: true, completeFlag: "millExteriorComplete",
-        requires: ["millBarricade1", "millBarricade2"],
+        requires: ["millBarricade1", "millBarricade2"], presentation: "existingFacade", hideIcon: true,
+        data: { accessX: 89, accessZ: -5.2, aimY: 2.25 },
         spawn: { x: 120, z: 12, yaw: 0 },
         lockedMessage: "Déplace les deux barricades. La roue et les Rôdeurs ne conditionnent pas la porte."
       })
     ]),
     enemies: Object.freeze([
-      m1Enemy("rodeur-mill-1", "millExterior", 82, 9, { phase: 3 }),
-      m1Enemy("rodeur-mill-2", "millExterior", 78, -9, { phase: 4 })
+      m1Enemy("rodeur-mill-1", "millExterior", 80, 2, { phase: 3 }),
+      m1Enemy("rodeur-mill-2", "millExterior", 88, -7, { phase: 4 })
     ])
   }),
 
@@ -495,29 +540,43 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
     rects: Object.freeze([]),
     obstacles: Object.freeze([
       Object.freeze({ x: 114, z: 1, r: 0.55 }), Object.freeze({ x: 126, z: 1, r: 0.55 }),
-      Object.freeze({ x: 114, z: -4, r: 0.55 }), Object.freeze({ x: 126, z: -4, r: 0.55 })
+      Object.freeze({ x: 114, z: -4, r: 0.55 }), Object.freeze({ x: 126, z: -4, r: 0.55 }),
+      Object.freeze({ x: 120, z: -5, r: 0.85, targetId: "mill-puzzle-note" })
     ]),
     targets: Object.freeze([
+      m1Target("mill-puzzle-note", "LIRE LA NOTE DU MEUNIER", 120, -5, "letter", {
+        flag: "millNoteRead", optional: true, y: 0.95, presentation: "procedural",
+        data: { accessX: 120, accessZ: -3.2, interactionRadius: 2, aimY: 1.0 },
+        pages: [
+          m1Page("Ordre des vannes", "[ 1. ŒIL. 2. MAIN. 3. CŒUR. Actionne les vannes dans cet ordre, sans tenir compte de leur position dans la pièce ]"),
+          m1Page("Consigne de service", "[ une erreur réveille le flux et réinitialise la séquence : éteins la lanterne avec F et cache-toi sous le plancher avant de recommencer au 1. ŒIL ]")
+        ]
+      }),
       m1Target("valve-eye", "ACTIONNER LA VANNE DE L’ŒIL", 112, -9, "eye", {
-        action: "valve", valve: "eye", required: true,
+        action: "valve", valve: "eye", required: true, data: { aimY: 1.28 },
         pages: [m1Page("Vanne de l’œil", "L’œil voit.")]
       }),
       m1Target("valve-hand", "ACTIONNER LA VANNE DE LA MAIN", 120, -9, "hand", {
-        action: "valve", valve: "hand", required: true,
+        action: "valve", valve: "hand", required: true, data: { aimY: 1.28 },
         pages: [m1Page("Vanne de la main", "La main retient.")]
       }),
       m1Target("valve-heart", "ACTIONNER LA VANNE DU CŒUR", 128, -9, "heart", {
-        action: "valve", valve: "heart", required: true,
+        action: "valve", valve: "heart", required: true, data: { aimY: 1.28 },
         pages: [m1Page("Vanne du cœur", "Le cœur saigne.")]
       }),
       m1Target("mill-hide", "SE CACHER SOUS LE PLANCHER", 120, 9, "hatch", {
-        action: "hide", required: true
+        action: "hide", required: true, presentation: "procedural",
+        data: { accessX: 120, accessZ: 10.5, interactionRadius: 2, aimY: 0.25 }
       }),
-      m1Target("mill-return", "REVENIR LIRE LE REGISTRE", 114, 12, "exit", {
-        action: "transition", to: "village", spawn: { x: 6.2, z: -26.0, yaw: 0 }
+      m1Target("mill-return", "REVENIR À VALMIRE", 114, 14.55, "exit", {
+        action: "transition", to: "village", presentation: "fullDoor", staticDoor: true, yaw: Math.PI,
+        data: { doorScale: 0.5, accessX: 114, accessZ: 13.1, interactionRadius: 1.2, aimY: 1.2 },
+        spawn: { x: 6.2, z: -26, yaw: 0 }
       }),
-      m1Target("arena-door", "ENTRER DANS L’ARÈNE", 120, -12, "door", {
+      m1Target("arena-door", "ENTRER DANS L’ARÈNE", 120, -14.55, "door", {
         action: "transition", to: "arena", required: true, requires: ["puzzleSolved"],
+        presentation: "fullDoor", yaw: 0,
+        data: { doorScale: 0.5, accessX: 120, accessZ: -13.1, interactionRadius: 1.2, aimY: 1.2, openIf: ["puzzleSolved"] },
         spawn: { x: 160, z: 10, yaw: 0 }, dialogueId: "boss-intro",
         lockedMessage: "Le bon enchaînement des vannes doit couper le Sang Noir et exposer le Cœur.",
         pages: [
@@ -541,9 +600,11 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
       m1Target("heart-relic", "RÉCUPÉRER LE CŒUR DE CENDRE", 160, -2, "heart", {
         action: "heart", required: true, visibleIf: ["bossDefeated"], hiddenIf: ["heartCollected"], y: 0.75
       }),
-      m1Target("arena-return", "RAPPORTER LE CŒUR AU PUITS", 160, 10.5, "exit", {
+      m1Target("arena-return", "RAPPORTER LE CŒUR AU PUITS", 160, 11.55, "exit", {
         action: "transition", to: "village", required: true, requires: ["heartCollected"],
-        visibleIf: ["heartCollected"], spawn: { x: 2.8, z: -20.5, yaw: 0 },
+        visibleIf: ["heartCollected"], presentation: "fullDoor", yaw: Math.PI,
+        data: { doorScale: 0.5, accessX: 160, accessZ: 10.2, interactionRadius: 1.2, aimY: 1.2, openIf: ["heartCollected"] },
+        spawn: { x: 2.8, z: -20.5, yaw: 0 },
         lockedMessage: "Récupère le Cœur de cendre avant de quitter l’arène."
       })
     ]),
@@ -554,6 +615,10 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
     id: "exit", title: "Chemin de sortie", center: Object.freeze([200, 0]), width: 10, depth: 44,
     spawn: Object.freeze({ x: 200, z: 18, yaw: 0 }),
     rects: Object.freeze([]), obstacles: Object.freeze([]),
+    structures: Object.freeze([
+      Object.freeze({ kind: "r2Prop", prop: "fence", x: 197.5, z: -18, yaw: 0, width: 4.5, height: 1.4, name: "exit-gate-left" }),
+      Object.freeze({ kind: "r2Prop", prop: "fence", x: 202.5, z: -18, yaw: 0, width: 4.5, height: 1.4, name: "exit-gate-right" })
+    ]),
     hazards: Object.freeze([
       Object.freeze({ type: "hole", x: 200, z: -2.5, width: 10, depth: 5 }),
       Object.freeze({ type: "flames", x: 200, z: -10, width: 10, depth: 1.1 })
@@ -561,6 +626,7 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
     targets: Object.freeze([
       m1Target("exit-finish", "QUITTER VALMIRE", 200, -18, "exit", {
         action: "finish", required: true, requires: ["holeCrossed", "flameCrossed"], presentation: "existingR2",
+        data: { accessX: 200, accessZ: -16.5, interactionRadius: 2, aimY: 1.0 },
         lockedMessage: "Franchis le trou de 5 mètres puis la ligne de flammes avec Pas de cendre [Maj gauche].",
         pages: [
           m1Page("Villageois 1", "Il est venu avant la cloche."),
