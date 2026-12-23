@@ -163,6 +163,9 @@ function init() {
   let missionComplete = false;
   let zoneBannerRemaining = 0;
   let devOpen = false;
+  // Le panneau et les repères ont des cycles de vie distincts : fermer F3
+  // ne doit pas effacer le diagnostic actif pendant la même session.
+  let devOverlaysEngaged = false;
   let devReturnStarted = false;
   let devResumePending = false;
   let devLanternIntensity = DEV_DEFAULTS.lanternPower;
@@ -192,6 +195,21 @@ function init() {
     if (document.pointerLockElement && document.exitPointerLock) document.exitPointerLock();
   }
 
+  function hasActiveDevOverlays() {
+    return devOverlaysEngaged && Object.values(devOverlayState).some(Boolean);
+  }
+
+  function syncDevOverlayVisibility() {
+    const visible = mode === "playing" && hasActiveDevOverlays();
+    devDebugRoot.visible = visible;
+    Object.entries(devDebugGroups).forEach(([name, group]) => {
+      group.visible = visible && Boolean(devOverlayState[name]);
+    });
+    const labelsVisible = visible && devLabels.size > 0
+      && (devOverlayState.interactions || devOverlayState.pnjs);
+    devWorldLabels.classList.toggle("hidden", !labelsVisible);
+  }
+
   function syncScreens() {
     const prologueBehindPanel = (mode === "paused" && pauseReturnMode === "prologue")
       || (mode === "options" && optionsReturnMode === "paused" && pauseReturnMode === "prologue");
@@ -217,8 +235,7 @@ function init() {
     grain.classList.toggle("hidden", !retroEnabled || mode === "blackout" || mode === "prologue");
     lanternStatus.textContent = lanternOn ? "LANTERNE · ALLUMÉE" : "LANTERNE · ÉTEINTE";
     devPanel.classList.toggle("hidden", !devOpen);
-    devWorldLabels.classList.toggle("hidden", !devOpen);
-    devDebugRoot.visible = devOpen && mode === "playing";
+    syncDevOverlayVisibility();
     document.body.classList.toggle("large-subtitles", subtitleLarge);
     document.body.classList.toggle("reduced-flicker", reducedFlicker);
     document.body.classList.toggle("dev-open", devOpen);
@@ -278,6 +295,7 @@ function init() {
     Object.values(devDebugGroups).forEach((group) => { group.visible = false; });
     devDebugRoot.visible = false;
     clearDevLabels();
+    devWorldLabels.classList.add("hidden");
   }
 
   function devLine(group, points, color) {
@@ -422,7 +440,8 @@ function init() {
   }
 
   function updateDevLabelPositions() {
-    if (!devOpen || devLabelEntries.length === 0) return;
+    if (!devOverlaysEngaged || mode !== "playing" || devLabelEntries.length === 0) return;
+    if (!devOverlayState.interactions && !devOverlayState.pnjs) return;
     const width = Math.max(1, mount.clientWidth);
     const height = Math.max(1, mount.clientHeight);
     camera.updateMatrixWorld();
@@ -448,7 +467,6 @@ function init() {
     const { state, zone } = snapshot;
     Object.values(devDebugGroups).forEach(clearDevGroup);
     Object.entries(devDebugGroups).forEach(([name, group]) => { group.visible = Boolean(devOverlayState[name]); });
-    devDebugRoot.visible = true;
     scene.updateMatrixWorld(true);
     const labelEntries = [];
 
@@ -586,6 +604,8 @@ function init() {
 
     syncDevLabels(labelEntries);
     syncDevPanel(snapshot);
+    syncDevOverlayVisibility();
+    updateDevLabelPositions();
   }
 
   function syncDevPanel(snapshot = getDevSnapshot()) {
@@ -630,10 +650,26 @@ function init() {
   }
 
   function clearDevModeState() {
+    // Ferme uniquement le panneau et ses verrous de saisie. Les géométries
+    // cochées restent en mémoire pour la pause, la mort et le respawn.
     devOpen = false;
     devReturnStarted = false;
     devResumePending = false;
     devRefreshRemaining = 0;
+  }
+
+  function clearDevSession() {
+    // Nouvelle partie, reset et retour au menu : c'est ici que le diagnostic
+    // de session est réellement détruit et que les réglages reparent à zéro.
+    clearDevModeState();
+    devOverlaysEngaged = false;
+    devSpeedMultiplier = DEV_DEFAULTS.speed;
+    devLanternIntensity = DEV_DEFAULTS.lanternPower;
+    devLanternRange = DEV_DEFAULTS.lanternDistance;
+    Object.keys(devOverlayState).forEach((name) => {
+      devOverlayState[name] = name === "interactions";
+      devToggleInputs[name].checked = devOverlayState[name];
+    });
     clearDevDebug();
   }
 
@@ -641,6 +677,7 @@ function init() {
     if (mode !== "playing" || dialogue || devOpen) return;
     devReturnStarted = started;
     devOpen = true;
+    devOverlaysEngaged = true;
     devResumePending = false;
     devRefreshRemaining = 0;
     clearInput();
@@ -658,8 +695,8 @@ function init() {
     started = false;
     clearInput();
     exitPointerLock();
-    clearDevDebug();
     syncScreens();
+    updateDevLabelPositions();
   }
 
   function toggleDevMode() {
@@ -668,7 +705,7 @@ function init() {
   }
 
   function updateDevMode(step) {
-    if (!devOpen || mode !== "playing") return;
+    if (!devOverlaysEngaged || mode !== "playing") return;
     devRefreshRemaining -= step;
     if (devRefreshRemaining <= 0) {
       rebuildDevDebug();
@@ -718,10 +755,12 @@ function init() {
     handleGameEvents(mission.drainEvents());
     updateHealthView();
     updateMissionHud();
+    if (devOverlaysEngaged) rebuildDevDebug();
     syncScreens();
   }
 
   function handleGameEvents(events) {
+    let zoneChanged = false;
     let incomingDamage = 0;
     let confirmedHits = 0;
     let confirmedKills = 0;
@@ -763,6 +802,8 @@ function init() {
         audio.playTransition();
         updateHealthView();
       } else if (event.type === "zone") {
+        zoneChanged = true;
+        devRefreshRemaining = 0;
         zoneBanner.textContent = event.title.toUpperCase();
         zoneBannerRemaining = 2.2;
       } else if (event.type === "dialogue") {
@@ -810,6 +851,7 @@ function init() {
       audio.playImpact();
       showCombatMessage(heartHits > 0 ? `CŒUR TOUCHÉ · ${heartHits} COUP(S) RENFORCÉ(S)` : confirmedKills > 0 ? "RÔDEUR ABATTU" : "COUP CONFIRMÉ", 0.65);
     }
+    if (zoneChanged && mode === "playing" && devOverlaysEngaged) rebuildDevDebug();
     if (incomingDamage > 0 && mode === "playing") {
       playerHealth = Math.max(0, playerHealth - incomingDamage);
       audio.playHurt();
@@ -828,8 +870,9 @@ function init() {
   }
 
   function setDialogue(value) {
-    dialogue = value;
-    currentDialogueId = value && value.id ? value.id : null;
+    // Une transition peut transporter le joueur sans contenir de texte. Le
+    // téléport et les événements de mission restent donc traités dans tous les
+    // cas, mais aucune page vide ne doit devenir un dialogue « Fermer [E] ».
     if (value && value.teleport) {
       camera.position.set(value.x, 1.6, value.z);
       if (Number.isFinite(value.yaw)) {
@@ -837,16 +880,29 @@ function init() {
         pitch = 0;
       }
     }
-    dialoguePages = value
-      ? (Array.isArray(value.pages) && value.pages.length ? value.pages : [{ title: value.title, text: value.text }])
+    const rawPages = value
+      ? (Array.isArray(value.pages) && value.pages.length
+        ? value.pages
+        : [{ title: value.title, text: value.text }])
       : [];
+    const pages = rawPages.filter((page) => Boolean(
+      page && (String(page.title || "").trim() || String(page.text || "").trim())
+    ));
     dialoguePageIndex = 0;
-    if (value) {
-      renderDialoguePage();
-      clearInput();
-      // Le dialogue gèle les commandes sans quitter la capture du pointeur.
-      // E fait défiler puis referme le texte sans imposer un clic de reprise.
+    if (!value || pages.length === 0) {
+      dialogue = null;
+      currentDialogueId = null;
+      dialoguePages = [];
+      syncScreens();
+      return;
     }
+    dialogue = value;
+    currentDialogueId = value.id || null;
+    dialoguePages = pages;
+    renderDialoguePage();
+    clearInput();
+    // Le dialogue gèle les commandes sans quitter la capture du pointeur.
+    // E fait défiler puis referme le texte sans imposer un clic de reprise.
     syncScreens();
   }
 
@@ -958,7 +1014,7 @@ function init() {
   }
 
   function startPrologue() {
-    clearDevModeState();
+    clearDevSession();
     ensureAudio();
     playBell();
     clearInput();
@@ -981,7 +1037,7 @@ function init() {
   }
 
   function startPlaying() {
-    clearDevModeState();
+    clearDevSession();
     clearInput();
     dialogue = null;
     dialoguePages = [];
@@ -1063,7 +1119,7 @@ function init() {
   }
 
   function returnToMenu() {
-    clearDevModeState();
+    clearDevSession();
     clearInput();
     exitPointerLock();
     dialogue = null;
@@ -1472,12 +1528,16 @@ function init() {
   Object.entries(devToggleInputs).forEach(([name, input]) => {
     input.addEventListener("change", () => {
       devOverlayState[name] = input.checked;
+      if (input.checked) devOverlaysEngaged = true;
       devRefreshRemaining = 0;
+      if (mode === "playing" && devOverlaysEngaged) rebuildDevDebug();
+      else syncDevOverlayVisibility();
     });
   });
   devReset.addEventListener("click", () => {
     resetDevSettings();
-    if (devOpen) rebuildDevDebug();
+    if (mode === "playing" && devOverlaysEngaged) rebuildDevDebug();
+    else syncDevOverlayVisibility();
   });
 
   window.addEventListener("keydown", onKeyDown);
