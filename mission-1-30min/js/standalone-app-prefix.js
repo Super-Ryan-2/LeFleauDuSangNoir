@@ -1227,6 +1227,43 @@ function sampleSwordAttack(time, attackTime) {
   return { ...pose, shake, active: true, progress };
 }
 
+const SWORD_BLOOD_STEP_COUNT = 20;
+
+function swordBloodStep(health, maximum) {
+  const safeMaximum = Math.max(1, Number.isFinite(maximum) ? maximum : 100);
+  const safeHealth = Number.isFinite(health) ? health : 0;
+  const ratio = clampNumber(safeHealth / safeMaximum, 0, 1);
+  // floor conserve un palier avant le manche pour tout nombre de PV positif :
+  // seul 0 PV atteint le palier 20 et donc la poignée.
+  return Math.min(SWORD_BLOOD_STEP_COUNT, Math.floor((1 - ratio) * SWORD_BLOOD_STEP_COUNT + 0.000001));
+}
+
+function getSwordBloodTexture(step) {
+  const normalized = Math.round(clampNumber(step, 0, SWORD_BLOOD_STEP_COUNT));
+  return pixelTexture(`first-person-sword-blood-${normalized}`, 64, 96, (context) => {
+    // Le calque reprend le raster 64 × 96 de l’épée gelée. La trace commence
+    // à la pointe et descend vers la garde ; le palier 20 atteint le manche.
+    const reach = 12 + normalized / SWORD_BLOOD_STEP_COUNT * 53;
+    for (let y = 4; y <= Math.floor(reach); y += 1) {
+      const center = 32 + Math.round(Math.sin(y * 0.37 + normalized * 0.61) * 1.15);
+      const width = y % 9 === 0 ? 3 : 2;
+      px(context, "#000000", center - Math.floor(width / 2), y, width, 1);
+      if (y % 8 === 0 && y < reach - 2) {
+        px(context, "#000000", center + 2, y, 1, 2);
+      }
+    }
+    if (normalized === SWORD_BLOOD_STEP_COUNT) {
+      for (let y = 65; y <= 74; y += 1) {
+        const center = 32 + Math.round(Math.sin(y * 0.53) * 1.2);
+        const width = y % 3 === 0 ? 3 : 2;
+        px(context, "#000000", center - Math.floor(width / 2), y, width, 1);
+      }
+      px(context, "#000000", 28, 68, 1, 4);
+      px(context, "#000000", 36, 70, 1, 5);
+    }
+  });
+}
+
 function createFirstPersonView(scene) {
   const weaponRoot = new THREE.Group();
   const swing = new THREE.Group();
@@ -1249,6 +1286,33 @@ function createFirstPersonView(scene) {
   sword.renderOrder = 1000;
   swing.add(sword);
 
+  const bloodMaterial = new THREE.MeshBasicMaterial({
+    map: getSwordBloodTexture(0),
+    transparent: true,
+    alphaTest: 0.1,
+    depthTest: false,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+    toneMapped: false
+  });
+  const bloodMesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), bloodMaterial);
+  bloodMesh.name = "first-person-sword-blood";
+  bloodMesh.scale.copy(sword.scale);
+  bloodMesh.position.copy(sword.position);
+  bloodMesh.renderOrder = 1001;
+  swing.add(bloodMesh);
+  let bloodStep = 0;
+
+  function updateBlood(health, maximum) {
+    const nextStep = swordBloodStep(health, maximum);
+    if (nextStep !== bloodStep) {
+      bloodStep = nextStep;
+      bloodMaterial.map = getSwordBloodTexture(bloodStep);
+      bloodMaterial.needsUpdate = true;
+    }
+    return { step: bloodStep, reachedHilt: bloodStep === SWORD_BLOOD_STEP_COUNT };
+  }
+
   const lanternMaterial = new THREE.MeshBasicMaterial({
     map: getLanternTexture(),
     transparent: true,
@@ -1265,10 +1329,4 @@ function createFirstPersonView(scene) {
   lanternMesh.renderOrder = 999;
   weaponRoot.add(lanternMesh);
   scene.add(weaponRoot);
-
-  const lanternLight = new THREE.PointLight("#ffb46b", 2.9, 11, 2);
-  scene.add(lanternLight);
-
-  return { weaponRoot, swing, sword, lanternMesh, lanternLight };
-}
 

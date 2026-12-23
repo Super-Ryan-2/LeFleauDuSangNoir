@@ -288,33 +288,6 @@ body[data-mode="prologue"] .grain { display: none; }
   text-shadow: 1px 1px #000, -1px 0 rgba(255,255,255,0.06);
 }
 .lantern-status { position: absolute; right: 20px; bottom: 18px; color: #666d64; font-size: 9px; letter-spacing: 0.11em; text-shadow: 1px 1px #000; }
-.player-status {
-  position: absolute;
-  bottom: 42px;
-  left: 20px;
-  display: grid;
-  gap: 4px;
-  width: 132px;
-  padding: 4px 6px 5px;
-  border-left: 2px solid #58483a;
-  background: rgba(28, 24, 22, 0.86);
-  color: #a49792;
-  font-size: 9px;
-  letter-spacing: 0.08em;
-  text-shadow: 1px 1px #000;
-}
-.health-track {
-  display: block;
-  width: 100%;
-  height: 6px;
-  background: #100f0d;
-}
-#health-fill {
-  display: block;
-  width: 100%;
-  height: 100%;
-  background: #8a8068;
-}
 .attack-warning {
   position: absolute;
   top: 62%;
@@ -473,7 +446,7 @@ noscript { position: fixed; inset: 20px; z-index: 200; padding: 20px; background
 .mission-resources {
   position: absolute;
   bottom: 42px;
-  left: 170px;
+  left: 20px;
   display: grid;
   gap: 5px;
   color: #90827e;

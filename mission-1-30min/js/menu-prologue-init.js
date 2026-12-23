@@ -8,8 +8,6 @@ function init() {
   const startOverlay = byId("start-overlay");
   const helpOverlay = byId("help");
   const lanternStatus = byId("lantern-status");
-  const healthLabel = byId("health-label");
-  const healthFill = byId("health-fill");
   const attackWarning = byId("attack-warning");
   const combatMessage = byId("combat-message");
   const dialogueElement = byId("dialogue");
@@ -192,10 +190,9 @@ function init() {
     audio.update(time, audioMode, nearestFireDistance, Math.max(rodeurs.getThreatLevel(), mission.getThreatLevel()));
   }
 
-  function updateHealthHud() {
+  function updateHealthView() {
     const maximum = mission ? mission.getMaxHp() : 100;
-    healthLabel.textContent = `VIE · ${Math.ceil(playerHealth)} / ${maximum}`;
-    healthFill.style.width = `${clampNumber(playerHealth / maximum * 100, 0, 100)}%`;
+    view.updateBlood(playerHealth, maximum);
   }
 
   function missionTimeLabel(seconds) {
@@ -235,7 +232,7 @@ function init() {
     started = false;
     blackoutNext = "start";
     handleGameEvents(mission.drainEvents());
-    updateHealthHud();
+    updateHealthView();
     updateMissionHud();
     syncScreens();
   }
@@ -265,22 +262,22 @@ function init() {
       else if (event.type === "healEnd") {
         playerHealth = Math.min(mission.getMaxHp(), playerHealth + event.amount);
         showCombatMessage("SOIN TERMINÉ · +45 VIE", 0.9);
-        updateHealthHud();
+        updateHealthView();
       } else if (event.type === "checkpoint") {
         playerHealth = event.maxHp;
         showCombatMessage(`CHECKPOINT · ${event.id.toUpperCase()} · FIALES RECHARGÉES`, 1.5);
-        updateHealthHud();
+        updateHealthView();
       } else if (event.type === "respawn") {
         camera.position.set(event.x, 1.6, event.z);
         yaw = event.yaw;
         playerHealth = event.maxHp;
         showCombatMessage(`RETOUR AU CHECKPOINT · MORT ${event.deaths}`, 1.8);
-        updateHealthHud();
+        updateHealthView();
       } else if (event.type === "reward") {
         playerHealth = Math.min(event.maxHp, playerHealth + event.heal);
         showCombatMessage("PAS DE CENDRE DÉBLOQUÉ · VIE MAXIMALE 125", 2.4);
         audio.playTransition();
-        updateHealthHud();
+        updateHealthView();
       } else if (event.type === "zone") {
         zoneBanner.textContent = event.title.toUpperCase();
         zoneBannerRemaining = 2.2;
@@ -333,7 +330,7 @@ function init() {
       playerHealth = Math.max(0, playerHealth - incomingDamage);
       audio.playHurt();
       showCombatMessage("COUP REÇU", 0.8);
-      updateHealthHud();
+      updateHealthView();
       if (playerHealth <= 0) triggerDeath();
     }
   }
@@ -463,7 +460,7 @@ function init() {
     rodeurs.reset();
     attackWarning.classList.add("hidden");
     combatMessage.textContent = "";
-    updateHealthHud();
+    updateHealthView();
   }
 
   function showProloguePanel(index) {
@@ -802,6 +799,15 @@ function init() {
     const attackPose = sampleSwordAttack(time, attackTime);
     view.swing.position.set(attackPose.x, attackPose.y, attackPose.z);
     view.swing.rotation.set(attackPose.rx, attackPose.ry, attackPose.rz);
+    const dyingTremor = shakeEnabled
+      ? clampNumber((0.25 - playerHealth / mission.getMaxHp()) / 0.25, 0, 1)
+      : 0;
+    if (dyingTremor > 0) {
+      const tremorTick = Math.floor(time * 18);
+      view.swing.position.x += (noise(tremorTick + 1201) - 0.5) * 0.018 * dyingTremor;
+      view.swing.position.y += (noise(tremorTick + 1213) - 0.5) * 0.014 * dyingTremor;
+      view.swing.rotation.z += (noise(tremorTick + 1229) - 0.5) * 0.035 * dyingTremor;
+    }
     if (attackHitPending && controlActive && time - attackTime >= 0.20) {
       attackHitPending = false;
       mission.playerAttack(camera.position, yaw);
