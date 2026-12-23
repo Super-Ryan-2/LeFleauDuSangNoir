@@ -362,16 +362,14 @@ function init() {
     if (value) {
       renderDialoguePage();
       clearInput();
-      exitPointerLock();
+      // Le dialogue gèle les commandes sans quitter la capture du pointeur.
+      // E fait défiler puis referme le texte sans imposer un clic de reprise.
     }
     syncScreens();
   }
 
   function finishDialogue(completed = true) {
     const completedId = currentDialogueId;
-    // La fin d’un dialogue rend le curseur. Le chronomètre et les ennemis ne
-    // reprennent qu’après un clic qui reprend explicitement le contrôle.
-    started = false;
     clearInput();
     setDialogue(null);
     if (completed && completedId) {
