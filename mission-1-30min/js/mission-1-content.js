@@ -159,7 +159,17 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
       Object.freeze({ x: -85, z: -8.5, w: 5, d: 1.0 }),
       Object.freeze({ x: -75, z: -8.5, w: 5, d: 1.0 })
     ]),
-    obstacles: Object.freeze([Object.freeze({ x: -80, z: 3, r: 0.65 })]),
+    obstacles: Object.freeze([
+      Object.freeze({ x: -85, z: -6, r: 0.95, targetId: "house1-hearth" }),
+      Object.freeze({ x: -75, z: -6, r: 0.65, targetId: "house1-lamp" }),
+      Object.freeze({ x: -85, z: 3, r: 0.70, targetId: "house1-letter" }),
+      Object.freeze({ x: -75, z: 4, r: 1.05, targetId: "house1-hide" }),
+      Object.freeze({ x: -80, z: 3, r: 0.65, kind: "cabinet", yaw: Math.PI / 2 }),
+      Object.freeze({ x: -87.8, z: 7.5, r: 0.55, kind: "crate", yaw: 0.18 }),
+      Object.freeze({ x: -72.2, z: 7.5, r: 0.45, kind: "barrel" }),
+      Object.freeze({ x: -87.8, z: -1, r: 0.50, kind: "shelf", yaw: Math.PI / 2 }),
+      Object.freeze({ x: -82, z: 6.5, r: 0.42, kind: "chair", yaw: -0.35 })
+    ]),
     targets: Object.freeze([
       m1Target("house1-hearth", "EXAMINER LE FOYER FROID", -85, -6, "clue", {
         flag: "house1Hearth", required: true,
@@ -202,8 +212,17 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
       Object.freeze({ x: -114, z: -9.5, w: 6.0, d: 1.0 })
     ]),
     obstacles: Object.freeze([
-      Object.freeze({ x: -126, z: -5, r: 0.75 }), Object.freeze({ x: -114, z: -5, r: 0.75 }),
-      Object.freeze({ x: -126, z: 5, r: 0.55 }), Object.freeze({ x: -114, z: 5, r: 0.55 })
+      Object.freeze({ x: -126, z: -6.5, r: 1.00, targetId: "house2-table" }),
+      Object.freeze({ x: -114, z: -6.5, r: 0.55, targetId: "house2-window" }),
+      Object.freeze({ x: -126, z: 5, r: 0.45, targetId: "house2-inner-door" }),
+      Object.freeze({ x: -114, z: 5, r: 0.40, targetId: "house2-doll" }),
+      Object.freeze({ x: -126, z: -2, r: 0.60, targetId: "house2-doll-return" }),
+      Object.freeze({ x: -120, z: -10.5, r: 0.85, targetId: "house2-barricade" }),
+      Object.freeze({ x: -130.5, z: 7.5, r: 0.65, kind: "cabinet", yaw: Math.PI / 2 }),
+      Object.freeze({ x: -110, z: 7.5, r: 1.05, kind: "bed", yaw: Math.PI / 2 }),
+      Object.freeze({ x: -128, z: 1, r: 0.42, kind: "chair", yaw: 0.40 }),
+      Object.freeze({ x: -111, z: -1, r: 0.55, kind: "crate", yaw: -0.20 }),
+      Object.freeze({ x: -130.5, z: -1, r: 0.50, kind: "shelf", yaw: Math.PI / 2 })
     ]),
     targets: Object.freeze([
       m1Target("house2-table", "EXAMINER LA TABLE BOULEVERSÉE", -126, -6.5, "clue", {
@@ -256,8 +275,13 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
     spawn: Object.freeze({ x: -160, z: 9.5, yaw: 0 }),
     rects: Object.freeze([Object.freeze({ x: -165, z: -8.5, w: 5, d: 1.0 })]),
     obstacles: Object.freeze([
-      Object.freeze({ x: -165, z: -5, r: 0.70 }), Object.freeze({ x: -155, z: -5, r: 0.55 }),
-      Object.freeze({ x: -155, z: 4, r: 0.55 })
+      Object.freeze({ x: -165, z: -6, r: 1.05, targetId: "house3-bed" }),
+      Object.freeze({ x: -155, z: 4, r: 0.55, targetId: "house3-names" }),
+      Object.freeze({ x: -167, z: 5, r: 0.65, kind: "cabinet", yaw: Math.PI / 2 }),
+      Object.freeze({ x: -157, z: 7, r: 0.85, kind: "table", yaw: 0.12 }),
+      Object.freeze({ x: -162, z: 5, r: 0.42, kind: "chair", yaw: -0.45 }),
+      Object.freeze({ x: -167, z: -1, r: 0.55, kind: "crate", yaw: 0.25 }),
+      Object.freeze({ x: -153, z: -1, r: 0.50, kind: "shelf", yaw: -Math.PI / 2 })
     ]),
     hazards: Object.freeze([Object.freeze({ type: "blackPool", x: -160, z: -1, radius: 1.55, retreatRadius: 3.0 })]),
     targets: Object.freeze([
@@ -272,7 +296,7 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
           m1Page("Observation", "[ le phénomène semble lié à ta présence, mais rien ne prouve encore son origine ]")
         ]
       }),
-      m1Target("house3-names", "LIRE LES NOMS OPTIONNELS", -155, 4, "letter", {
+      m1Target("house3-names", "LIRE LES NOMS OPTIONNELS", -155, 4, "clue", {
         flag: "house3Names", optional: true, y: 0.45,
         pages: [m1Page("Noms sur une poutre", "[ sept prénoms sont gravés. Le dernier a été recouvert de cendre. Cette trace facultative ne donne aucune direction ]")]
       }),
@@ -290,10 +314,22 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
     id: "chapel", title: "Chapelle de Valmire", center: Object.freeze([-200, 0]), width: 24, depth: 30,
     spawn: Object.freeze({ x: -200, z: 12.5, yaw: 0 }),
     rects: Object.freeze([
-      Object.freeze({ x: -206, z: 3, w: 5, d: 1.2 }), Object.freeze({ x: -194, z: 3, w: 5, d: 1.2 }),
-      Object.freeze({ x: -206, z: -3, w: 5, d: 1.2 }), Object.freeze({ x: -194, z: -3, w: 5, d: 1.2 })
+      Object.freeze({ x: -206, z: 3, w: 5, d: 1.2, targetId: "chapel-pews" }),
+      Object.freeze({ x: -194, z: 3, w: 5, d: 1.2, kind: "pew", overturned: true }),
+      Object.freeze({ x: -206, z: -3, w: 5, d: 1.2, kind: "pew" }),
+      Object.freeze({ x: -194, z: -3, w: 5, d: 1.2, kind: "pew", overturned: true })
     ]),
-    obstacles: Object.freeze([Object.freeze({ x: -200, z: -10, r: 0.85 })]),
+    obstacles: Object.freeze([
+      Object.freeze({ x: -200, z: -10, r: 1.00, kind: "altar" }),
+      Object.freeze({ x: -206, z: -10, r: 0.65, targetId: "fresco" }),
+      Object.freeze({ x: -194, z: -10, r: 0.70, targetId: "registry" }),
+      Object.freeze({ x: -210, z: 10, r: 0.50, kind: "column" }),
+      Object.freeze({ x: -190, z: 10, r: 0.50, kind: "column" }),
+      Object.freeze({ x: -210, z: -12, r: 0.50, kind: "column" }),
+      Object.freeze({ x: -190, z: -12, r: 0.50, kind: "column" }),
+      Object.freeze({ x: -209, z: 7, r: 0.55, kind: "crate", yaw: 0.20 }),
+      Object.freeze({ x: -191, z: 7, r: 0.45, kind: "candles" })
+    ]),
     targets: Object.freeze([
       m1Target("fresco", "EXAMINER LA FRESQUE ABÎMÉE", -206, -10, "fresco", {
         flag: "frescoRead", required: true,
@@ -316,7 +352,7 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
           m1Page("Corde immobile", "[ la corde de la cloche est arrachée. Pourtant, une vibration faible court encore dans le bois ]")
         ]
       }),
-      m1Target("drawing", "RAMASSER LE DESSIN OPTIONNEL", -194, 4, "letter", {
+      m1Target("drawing", "RAMASSER LE DESSIN OPTIONNEL", -194, 4, "clue", {
         flag: "drawing", optional: true, y: 0.40,
         pages: [
           m1Page("Dessin à la craie", "[ deux silhouettes se tenaient devant une cloche brisée. L’une a été effacée par une main d’enfant ]"),

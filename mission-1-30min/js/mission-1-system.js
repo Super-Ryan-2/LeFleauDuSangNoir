@@ -350,6 +350,49 @@ function createMission1System(scene, camera, options = {}) {
     return mesh;
   }
 
+  function addZoneModel(group, zone, kind, x, z, options = {}) {
+    const model = createProceduralObjectModel(kind, {
+      name: options.name || `mission1-${zone.id}-${kind}-${options.index || 0}`,
+      id: options.id || "",
+      width: options.width,
+      depth: options.depth,
+      height: options.height,
+      yaw: options.yaw || 0,
+      scale: options.scale,
+      color: options.color,
+      overturned: options.overturned
+    });
+    model.position.set(x, options.y || 0, z);
+    group.add(model);
+    return model;
+  }
+
+  function buildInteriorDetails(zone, group) {
+    const [cx, cz] = zone.center;
+    const chapel = zone.id === "chapel";
+    addZoneModel(group, zone, "rug", cx, cz + (chapel ? 1 : 4), {
+      name: `mission1-${zone.id}-rug`,
+      width: chapel ? 2.6 : 3.2,
+      depth: chapel ? 20 : 4.2,
+      color: chapel ? "#4b5848" : "#58483a"
+    });
+    const wallX = zone.width / 2 - 0.30;
+    [-1, 1].forEach((side) => {
+      const x = cx + side * wallX;
+      proceduralBox(group, `interior-wall-rail-${zone.id}-${side}`, [0.16, 0.18, zone.depth - 1.6], [x, 2.85, cz], "#302822");
+      [-zone.depth / 4, zone.depth / 4].forEach((offset, index) => {
+        const z = cz + offset;
+        proceduralBox(group, `interior-wall-post-${zone.id}-${side}-${index}`, [0.16, 2.85, 0.16], [x, 1.43, z], "#302822");
+        proceduralBox(group, `interior-candle-bracket-${zone.id}-${side}-${index}`, [0.34, 0.10, 0.34], [x - side * 0.20, 2.05, z], "#646b6a");
+        proceduralCylinder(group, `interior-wall-candle-${zone.id}-${side}-${index}`, 0.055, 0.065, 0.30, 7, [x - side * 0.20, 2.25, z], "#d2d0d0");
+        proceduralCone(group, `interior-wall-flame-${zone.id}-${side}-${index}`, 0.07, 0.20, 7, [x - side * 0.20, 2.50, z], "#ffb34d", [0, 0, 0], true);
+      });
+    });
+    [-zone.depth / 4, zone.depth / 4].forEach((offset, index) => {
+      proceduralBox(group, `interior-ceiling-beam-${zone.id}-${index}`, [zone.width - 1.0, 0.18, 0.18], [cx, 3.88, cz + offset], "#302822");
+    });
+  }
+
   function buildGenericZone(zone, group) {
     const [cx, cz] = zone.center;
     const floorTexture = getGroundTexture().clone();
@@ -375,10 +418,36 @@ function createMission1System(scene, camera, options = {}) {
     addBox(group, { x: cx, z: cz + zone.depth / 2, w: zone.width + 1, d: 0.5 }, wallHeight, wallColor);
     addBox(group, { x: cx - zone.width / 2, z: cz, w: 0.5, d: zone.depth }, wallHeight, wallColor);
     addBox(group, { x: cx + zone.width / 2, z: cz, w: 0.5, d: zone.depth }, wallHeight, wallColor);
-    (zone.rects || []).forEach((rect) => addBox(group, rect, zone.outdoor ? 1.6 : 2.5, wallColor));
+    (zone.rects || []).forEach((rect, index) => {
+      if (rect.targetId) return;
+      if (rect.kind) {
+        addZoneModel(group, zone, rect.kind, rect.x, rect.z, {
+          index,
+          width: Math.max(0.5, rect.w - 0.4),
+          yaw: rect.yaw || 0,
+          overturned: rect.overturned
+        });
+        return;
+      }
+      addBox(group, rect, zone.outdoor ? 1.6 : 2.5, wallColor);
+    });
 
     (zone.obstacles || []).forEach((obstacle, index) => {
+      if (obstacle.targetId) return;
       const pillar = zone.id === "arena" || zone.id === "millInterior";
+      if (obstacle.kind && !pillar) {
+        addZoneModel(group, zone, obstacle.kind, obstacle.x, obstacle.z, {
+          index,
+          width: obstacle.width,
+          depth: obstacle.depth,
+          height: obstacle.height,
+          yaw: obstacle.yaw || 0,
+          scale: obstacle.scale,
+          color: obstacle.color,
+          overturned: obstacle.overturned
+        });
+        return;
+      }
       const geometry = pillar
         ? new THREE.CylinderGeometry(obstacle.r * 0.88, obstacle.r, 4.2, 8)
         : new THREE.BoxGeometry(obstacle.r * 1.7, 1.25, obstacle.r * 1.7);
@@ -387,6 +456,8 @@ function createMission1System(scene, camera, options = {}) {
       mesh.name = `mission1-${zone.id}-obstacle-${index}`;
       group.add(mesh);
     });
+
+    if (["house1", "house2", "house3", "chapel"].includes(zone.id)) buildInteriorDetails(zone, group);
 
     const light = new THREE.PointLight("#8294b8", 0.72, Math.max(zone.width, zone.depth) * 1.4, 2);
     light.position.set(cx, 3.6, cz);
