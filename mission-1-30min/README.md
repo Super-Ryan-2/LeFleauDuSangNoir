@@ -1,34 +1,32 @@
 # Mission 1 : Les Cendres de Valmire
 
-Version candidate multi-fichiers de **LeFléauDuSangNoir**, publiée sur GitHub Pages. Cette révision restaure les anciens designs extérieurs R2 après le refus explicite de Ryan, tout en conservant les corrections fonctionnelles et le mobilier intérieur. Le périmètre de test reste le village et le chemin **jusqu’au refuge**.
+Version candidate multi-fichiers de **LeFléauDuSangNoir**, publiée sur GitHub Pages. Les anciens designs extérieurs R2 sont conservés. La dernière passe retire les images de porte flottantes et révise les matières des intérieurs, sans valider leur rendu à la place de Ryan. Le périmètre de test reste le village et le chemin **jusqu’au refuge**.
 
 ## Jouer
 
 1. Ouvrir https://super-ryan-2.github.io/LeFleauDuSangNoir/LeFleauDuSangNoir-Mission1-30min.html puis recharger avec **Ctrl+F5** pour vider l’ancienne version du cache.
 2. Choisir **« Jouer la mission 1 »**, puis cliquer dans le jeu pour prendre le contrôle.
-3. Retester la même zone que sur la capture refusée. Suivre le marqueur **« PRENDRE LE CHEMIN DU MOULIN »** et appuyer sur **E** devant l’enseigne du chemin. Les maisons, le puits, l’Aveugle et les autres lectures du village sont facultatifs.
-4. Dans le chemin des cendres, suivre la route vers le moulin. **Seule la sortie vers le moulin est obligatoire.** Les éclats, le chariot, le corps, la maison effondrée, le refuge et l’enseigne sont facultatifs.
-5. Pour cette passe de test, s’arrêter au **refuge** et signaler les défauts visuels, les collisions, la console et le rythme. Ne pas évaluer le boss, le rite ou la sortie avant d’avoir validé ces corrections.
+3. Approcher la première maison : aucune image de porte ne doit flotter devant la façade. Appuyer sur **E** devant le seuil pour entrer. Il s’agit d’une transition d’interaction, pas d’un passage physique continu à travers la façade.
+4. Dans la première maison, examiner le foyer froid avec **E** et juger les couleurs réelles du bois, de la pierre, du métal et des bûches sous la lanterne. Vérifier aussi que le mobilier ne bloque pas le déplacement.
+5. Suivre le marqueur **« PRENDRE LE CHEMIN DU MOULIN »**. Les maisons, le puits, l’Aveugle et les autres lectures du village sont facultatifs. Dans le chemin, seule la sortie vers le moulin est obligatoire.
+6. Pour cette passe, s’arrêter au **refuge** et signaler les défauts visuels, les collisions, la console et le rythme. Ne pas évaluer le boss, le rite ou la sortie avant d’avoir validé ces corrections.
 
 **Aucun kill n’est requis pour progresser.** L’ancien fichier `LeFléauDuSangNoir.html` est une version partielle conservée séparément ; ne pas l’utiliser pour tester cette candidate.
 
-## Révision après le retour de Ryan
+## Révisions publiées
 
-Le revert sélectif du code est publié dans le commit `e318f0cbc149aebabae200325e5be30a5a383710`. Il ne revient pas globalement à l’ancienne version, afin de ne pas supprimer les corrections fonctionnelles.
-
-- **Design extérieur :** les anciens blocs R2 des arbres, props, feux, portes des villageois et icônes sont restaurés à l’identique depuis `27f3b48bbf442b6f3d01c4f15673f1a6b53bf9a8`. Les cibles extérieures redeviennent des icônes pixel avec leur orientation et leur oscillation R2.
-- **Ajouts refusés retirés :** les 19 arbres et rochers ajoutés au chemin, le constructeur de décorations 3D et les nouvelles barrières 3D sont supprimés. Les palissades canoniques de Valmire sont conservées sous leur forme R2 en sprites.
-- **Intérieurs :** les modèles procéduraux et le mobilier des zones `house1`, `house2`, `house3` et `chapel` sont conservés. Ryan indique qu’ils semblent meilleurs, mais leur rendu réel reste à retester.
-- **Corrections conservées :** portes alignées, trajectoires des PNJ hors des murs, village élargi, exploration facultative et vrai chemin extérieur. Ces points ne sont pas encore validés par un playtest complet.
-- **Souris :** le correctif des dialogues avec **E** est conservé. Ryan confirme que le bug de souris a disparu dans sa capture ; **Échap** reste la pause volontaire.
-- **Direction artistique :** ne plus ajouter de modèles, barrières ou décorations 3D extérieurs sans demande explicite de Ryan. Le cap reste le pixel art sombre 16 bits et les anciens designs R2 pour l’extérieur.
+- **Extérieur R2 :** le commit `e318f0cbc149aebabae200325e5be30a5a383710` restaure les anciens blocs R2 et retire les décorations ainsi que les barrières 3D ajoutées sans demande. Ne plus ajouter de modèles, barrières ou décorations 3D extérieurs sans accord explicite de Ryan.
+- **Portes flottantes :** le commit `6d0001dae54ea6f18f32f5d8c7cbcf2a4f4abf51` supprime la cible `gate`, le drapeau `gateOpen` et les images de porte devant les façades. Le commit `68974e69b0c6b28ce5d6765c2f9727ca08f928a0` répare la publication complète du système. Sept cibles conservent leur interaction **E** avec `hideIcon: true` : les seuils de `house1`, `house2`, `house3`, `chapel` et trois portes de PNJ. Les vraies portes R2 des villageois restent visibles.
+- **Matières intérieures :** le commit `8639703783e382a4a2d67844afc0cbcc996c1266` corrige la conversion sRGB uniquement dans `house1`, `house2`, `house3` et `chapel`. Cinq textures natives 16 × 16 mutualisées ajoutent du détail au bois, à la pierre, au métal, au tissu et au bois carbonisé. Ce sont des multiplicateurs en `THREE.LinearEncoding`, pas de nouveaux albedos sRGB. Les planches, pieds, pierres, bûches, cendres, anses et pieds du chaudron sont détaillés sans nouvelle couleur hors des palettes existantes.
+- **Périmètre préservé :** correctif de souris, mobilier procédural, alignement des seuils, trajectoires des PNJ hors des murs, village élargi, exploration facultative et vrai chemin extérieur. Les intérieurs restent une proposition à juger dans le jeu, pas un design validé.
+- **Souris :** le correctif des dialogues avec **E** est conservé. Ryan a confirmé la disparition du bug précédent ; **Échap** reste la pause volontaire.
 
 ## Commandes
 
 - **WASD** : se déplacer.
 - **Souris** : regarder.
 - **Clic** : épée pendant le contrôle.
-- **E** : interagir et faire avancer les dialogues sans perdre le contrôle.
+- **E** : interagir, entrer dans les maisons par leur seuil et faire avancer les dialogues sans perdre le contrôle.
 - **F** : lanterne.
 - **R** : soin.
 - **Espace** : saut.
@@ -67,13 +65,14 @@ Ne pas recompresser, régénérer ou reformater les assets gelés dans `prologue
 
 ## Validation et limites
 
-Sur le revert `e318f0c` :
+Sur les sources publiées dans `8639703783e382a4a2d67844afc0cbcc996c1266` :
 
-- **660 contrôles système PASS**, dont les deux trajets directs sans interaction forcée, les sprites R2 extérieurs, le mobilier intérieur, les PNJ et les collisions du chemin.
-- **61 contrôles runtime Pages simulé PASS**, avec **79 rendus factices**, dont les dialogues sans perte de capture et la sortie du chemin sans refuge ni enseigne.
-- **186 contrôles statiques Pages PASS**, dont la syntaxe des 12 scripts, la CSP, les références locales, la restauration exacte des blocs R2 et les invariants de la candidate.
-- Les 33 frames, les cinq pages de l’Aveugle, `menu-prologue-init.js`, `standalone-helpers.js`, `prologue-frames.js` et la coquille HTML sont inchangés.
+- **845 contrôles système PASS**, dont les trajets directs, les collisions, les PNJ, les interactions **E** sans icône flottante et le périmètre extérieur R2.
+- **66 contrôles runtime Pages simulé PASS**, avec **80 rendus factices**, dont l’entrée par **E** et les matériaux du chaudron après une transition simulée.
+- **203 contrôles statiques Pages PASS** et syntaxe des **12 scripts** vérifiée avec `node --check`.
+- **33 contrôles PASS** sur l’export des géométries, matériaux et textures utilisés pour la planche logicielle. L’inspection de cette planche distingue mieux les matières, mais ce n’est pas une capture WebGL.
+- Aucun avertissement Three.js dans les tests système et runtime. Les avertissements Node `UNDICI-EHPA` sont environnementaux et sans rapport avec le jeu.
 
-Ces tests utilisent des DOM, renderer et Web Audio simulés. Ils ne prouvent ni le rendu WebGL réel, ni les performances, ni l’écoute, ni le plaisir de jeu. Aucun navigateur réel ni playtest humain complet n’a été validé. Ryan a seulement confirmé la disparition du bug de souris et trouvé les intérieurs meilleurs sur sa capture.
+Ces tests utilisent des DOM, renderer et Web Audio simulés. Ils ne prouvent ni le rendu WebGL réel, ni les couleurs sous la lanterne, ni les performances, ni l’écoute, ni le plaisir de jeu. Aucun navigateur réel ni playtest humain complet n’a été validé. Ryan a confirmé la disparition du bug de souris, mais son dernier retour refuse les portes flottantes et demande une nette amélioration des objets et de leurs couleurs.
 
 Les anciennes estimations de durée décrivaient une version avec des lectures obligatoires et **ne s’appliquent plus à cette révision**. La durée n’a pas été recalculée. Ne pas ajouter de remplissage obligatoire pour atteindre 30 minutes ; le canon de durée reste à arbitrer après un vrai playtest.
