@@ -1330,3 +1330,9 @@ function createFirstPersonView(scene) {
   weaponRoot.add(lanternMesh);
   scene.add(weaponRoot);
 
+  const lanternLight = new THREE.PointLight("#ffb46b", 2.9, 11, 2);
+  scene.add(lanternLight);
+
+  return { weaponRoot, swing, sword, bloodMesh, updateBlood, getBloodStep: () => bloodStep, lanternMesh, lanternLight };
+}
+
