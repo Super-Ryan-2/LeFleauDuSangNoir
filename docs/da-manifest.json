@@ -306,5 +306,296 @@
       "family": "surface",
       "status": "PROPOSITION R2 · PIGNONS VERTICAUX CONSERVÉS, MURS SOUS ÉGOUTS, TUILES EN GÉOMÉTRIE SÉPARÉE"
     }
+  },
+  "mission1Candidate": {
+    "status": "CANDIDAT NON DÉPLOYÉ, TÉLÉVERSEMENT MANUEL, VALIDATION NAVIGATEUR ET PLAYTEST REQUIS",
+    "rootHtmlUpdated": false,
+    "gitHubPagesUpdated": false,
+    "baseCommit": "1224bfe203d1d3cdc2166f3ae622254d53fcebfb",
+    "build": {
+      "file": "LeFleauDuSangNoir-Mission1-30min.html",
+      "bytes": 2405201,
+      "sha256": "807a8015013bd41d7a236905f9eb69b3a7b6f1249ef70dea79205d7ac7f12e59"
+    },
+    "auditReport": {
+      "path": "docs/mission-1-30min-audit.md",
+      "sha256": "5c5cfb7ba5e7efac7f967824982d37d5ad3aa498ff810aad65b7b77eaf6aeac9",
+      "bytes": 14929
+    },
+    "sourceSha256": {
+      "standalone-helpers.js": "ed2355361d05eb38acead02f52294952c07f99ff8591cc7dc9e70277e056c978",
+      "standalone-app.js": "51d6f432aeb4688ea0bc7ab4abc98b059ff9907f7ea0f2a8b730fb5d1b3c384d",
+      "prologue-frames.js": "934d0d5e43a8aa6246a057690f24bb9b799d794f688abc14e0344f4ef5fa0f00",
+      "audio-system.js": "0dd160b948c35cf6f06b945c31eee95c2451a084ea04e59ee9a035d1ebf2f90a",
+      "rodeur-system.js": "f41f727dcfc81b1b225e6a5bcd93a6596be7a8d53c43f09c04298cfbaed434e0",
+      "arrival-system.js": "ba1918fe1fe8544e306218466bc9fb5bd8338c8ccfe1b8e980df65481523990b",
+      "village-interactions.js": "7bf15a60716db9fcfcdc1badcae4c5fd7e4a3474c81e64ca18713a1106ca60f5",
+      "prologue-draw.js": "aa3ff3f248c439b88eab8b82c47accd27d1e451085d00df38611526a7dc852db",
+      "mission-1-content.js": "921c63568a2d99bbda527d1949f9d1d1a593e2f455bd3f840e4c1f858fda5f19",
+      "mission-1-system.js": "8656e94a5729c97a087f64cc60ff915ba17f7a41cd517893e6960ff12f3d423f",
+      "menu-prologue-init.js": "dd2f9f89e505ebc8ac8a2d54d8bae7a2acb278c613e455d80729881fa5a863ab",
+      "menu-prologue-template.html": "23e17fb71afde591b5e4d602d5e6d012b2cb48050321985910cb8a3da8f226d6",
+      "menu-prologue-style.css": "6b3dbf530ecd16fdeebf6a5302a2a429e8a80cf2acdfbdbbab78c34b25d7c710",
+      "pixel-font.css": "a9d3ca4097413f1713de7958af7a2095c16271d9ea82cb1cd5dc24270bac59d8",
+      "three.r128.min.js": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2",
+      "THREE-LICENSE.txt": "7dddf7c5b8fd10ee654db8857d75d104b5557889aa5a91fc4ca545ea7c07062f"
+    },
+    "preservedAssets": {
+      "validatedFrames": 33,
+      "policy": "Les frames villageois, Aveugle et cadavres ainsi que les rasters R2 ne sont pas réencodés par ce build.",
+      "prologueFramesSha256": "934d0d5e43a8aa6246a057690f24bb9b799d794f688abc14e0344f4ef5fa0f00",
+      "rodeurDesign": "EN ATTENTE DE VALIDATION PAR RYAN",
+      "blackBlood": "#000000",
+      "humanBlood": "Réservé aux 6 frames de l’Aveugle non infecté"
+    },
+    "newAssets": [
+      {
+        "key": "mission1-icons",
+        "source": "Dessin procédural dans mission-1-system.js",
+        "raster": [
+          128,
+          128
+        ],
+        "family": "surface",
+        "colors": [
+          "#000000",
+          "#302822",
+          "#90827e",
+          "#d2d0d0"
+        ]
+      },
+      {
+        "key": "mission1-mere-idle/windup/dead",
+        "source": "Dessin procédural dans mission-1-system.js",
+        "raster": [
+          64,
+          96
+        ],
+        "family": "surface",
+        "colors": [
+          "#000000",
+          "#1c1816",
+          "#454c52",
+          "#90827e",
+          "#d2d0d0"
+        ]
+      },
+      {
+        "key": "mission1-zone-geometry",
+        "source": "Géométries Three.js et textures R2 réutilisées",
+        "raster": null,
+        "family": "surface",
+        "colors": [
+          "#11141b",
+          "#454c52",
+          "#4b5848",
+          "#58483a",
+          "#646b6a",
+          "#777d8c"
+        ]
+      },
+      {
+        "key": "mission1-mill-path-geometry",
+        "source": "Chemin des cendres procédural dans mission-1-content.js et mission-1-system.js, textures R2 réutilisées",
+        "raster": null,
+        "resolution": {
+          "largeurMetres": 20,
+          "profondeurMetres": 500,
+          "grilleCollisionMetres": 0.25
+        },
+        "family": "surface",
+        "colors": [
+          "#454c52",
+          "#58483a",
+          "#777d8c",
+          "#8294b8"
+        ]
+      },
+      {
+        "key": "mission1-chimes-audio",
+        "source": "Oscillateurs procéduraux dans audio-system.js : 146,83, 220 et 329,63 Hz, sans échantillon externe ni voix",
+        "raster": null,
+        "family": "audio-procedural",
+        "colors": []
+      },
+      {
+        "key": "mission1-hud",
+        "source": "menu-prologue-template.html et menu-prologue-style.css",
+        "raster": null,
+        "family": "interface-html-css",
+        "colors": [
+          "#11141b",
+          "#646b6a",
+          "#90827e",
+          "#d2d0d0"
+        ]
+      },
+      {
+        "key": "mission1-telegraphs",
+        "source": "Géométries Three.js",
+        "raster": null,
+        "family": "surface+fire",
+        "colors": [
+          "#afafb5",
+          "#d2d0d0",
+          "#f07d28"
+        ]
+      },
+      {
+        "key": "mission-1-chemin-cendres-planche",
+        "source": "Schéma de documentation généré par tests/render_mill_path.py depuis les définitions du build candidat, pas une capture WebGL",
+        "sourceSha256": "866e326667a8e8fe1fce29a70aeafd912bac056d42b385b053db30fc45999b91",
+        "buildSha256": "807a8015013bd41d7a236905f9eb69b3a7b6f1249ef70dea79205d7ac7f12e59",
+        "raster": null,
+        "viewBox": [
+          1440,
+          864
+        ],
+        "family": "documentation-hors-runtime",
+        "colors": [
+          "#11141b",
+          "#1c1d25",
+          "#293039",
+          "#58483a",
+          "#646b6a",
+          "#7b8063",
+          "#8294b8",
+          "#90827e",
+          "#d2d0d0",
+          "#f07d28"
+        ],
+        "svgSha256": "9967893a9b591ceb05881ff572d92c86b1b743a573776c62c6265524c9a30f3c",
+        "pngSha256": "f22d911ab3192f92b421aa2ecddcdcd6b3a1951c4ea7add0c7fb6988d7f277d9",
+        "status": "PLANCHE LOGICIELLE INSPECTEE, VALIDATION WEBGL ET PLAYTEST OUVERTS"
+      }
+    ],
+    "reusedR2MaterialColors": {
+      "#777d8c": "standalone-app.js, sol du village",
+      "#8294b8": "standalone-app.js, lumière directionnelle",
+      "#11141d": "standalone-app.js, émissif des sprites"
+    },
+    "tests": {
+      "system": {
+        "status": "PASS",
+        "checks": 543
+      },
+      "runtimeSimulated": {
+        "status": "PASS",
+        "checks": 53,
+        "renderCount": 80
+      },
+      "build": {
+        "status": "PASS",
+        "checks": 34
+      },
+      "durationModel": {
+        "status": "CALCUL ABOUTI, HYPOTHÈSES NON MESURÉES",
+        "gridMeters": 0.25,
+        "collisionRadiusMeters": 0.34,
+        "directDistanceMeters": 842.41,
+        "withRegistryReturnDistanceMeters": 983.25,
+        "interactionCounts": {
+          "millPath": 21,
+          "direct": 64,
+          "directMill": 4,
+          "errorMill": 14,
+          "withError": 74,
+          "optional": 7,
+          "exploration": 81,
+          "note": "Comptage des cibles E des routes, +2 pour la sortie de cachette de la maison 1 et la formule du puits, +1 pour la sortie de cachette après erreur. Les déclencheurs automatiques de flaque et le coup du tutoriel sont exclus et couverts par les autres hypothèses."
+        }
+      },
+      "evidenceSha256": {
+        "final-system.log": "28b72a8d17b2bd5e92566331f1347112d40b8854dbf07a861238459e3a2db123",
+        "final-runtime.log": "020765517d14c3c84cdb01aad032ddf4b4b261e3deee4eb7d79871553d1c7802",
+        "final-duration.log": "b04657b38c49ff06f7ee0ab888cd68732f770813524314f845a14abe8f7afb34",
+        "final-build.log": "c0f1b8d33aa31e6d39de8e7544a023208cc9e70e84bfe9f3b3925caea506eb4c",
+        "system-test-results.json": "3c21fecbec1aa51956054fb7a70fe5eeeea7b1f5bd5c2af093d6a72a9c78ce43",
+        "runtime-test-results.json": "e25ef2f6e41e36f3d1652a1b8203f67491ace0c700ae7a8ce7ca04ccda2d1bef",
+        "duration-audit-results.json": "1f85a92524d89d586992a24633462fff85d595ceffb36b0d017d5388678c132d",
+        "build-audit-results.json": "84396720e2f1860a37a4aa30831beee5973ba39c547ed6de4b4b0a30703c9c90"
+      }
+    },
+    "durationEstimatesMinutes": {
+      "speedrunInforme": {
+        "atBossDefeated": 9.22,
+        "throughRite": 9.42,
+        "fullMission": 9.93,
+        "meetsThirtyMinutesAtBoss": false,
+        "assumptions": {
+          "id": "speedrun-informe",
+          "label": "Speedrun informé, stress test avec boss à 90 s",
+          "route": "direct",
+          "routeFactor": 1,
+          "speed": 2.4,
+          "interactionSeconds": 1,
+          "interactions": 64,
+          "encounterSeconds": 8,
+          "encounters": 5,
+          "tutorialSeconds": 20,
+          "pursuitSeconds": 0,
+          "bossSeconds": 90,
+          "observationSeconds": 0
+        }
+      },
+      "premierePartieAttentiveAvecRetour": {
+        "atBossDefeated": 34.38,
+        "throughRite": 35.0,
+        "fullMission": 36.71,
+        "meetsThirtyMinutesAtBoss": true,
+        "assumptions": {
+          "id": "joueur-normal",
+          "label": "Première partie attentive, erreur de vanne et retour au registre",
+          "route": "withError",
+          "routeFactor": 1.55,
+          "speed": 1.35,
+          "interactionSeconds": 4,
+          "interactions": 74,
+          "encounterSeconds": 30,
+          "encounters": 5,
+          "tutorialSeconds": 60,
+          "pursuitSeconds": 45,
+          "bossSeconds": 300,
+          "observationSeconds": 120
+        }
+      },
+      "explorationPrudente": {
+        "atBossDefeated": 50.64,
+        "throughRite": 51.51,
+        "fullMission": 54.46,
+        "meetsThirtyMinutesAtBoss": true,
+        "assumptions": {
+          "id": "exploration",
+          "label": "Exploration prudente, retour au registre et secondaires",
+          "route": "withError",
+          "routeFactor": 2.1,
+          "speed": 1.2,
+          "interactionSeconds": 5,
+          "interactions": 81,
+          "encounterSeconds": 40,
+          "encounters": 5,
+          "tutorialSeconds": 90,
+          "pursuitSeconds": 75,
+          "bossSeconds": 360,
+          "observationSeconds": 240
+        }
+      }
+    },
+    "durationLimit": "Estimations de conception, pas des playtests. Le minimum de 30 minutes avant la fin du boss n’est pas garanti, le speedrun informé restant sous 10 minutes.",
+    "canonDecisionRequired": "La bible vise 30 minutes pour la mission entière et une slice de 25 à 35 minutes. La nouvelle consigne place 30 minutes avant la fin du boss. Ne pas réécrire le canon sans arbitrage de Ryan et playtest.",
+    "manualUpload": {
+      "rootFile": "LeFleauDuSangNoir-Mission1-30min.html",
+      "overwriteCurrentRootHtml": false,
+      "expectedBytes": 2405201,
+      "expectedSha256": "807a8015013bd41d7a236905f9eb69b3a7b6f1249ef70dea79205d7ac7f12e59"
+    },
+    "validationLimits": [
+      "Aucun rendu WebGL navigateur validé à ce stade.",
+      "Aucun playtest humain ou mesure de durée humaine à ce stade.",
+      "Les nouveaux visuels sont des propositions et ne modifient pas les assets gelés.",
+      "DOM, renderer et Web Audio factices dans les tests runtime.",
+      "Aucune écoute réelle, mesure de performance, validation tactile ou manette.",
+      "La planche est un schéma logiciel inspecté, pas une capture WebGL."
+    ]
   }
 }
