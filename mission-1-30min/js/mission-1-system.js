@@ -1549,3 +1549,414 @@ function createMission1System(scene, camera, options = {}) {
     state.riteTime = null;
     state.deaths = 0;
     state.tutorialResets = 0;
+    state.checkpoint = { zone: "village", x: 0, z: 38, yaw: 0, id: "entree" };
+    state.valves = [];
+    state.chimes = [];
+    state.pursuit = null;
+    state.lanternOn = true;
+    state.seen = [];
+    state.relicLocation = null;
+    state.ritualStep = 0;
+    state.stats = { distance: 0, enemyKills: 0, bossHits: 0, damageTaken: 0, healing: 0, dashes: 0, clues: 0 };
+    events.length = 0;
+    resetEnemies();
+    hideTelegraphs();
+    camera.position.set(...PLAYER_START);
+    setZoneVisibility();
+    return { x: PLAYER_START[0], z: PLAYER_START[2], yaw: 0 };
+  }
+
+  // ---------- Mouvement, soin, dash et dangers ----------
+
+  function queueDash() {
+    if (!state.player.dashUnlocked) return { ok: false, message: "Aucune capacité spéciale n’est encore débloquée." };
+    if (state.player.dashCooldown > 0 || state.player.healTimer > 0 || state.player.hidden) return { ok: false, message: "Pas de cendre n’est pas encore disponible." };
+    state.player.dashRequested = true;
+    return { ok: true };
+  }
+
+  function requestHeal(currentHealth = null) {
+    const player = state.player;
+    if (Number.isFinite(currentHealth) && currentHealth >= player.maxHp) return { ok: false, message: "Ta vie est déjà pleine. La fiole est conservée." };
+    if (player.fioles <= 0) return { ok: false, message: "Aucune fiole restante. Les checkpoints les réapprovisionnent." };
+    if (player.healTimer > 0 || player.dashTimer > 0 || player.hidden) return { ok: false, message: "Le soin ne peut pas commencer maintenant." };
+    player.fioles -= 1;
+    player.healTimer = 1;
+    emit("healStart", { duration: 1 });
+    return { ok: true, message: "Soin en cours · tu restes vulnérable pendant 1 seconde." };
+  }
+
+  function notifyDamage(amount) {
+    const wasHealing = state.player.healTimer > 0;
+    state.player.healTimer = 0;
+    state.player.invulnerable = Math.max(state.player.invulnerable, 0.45);
+    state.stats.damageTaken += amount;
+    if (wasHealing) emit("healInterrupt");
+  }
+
+  function canTakeDamage() {
+    return !state.player.hidden && state.player.invulnerable <= 0;
+  }
+
+  function resetTutorial(kind, position) {
+    state.tutorialResets += 1;
+    state.player.dashTimer = 0;
+    state.player.dashRequested = false;
+    state.player.invulnerable = 0.55;
+    state.player.jumpHeight = 0;
+    state.player.verticalVelocity = 0;
+    position.x = 200;
+    position.z = 6;
+    emit("tutorialReset", { kind, message: kind === "hole" ? "La chute ramène au début du passage. Place-toi au bord et utilise Maj." : "Les flammes ramènent au début du passage. Traverse-les avec Maj." });
+  }
+
+  function checkHazards(position) {
+    if (state.zone === "house3") {
+      const distance = Math.hypot(position.x + 160, position.z + 1);
+      if (!flag("house3PoolApproach") && distance < 1.55) {
+        setFlag("house3PoolApproach");
+        emit("clue", { id: "black-pool-approach", optional: true });
+      } else if (flag("house3PoolApproach") && !flag("house3Pool") && distance > 3.0) {
+        setFlag("house3Pool");
+        emit("clue", { id: "black-pool", optional: true });
+      }
+    }
+    if (state.zone !== "exit") return;
+    const inHole = position.x > 195 && position.x < 205 && position.z < -0.15 && position.z > -5.15;
+    if (inHole && state.player.dashTimer <= 0 && state.player.jumpHeight < 0.25) {
+      resetTutorial("hole", position);
+      return;
+    }
+    if (position.z < -5.15 && !flag("holeCrossed")) {
+      setFlag("holeCrossed");
+      emit("tutorialCrossed", { kind: "hole" });
+    }
+    const inFlames = position.x > 195 && position.x < 205 && Math.abs(position.z + 10) < 0.62;
+    if (inFlames && state.player.dashTimer <= 0) {
+      resetTutorial("flames", position);
+      return;
+    }
+    if (position.z < -10.65 && !flag("flameCrossed")) {
+      setFlag("flameCrossed");
+      emit("tutorialCrossed", { kind: "flames" });
+    }
+  }
+
+  function movePlayer(position, yaw, keys, step, dialogue = false) {
+    const next = { x: position.x, y: position.y, z: position.z };
+    const player = state.player;
+    if (step <= 0 || dialogue || player.hidden) {
+      next.y = 1.6 + player.jumpHeight;
+      return next;
+    }
+    const previousX = next.x;
+    const previousZ = next.z;
+
+    if (keys.Space && !player.jumpLatch && player.jumpHeight <= 0 && player.dashTimer <= 0) {
+      player.verticalVelocity = 4.4;
+      player.jumpHeight = 0.001;
+      player.jumpLatch = true;
+      emit("jump");
+    }
+    if (!keys.Space) player.jumpLatch = false;
+    if (player.jumpHeight > 0) {
+      player.verticalVelocity -= 12 * step;
+      player.jumpHeight += player.verticalVelocity * step;
+      if (player.jumpHeight <= 0) {
+        player.jumpHeight = 0;
+        player.verticalVelocity = 0;
+      }
+    }
+
+    if (player.dashRequested) {
+      player.dashRequested = false;
+      let forward = (keys.KeyW ? 1 : 0) - (keys.KeyS ? 1 : 0);
+      let side = (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0);
+      if (Math.abs(forward) + Math.abs(side) < 0.1) forward = 1;
+      const length = Math.hypot(forward, side) || 1;
+      forward /= length;
+      side /= length;
+      player.dashX = -Math.sin(yaw) * forward + Math.cos(yaw) * side;
+      player.dashZ = -Math.cos(yaw) * forward - Math.sin(yaw) * side;
+      player.dashTimer = 0.22;
+      // 0,22 s de ruée + 0,75 s de récupération après la ruée.
+      player.dashCooldown = 0.97;
+      player.invulnerable = Math.max(player.invulnerable, 0.16);
+      state.stats.dashes += 1;
+      emit("dash", { distance: 7, duration: 0.22, invulnerability: 0.16 });
+    }
+
+    if (player.dashTimer > 0) {
+      const dashStep = Math.min(step, player.dashTimer);
+      const speed = 7 / 0.22;
+      moveWithCollisions(next, player.dashX * speed * dashStep, player.dashZ * speed * dashStep, PLAYER_COLLISION_RADIUS, true);
+      player.dashTimer = Math.max(0, player.dashTimer - dashStep);
+    } else {
+      let forward = (keys.KeyW ? 1 : 0) - (keys.KeyS ? 1 : 0);
+      let side = (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0);
+      const length = Math.hypot(forward, side);
+      if (length > 1) {
+        forward /= length;
+        side /= length;
+      }
+      let speed = GAME_SPEED;
+      if (player.healTimer > 0) speed *= 0.35;
+      if (options.isAttacking && options.isAttacking()) speed *= 0.55;
+      const dx = (-Math.sin(yaw) * forward + Math.cos(yaw) * side) * speed * step;
+      const dz = (-Math.cos(yaw) * forward - Math.sin(yaw) * side) * speed * step;
+      moveWithCollisions(next, dx, dz, PLAYER_COLLISION_RADIUS, true);
+    }
+
+    // Les corps vivants bloquent le joueur sans conditionner la progression.
+    enemyViews.forEach((actor) => {
+      if (actor.zone !== state.zone || !living(actor)) return;
+      resolveCircle(next, { x: actor.mesh.position.x, z: actor.mesh.position.z, r: actor.radius }, PLAYER_COLLISION_RADIUS);
+    });
+    if (state.zone === "arena" && !flag("bossDefeated") && state.boss.state !== "dormant") {
+      resolveCircle(next, { x: state.boss.x, z: state.boss.z, r: 0.62 }, PLAYER_COLLISION_RADIUS);
+    }
+    constrainZone(next, PLAYER_COLLISION_RADIUS);
+    state.stats.distance += Math.hypot(next.x - previousX, next.z - previousZ);
+    next.y = 1.6 + player.jumpHeight;
+    checkHazards(next);
+    next.y = 1.6 + player.jumpHeight;
+    return next;
+  }
+
+  function updatePursuit(step) {
+    if (!state.pursuit || state.zone !== "millInterior" || state.player.hidden) return;
+    const dx = camera.position.x - state.pursuit.x;
+    const dz = camera.position.z - state.pursuit.z;
+    const distance = Math.hypot(dx, dz) || 1;
+    const speed = state.lanternOn ? 1.85 : 0.45;
+    if (distance > 0.55) {
+      state.pursuit.x += (dx / distance) * speed * step;
+      state.pursuit.z += (dz / distance) * speed * step;
+    }
+    if (distance < 0.72 && state.lanternOn) emit("playerHit", { damage: 20, source: "pursuit" });
+  }
+
+  function update(step, time, context = {}) {
+    const active = Boolean(context.active);
+    const animationEnabled = context.animationEnabled !== false;
+    if (context.mode === "playing" && context.timerActive) state.activeTime += Math.max(0, step);
+    state.lanternOn = Boolean(context.lanternOn);
+
+    if (active) {
+      const player = state.player;
+      player.dashCooldown = Math.max(0, player.dashCooldown - step);
+      player.invulnerable = Math.max(0, player.invulnerable - step);
+      if (player.healTimer > 0) {
+        player.healTimer -= step;
+        if (player.healTimer <= 0) {
+          player.healTimer = 0;
+          state.stats.healing += 1;
+          emit("healEnd", { amount: 45 });
+        }
+      }
+      updateEnemies(step, time, animationEnabled);
+      updateBoss(step);
+      updatePursuit(step);
+    }
+
+    updateVisuals(time, animationEnabled);
+    return drainEvents();
+  }
+
+  function updateVisuals(time, animationEnabled) {
+    const guidance = getGuidanceTarget();
+    targetViews.forEach((view) => {
+      // Les façades gardent leur interaction E, mais aucune icône volante ne
+      // doit réapparaître dans updateVisuals après avoir été masquée une fois.
+      const visible = view.zone === state.zone && isTargetVisible(view.target) && !view.target.hideIcon;
+      view.mesh.visible = visible;
+      view.ring.visible = Boolean(visible && guidance && guidance.id === view.target.id && isTargetEnabled(view.target));
+      if (!visible) return;
+      const done = isTargetDone(view.target);
+      const enabled = isTargetEnabled(view.target);
+      view.ring.material.color.set(done || !enabled ? "#646b6a" : view.target.optional ? "#90827e" : "#d2d0d0");
+      view.ring.material.opacity = done || !enabled ? 0.22 : 0.46;
+      if (view.legacyIcon) {
+        view.mesh.rotation.y = billboardYaw(camera.position, view.target.x, view.target.z);
+        view.mesh.material.color.set(done || !enabled ? "#646b6a" : view.target.optional ? "#90827e" : "#d2d0d0");
+        if (animationEnabled && guidance && guidance.id === view.target.id) {
+          view.mesh.position.y = view.target.y + view.target.size / 2 + Math.sin(time * 2.4) * 0.035;
+        }
+      } else if (view.mesh.userData.doorSlab) {
+        setProceduralDoorOpen(view.mesh, done);
+      }
+    });
+
+    enemyViews.forEach((actor) => {
+      if (actor.zone === state.zone && actor.state !== "dormant") updateEnemyVisual(actor, time, animationEnabled);
+      else actor.mesh.visible = false;
+    });
+
+    const boss = state.boss;
+    const bossVisible = state.zone === "arena";
+    mereMesh.visible = bossVisible && (!flag("bossDefeated") || boss.deathTimer < 2.5);
+    mereHeart.visible = bossVisible && (!flag("heartCollected")) && (flag("puzzleSolved") || flag("bossDefeated"));
+    if (bossVisible) {
+      mereMesh.position.x = boss.x;
+      mereMesh.position.z = boss.z;
+      mereMesh.rotation.y = billboardYaw(camera.position, boss.x, boss.z);
+      const deadProgress = flag("bossDefeated") ? clampNumber(boss.deathTimer / 1.2, 0, 1) : 0;
+      mereMesh.rotation.z = deadProgress * 1.35;
+      mereMesh.position.y = 2.4 - deadProgress * 1.5;
+      const frame = flag("bossDefeated") ? mereFrames.dead : boss.state === "windup" ? mereFrames.windup : mereFrames.idle;
+      if (mereMesh.material.map !== frame) {
+        mereMesh.material.map = frame;
+        mereMesh.material.needsUpdate = true;
+      }
+      mereMesh.material.color.set(boss.flash > 0 ? "#d2d0d0" : "#afafb5");
+      mereHeart.position.set(boss.x, 1.55 - deadProgress, boss.z + 0.15);
+      mereHeart.material.opacity = animationEnabled ? 0.72 + Math.sin(time * 5) * 0.16 : 0.82;
+      updateTelegraphVisuals();
+    } else {
+      hideTelegraphs();
+    }
+  }
+
+  function updateTelegraphVisuals() {
+    hideTelegraphs();
+    const boss = state.boss;
+    if (state.zone !== "arena" || boss.state !== "windup" || !boss.attack) return;
+    const attack = boss.attack;
+    if (attack.type === "sweep") {
+      telegraphs.sweep.visible = true;
+      telegraphs.sweep.position.x = boss.x;
+      telegraphs.sweep.position.z = boss.z;
+      telegraphs.sweep.rotation.z = -attack.angle;
+    } else if (attack.type === "embrace") {
+      telegraphs.embrace.visible = true;
+      telegraphs.embrace.position.x = boss.x;
+      telegraphs.embrace.position.z = boss.z;
+    } else if (attack.type === "rain") {
+      attack.circles.forEach((circle, index) => {
+        const mesh = telegraphs.rain[index];
+        mesh.visible = true;
+        mesh.position.x = circle.x;
+        mesh.position.z = circle.z;
+      });
+    } else if (attack.type === "fireline") {
+      const dx = attack.x2 - attack.x1;
+      const dz = attack.z2 - attack.z1;
+      const length = Math.hypot(dx, dz);
+      telegraphs.fireline.visible = true;
+      telegraphs.fireline.position.set((attack.x1 + attack.x2) / 2, 0.07, (attack.z1 + attack.z2) / 2);
+      telegraphs.fireline.scale.set(1, 1, Math.max(0.1, length));
+      telegraphs.fireline.rotation.y = Math.atan2(dx, dz);
+    }
+  }
+
+  function getNearestTelegraph() {
+    if (state.zone === "arena" && state.boss.state === "windup" && state.boss.attack) return { type: state.boss.attack.type, source: "boss" };
+    let nearest = null;
+    let distance = Infinity;
+    enemyViews.forEach((actor) => {
+      if (actor.zone !== state.zone || actor.state !== "telegraph") return;
+      const current = Math.hypot(camera.position.x - actor.mesh.position.x, camera.position.z - actor.mesh.position.z);
+      if (current < distance) {
+        nearest = { type: "rodeur", source: actor.id };
+        distance = current;
+      }
+    });
+    return nearest;
+  }
+
+  function getThreatLevel() {
+    let threat = 0;
+    enemyViews.forEach((actor) => {
+      if (actor.zone !== state.zone || !living(actor) || actor.state === "idle") return;
+      const distance = Math.hypot(camera.position.x - actor.mesh.position.x, camera.position.z - actor.mesh.position.z);
+      threat = Math.max(threat, clampNumber(1 - distance / RODEUR_AGGRO_RANGE, 0, 1));
+    });
+    if (state.zone === "arena" && !flag("bossDefeated") && !["dormant", "intro"].includes(state.boss.state)) threat = Math.max(threat, 0.85);
+    return threat;
+  }
+
+  function getHudState(yaw = 0) {
+    const guidance = getGuidanceTarget();
+    let marker = "";
+    if (guidance) {
+      const dx = guidance.x - camera.position.x;
+      const dz = guidance.z - camera.position.z;
+      const distance = Math.hypot(dx, dz);
+      const forwardX = -Math.sin(yaw);
+      const forwardZ = -Math.cos(yaw);
+      const rightX = Math.cos(yaw);
+      const rightZ = -Math.sin(yaw);
+      const forward = dx * forwardX + dz * forwardZ;
+      const right = dx * rightX + dz * rightZ;
+      const arrow = Math.abs(forward) > Math.abs(right) ? (forward >= 0 ? "↑" : "↓") : (right >= 0 ? "→" : "←");
+      marker = `${guidance.label} · ${Math.round(distance)} M ${arrow}`;
+    }
+    const bossVisible = state.zone === "arena" && !flag("bossDefeated") && state.boss.state !== "dormant";
+    return {
+      objective: getObjective(),
+      marker,
+      progress: getProgress(),
+      activeTime: state.activeTime,
+      activeTimeLabel: formatTime(state.activeTime),
+      bossTimeLabel: formatTime(state.bossTime),
+      bossFightDurationLabel: formatTime(state.bossFightDuration),
+      riteTimeLabel: formatTime(state.riteTime),
+      zone: state.zone,
+      zoneTitle: MISSION1_ZONE_DEFINITIONS[state.zone].title,
+      maxHp: state.player.maxHp,
+      fioles: state.player.fioles,
+      healTimer: state.player.healTimer,
+      dashUnlocked: state.player.dashUnlocked,
+      dashCooldown: state.player.dashCooldown,
+      hidden: state.player.hidden,
+      pursuit: Boolean(state.pursuit),
+      bossVisible,
+      bossHp: state.boss.hp,
+      bossMaxHp: state.boss.maxHp,
+      bossPhase: state.boss.phase,
+      stats: getStats()
+    };
+  }
+
+  const api = {
+    clampPlayer,
+    reset,
+    respawn,
+    update,
+    movePlayer,
+    playerAttack,
+    interact,
+    completeDialogue,
+    notifyVillageInteraction,
+    getNearestInteraction,
+    getObjective,
+    getProgress,
+    getStats,
+    getHudState,
+    getNearestTelegraph,
+    getThreatLevel,
+    drainEvents,
+    queueDash,
+    requestHeal,
+    clearRequestedActions: () => { state.player.dashRequested = false; },
+    notifyDamage,
+    canTakeDamage,
+    isDashing: () => state.player.dashTimer > 0,
+    getMaxHp: () => state.player.maxHp,
+    getFioles: () => state.player.fioles,
+    onLanternChanged: (enabled) => {
+      state.lanternOn = Boolean(enabled);
+      if (!enabled && state.zone === "house1" && flag("house1Lamp")) setFlag("lanternTutorial");
+    },
+    getState: () => state,
+    getZoneGroups: () => zoneGroups,
+    getTargetViews: () => targetViews,
+    getEnemyViews: () => enemyViews,
+    getBossMesh: () => mereMesh,
+    getTelegraphs: () => telegraphs
+  };
+
+  MISSION1_ACTIVE = api;
+  reset();
+  return api;
+}
