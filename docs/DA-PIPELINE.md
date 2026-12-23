@@ -15,15 +15,15 @@
 
 Pour la candidate Pages, les scripts sont les fichiers de `mission-1-30min/js/` et les styles ceux de `mission-1-30min/css/`. Extraire les preuves de ces fichiers externes, sans recompresser les assets gelés. **Faire un commit sur `main` après chaque modification logique**, puis attendre Pages, recharger avec Ctrl+F5 et tester dans un vrai navigateur. Ne pas utiliser le dossier Desktop historique comme source de publication.
 
-## Révision des modèles et du village du 23 décembre 2026
+## Révision du village et revert DA R2 du 23 décembre 2026
 
-- Les images flottantes des interactions sont remplacées par des modèles procéduraux Three.js reconnaissables, ancrés au sol et alignés sur leurs collisions. Les portes restent dans leur dormant et s’ouvrent par pivot, sans vantail détaché devant l’encadrement.
-- Les PNJ et leurs trajectoires sont déplacés hors des murs. Les intérieurs reçoivent des armoires, lits, tables, chaises, coffres, étagères, bancs, autel et colonnes en volumes 3D.
-- Le village est élargi pour espacer la cloche, le puits et les cibles d’interaction. Le chemin du moulin est reconstruit en extérieur avec sol, route de terre, ornières, barrières, arbres, rochers et herbes, sans murs traversiers.
-- Ces modèles sont des géométries procédurales de travail. Le manifeste ne déclare aucune nouvelle couleur pour cette révision : les matériaux existants sont réutilisés, sans nouvelle texture numérisée ni recompression des assets préservés.
-- Les maisons, le puits, l’Aveugle et les lectures sont facultatifs. Seule la sortie du chemin fait avancer cette zone ; aucune lecture ou attente obligatoire n’est ajoutée pour remplir la durée.
+- Ryan a refusé la proposition 3D extérieure et les barrières ajoutées sans demande. Le commit `e318f0cbc149aebabae200325e5be30a5a383710` restaure donc les anciens blocs R2 des arbres, props, feux et portes des villageois, ainsi que l’atlas d’icônes, depuis `27f3b48bbf442b6f3d01c4f15673f1a6b53bf9a8`.
+- Les cibles extérieures redeviennent des icônes pixel `legacyIcon` avec orientation et oscillation R2. Les 19 arbres et rochers ajoutés au chemin, `buildMillPathDetails` et les nouvelles barrières 3D sont supprimés. Les palissades canoniques de Valmire restent en sprites R2.
+- Le mobilier procédural de `house1`, `house2`, `house3` et `chapel` est conservé, car Ryan trouve les intérieurs meilleurs. Les portes alignées, les trajectoires des PNJ hors des murs et le correctif de capture du pointeur sont également conservés.
+- Le village élargi, l’exploration facultative et le chemin extérieur restent en place. Le chemin compte dix cibles espacées et seule sa sortie est obligatoire. Aucune lecture ou attente obligatoire n’est ajoutée pour remplir la durée.
+- Le manifeste ne déclare aucune nouvelle couleur. La restauration extérieure réutilise les palettes R2 existantes, sans nouvelle texture numérisée ni recompression des assets préservés. Les intérieurs procéduraux conservés réutilisent les matériaux existants.
 
-Cette révision est contrôlée par des tests simulés et des audits statiques. Elle ne constitue ni une validation WebGL dans un vrai navigateur, ni une validation artistique ou un playtest. Ryan doit tester le village et le chemin **jusqu’au refuge seulement** avant toute nouvelle passe sur le boss, le rite ou la sortie.
+Cette révision est contrôlée par des tests simulés et des audits statiques. Elle ne constitue ni une validation WebGL dans un vrai navigateur, ni une validation artistique ou un playtest complet. Les blobs prouvent le contenu du dépôt GitHub, pas les JavaScript effectivement servis par Pages. Ryan doit retester la même zone que sur la capture refusée, puis le village et le chemin **jusqu’au refuge seulement**, avant toute nouvelle passe sur le boss, le rite ou la sortie.
 
 ## Familles et exceptions
 
@@ -54,4 +54,4 @@ Les assets R2 sont des **propositions en attente de validation par Ryan**. La pl
 
 ## Limites de validation
 
-Les aperçus logiciels et les tests Node/Python ne remplacent pas un essai dans un vrai navigateur, une écoute réelle ou un playtest. Le design Rôdeur n’est pas validé tant que Ryan ne l’a pas explicitement accepté.
+Les aperçus logiciels et les tests Node/Python ne remplacent pas un essai dans un vrai navigateur, une écoute réelle ou un playtest. Le design Rôdeur n’est pas validé tant que Ryan ne l’a pas explicitement accepté. Pour la candidate Pages, la proposition 3D extérieure a été refusée et retirée ; la restauration R2 et les intérieurs conservés restent à juger par Ryan dans un vrai navigateur.
