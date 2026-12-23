@@ -302,7 +302,7 @@ function init() {
         showCombatMessage("PHRASE BRISÉE · REPRENDS PAR LE GRAND ÉCLAT", 1.8);
         audio.playChime(event.chime, true);
       } else if (event.type === "chimeSolved") {
-        showCombatMessage("GRAND · MOYEN · PETIT · LE PASSAGE S’OUVRE", 1.8);
+        showCombatMessage("GRAND · MOYEN · PETIT · PHRASE TERMINÉE", 1.8);
         audio.playTransition();
       } else if (event.type === "pursuit") {
         showCombatMessage("MAUVAISE VANNE · ÉTEINS F PUIS CACHE-TOI", 2);

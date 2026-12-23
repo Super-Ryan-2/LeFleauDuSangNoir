@@ -370,133 +370,81 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
   }),
 
   millPath: Object.freeze({
-    id: "millPath", title: "Chemin des cendres", center: Object.freeze([40, -115]), width: 20, depth: 500,
+    id: "millPath", title: "Chemin des cendres", center: Object.freeze([40, -115]), width: 44, depth: 500,
     outdoor: true,
     spawn: Object.freeze({ x: 40, z: 130, yaw: 0 }),
+    // Deux limites latérales seulement. Aucun mur ne traverse la route.
     rects: Object.freeze([
-      Object.freeze({ x: 36, z: 96, w: 12, d: 1.0 }), Object.freeze({ x: 44, z: 72, w: 12, d: 1.0 }),
-      Object.freeze({ x: 36, z: 48, w: 12, d: 1.0 }), Object.freeze({ x: 44, z: 24, w: 12, d: 1.0 }),
-      Object.freeze({ x: 36, z: 0, w: 12, d: 1.0 }), Object.freeze({ x: 44, z: -28, w: 12, d: 1.0 }),
-      Object.freeze({ x: 36, z: -56, w: 12, d: 1.0 }), Object.freeze({ x: 44, z: -84, w: 12, d: 1.0 }),
-      Object.freeze({ x: 36, z: -112, w: 12, d: 1.0 }), Object.freeze({ x: 44, z: -136, w: 12, d: 1.0 }),
-      Object.freeze({ x: 36, z: -160, w: 12, d: 1.0 }), Object.freeze({ x: 44, z: -184, w: 12, d: 1.0 }),
-      Object.freeze({ x: 36, z: -208, w: 12, d: 1.0 }), Object.freeze({ x: 44, z: -232, w: 12, d: 1.0 }),
-      Object.freeze({ x: 44, z: -276, w: 12, d: 1.0 }), Object.freeze({ x: 36, z: -300, w: 12, d: 1.0 }),
-      Object.freeze({ x: 44, z: -324, w: 12, d: 1.0 })
+      Object.freeze({ x: 19.5, z: -115, w: 0.8, d: 500, visual: false }),
+      Object.freeze({ x: 60.5, z: -115, w: 0.8, d: 500, visual: false })
     ]),
     obstacles: Object.freeze([
-      Object.freeze({ x: 43, z: 106, r: 0.55 }), Object.freeze({ x: 35, z: 82, r: 0.60 }),
-      Object.freeze({ x: 45, z: 56, r: 0.55 }), Object.freeze({ x: 35, z: 32, r: 0.60 }),
-      Object.freeze({ x: 45, z: 8, r: 0.55 }), Object.freeze({ x: 34, z: -18, r: 0.60 }),
-      Object.freeze({ x: 45, z: -36, r: 0.50 }), Object.freeze({ x: 34, z: -74, r: 0.55 }),
-      Object.freeze({ x: 46, z: -102, r: 0.60 }), Object.freeze({ x: 34, z: -120, r: 0.50 }),
-      Object.freeze({ x: 35, z: -148, r: 0.55 }), Object.freeze({ x: 45, z: -172, r: 0.60 }),
-      Object.freeze({ x: 35, z: -196, r: 0.50 }), Object.freeze({ x: 45, z: -224, r: 0.55 }),
-      Object.freeze({ x: 35, z: -244, r: 0.50 }), Object.freeze({ x: 35, z: -288, r: 0.55 }),
-      Object.freeze({ x: 45, z: -312, r: 0.60 }), Object.freeze({ x: 35, z: -336, r: 0.50 })
+      Object.freeze({ x: 46, z: 88, r: 1.35, targetId: "path-cart" }),
+      Object.freeze({ x: 46, z: 40, r: 0.55, targetId: "path-corpse" }),
+      Object.freeze({ x: 28, z: -44, r: 0.65, targetId: "path-chime-large" }),
+      Object.freeze({ x: 52, z: -44, r: 0.65, targetId: "path-chime-medium" }),
+      Object.freeze({ x: 52, z: -68, r: 0.65, targetId: "path-chime-small" }),
+      Object.freeze({ x: 50, z: -160, r: 1.50, targetId: "path-collapsed-house" }),
+      Object.freeze({ x: 50, z: -300, r: 2.20, targetId: "path-refuge" }),
+      Object.freeze({ x: 28, z: -325, r: 0.55, targetId: "path-mill-sign" }),
+      Object.freeze({ x: 25, z: 105, r: 0.55, kind: "tree", width: 3.2, height: 6.8 }),
+      Object.freeze({ x: 55, z: 65, r: 0.55, kind: "tree", width: 3.5, height: 7.2 }),
+      Object.freeze({ x: 25, z: 25, r: 0.55, kind: "tree", width: 3.0, height: 6.4 }),
+      Object.freeze({ x: 55, z: -15, r: 0.55, kind: "tree", width: 3.4, height: 7.0 }),
+      Object.freeze({ x: 25, z: -55, r: 0.55, kind: "tree", width: 3.6, height: 7.4 }),
+      Object.freeze({ x: 55, z: -95, r: 0.55, kind: "tree", width: 3.1, height: 6.6 }),
+      Object.freeze({ x: 25, z: -135, r: 0.55, kind: "tree", width: 3.5, height: 7.1 }),
+      Object.freeze({ x: 55, z: -175, r: 0.55, kind: "tree", width: 3.2, height: 6.9 }),
+      Object.freeze({ x: 25, z: -215, r: 0.55, kind: "tree", width: 3.4, height: 7.3 }),
+      Object.freeze({ x: 55, z: -255, r: 0.55, kind: "tree", width: 3.0, height: 6.5 }),
+      Object.freeze({ x: 25, z: -295, r: 0.55, kind: "tree", width: 3.6, height: 7.5 }),
+      Object.freeze({ x: 55, z: -335, r: 0.55, kind: "tree", width: 3.3, height: 7.0 }),
+      Object.freeze({ x: 31, z: 112, r: 0.65, kind: "rock", scale: 0.85, yaw: 0.2 }),
+      Object.freeze({ x: 49, z: 60, r: 0.70, kind: "rock", scale: 1.0, yaw: -0.4 }),
+      Object.freeze({ x: 31, z: -5, r: 0.60, kind: "rock", scale: 0.75, yaw: 0.5 }),
+      Object.freeze({ x: 49, z: -120, r: 0.75, kind: "rock", scale: 1.1, yaw: -0.2 }),
+      Object.freeze({ x: 31, z: -185, r: 0.65, kind: "rock", scale: 0.90, yaw: 0.3 }),
+      Object.freeze({ x: 49, z: -245, r: 0.70, kind: "rock", scale: 1.0, yaw: -0.5 }),
+      Object.freeze({ x: 31, z: -340, r: 0.60, kind: "rock", scale: 0.80, yaw: 0.1 })
     ]),
     hazards: Object.freeze([
       Object.freeze({ type: "blackPool", x: 36, z: 14, radius: 1.55, retreatRadius: 3.0 }),
       Object.freeze({ type: "blackPool", x: 44, z: -208, radius: 1.55, retreatRadius: 3.0 })
     ]),
     targets: Object.freeze([
-      m1Target("path-tracks", "SUIVRE LES TRACES VERS LE MOULIN", 34, 112, "clue", {
-        flag: "pathTracks", required: true, y: 0.30,
-        pages: [
-          m1Page("Traces du moulin", "[ les pas convergent vers le moulin. Les plus larges reviennent vers Valmire ]"),
-          m1Page("Cendre froide", "[ la cendre est froide sur les traces récentes. Quelqu’un est donc passé après l’incendie ]")
-        ]
-      }),
-      m1Target("path-cart", "EXAMINER LE CHARIOT RENVERSÉ", 46, 88, "clue", {
-        flag: "pathCart", required: true, requires: ["pathTracks"], y: 0.35,
+      m1Target("path-cart", "EXAMINER LE CHARIOT RENVERSÉ", 46, 88, "brokenCart", {
+        flag: "pathCart", optional: true, size: 0.85, radius: 2.8,
         pages: [m1Page("Chariot renversé", "[ des planches de barricade sont encore attachées au chariot. Les habitants ont fui dans la même direction ]")]
       }),
-      m1Target("path-door", "ÉCOUTER LA PORTE DES BOIS", 34, 64, "door", {
-        flag: "pathDoor", required: true, requires: ["pathCart"],
-        pages: [m1Page("Derrière les bois", "[ trois coups retardés répondent depuis l’autre côté. Personne ne prononce de mot ]")]
-      }),
       m1Target("path-corpse", "EXAMINER LE CORPS DU CHEMIN", 46, 40, "clue", {
-        flag: "pathCorpse", required: true, requires: ["pathDoor"], y: 0.30,
+        flag: "pathCorpse", optional: true, y: 0.30,
         pages: [m1Page("Corps du chemin", "[ les veines sont noires. Sa main pointe vers une flaque qui semble suivre la pente ]")]
       }),
-      m1Target("path-pool-approach", "APPROCHER DE LA FLAQUE", 34, 16, "clue", {
-        flag: "pathPoolApproach", required: true, requires: ["pathCorpse"], y: 0.30,
-        pages: [m1Page("Flaque sur la pente", "[ le Sang Noir s’étire vers ta botte. Recule maintenant pour observer sa réaction ]")]
-      }),
-      m1Target("path-pool-retreat", "RECULER DEVANT LA FLAQUE", 38, 10, "clue", {
-        flag: "pathPoolRetreat", required: true, requires: ["pathPoolApproach"], y: 0.30,
-        pages: [
-          m1Page("Réaction de la flaque", "[ le Sang Noir se retire vers le moulin. Une vibration répond sous les éclats métalliques plus loin ]"),
-          m1Page("Ordre audible", "[ du plus grave au plus aigu : le grand éclat, l’éclat moyen, puis le petit ]")
-        ]
-      }),
-      m1Target("path-listen", "ÉCOUTER LES ÉCLATS SUSPENDUS", 42, -16, "clue", {
-        flag: "pathListen", required: true, requires: ["pathPoolRetreat"],
-        pages: [m1Page("Trois éclats", "[ le grand, le moyen et le petit éclat sont suspendus au-dessus du passage. Reproduis l’ordre entendu, du plus grave au plus aigu ]")]
-      }),
-      m1Target("path-chime-large", "FRAPPER LE GRAND ÉCLAT", 32, -44, "clue", {
-        action: "chime", chime: "large", flag: "pathChimeLarge", required: true, requires: ["pathListen"],
+      m1Target("path-chime-large", "FRAPPER LE GRAND ÉCLAT", 28, -44, "clue", {
+        action: "chime", chime: "large", flag: "pathChimeLarge", optional: true,
         pages: [m1Page("Grand éclat", "[ une note grave traverse le chemin ]")]
       }),
-      m1Target("path-chime-medium", "FRAPPER L’ÉCLAT MOYEN", 48, -44, "clue", {
-        action: "chime", chime: "medium", flag: "pathChimeMedium", required: true, requires: ["pathListen"],
+      m1Target("path-chime-medium", "FRAPPER L’ÉCLAT MOYEN", 52, -44, "clue", {
+        action: "chime", chime: "medium", flag: "pathChimeMedium", optional: true,
         pages: [m1Page("Éclat moyen", "[ une note intermédiaire répond ]")]
       }),
-      m1Target("path-chime-small", "FRAPPER LE PETIT ÉCLAT", 40, -68, "clue", {
-        action: "chime", chime: "small", flag: "pathChimeSmall", required: true, requires: ["pathListen"],
+      m1Target("path-chime-small", "FRAPPER LE PETIT ÉCLAT", 52, -68, "clue", {
+        action: "chime", chime: "small", flag: "pathChimeSmall", optional: true,
         pages: [m1Page("Petit éclat", "[ une note aiguë achève la phrase ]")]
       }),
-      m1Target("path-gate", "OUVRIR LE PASSAGE DES VANNES", 40, -96, "barricade", {
-        flag: "pathGate", required: true, requires: ["pathChimeSolved"],
-        lockedMessage: "Les trois éclats doivent répondre dans l’ordre entendu près de la flaque.",
-        pages: [m1Page("Passage des vannes", "[ les éclats cessent de vibrer. La barricade s’efface devant le moulin, sans qu’aucune créature doive être tuée ]")]
-      }),
-      m1Target("path-ash-wall", "LIRE LES SYMBOLES SUR LE MUR DE CENDRE", 34, -136, "fresco", {
-        flag: "pathAshWall", required: true, requires: ["pathGate"],
-        pages: [
-          m1Page("Mur de cendre", "[ un œil, une main et un cœur sont tracés dans la suie. L’ordre a été effacé ]"),
-          m1Page("Empreinte", "[ une botte noire s’est arrêtée devant les symboles, puis est repartie vers le moulin ]")
-        ]
-      }),
-      m1Target("path-collapsed-house", "EXAMINER LA MAISON EFFONDRÉE", 46, -160, "clue", {
-        flag: "pathCollapsedHouse", required: true, requires: ["pathAshWall"], y: 0.35,
+      m1Target("path-collapsed-house", "EXAMINER LA MAISON EFFONDRÉE", 50, -160, "clue", {
+        flag: "pathCollapsedHouse", optional: true, size: 1, radius: 3.0,
         pages: [m1Page("Maison effondrée", "[ le toit est tombé vers l’intérieur. Les habitants ont barricadé la porte avant de fuir par l’arrière ]")]
       }),
-      m1Target("path-names", "LIRE LES PRÉNOMS EFFACÉS", 34, -184, "letter", {
-        flag: "pathNames", required: true, requires: ["pathCollapsedHouse"], y: 0.45,
-        pages: [
-          m1Page("Prénoms effacés", "[ sept prénoms sont gravés sur une poutre. Le dernier a été gratté jusqu’au bois brut ]"),
-          m1Page("Reconnaissance", "[ sous la cendre, une silhouette porte la même armure que la tienne. Le dessin est trop abîmé pour identifier son visage ]")
-        ]
-      }),
-      m1Target("path-stream-approach", "APPROCHER DU RUISSEAU NOIR", 46, -208, "clue", {
-        flag: "pathStreamApproach", required: true, requires: ["pathNames"], y: 0.30,
-        pages: [m1Page("Ruisseau noir", "[ le Sang Noir remonte la pente vers ta botte. Recule pour vérifier sa réaction ]")]
-      }),
-      m1Target("path-stream-retreat", "RECULER DEVANT LE RUISSEAU", 42, -220, "clue", {
-        flag: "pathStreamRetreat", required: true, requires: ["pathStreamApproach"], y: 0.30,
-        pages: [m1Page("Même réaction", "[ le flux se retire vers le moulin. La lampe grésille au même moment ]")]
-      }),
-      m1Target("path-last-door", "LIRE LA NOTE DU MEUNIER", 34, -232, "letter", {
-        flag: "pathLastDoor", required: true, requires: ["pathStreamRetreat"], y: 0.45,
-        pages: [
-          m1Page("Note du meunier", "La Mère dort sous la meule. Son Cœur brûle dans sa cage thoracique."),
-          m1Page("Conseil raturé", "[ attends qu’elle s’arrête pour frapper. Les piliers arrêtent son étreinte et les lignes de feu ]")
-        ]
-      }),
-      m1Target("path-bell-frame", "EXAMINER LE CLOCHER SANS CORDE", 34, -275, "clue", {
-        flag: "pathBellFrame", required: true, requires: ["pathLastDoor"],
-        pages: [m1Page("Clocher sans corde", "[ la cloche est immobile. Une vibration faible court pourtant dans le bois, comme au-dessus de la chapelle ]")]
-      }),
-      m1Target("path-refuge", "EXAMINER LE REFUGE DES FUYARDS", 46, -300, "door", {
-        flag: "pathRefuge", required: true, requires: ["pathBellFrame"],
+      m1Target("path-refuge", "EXAMINER LE REFUGE DES FUYARDS", 50, -300, "refuge", {
+        flag: "pathRefuge", optional: true, size: 1, radius: 3.4,
         pages: [
           m1Page("Refuge des fuyards", "[ des couvertures sont encore tièdes. Les survivants sont partis avant toi, vers le moulin ]"),
           m1Page("Marques de peur", "[ toutes les ouvertures sont tournées vers le chemin. Personne ne surveillait la forêt ]")
         ]
       }),
-      m1Target("path-mill-sign", "LIRE L’ENSEIGNE DU MEUNIER", 34, -325, "letter", {
-        flag: "pathMillSign", required: true, requires: ["pathRefuge"], y: 0.45,
+      m1Target("path-mill-sign", "LIRE L’ENSEIGNE DU MEUNIER", 28, -325, "sign", {
+        flag: "pathMillSign", optional: true, size: 1,
         pages: [m1Page("Enseigne du meunier", "[ une meule, un œil, une main et un cœur. Une flèche indique les vannes souterraines ]")]
       }),
       m1Target("mill-path-exit", "REJOINDRE L’EXTÉRIEUR DU MOULIN", 40, -350, "exit", {

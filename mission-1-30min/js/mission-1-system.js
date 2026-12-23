@@ -168,7 +168,7 @@ function createMission1System(scene, camera, options = {}) {
       return "Cette vanne est déjà actionnée. Consulte le registre et choisis la vanne suivante.";
     }
     if (target.action === "chime" && flag("pathChimeSolved")) {
-      return "Les trois éclats ont déjà ouvert le passage.";
+      return "Les trois éclats ont déjà répondu. La route reste libre.";
     }
     if (target.action === "chime" && state.chimes.includes(target.chime)) {
       return "Cet éclat a déjà répondu. Frappe le suivant dans l’ordre entendu.";
@@ -354,13 +354,15 @@ function createMission1System(scene, camera, options = {}) {
     const model = createProceduralObjectModel(kind, {
       name: options.name || `mission1-${zone.id}-${kind}-${options.index || 0}`,
       id: options.id || "",
+      index: options.index || 0,
       width: options.width,
       depth: options.depth,
       height: options.height,
       yaw: options.yaw || 0,
       scale: options.scale,
       color: options.color,
-      overturned: options.overturned
+      overturned: options.overturned,
+      broken: options.broken
     });
     model.position.set(x, options.y || 0, z);
     group.add(model);
@@ -393,14 +395,71 @@ function createMission1System(scene, camera, options = {}) {
     });
   }
 
+  function buildMillPathDetails(zone, group) {
+    const [cx, cz] = zone.center;
+    const start = cz - zone.depth / 2;
+    const segments = Math.ceil(zone.depth / 22);
+    for (let index = 0; index < segments; index += 1) {
+      const z = start + 11 + index * 22;
+      const x = cx + Math.sin(index * 0.65) * 1.5;
+      proceduralBox(group, `mill-road-section-${index}`, [8.5, 0.04, 22.2], [x, -0.025, z], index % 4 === 0 ? "#6f5040" : "#58483a", [0, Math.sin(index * 0.65) * 0.08, 0]);
+      if (index % 2 === 0) {
+        proceduralBox(group, `mill-road-rut-left-${index}`, [0.18, 0.025, 15], [x - 2.1, 0.005, z], "#302822");
+        proceduralBox(group, `mill-road-rut-right-${index}`, [0.18, 0.025, 15], [x + 2.1, 0.005, z], "#302822");
+      }
+    }
+    [-1, 1].forEach((side) => {
+      for (let index = 0; index < segments; index += 1) {
+        const z = start + 11 + index * 22;
+        addZoneModel(group, zone, "roadFence", cx + side * 20, z, {
+          name: `mission1-mill-fence-${side}-${index}`,
+          index,
+          width: 22,
+          height: 1.35,
+          yaw: Math.PI / 2,
+          broken: index % 8 === 7
+        });
+      }
+      for (let index = 0; index < 12; index += 1) {
+        const z = start + 18 + index * 46;
+        addZoneModel(group, zone, "tree", cx + side * 25, z, {
+          name: `mission1-mill-distant-tree-${side}-${index}`,
+          index: index + (side > 0 ? 12 : 0),
+          width: 3.2 + (index % 3) * 0.35,
+          height: 6.4 + (index % 4) * 0.45,
+          yaw: index * 0.37
+        });
+      }
+      for (let index = 0; index < 14; index += 1) {
+        const z = start + 24 + index * 36;
+        const x = cx + side * (6.4 + (index % 3) * 0.8);
+        for (let blade = 0; blade < 3; blade += 1) {
+          proceduralCone(group, `mill-grass-${side}-${index}-${blade}`, 0.20, 0.55 + blade * 0.12, 5, [x + (blade - 1) * 0.20, 0.28, z + (blade % 2) * 0.18], blade % 2 ? "#626b55" : "#4b5848", [0, 0, (blade - 1) * 0.15]);
+        }
+      }
+      for (let index = 0; index < 6; index += 1) {
+        addZoneModel(group, zone, "rock", cx + side * 23, start + 38 + index * 92, {
+          name: `mission1-mill-outer-rock-${side}-${index}`,
+          index,
+          scale: 0.75 + (index % 3) * 0.20,
+          yaw: index * 0.51
+        });
+      }
+    });
+  }
+
   function buildGenericZone(zone, group) {
     const [cx, cz] = zone.center;
+    const outdoorPath = zone.id === "millPath";
     const floorTexture = getGroundTexture().clone();
     floorTexture.wrapS = THREE.RepeatWrapping;
     floorTexture.wrapT = THREE.RepeatWrapping;
     floorTexture.repeat.set(Math.max(1, zone.width / 5), Math.max(1, zone.depth / 5));
     floorTexture.needsUpdate = true;
-    const floor = new THREE.Mesh(new THREE.PlaneGeometry(zone.width, zone.depth), makeLambert("#777d8c", floorTexture));
+    const floor = new THREE.Mesh(
+      new THREE.PlaneGeometry(outdoorPath ? zone.width + 20 : zone.width, outdoorPath ? zone.depth + 20 : zone.depth),
+      makeLambert(outdoorPath ? "#4b5848" : "#777d8c", floorTexture)
+    );
     floor.rotation.x = -Math.PI / 2;
     floor.position.set(cx, -0.06, cz);
     group.add(floor);
@@ -414,12 +473,14 @@ function createMission1System(scene, camera, options = {}) {
 
     const wallColor = zone.id === "chapel" ? "#4b5848" : "#454c52";
     const wallHeight = zone.outdoor ? 1.4 : 4.2;
-    addBox(group, { x: cx, z: cz - zone.depth / 2, w: zone.width + 1, d: 0.5 }, wallHeight, wallColor);
-    addBox(group, { x: cx, z: cz + zone.depth / 2, w: zone.width + 1, d: 0.5 }, wallHeight, wallColor);
-    addBox(group, { x: cx - zone.width / 2, z: cz, w: 0.5, d: zone.depth }, wallHeight, wallColor);
-    addBox(group, { x: cx + zone.width / 2, z: cz, w: 0.5, d: zone.depth }, wallHeight, wallColor);
+    if (!outdoorPath) {
+      addBox(group, { x: cx, z: cz - zone.depth / 2, w: zone.width + 1, d: 0.5 }, wallHeight, wallColor);
+      addBox(group, { x: cx, z: cz + zone.depth / 2, w: zone.width + 1, d: 0.5 }, wallHeight, wallColor);
+      addBox(group, { x: cx - zone.width / 2, z: cz, w: 0.5, d: zone.depth }, wallHeight, wallColor);
+      addBox(group, { x: cx + zone.width / 2, z: cz, w: 0.5, d: zone.depth }, wallHeight, wallColor);
+    }
     (zone.rects || []).forEach((rect, index) => {
-      if (rect.targetId) return;
+      if (rect.visual === false || rect.targetId) return;
       if (rect.kind) {
         addZoneModel(group, zone, rect.kind, rect.x, rect.z, {
           index,
@@ -458,10 +519,19 @@ function createMission1System(scene, camera, options = {}) {
     });
 
     if (["house1", "house2", "house3", "chapel"].includes(zone.id)) buildInteriorDetails(zone, group);
+    if (outdoorPath) buildMillPathDetails(zone, group);
 
-    const light = new THREE.PointLight("#8294b8", 0.72, Math.max(zone.width, zone.depth) * 1.4, 2);
-    light.position.set(cx, 3.6, cz);
-    group.add(light);
+    if (outdoorPath) {
+      for (let index = 0; index < 5; index += 1) {
+        const light = new THREE.PointLight("#8294b8", 0.62, 95, 2);
+        light.position.set(cx, 5.5, cz - zone.depth / 2 + 50 + index * 100);
+        group.add(light);
+      }
+    } else {
+      const light = new THREE.PointLight("#8294b8", 0.72, Math.max(zone.width, zone.depth) * 1.4, 2);
+      light.position.set(cx, 3.6, cz);
+      group.add(light);
+    }
 
     (zone.hazards || []).forEach((hazard) => {
       if (hazard.type === "blackPool") {
@@ -1286,7 +1356,7 @@ function createMission1System(scene, camera, options = {}) {
         setFlag("pathChimeSolved");
         setCheckpoint("eclats", "millPath", { x: 40, z: -68, yaw: 0 });
         emit("chimeSolved");
-        pages.push(m1Page("Passage ouvert", "[ les trois notes se rejoignent. La barricade du passage des vannes peut maintenant être déplacée ]"));
+        pages.push(m1Page("Phrase terminée", "[ les trois notes se rejoignent. Ce puzzle facultatif ne bloque pas la route vers le moulin ]"));
       }
       return { id: target.dialogueId, pages };
     }

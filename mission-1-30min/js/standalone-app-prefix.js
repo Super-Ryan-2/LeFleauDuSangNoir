@@ -525,6 +525,42 @@ function createProceduralObjectModel(kind, options = {}) {
       proceduralCylinder(group, `stand-candle-${index}`, 0.055, 0.065, 0.34 + index * 0.08, 7, [x, 1.34, 0], bone);
       proceduralCone(group, `stand-flame-${index}`, 0.07, 0.22, 7, [x, 1.60 + index * 0.04, 0], "#ffb34d", [0, 0, 0], true);
     });
+  } else if (kind === "roadFence") {
+    const width = options.width || 22;
+    const height = options.height || 1.35;
+    const count = Math.max(2, Math.round(width / 2.4));
+    for (let index = 0; index < count; index += 1) {
+      const x = -width / 2 + (index + 0.5) * width / count;
+      const lean = options.broken && index % 3 === 0 ? 0.20 : 0;
+      proceduralBox(group, `road-fence-post-${index}`, [0.18, height, 0.18], [x, height / 2, 0], darkWood, [0, 0, lean]);
+    }
+    proceduralBox(group, "road-fence-rail-low", [width, 0.14, 0.16], [0, height * 0.38, 0], wood, [0, 0, options.broken ? 0.025 : 0]);
+    proceduralBox(group, "road-fence-rail-high", [width, 0.14, 0.16], [0, height * 0.78, 0], lightMetal, [0, 0, options.broken ? -0.035 : 0]);
+  } else if (kind === "rock") {
+    proceduralSphere(group, "rock-main", 0.65, [0, 0.38, 0], metal, [1.25, 0.72, 1.0]);
+    proceduralSphere(group, "rock-side", 0.42, [0.55, 0.25, 0.18], lightMetal, [1.10, 0.65, 0.90]);
+    proceduralSphere(group, "rock-back", 0.34, [-0.48, 0.22, -0.20], "#454c52", [1.0, 0.70, 1.15]);
+  } else if (kind === "sign") {
+    proceduralCylinder(group, "mill-sign-post", 0.10, 0.14, 2.15, 7, [0, 1.08, 0], darkWood);
+    proceduralBox(group, "mill-sign-board", [1.85, 0.95, 0.16], [0, 1.72, 0], wood);
+    proceduralTorus(group, "mill-sign-stone", 0.30, 0.09, [-0.42, 1.75, 0.12], lightMetal);
+    for (let index = 0; index < 4; index += 1) proceduralBox(group, `mill-sign-spoke-${index}`, [0.055, 0.52, 0.055], [-0.42, 1.75, 0.13], metal, [0, 0, index * Math.PI / 4]);
+    proceduralBox(group, "mill-sign-arrow-stem", [0.72, 0.10, 0.08], [0.38, 1.72, 0.13], bone);
+    proceduralCone(group, "mill-sign-arrow-head", 0.20, 0.34, 4, [0.82, 1.72, 0.13], bone, [0, 0, -Math.PI / 2]);
+  } else if (kind === "refuge") {
+    proceduralBox(group, "refuge-floor", [5.0, 0.16, 4.0], [0, 0.08, 0], "#454c52");
+    proceduralBox(group, "refuge-back-wall", [5.0, 2.35, 0.25], [0, 1.25, -1.88], "#58483a");
+    [-2.38, 2.38].forEach((x, index) => {
+      proceduralBox(group, `refuge-side-wall-${index}`, [0.25, 2.35, 3.8], [x, 1.25, 0], "#6f5040");
+      proceduralBox(group, `refuge-front-post-${index}`, [0.20, 2.45, 0.20], [x, 1.23, 1.82], "#302822");
+      proceduralBox(group, `refuge-bedroll-${index}`, [1.35, 0.16, 2.25], [x * 0.48, 0.22, 0.15], "#90827e");
+      proceduralBox(group, `refuge-blanket-${index}`, [1.20, 0.08, 1.25], [x * 0.48, 0.34, 0.55], "#4b5848");
+    });
+    proceduralBox(group, "refuge-roof-left", [2.85, 0.18, 4.45], [-1.18, 2.72, 0], "#303741", [0, 0, -0.34]);
+    proceduralBox(group, "refuge-roof-right", [2.85, 0.18, 4.45], [1.18, 2.72, 0], "#303741", [0, 0, 0.34]);
+    proceduralBox(group, "refuge-ridge", [0.20, 0.20, 4.55], [0, 3.20, 0], "#302822");
+    proceduralCrate(group, -1.55, 1.15);
+    group.userData.refuge = true;
   } else if (kind === "fire" || kind === "flame") {
     proceduralCylinder(group, "fire-log-a", 0.12, 0.12, 1.25, 7, [0, 0.16, 0], darkWood, [Math.PI / 2, 0, 0.35]);
     proceduralCylinder(group, "fire-log-b", 0.12, 0.12, 1.25, 7, [0, 0.16, 0], wood, [Math.PI / 2, 0, -0.35]);
@@ -657,8 +693,13 @@ function createProceduralObjectModel(kind, options = {}) {
       proceduralCircle(group, "black-water", 1.05, [0, 0.03, 0], black);
       [-0.85, 0.85].forEach((x, index) => proceduralSphere(group, `bank-rock-${index}`, 0.28, [x, 0.20, 0], metal, [1.2, 0.65, 0.9]));
     } else if (id.includes("collapsed")) {
+      proceduralBox(group, "collapsed-back-wall", [3.8, 1.65, 0.28], [0, 0.83, -1.35], metal);
+      proceduralBox(group, "collapsed-side-left", [0.28, 1.25, 2.8], [-1.78, 0.63, 0], lightMetal);
+      proceduralBox(group, "collapsed-side-right", [0.28, 0.85, 2.1], [1.78, 0.43, -0.30], metal);
+      proceduralBox(group, "collapsed-front-low", [1.25, 0.55, 0.25], [-1.15, 0.28, 1.35], lightMetal);
       proceduralBox(group, "collapsed-beam-a", [2.4, 0.20, 0.22], [0, 0.42, 0], wood, [0.2, 0.3, 0.55]);
       proceduralBox(group, "collapsed-beam-b", [1.8, 0.18, 0.20], [0.3, 0.28, 0.4], darkWood, [-0.2, -0.4, -0.35]);
+      proceduralBox(group, "collapsed-roof-beam", [3.2, 0.20, 0.24], [0.25, 1.10, -0.25], wood, [0.15, 0.25, -0.42]);
       proceduralSphere(group, "collapsed-stone", 0.52, [-0.65, 0.32, 0], metal, [1.2, 0.7, 1]);
     } else {
       proceduralSphere(group, "evidence-stone", 0.38, [0, 0.25, 0], metal, [1.2, 0.65, 0.9]);
