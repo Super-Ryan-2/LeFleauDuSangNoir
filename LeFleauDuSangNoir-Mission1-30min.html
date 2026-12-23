@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Le Fléau du Sang Noir : Les Cendres de Valmire</title>
+  <!--
+  Three.js r128, projet mrdoob/three.js, tag r128.
+  Licence MIT reproduite intégralement :
+
+The MIT License
+
+Copyright © 2010-2021 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+  -->
+  <link rel="stylesheet" href="mission-1-30min/css/pixel-font.css">
+  <link rel="stylesheet" href="mission-1-30min/css/menu-prologue-style.css">
+</head>
+<body class="mode-menu" data-mode="menu">
+  <main class="shell">
+    <section id="game" class="game" aria-label="Le Fléau du Sang Noir, prototype jouable">
+      <div class="overlay vignette"></div>
+      <div id="grain" class="overlay grain"></div>
+
+      <div id="hud" class="hud hidden">
+        <div id="objective" class="objective">ENTRER DANS VALMIRE</div>
+        <div id="mission-marker" class="mission-marker"></div>
+        <div id="mission-timer" class="mission-timer">ACTIF 00:00 · BOSS --:-- · RITE --:--</div>
+        <div id="mission-progress" class="mission-progress">OBJETS 0/21 · SECONDAIRES 0/7</div>
+        <div id="zone-banner" class="zone-banner hidden"></div>
+        <div id="reticle" class="reticle hidden" aria-hidden="true"><span id="interaction-prompt" class="interaction-prompt"></span></div>
+        <div id="help" class="overlay help hidden">WASD déplacer · Souris regarder · Clic épée · E interagir · F lanterne · R soin · Espace saut · Maj dash après le rite · M son · Échap pause</div>
+        <div id="lantern-status" class="lantern-status">LANTERNE · ALLUMÉE</div>
+        <div class="mission-resources"><span id="fiole-status">R · FIALES 2/2</span><span id="dash-status">MAJ · CAPACITÉ VERROUILLÉE</span></div>
+        <div id="boss-hud" class="boss-hud hidden"><div id="boss-phase">MÈRE DES CENDRES · PHASE 1</div><span class="boss-health-track"><span id="boss-health-fill"></span></span></div>
+        <div class="player-status" aria-live="polite">
+          <span id="health-label">VIE · 100 / 100</span>
+          <span class="health-track" aria-hidden="true"><span id="health-fill"></span></span>
+        </div>
+        <div id="attack-warning" class="attack-warning hidden" aria-live="assertive">! · BRAS LEVÉ · RECULE</div>
+        <div id="combat-message" class="combat-message" aria-live="polite"></div>
+      </div>
+
+      <div id="start-overlay" class="overlay start hidden">
+        <div class="start-card">
+          Clique pour prendre ou reprendre le contrôle<br>
+          <span>WASD · Souris · Clic épée · E interagir · F lanterne · R soin · Espace saut · M son · Échap pause<br>Maj pour Pas de cendre après le rite. Aucun kill n’est requis pour progresser.</span>
+        </div>
+      </div>
+
+      <div id="dialogue" class="dialogue hidden" role="dialog" aria-live="polite" aria-labelledby="dialogue-title">
+        <h2 id="dialogue-title"></h2>
+        <p id="dialogue-text"></p>
+        <button id="close-dialogue" class="text-button" type="button">Fermer [E]</button>
+      </div>
+
+      <section id="menu-screen" class="screen menu-screen" aria-labelledby="game-title">
+        <div class="menu-shade"></div>
+        <div class="menu-ink"></div>
+        <div class="menu-index">GALLIA<br>MISSION 01 · VERTICAL SLICE</div>
+        <div class="menu-content">
+          <p class="kicker flicker">Mission 1 · Les Cendres de Valmire</p>
+          <h1 id="game-title" class="game-title flicker"><span>Le Fléau</span><span>du Sang Noir</span></h1>
+          <div class="title-rule"></div>
+          <p class="menu-subtitle">Prototype PC · Enquête, exploration et combat au corps à corps</p>
+          <nav class="menu-nav" aria-label="Menu principal">
+            <button id="new-game" class="menu-button primary" type="button"><span>Nouvelle partie</span><small>Commencer le prologue</small></button>
+            <button id="continue-game" class="menu-button" type="button" disabled><span>Continuer</span><small>Aucune sauvegarde</small></button>
+            <button id="explore-village" class="menu-button" type="button"><span>Jouer la mission 1</span><small>Sans le prologue · checkpoints de session</small></button>
+            <button id="menu-options" class="menu-button" type="button"><span>Options</span><small>Son, image et confort</small></button>
+          </nav>
+        </div>
+        <div class="menu-footer"><span>Casque recommandé · Aucun dialogue parlé</span><span>Clignotements et tremblements paramétrables</span></div>
+      </section>
+
+      <section id="prologue-screen" class="screen prologue-screen hidden" aria-label="Prologue automatique : Le Dernier Espoir">
+        <canvas id="prologue-canvas" width="384" height="216" aria-label="Cinématique digitisée animée en pixel art"></canvas>
+        <div class="prologue-vignette"></div>
+        <div class="prologue-card">
+          <p id="prologue-text" class="prologue-text" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <div id="blackout" class="screen blackout hidden" aria-label="Cut au noir"></div>
+
+      <section id="pause-screen" class="screen panel-screen hidden" aria-labelledby="pause-title">
+        <div class="panel">
+          <p id="pause-kicker" class="kicker">Pause</p>
+          <h2 id="pause-title">Le jeu attend</h2>
+          <nav class="panel-nav" aria-label="Menu pause">
+            <button id="resume-game" class="menu-button primary" type="button"><span>Reprendre</span><small>Retour au jeu</small></button>
+            <button id="pause-options" class="menu-button" type="button"><span>Options</span><small>Son, image et confort</small></button>
+            <button id="restart-prologue" class="menu-button" type="button"><span>Recommencer le prologue</span><small>Depuis le premier tableau</small></button>
+            <button id="reset-position" class="menu-button" type="button"><span>Recommencer la mission</span><small>Réinitialise la progression et le chronomètre</small></button>
+            <button id="return-menu" class="menu-button" type="button"><span>Retour au menu</span><small>Sans sauvegarde</small></button>
+          </nav>
+          <p id="pause-stats" class="pause-stats">Temps actif 00:00 · checkpoints de session uniquement.</p>
+          <p class="panel-note">Vertical slice avec cinq rencontres de Rôdeurs et deux invocations. Leur design et les nouveaux visuels restent en attente de validation. Les kills ne conditionnent ni les objectifs ni les récompenses. Navigateur, équilibrage et durée humaine restent à playtester.</p>
+        </div>
+      </section>
+
+      <section id="options-screen" class="screen panel-screen hidden" aria-labelledby="options-title">
+        <div class="panel options-panel">
+          <p class="kicker">Confort et présentation</p>
+          <h2 id="options-title">Options</h2>
+          <div class="options-grid">
+            <button id="toggle-sound" class="toggle" type="button" aria-pressed="true"><span>Son procédural sans voix</span><span class="state">OUI</span></button>
+            <button id="toggle-retro" class="toggle" type="button" aria-pressed="true"><span>Grain, scanlines et distorsion</span><span class="state">OUI</span></button>
+            <button id="toggle-animation" class="toggle" type="button" aria-pressed="true"><span>Feux animés à 8 images/s</span><span class="state">OUI</span></button>
+            <button id="toggle-lantern" class="toggle" type="button" aria-pressed="true"><span>Lanterne en sprite</span><span class="state">OUI</span></button>
+            <button id="toggle-shake" class="toggle" type="button" aria-pressed="true"><span>Tremblement de caméra</span><span class="state">OUI</span></button>
+            <button id="toggle-flicker" class="toggle" type="button" aria-pressed="false"><span>Réduire les clignotements</span><span class="state">NON</span></button>
+          </div>
+          <label class="range-row" for="fov-range"><span>Champ de vision · <output id="fov-value">68</output>°</span><span class="range-line"><input id="fov-range" type="range" min="60" max="90" step="1" value="68"></span></label>
+          <label class="select-row" for="subtitle-size"><span>Taille des textes et sous-titres</span><select id="subtitle-size"><option value="normal">Normale</option><option value="large">Grande</option></select></label>
+          <div class="options-actions"><button id="close-options" class="text-button" type="button">Retour</button></div>
+          <p class="panel-note">Sons procéduraux sans voix : drone, feu et crépitements, pas, épée, impacts, Rôdeurs et portes. Le son démarre après un geste utilisateur et ne remplace pas le mix final.</p>
+        </div>
+      </section>
+
+      <div id="fatal" class="fatal hidden" role="alert"></div>
+    </section>
+  </main>
+  <noscript>JavaScript est nécessaire pour lancer ce prototype sur GitHub Pages.</noscript>
+
+  <script id="three-r128" src="mission-1-30min/js/three.r128.min.js"></script>
+  <script id="gallia-helpers" src="mission-1-30min/js/standalone-helpers.js"></script>
+  <script id="gallia-script-3" src="mission-1-30min/js/prologue-frames.js"></script>
+  <script id="gallia-script-4" src="mission-1-30min/js/standalone-app-prefix.js"></script>
+  <script id="gallia-script-5" src="mission-1-30min/js/audio-system.js"></script>
+  <script id="gallia-script-6" src="mission-1-30min/js/rodeur-system.js"></script>
+  <script id="gallia-script-7" src="mission-1-30min/js/arrival-system.js"></script>
+  <script id="gallia-script-8" src="mission-1-30min/js/village-interactions.js"></script>
+  <script id="gallia-script-9" src="mission-1-30min/js/prologue-draw.js"></script>
+  <script id="gallia-script-10" src="mission-1-30min/js/mission-1-content.js"></script>
+  <script id="gallia-script-11" src="mission-1-30min/js/mission-1-system.js"></script>
+  <script id="gallia-script-12" src="mission-1-30min/js/menu-prologue-init.js"></script>
+</body>
+</html>
