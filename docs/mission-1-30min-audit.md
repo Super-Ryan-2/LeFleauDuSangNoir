@@ -2,12 +2,13 @@
 
 **Date :** 23 décembre 2026  
 **Dépôt :** [Super-Ryan-2/LeFleauDuSangNoir](https://github.com/Super-Ryan-2/LeFleauDuSangNoir), branche `main`  
-**Base distante revérifiée :** [commit `1224bfe203d1d3cdc2166f3ae622254d53fcebfb`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/1224bfe203d1d3cdc2166f3ae622254d53fcebfb)  
-**Build audité :** `LeFleauDuSangNoir-Mission1-30min.html`  
-**Taille :** 2 405 201 octets  
-**SHA-256 :** `807a8015013bd41d7a236905f9eb69b3a7b6f1249ef70dea79205d7ac7f12e59`
+**Base historique :** [commit `1224bfe203d1d3cdc2166f3ae622254d53fcebfb`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/1224bfe203d1d3cdc2166f3ae622254d53fcebfb)  
+**Déploiement Pages vérifié :** [commit `4f287dbe2eedbb916093d886e83fca1ca0b98d1d`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/4f287dbe2eedbb916093d886e83fca1ca0b98d1d)  
+**Build autonome audité :** `build/LeFleauDuSangNoir-Mission1-30min.html`, 2 405 201 octets  
+**SHA-256 du build autonome :** `807a8015013bd41d7a236905f9eb69b3a7b6f1249ef70dea79205d7ac7f12e59`  
+**Page GitHub Pages déployée :** `LeFleauDuSangNoir-Mission1-30min.html`, 11 255 octets, SHA-256 `648dbba0aca81b06dbdc79995fd94363c04d934fba1f3cddff4bd0bce4f986a5`
 
-> **Statut : candidat testé par simulation, non déployé.** Le HTML racine et GitHub Pages ne sont pas modifiés. La publication directe du fichier de 2,4 Mo a buté sur la limite mémoire de 16 MiB du connecteur GitHub. Le fichier vérifié est fourni séparément pour téléversement manuel. Aucune réussite dans un vrai navigateur et aucun playtest humain ne sont revendiqués.
+> **Statut : candidat déployé sur GitHub Pages en version multi-fichiers, validation navigateur et playtest toujours requis.** [Ouvrir la mission 1](https://super-ryan-2.github.io/LeFleauDuSangNoir/LeFleauDuSangNoir-Mission1-30min.html). Les 17 fichiers de la page et de son guide correspondent aux sources locales par taille et blob Git. L’ancien `LeFléauDuSangNoir.html` est préservé à l’identique. L’URL canonique et une feuille de style ont été ouvertes en HTTP. Aucun navigateur automatisé n’était disponible : aucune réussite WebGL dans un vrai navigateur et aucun playtest humain ne sont revendiqués.
 
 ## 1. Résultat en bref
 
@@ -15,8 +16,8 @@
 - Le parcours critique reste réalisable avec **0 kill**. Aucun ennemi n’a été ajouté pour artificiellement allonger la mission.
 - Pour le profil hypothétique « première partie attentive », avec une erreur de vanne et un retour au registre, le temps estimé est de **34,38 min à la mort du boss**, **35,00 min jusqu’au rite** et **36,71 min avec la sortie**.
 - **Le minimum de 30 minutes n’est pas garanti.** Le stress test d’un speedrun informé descend à **9,22 min au boss** et **9,93 min avec la sortie**. Aucune attente forcée, jauge artificielle ou répétition obligatoire n’a été ajoutée pour masquer ce résultat.
-- Audits automatisés : **543 vérifications système**, **53 vérifications runtime simulé**, **34 vérifications du build**, toutes PASS. Le calcul de durée et la planche logicielle ont également été produits ; la planche logicielle a été inspectée.
-- **73 contrôles croisés des livrables** réconcilient les chiffres, les empreintes, le rapport et la préservation de chaque entrée R2 du manifeste.
+- Audits automatisés : **543 vérifications système**, **53 vérifications runtime simulé** sur le build autonome, **53 vérifications runtime Pages** avec scripts chargés séparément, **34 vérifications du build** et **165 vérifications statiques Pages**, toutes PASS. Chaque runtime simulé compte 80 rendus factices. Le calcul de durée et la planche logicielle ont également été produits ; la planche logicielle a été inspectée.
+- **17 fichiers sur 17** ont été réconciliés avec le dépôt distant par taille et blob Git. Les contrôles croisés des livrables sont consignés dans [le rapport de validation](mission-1-30min-validation.json).
 - **Arbitrage de canon nécessaire :** la bible vise actuellement 30 min pour toute la mission et une slice complète de 25 à 35 min. La nouvelle consigne place 30 min avant la fin du boss. Le profil attentif complet estime 36,71 min. La bible n’a pas été réécrite silencieusement.
 
 ## 2. Références et contraintes respectées
@@ -73,13 +74,16 @@ Une erreur réinitialise la séquence et affiche une consigne. Elle ne bloque pa
 | Audit | Résultat | Périmètre |
 |---|---:|---|
 | Système | **543 PASS** | Reachabilité des dix zones, parcours intégral, énigme, mauvaise vanne, cachette, retour au registre, raccourci, nouvelle tentative sans softlock, 0 kill, boss, rite, dash, chronomètre |
-| Runtime simulé | **53 PASS** | 80 rendus factices, transitions, HUD, éclats, poursuite, retour final au menu |
-| Build | **34 PASS** | HTML effectivement construit, sources et manifeste, taille et SHA-256, absence de chargements média externes runtime |
+| Runtime autonome simulé | **53 PASS** | 80 rendus factices, transitions, HUD, éclats, poursuite, retour final au menu |
+| Runtime Pages simulé | **53 PASS** | Les mêmes contrôles avec les 12 scripts externes chargés séparément dans leur ordre, 80 rendus factices |
+| Build autonome | **34 PASS** | HTML effectivement construit, sources et manifeste, taille et SHA-256, absence de chargements média externes runtime |
+| Audit Pages | **165 PASS** | Présence, ordre, CSP, références locales, équivalence du code concaténé et préservation des sources |
 | Durée | **Calcul abouti** | Dijkstra sur grille de 0,25 m, collisions, huit directions sans coins coupés, trois profils et sortie |
 | Planche | **Inspectée logiciellement** | Quatre tronçons, 21 étapes numérotées, raccourci, flaques et collisions lisibles |
-| Livrables | **73 PASS** | Chiffres du rapport réconciliés avec les JSON, empreintes réelles, manifeste fusionné et entrées R2 préservées |
+| Déploiement | **17/17 PASS** | Tailles et blobs Git distants identiques, ancien HTML préservé, URL canonique ouverte |
+| Livrables | **Contrôles consignés** | [Rapport de validation JSON](mission-1-30min-validation.json), chiffres réconciliés et entrées R2 préservées |
 
-Limites des tests : DOM, renderer et Web Audio sont factices. Les tests ne valident ni le rendu WebGL réel, ni l’écoute, ni les performances, ni le tactile, ni la manette, ni un playtest humain.
+Limites des tests : DOM, renderer et Web Audio sont factices. Les ouvertures HTTP et les comparaisons de blobs ne valident ni le rendu WebGL réel, ni l’écoute, ni les performances, ni le tactile, ni la manette, ni un playtest humain.
 
 ### Empreintes de la planche
 
@@ -146,28 +150,30 @@ Garantir 30 minutes même pour un speedrun nécessiterait beaucoup plus de conte
 4. **Exploration :** le profil avec secondaires atteint 54,46 min pour la mission complète. Le canon exclut l’exploration supplémentaire de sa cible principale, mais ce niveau devra être équilibré.
 5. **Sauvegarde :** les checkpoints sont des checkpoints de session. La persistance après rechargement exigée par les critères de mission terminée n’est pas validée.
 6. **Validation réelle :** navigateur, WebGL, audio, performance, lisibilité, téléphone, manette et playtest restent ouverts.
-7. **Déploiement :** le build candidat n’est pas sur GitHub Pages. Le lien public actuel sert toujours l’ancien HTML de 2 273 754 octets, SHA-256 `77b61510496ee0e326ea46e6a16cdeb4507a1a17f6dc377b8e430ad5fb359247`.
+7. **Validation du déploiement :** la nouvelle adresse Pages et les 17 fichiers sont publiés et vérifiés, mais aucun navigateur automatisé n’était disponible. Le rendu réel, les erreurs de console et le gameplay restent à tester par Ryan. L’ancienne adresse conserve l’ancien HTML partiel de 2 273 754 octets, SHA-256 `77b61510496ee0e326ea46e6a16cdeb4507a1a17f6dc377b8e430ad5fb359247`.
 
-## 7. Points ouverts préexistants
+## 7. Points ouverts et synchronisation
 
 - Emplacement précis de la **clef de cire**.
 - Réécriture et intégration du **dialogue de l’Aveugle** par Ryan.
 - **Continuité physique des reliques** entre les missions.
-- `AGENTS.md` et `SHA256SUMS.txt` citent encore l’ancien `LISEZ-MOI.md`, remplacé par `README.md`. Cette contradiction est signalée, pas corrigée silencieusement dans ce chantier.
-- Après tout téléversement du candidat, `AGENTS.md`, `README.md`, `SHA256SUMS.txt`, l’audit de synchronisation, la bible de durée et le Knowledge devront être synchronisés avec le nouveau hash et les nouveaux résultats, après arbitrage de Ryan.
+- Les références obsolètes à `LISEZ-MOI.md` dans `AGENTS.md` et `SHA256SUMS.txt` sont corrigées explicitement dans cette mise à jour, avec `README.md` comme point d’entrée.
+- `AGENTS.md`, `README.md`, `SHA256SUMS.txt` et le Knowledge sont synchronisés avec la version Pages et la règle d’un commit après chaque modification. La bible de durée et l’audit de synchronisation ne sont pas réécrits sans arbitrage de Ryan après playtest.
 
-## 8. Téléversement manuel requis
+## 8. Déploiement effectué et workflow de test
 
-1. Télécharger le HTML candidat fourni avec ce rapport.
-2. Vérifier **2 405 201 octets** et le SHA-256 `807a8015013bd41d7a236905f9eb69b3a7b6f1249ef70dea79205d7ac7f12e59`.
-3. Dans GitHub, ajouter le fichier **`LeFleauDuSangNoir-Mission1-30min.html` à la racine**, sans écraser l’ancien fichier pendant le premier test.
-4. Ouvrir l’URL GitHub Pages correspondant à ce nouveau nom et vérifier le fichier réellement chargé.
-5. Tester dans un vrai navigateur PC, puis sur téléphone si cette cible est souhaitée. Chronométrer notamment l’instant de la mort du boss, le rite et la sortie.
-6. Seulement après validation et arbitrage de la durée canonique, remplacer ou harmoniser le HTML principal et synchroniser les empreintes documentaires.
+1. Ouvrir [la mission 1 sur GitHub Pages](https://super-ryan-2.github.io/LeFleauDuSangNoir/LeFleauDuSangNoir-Mission1-30min.html), puis forcer le rechargement avec Ctrl+F5 si une ancienne réponse est en cache.
+2. Cliquer sur **« Jouer la mission 1 »** pour commencer sans le prologue, ou sur **« Nouvelle partie »** pour le voir. Cliquer ensuite dans le jeu pour prendre le contrôle.
+3. Suivre le marqueur **« OUVRIR LA PORTE »** et utiliser E pour les interactions. Les kills ne sont pas nécessaires. En cas d’erreur, relever le message `#fatal`, la console et le commit chargé.
+4. Tester dans un vrai navigateur PC, puis sur téléphone si cette cible est souhaitée. Chronométrer notamment l’instant de la mort du boss, le rite et la sortie.
+5. Modifier les sources dans `mission-1-30min/js/`, `mission-1-30min/css/` ou la page racine. **Faire un commit sur `main` après chaque modification logique**, attendre Pages puis recharger et tester.
+6. Conserver l’ordre des 12 scripts classiques et ne pas recompresser les assets gelés. Le guide détaillé est dans [`mission-1-30min/README.md`](../mission-1-30min/README.md).
+7. Le build autonome de 2 405 201 octets reste une référence historique avec le SHA-256 `807a8015013bd41d7a236905f9eb69b3a7b6f1249ef70dea79205d7ac7f12e59`. Il n’est plus nécessaire de le téléverser manuellement pour tester la version Pages.
+8. Seulement après validation et arbitrage de la durée canonique, remplacer ou harmoniser l’ancien HTML principal et synchroniser les empreintes documentaires.
 
 ## 9. Verdict
 
 - **Qualité logicielle :** PASS sur le périmètre simulé, avec les réserves listées.
 - **Cohérence scénario et DA :** candidat cohérent avec les contraintes relues, sans arbitrage narratif silencieux. La durée canonique nécessite un arbitrage explicite.
 - **Durée :** objectif de 30 min avant le boss atteint **uniquement comme estimation du profil attentif**, non comme minimum garanti.
-- **Livraison :** build prêt à être téléversé et vérifié, **pas encore déployé ni validé en conditions réelles**.
+- **Livraison :** version multi-fichiers **déployée sur GitHub Pages et vérifiée par blobs Git**, mais pas encore validée dans un vrai navigateur ni par un playtest humain.

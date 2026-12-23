@@ -1,8 +1,19 @@
 Ce dossier contient le jeu LeFléauDuSangNoir et ses documents de développement dans l’univers de Gallia. Commence par `AGENTS.md`, puis lis `docs/projet-gallia.md`, `docs/bible-canonique.md` et `docs/audit-synchronisation.md`. Pour tout travail sur un asset, lis aussi `docs/DA-PIPELINE.md` et `docs/da-manifest.json`.
 
+## Version à tester maintenant
+
+**[Ouvrir la mission 1 sur GitHub Pages](https://super-ryan-2.github.io/LeFleauDuSangNoir/LeFleauDuSangNoir-Mission1-30min.html)** puis choisir **« Jouer la mission 1 »** pour commencer sans le prologue. Cliquer dans le jeu pour prendre le contrôle et suivre le marqueur **« OUVRIR LA PORTE »**. Aucun kill n’est requis.
+
+Cette candidate est publiée en petits fichiers modifiables dans `mission-1-30min/js/` et `mission-1-30min/css/`, avec la coquille `LeFleauDuSangNoir-Mission1-30min.html` à la racine. Déploiement vérifié au commit `4f287dbe2eedbb916093d886e83fca1ca0b98d1d` : 17 fichiers sur 17 correspondent aux sources par taille et blob Git. Le guide de modification est dans [`mission-1-30min/README.md`](mission-1-30min/README.md) et l’audit dans [`docs/mission-1-30min-audit.md`](docs/mission-1-30min-audit.md).
+
+**Workflow obligatoire : faire un commit sur `main` après chaque modification logique.** Conserver l’ordre des 12 scripts classiques, exécuter les tests, attendre GitHub Pages, recharger avec Ctrl+F5, vérifier la console et jouer la modification. Ne pas accumuler les changements non poussés.
+
+L’ancien [`LeFléauDuSangNoir.html`](LeFl%C3%A9auDuSangNoir.html) reste disponible séparément. C’est une version autonome partielle : sur cette ancienne page, tuer les monstres ne débloque pas la suite. Ne pas l’utiliser pour tester le chemin des cendres.
+
 ## Contenu
 
-- `LeFléauDuSangNoir.html` : version Three.js autonome du jeu en développement, à ouvrir depuis la racine du projet.
+- `LeFleauDuSangNoir-Mission1-30min.html` et `mission-1-30min/` : candidate de la mission 1 déployée sur GitHub Pages, avec sources JavaScript et CSS directement modifiables.
+- `LeFléauDuSangNoir.html` : ancienne version Three.js autonome et partielle, conservée à la racine du projet.
 - `assets/images/Jeu` : 5 planches PNG du jeu, avec leurs statuts détaillés dans `docs/index-references-DA.md`.
 - `assets/images/References` : 4 designs Drive validés. Les propositions 16 bits n’ont plus de copie JPG locale, mais leurs liens Drive restent documentés.
 - `Mission 1` : dialogue de l’Aveugle à réécrire, puis notes, scénario exact et gameplay de la mission.
@@ -10,23 +21,25 @@ Ce dossier contient le jeu LeFléauDuSangNoir et ses documents de développement
 - `assets/audio/Gallia_Valmire_Music` : 5 WAV, script de génération, composition, guide d’intégration et vérifications techniques.
 - `SHA256SUMS.txt` : empreintes des fichiers de cet espace de travail.
 
-Le HTML incorpore ses assets. Les PNG de `assets/images/Jeu` sont des planches de contrôle et d’aperçu, pas des fichiers à charger séparément. Les quatre planches R2 sont produites à partir des scripts inline extraits du HTML, puis rendues logiciellement. Ce ne sont pas des captures de navigateur.
+L’ancien HTML autonome incorpore ses assets. La candidate Pages charge ses scripts et styles locaux depuis `mission-1-30min/`, sans média distant. Les PNG de `assets/images/Jeu` sont des planches de contrôle et d’aperçu, pas des fichiers à charger séparément. Les quatre planches R2 sont produites à partir des scripts inline extraits de l’ancien HTML, puis rendues logiciellement. Ce ne sont pas des captures de navigateur.
 
 ## Statuts à respecter
 
-La bible et l’audit sont les références de design. LeFléauDuSangNoir est le jeu en développement, appelé à être amélioré continuellement. Sa version Three.js actuelle couvre un périmètre partiel : le code ne définit pas à lui seul le canon narratif et ne valide pas toute la mission 1.
+La bible et l’audit sont les références de design. LeFléauDuSangNoir est le jeu en développement, appelé à être amélioré continuellement. L’ancien HTML Three.js couvre un périmètre partiel. La candidate Pages implémente la mission 1 jusqu’au boss, au rite et à la sortie dans le noyau simulé, mais le code ne définit pas à lui seul le canon narratif et ne remplace pas le playtest.
 
 Les **24 frames de villageois**, les **6 frames du villageois aveugle** et les **3 rasters de cadavres** sont préservés à l’identique. Ryan a validé le design des villageois et des six frames de l’Aveugle : ne plus les modifier. Cette validation ne porte pas sur le dialogue de l’Aveugle ni sur un rendu dans un vrai navigateur.
 
 Le principe des Rôdeurs est arbitré, mais **leur design visuel reste en attente de validation**. Les corrections R2 des yeux, toits, HUD, épée, lanterne et prologue sont également des propositions en attente de ton accord. Les autres propositions 16 bits conservent le statut indiqué dans les index. Le Sang Noir reste strictement `#000000` ; le sang humain rouge est réservé à l’Aveugle non infecté.
 
-Les tests consignés pour la version Three.js sont simulés sous Node et Python. Les exports prouvent le contenu des scripts inline du build ; les aperçus sont ensuite des rendus logiciels. Ils ne prouvent ni le rendu dans un vrai navigateur, ni une écoute réelle, ni les performances, ni un playtest humain.
+Les tests consignés pour la version Three.js sont simulés sous Node et Python. Les exports prouvent le contenu des scripts inline ou externes du build ; les aperçus sont ensuite des rendus logiciels. Ils ne prouvent ni le rendu dans un vrai navigateur, ni une écoute réelle, ni les performances, ni un playtest humain.
+
+Pour la candidate Pages, les contrôles PASS sont de 543 vérifications système, 53 runtime autonome, 53 runtime Pages avec scripts séparés, 34 build autonome et 165 audit statique Pages. Les durées restent estimées : 34,38 min au boss pour le profil attentif hypothétique, mais 9,22 min pour le speedrun de stress. Le minimum de 30 min n’est donc pas garanti. L’URL canonique et une CSS ont été ouvertes en HTTP, sans exécution WebGL dans un vrai navigateur. Voir le [rapport de mission](docs/mission-1-30min-audit.md) et le [rapport de validation](docs/mission-1-30min-validation.json).
 
 Aucun fichier `.uproject` ou `.blend` n’a été trouvé dans les sources rassemblées ici. Ce dossier n’est donc pas présenté comme un projet Unreal ou Blender complet. La stack de travail actuelle est Three.js dans Vibe Work.
 
-## LeFléauDuSangNoir : version Valmire en sprites 2D
+## Ancienne version autonome : Valmire en sprites 2D
 
-Double-clique sur `LeFléauDuSangNoir.html` pour l’ouvrir dans ton navigateur. Le fichier incorpore Three.js r128 et sa licence MIT : aucune installation, aucun serveur local et aucune connexion ne sont nécessaires. Ce HTML possède sa propre version du jeu ; modifier le canvas React ne le met pas à jour automatiquement.
+Cette section décrit l’ancien `LeFléauDuSangNoir.html`, pas la candidate Pages nommée au début du README. Double-cliquer sur ce fichier ouvre la version autonome partielle dans ton navigateur. Il incorpore Three.js r128 et sa licence MIT : aucune installation, aucun serveur local et aucune connexion ne sont nécessaires. Ce HTML possède sa propre version du jeu ; modifier le canvas React ou les fichiers de la candidate Pages ne le met pas à jour automatiquement.
 
 ### Prologue automatique
 
@@ -87,7 +100,7 @@ Le son démarre après un geste utilisateur et peut être coupé dans les option
 4. Quantifier vers une palette fixe versionnée avec un dithering ordonné Bayer 4×4.
 5. Encoder en RLE hors ligne ou dessiner exclusivement via `pixelTexture()` puis `px()` pour les textures procédurales.
 6. Afficher en nearest-neighbor, sans lissage ni mipmaps.
-7. Extraire les textures, géométries et opérations effectivement instanciées par les scripts inline du HTML, puis produire et inspecter une planche native. Ne pas utiliser une planche reconstruite séparément comme preuve du build.
+7. Extraire les textures, géométries et opérations effectivement instanciées par les scripts inline ou les fichiers JavaScript externes du build, puis produire et inspecter une planche native. Ne pas utiliser une planche reconstruite séparément comme preuve du build.
 8. Lancer les tests de palette, de RLE et de collisions, ainsi que les comparaisons natives avant/après, avant livraison.
 
 Les familles `surface` et `fire` contiennent respectivement 32 et 12 couleurs fixes. La palette des personnages compte 100 couleurs avec les Rôdeurs provisoires. Les 72 couleurs initiales et les 85 couleurs précédentes sont conservées.
@@ -139,7 +152,7 @@ Le rendu du prologue, des décors et des personnages, la capture du pointeur, le
 
 ## Organisation retenue
 
-Le HTML est à la racine pour être ouvert directement. `assets/images` ne contient que `Jeu` et `References`. L’ancien dossier de travail a été supprimé après déplacement de ses fichiers. Les six propositions JPG locales ont été supprimées à ta demande ; leurs références Drive restent dans les index. Le dossier `Mission 1` accueillera les dialogues, notes, scénario exact et gameplay de la mission.
+L’ancien HTML autonome est à la racine pour être ouvert directement. La candidate Pages utilise une coquille à la racine et ses sources dans `mission-1-30min/` ; son URL Pages est la cible de test, pas le double-clic local. `assets/images` ne contient que `Jeu` et `References`. L’ancien dossier de travail a été supprimé après déplacement de ses fichiers. Les six propositions JPG locales ont été supprimées à ta demande ; leurs références Drive restent dans les index. Le dossier `Mission 1` accueillera les dialogues, notes, scénario exact et gameplay de la mission.
 
 Le canvas séparé « Le Fléau du Sang Noir : prologue et mission 1 » existe toujours dans Vibe. Cette réorganisation locale ne l’a pas supprimé ; ne pas le modifier sans demande explicite.
 

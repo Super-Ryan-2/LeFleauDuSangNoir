@@ -308,19 +308,20 @@
     }
   },
   "mission1Candidate": {
-    "status": "CANDIDAT NON DÉPLOYÉ, TÉLÉVERSEMENT MANUEL, VALIDATION NAVIGATEUR ET PLAYTEST REQUIS",
+    "status": "DÉPLOYÉ SUR GITHUB PAGES EN MULTI-FICHIERS, VALIDATION NAVIGATEUR ET PLAYTEST REQUIS",
     "rootHtmlUpdated": false,
-    "gitHubPagesUpdated": false,
+    "gitHubPagesUpdated": true,
     "baseCommit": "1224bfe203d1d3cdc2166f3ae622254d53fcebfb",
     "build": {
+      "scope": "Build autonome historique, non requis pour le chargement Pages",
       "file": "LeFleauDuSangNoir-Mission1-30min.html",
       "bytes": 2405201,
       "sha256": "807a8015013bd41d7a236905f9eb69b3a7b6f1249ef70dea79205d7ac7f12e59"
     },
     "auditReport": {
       "path": "docs/mission-1-30min-audit.md",
-      "sha256": "5c5cfb7ba5e7efac7f967824982d37d5ad3aa498ff810aad65b7b77eaf6aeac9",
-      "bytes": 14929
+      "sha256": "1c78a71782d81810baa548393833b4fc0c8a88707a07fc8f1565bec3892f6ba9",
+      "bytes": 17330
     },
     "sourceSha256": {
       "standalone-helpers.js": "ed2355361d05eb38acead02f52294952c07f99ff8591cc7dc9e70277e056c978",
@@ -484,9 +485,24 @@
         "checks": 53,
         "renderCount": 80
       },
+      "pagesRuntimeSimulated": {
+        "status": "PASS",
+        "checks": 53,
+        "renderCount": 80
+      },
       "build": {
         "status": "PASS",
         "checks": 34
+      },
+      "pagesStatic": {
+        "status": "PASS",
+        "checks": 165
+      },
+      "remoteDeployment": {
+        "status": "PASS",
+        "files": 17,
+        "passed": 17,
+        "commit": "4f287dbe2eedbb916093d886e83fca1ca0b98d1d"
       },
       "durationModel": {
         "status": "CALCUL ABOUTI, HYPOTHÈSES NON MESURÉES",
@@ -506,14 +522,21 @@
         }
       },
       "evidenceSha256": {
-        "final-system.log": "28b72a8d17b2bd5e92566331f1347112d40b8854dbf07a861238459e3a2db123",
-        "final-runtime.log": "020765517d14c3c84cdb01aad032ddf4b4b261e3deee4eb7d79871553d1c7802",
-        "final-duration.log": "b04657b38c49ff06f7ee0ab888cd68732f770813524314f845a14abe8f7afb34",
-        "final-build.log": "c0f1b8d33aa31e6d39de8e7544a023208cc9e70e84bfe9f3b3925caea506eb4c",
+        "final-system.log": "a3de33652fe383a37bbdc1bbbe109daa3511ad8319d5ef135ec0d12cccad6f3a",
+        "final-runtime.log": "90cdb30a0c143e70665ccdb01c6c638dc8ff414a6907d78bfc477eb71fb3fc70",
+        "final-pages-runtime.log": "5939649331e6198a50360732538757333e9d599ff36604c53485d4a102d16e44",
+        "final-duration.log": "b2bdd74e9c702cd68a7c8dfe70fda3cbdc7f7fd832bdd1ae97e34c0e4da761c9",
+        "final-build-audit.log": "c0f1b8d33aa31e6d39de8e7544a023208cc9e70e84bfe9f3b3925caea506eb4c",
+        "final-pages-audit.log": "4896a06084a12ffa76256cedb6c7000553b23220cdb9f516d671ee286aca49b1",
         "system-test-results.json": "3c21fecbec1aa51956054fb7a70fe5eeeea7b1f5bd5c2af093d6a72a9c78ce43",
         "runtime-test-results.json": "e25ef2f6e41e36f3d1652a1b8203f67491ace0c700ae7a8ce7ca04ccda2d1bef",
+        "pages-runtime-test-results.json": "e25ef2f6e41e36f3d1652a1b8203f67491ace0c700ae7a8ce7ca04ccda2d1bef",
         "duration-audit-results.json": "1f85a92524d89d586992a24633462fff85d595ceffb36b0d017d5388678c132d",
-        "build-audit-results.json": "84396720e2f1860a37a4aa30831beee5973ba39c547ed6de4b4b0a30703c9c90"
+        "build-audit-results.json": "84396720e2f1860a37a4aa30831beee5973ba39c547ed6de4b4b0a30703c9c90",
+        "pages-audit-results.json": "ae9b58efa2e3113579df340c2a1b858e72fe727631b03b49b21b8742e52460b5",
+        "pages-manifest.json": "b695a4c0f1541c5553a2ce719b4b2236948f0c7fd1d2e2eb5e34a0db922af59b",
+        "pages-deployment-verification.json": "40c3873db09fc192063386406a39dc7ff4c67ac92d2e1683a3e4bc40ff6b66ec",
+        "audio-regeneration-verification.json": "723f0a7ac57d69f372c64920da7b8c2cee709fa245db2a65f67a3efc9a614dbb"
       }
     },
     "durationEstimatesMinutes": {
@@ -584,10 +607,9 @@
     "durationLimit": "Estimations de conception, pas des playtests. Le minimum de 30 minutes avant la fin du boss n’est pas garanti, le speedrun informé restant sous 10 minutes.",
     "canonDecisionRequired": "La bible vise 30 minutes pour la mission entière et une slice de 25 à 35 minutes. La nouvelle consigne place 30 minutes avant la fin du boss. Ne pas réécrire le canon sans arbitrage de Ryan et playtest.",
     "manualUpload": {
-      "rootFile": "LeFleauDuSangNoir-Mission1-30min.html",
-      "overwriteCurrentRootHtml": false,
-      "expectedBytes": 2405201,
-      "expectedSha256": "807a8015013bd41d7a236905f9eb69b3a7b6f1249ef70dea79205d7ac7f12e59"
+      "required": false,
+      "currentPages": "Aucun téléversement manuel n’est nécessaire pour la version multi-fichiers déployée",
+      "autonomousHistoricalSha256": "807a8015013bd41d7a236905f9eb69b3a7b6f1249ef70dea79205d7ac7f12e59"
     },
     "validationLimits": [
       "Aucun rendu WebGL navigateur validé à ce stade.",
@@ -595,7 +617,157 @@
       "Les nouveaux visuels sont des propositions et ne modifient pas les assets gelés.",
       "DOM, renderer et Web Audio factices dans les tests runtime.",
       "Aucune écoute réelle, mesure de performance, validation tactile ou manette.",
-      "La planche est un schéma logiciel inspecté, pas une capture WebGL."
-    ]
+      "La planche est un schéma logiciel inspecté, pas une capture WebGL.",
+      "La page canonique et une CSS ont été ouvertes en HTTP, sans exécution WebGL.",
+      "Les 17 fichiers ont été comparés par taille et blob Git, pas joués dans un navigateur.",
+      "Aucun navigateur automatisé n’était disponible pour cette publication."
+    ],
+    "rootHtmlUpdatedScope": "Ancien LeFléauDuSangNoir.html uniquement, préservé à l’identique",
+    "candidateRootHtmlAdded": true,
+    "deploymentBaseCommit": "2424929bca2752a42af31d3c15b2c088cb8decab",
+    "deploymentCommit": "4f287dbe2eedbb916093d886e83fca1ca0b98d1d",
+    "deploymentCommits": [
+      {
+        "sha": "211001320621753d8645e8bd214317748ea2a96e",
+        "message": "Déploie Three.js pour la version Pages de la mission 1",
+        "url": "https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/211001320621753d8645e8bd214317748ea2a96e"
+      },
+      {
+        "sha": "e8d061ff928908e5e52b6643e7f8484a61b99392",
+        "message": "Ajoute les helpers et la licence pour la mission 1 Pages",
+        "url": "https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/e8d061ff928908e5e52b6643e7f8484a61b99392"
+      },
+      {
+        "sha": "914481e76354aadec07d5745bb4b9aae2dcc541e",
+        "message": "Ajoute les frames du prologue pour la mission 1 Pages",
+        "url": "https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/914481e76354aadec07d5745bb4b9aae2dcc541e"
+      },
+      {
+        "sha": "bfa80481dd82b1407af0a94657a1ed72ad1c05c9",
+        "message": "Ajoute le gameplay et les styles de la mission 1 Pages",
+        "url": "https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/bfa80481dd82b1407af0a94657a1ed72ad1c05c9"
+      },
+      {
+        "sha": "4f287dbe2eedbb916093d886e83fca1ca0b98d1d",
+        "message": "Active la mission 1 multi-fichiers sur GitHub Pages",
+        "url": "https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/4f287dbe2eedbb916093d886e83fca1ca0b98d1d"
+      }
+    ],
+    "pagesBuild": {
+      "file": "LeFleauDuSangNoir-Mission1-30min.html",
+      "directory": "mission-1-30min",
+      "url": "https://super-ryan-2.github.io/LeFleauDuSangNoir/LeFleauDuSangNoir-Mission1-30min.html",
+      "bytes": 11255,
+      "sha256": "648dbba0aca81b06dbdc79995fd94363c04d934fba1f3cddff4bd0bce4f986a5",
+      "fileCountWithGuide": 17,
+      "scriptCount": 12,
+      "styleCount": 2,
+      "files": {
+        "LeFleauDuSangNoir-Mission1-30min.html": {
+          "bytes": 11255,
+          "sha256": "648dbba0aca81b06dbdc79995fd94363c04d934fba1f3cddff4bd0bce4f986a5",
+          "blobSha": "0b59a904ffc33fd692064b6f08fd61d094eef86d"
+        },
+        "mission-1-30min/README.md": {
+          "bytes": 3776,
+          "sha256": "bcbfa83d9cb5c7ff0c7e35b9c94e4c0f067fb00e01cb1cc5a6121f3ddd5a6cf3",
+          "blobSha": "0b41d4b78a45c447e32c45025beae706df87f6b0"
+        },
+        "mission-1-30min/THREE-LICENSE.txt": {
+          "bytes": 1081,
+          "sha256": "7dddf7c5b8fd10ee654db8857d75d104b5557889aa5a91fc4ca545ea7c07062f",
+          "blobSha": "5303437e406ed22d8cb0b4c12398870792a25878"
+        },
+        "mission-1-30min/css/menu-prologue-style.css": {
+          "bytes": 16740,
+          "sha256": "6b3dbf530ecd16fdeebf6a5302a2a429e8a80cf2acdfbdbbab78c34b25d7c710",
+          "blobSha": "8c433460da7ccfc8e348b7da71496964beccd4fe"
+        },
+        "mission-1-30min/css/pixel-font.css": {
+          "bytes": 73011,
+          "sha256": "a9d3ca4097413f1713de7958af7a2095c16271d9ea82cb1cd5dc24270bac59d8",
+          "blobSha": "a18da048c114e8f7a556737fe894eac4a5f28115"
+        },
+        "mission-1-30min/js/arrival-system.js": {
+          "bytes": 7273,
+          "sha256": "ba1918fe1fe8544e306218466bc9fb5bd8338c8ccfe1b8e980df65481523990b",
+          "blobSha": "170dfe03464e121ffb44073429e7889ed67a9e3d"
+        },
+        "mission-1-30min/js/audio-system.js": {
+          "bytes": 11632,
+          "sha256": "0dd160b948c35cf6f06b945c31eee95c2451a084ea04e59ee9a035d1ebf2f90a",
+          "blobSha": "adbf7fc9341d37affa99679914894b8403aab124"
+        },
+        "mission-1-30min/js/menu-prologue-init.js": {
+          "bytes": 37351,
+          "sha256": "dd2f9f89e505ebc8ac8a2d54d8bae7a2acb278c613e455d80729881fa5a863ab",
+          "blobSha": "fcd9f88a8a2d4a213e9c2c390353e9dfa1ee0954"
+        },
+        "mission-1-30min/js/mission-1-content.js": {
+          "bytes": 35325,
+          "sha256": "921c63568a2d99bbda527d1949f9d1d1a593e2f455bd3f840e4c1f858fda5f19",
+          "blobSha": "fb003ca17d0202bae6d103c4145a6635587e8120"
+        },
+        "mission-1-30min/js/mission-1-system.js": {
+          "bytes": 81563,
+          "sha256": "8656e94a5729c97a087f64cc60ff915ba17f7a41cd517893e6960ff12f3d423f",
+          "blobSha": "fbcb339ecfa925754981eb94e446accbe4c794a7"
+        },
+        "mission-1-30min/js/prologue-draw.js": {
+          "bytes": 4342,
+          "sha256": "aa3ff3f248c439b88eab8b82c47accd27d1e451085d00df38611526a7dc852db",
+          "blobSha": "97b9e1a803237846db41a6bfba2e80cb60df3a04"
+        },
+        "mission-1-30min/js/prologue-frames.js": {
+          "bytes": 990552,
+          "sha256": "934d0d5e43a8aa6246a057690f24bb9b799d794f688abc14e0344f4ef5fa0f00",
+          "blobSha": "3b4c12af5c3a0f2cafa8e0914a006b7c8b984f0f"
+        },
+        "mission-1-30min/js/rodeur-system.js": {
+          "bytes": 14764,
+          "sha256": "f41f727dcfc81b1b225e6a5bcd93a6596be7a8d53c43f09c04298cfbaed434e0",
+          "blobSha": "1ac97b1dbf71ff3027de03172cee1c6a77287f64"
+        },
+        "mission-1-30min/js/standalone-app-prefix.js": {
+          "bytes": 20739,
+          "sha256": "22fe20102cc59ea1db4349ff654f9ebe7aad112bb7842ca93b2b06ca712f9af6",
+          "blobSha": "af12933c7e6a776b2c1e2109439e5dfaeebf3b9d"
+        },
+        "mission-1-30min/js/standalone-helpers.js": {
+          "bytes": 492228,
+          "sha256": "ed2355361d05eb38acead02f52294952c07f99ff8591cc7dc9e70277e056c978",
+          "blobSha": "d0799e79f28727c27bb7ec9ffbf3b387a0607a89"
+        },
+        "mission-1-30min/js/three.r128.min.js": {
+          "bytes": 603445,
+          "sha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2",
+          "blobSha": "b14f47c0908bab15e890b468d53bb07db0be3a18"
+        },
+        "mission-1-30min/js/village-interactions.js": {
+          "bytes": 6009,
+          "sha256": "7bf15a60716db9fcfcdc1badcae4c5fd7e4a3474c81e64ca18713a1106ca60f5",
+          "blobSha": "f49405acb32dd687692c4ac43dde5da0038bc46a"
+        }
+      }
+    },
+    "validationReport": {
+      "path": "docs/mission-1-30min-validation.json"
+    },
+    "workflow": {
+      "branch": "main",
+      "commitEveryLogicalChange": true,
+      "sources": [
+        "mission-1-30min/js/",
+        "mission-1-30min/css/",
+        "LeFleauDuSangNoir-Mission1-30min.html"
+      ],
+      "afterPush": [
+        "Attendre GitHub Pages",
+        "Recharger avec Ctrl+F5",
+        "Vérifier la console",
+        "Tester dans un vrai navigateur"
+      ],
+      "desktopHistorical": true
+    }
   }
 }
