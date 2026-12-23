@@ -1517,7 +1517,7 @@ function init() {
       interactions.update(time, animationEnabled);
       mission.update(0, time, { active: false, mode: "menu", timerActive: false, lanternOn, animationEnabled });
       mission.drainEvents();
-      arrival.updateInteriors(time, animationEnabled);
+      arrival.updateInteriors(worldTime, animationEnabled);
       environment.update(camera, time, animationEnabled);
       renderer.render(scene, camera);
     } else if (mode === "prologue") {
@@ -1550,7 +1550,13 @@ function init() {
       // Les fuyards poursuivent leur course hors écran. Leurs sprites extérieurs
       // restent masqués dans les autres zones, mais leurs états intérieur/extérieur
       // restent cohérents si le joueur entre avant la fin de la fuite.
-      const closedDoors = arrival.update(worldStep, worldTime, inVillage && worldRunning, inVillage);
+      const closedDoors = arrival.update(
+        worldStep,
+        worldTime,
+        inVillage && worldRunning,
+        inVillage,
+        worldRunning ? mission.getState().zone : null
+      );
       if (inVillage && closedDoors > 0) playDoorSlam(closedDoors);
       arrival.updateInteriors(worldTime, animationEnabled);
       if (inVillage) interactions.update(worldTime, animationEnabled);
@@ -1563,7 +1569,7 @@ function init() {
     } else if ((mode === "paused" || mode === "options") && pauseReturnMode === "playing") {
       mission.update(0, time, { active: false, mode, timerActive: false, lanternOn, animationEnabled });
       mission.drainEvents();
-      arrival.updateInteriors(time, animationEnabled);
+      arrival.updateInteriors(worldTime, animationEnabled);
       if (mission.getState().zone === "village") {
         interactions.update(time, animationEnabled);
         environment.update(camera, time, animationEnabled);

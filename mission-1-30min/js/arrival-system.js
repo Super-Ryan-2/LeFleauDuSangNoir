@@ -1,11 +1,15 @@
 const VILLAGER_ARRIVAL = [
-  { variant: 0, start: [-1.4, 0, 5.4], houseIndex: 0, delay: 0, speed: 3.2, phase: 0, interiorZone: "house1", interiorPosition: [-83.2, 0, 6.8] },
-  { variant: 1, start: [0.8, 0, 2.8], houseIndex: 1, delay: 0.3, speed: 3.0, phase: 1, interiorZone: "house2", interiorPosition: [-122.5, 0, 7.2] },
-  { variant: 1, start: [-1.8, 0, -1.8], houseIndex: 2, delay: 0.65, speed: 3.3, phase: 2, interiorZone: "house3", interiorPosition: [-161.5, 0, 6.8] },
+  { variant: 0, start: [-1.4, 0, 5.4], houseIndex: 0, delay: 0, speed: 3.2, phase: 0, interiorZone: "house1", interiorEntryPosition: [-80, 0, 10.5], interiorPosition: [-83.2, 0, 6.8] },
+  { variant: 1, start: [0.8, 0, 2.8], houseIndex: 1, delay: 0.3, speed: 3.0, phase: 1, interiorZone: "house2", interiorEntryPosition: [-120, 0, 11.5], interiorPosition: [-122.5, 0, 7.2] },
+  { variant: 1, start: [-1.8, 0, -1.8], houseIndex: 2, delay: 0.65, speed: 3.3, phase: 2, interiorZone: "house3", interiorEntryPosition: [-160, 0, 10.5], interiorPosition: [-161.5, 0, 6.8] },
   // Ce quatrième fuyard rejoint une façade sans intérieur accessible : il ne
   // doit pas être téléporté dans une autre maison pour remplir artificiellement.
-  { variant: 0, start: [2.0, 0, -4.4], houseIndex: 3, delay: 1.0, speed: 3.1, phase: 3, interiorZone: null, interiorPosition: null }
+  { variant: 0, start: [2.0, 0, -4.4], houseIndex: 3, delay: 1.0, speed: 3.1, phase: 3, interiorZone: null, interiorEntryPosition: null, interiorPosition: null }
 ];
+
+const INTERIOR_HANDOFF_DISTANCE = 2.4;
+const INTERIOR_HANDOFF_PROGRESS = 0.75;
+const INTERIOR_ENTRY_DURATION = 1.1;
 
 function createArrivalSystem(scene, camera, environment) {
   const openDoor = getDoorTexture(true);
@@ -94,9 +98,9 @@ function createArrivalSystem(scene, camera, environment) {
   // extérieur à masquer. Le quatrième fuyard n'a pas d'intérieur accessible.
   function attachInteriors(zoneGroups) {
     if (interiorActors.length > 0) return;
-    actors.forEach((actor) => {
-      const { interiorZone, interiorPosition } = actor.config;
-      if (!interiorZone || !interiorPosition) return;
+    actors.forEach((actor, index) => {
+      const { interiorZone, interiorEntryPosition, interiorPosition } = actor.config;
+      if (!interiorZone || !interiorEntryPosition || !interiorPosition) return;
       const parent = zoneGroups[interiorZone];
       if (!parent) throw new Error(`Zone intérieure absente : ${interiorZone}`);
       const interiorRegistry = [];
@@ -115,10 +119,13 @@ function createArrivalSystem(scene, camera, environment) {
       mesh.visible = false;
       interiorActors.push({
         actor,
+        index,
         mesh,
         item: interiorRegistry[interiorRegistry.length - 1],
         parent,
-        interiorZone
+        interiorZone,
+        presenceState: "idle",
+        enteredAt: 0
       });
     });
   }
@@ -129,13 +136,28 @@ function createArrivalSystem(scene, camera, environment) {
     actors.forEach((actor) => {
       if (actor.hidden) actor.mesh.visible = false;
     });
-    interiorActors.forEach(({ actor, mesh, item }) => {
-      // hidden est atteint seulement lorsque la course extérieure est finie :
-      // aucune copie intérieure n'apparaît pendant la fuite.
+    interiorActors.forEach((entry) => {
+      const { actor, mesh, item } = entry;
       mesh.visible = actor.hidden;
       if (!actor.hidden) return;
-      const [x, , z] = actor.config.interiorPosition;
-      const bob = animationEnabled ? Math.sin(time * 1.7 + actor.config.phase) * 0.012 : 0;
+      // Une course extérieure terminée installe directement le fuyard. Lors
+      // d’une entrée anticipée du joueur, la transition par le seuil est jouée
+      // au lieu de faire apparaître le sprite directement à sa place finale.
+      if (entry.presenceState === "idle") entry.presenceState = "inside";
+      const [finalX, , finalZ] = actor.config.interiorPosition;
+      const [entryX, , entryZ] = actor.config.interiorEntryPosition;
+      let x = finalX;
+      let z = finalZ;
+      if (entry.presenceState === "entering") {
+        const progress = clampNumber((time - entry.enteredAt) / INTERIOR_ENTRY_DURATION, 0, 1);
+        const eased = progress * progress * (3 - 2 * progress);
+        x = entryX + (finalX - entryX) * eased;
+        z = entryZ + (finalZ - entryZ) * eased;
+        if (progress >= 1) entry.presenceState = "inside";
+      }
+      const bob = animationEnabled && entry.presenceState === "inside"
+        ? Math.sin(time * 1.7 + actor.config.phase) * 0.012
+        : 0;
       mesh.position.set(x, actor.height / 2 + bob, z);
       mesh.rotation.y = billboardYaw(camera.position, x, z);
       item.x = x;
@@ -199,8 +221,11 @@ function createArrivalSystem(scene, camera, environment) {
       actor.mesh.material.map = actor.views.front[0];
       actor.mesh.material.needsUpdate = true;
     });
-    interiorActors.forEach(({ mesh, item, actor }) => {
+    interiorActors.forEach((entry) => {
+      const { mesh, item, actor } = entry;
       mesh.visible = false;
+      entry.presenceState = "idle";
+      entry.enteredAt = 0;
       const [x, , z] = actor.config.interiorPosition;
       mesh.position.set(x, actor.height / 2, z);
       item.x = x;
@@ -231,7 +256,23 @@ function createArrivalSystem(scene, camera, environment) {
     actor.mesh.position.z = next.z;
   }
 
-  function update(step, time, proximityEnabled = false, exteriorVisible = true) {
+  function beginInteriorEntry(entry, time) {
+    const { actor } = entry;
+    actor.hidden = true;
+    actor.progress = 1;
+    actor.mesh.visible = false;
+    entry.presenceState = "entering";
+    entry.enteredAt = time;
+    const [x, , z] = actor.config.interiorEntryPosition;
+    entry.mesh.position.set(x, actor.height / 2, z);
+    entry.item.x = x;
+    entry.item.z = z;
+    const door = doors[entry.index];
+    door.material.map = closedDoor;
+    door.material.needsUpdate = true;
+  }
+
+  function update(step, time, proximityEnabled = false, exteriorVisible = true, activeZone = null) {
     // La fuite continue hors écran pour qu’une entrée anticipée du joueur ne
     // fige jamais un fuyard entre l’extérieur et sa présence intérieure.
     // exteriorVisible évite seulement de réactiver ses sprites dans une autre zone.
@@ -269,6 +310,18 @@ function createArrivalSystem(scene, camera, environment) {
       }
 
       constrainActorPosition(actor);
+      const interiorEntry = interiorActors.find((entry) => entry.actor === actor);
+      const remainingDistance = actor.distance * (1 - actor.progress);
+      if (running && step > 0 && interiorEntry && activeZone === interiorEntry.interiorZone
+        && actor.progress >= INTERIOR_HANDOFF_PROGRESS && remainingDistance <= INTERIOR_HANDOFF_DISTANCE) {
+        // Le relais ne se fait que près de la porte et pendant que le monde
+        // avance. Le progrès minimal évite qu’un court trajet soit déjà assez
+        // proche du seuil à son point de départ. Le sprite extérieur cède la
+        // place à une entrée visible, sans pop à la position finale.
+        beginInteriorEntry(interiorEntry, time);
+        closedDoors += 1;
+        return;
+      }
       actor.mesh.visible = exteriorVisible;
       actor.item.x = actor.mesh.position.x;
       actor.item.z = actor.mesh.position.z;
