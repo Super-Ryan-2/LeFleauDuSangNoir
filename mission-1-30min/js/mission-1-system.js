@@ -330,7 +330,7 @@ function createMission1System(scene, camera, options = {}) {
     };
   }
 
-  // ---------- Géométrie et icônes ----------
+  // ---------- Géométrie et présentations ----------
 
   function drawIcon(context, name, ox, oy) {
     const light = "#d2d0d0";
@@ -415,6 +415,236 @@ function createMission1System(scene, camera, options = {}) {
     return texture;
   }
 
+  function createEmptyTargetModel(zone, target, presentation) {
+    const group = new THREE.Group();
+    group.name = `mission1-target-${target.id}`;
+    group.position.set(target.x, 0, target.z);
+    group.userData.presentation = presentation;
+    group.userData.targetId = target.id;
+    group.userData.procedural3D = false;
+    return group;
+  }
+
+  function createLegacyIconTargetModel(zone, target) {
+    const presentation = "legacyIcon";
+    const material = new THREE.MeshBasicMaterial({
+      map: getIconTexture(target.icon),
+      color: target.optional ? "#90827e" : "#d2d0d0",
+      transparent: true,
+      alphaTest: 0.12,
+      side: THREE.DoubleSide,
+      depthWrite: true,
+      toneMapped: false
+    });
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), material);
+    mesh.scale.set(target.size, target.size, 1);
+    mesh.position.set(target.x, target.y + target.size / 2, target.z);
+    mesh.name = `mission1-target-${target.id}`;
+    mesh.userData.presentation = presentation;
+    mesh.userData.targetId = target.id;
+    mesh.userData.procedural3D = false;
+    mesh.userData.legacyIcon = true;
+    return mesh;
+  }
+
+  function createR2CrossedTargetModel(zone, target, texture, presentation, width, height, tints = ["#9298a6", "#737b88"]) {
+    const group = createEmptyTargetModel(zone, target, presentation);
+    group.userData.r2Pattern = true;
+    for (let plane = 0; plane < 2; plane += 1) {
+      createBillboard(group, [], {
+        texture,
+        position: [0, 0, 0],
+        width,
+        height,
+        tint: tints[plane],
+        yaw: target.yaw + plane * Math.PI / 2,
+        parent: group,
+        name: `${group.name}-plane-${plane}`
+      });
+    }
+    group.scale.setScalar(target.size);
+    return group;
+  }
+
+  function createR2GroundTargetModel(zone, target, texture, presentation, width, height) {
+    const group = createEmptyTargetModel(zone, target, presentation);
+    group.userData.r2Pattern = true;
+    const material = new THREE.MeshBasicMaterial({
+      map: texture,
+      color: "#d2d0d0",
+      transparent: true,
+      alphaTest: 0.08,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+      toneMapped: false,
+      polygonOffset: true,
+      polygonOffsetFactor: -2
+    });
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), material);
+    mesh.name = `${group.name}-ground`;
+    mesh.rotation.set(-Math.PI / 2, 0, target.yaw);
+    mesh.position.y = 0.035;
+    mesh.scale.set(width, height, 1);
+    mesh.renderOrder = 2;
+    group.add(mesh);
+    group.scale.setScalar(target.size);
+    return group;
+  }
+
+  function addR2ZoneProp(group, zone, kind, x, z, options = {}) {
+    const definitions = {
+      brokenCart: { texture: getBrokenCartTexture(), width: 2.5, height: 1.2, planes: 2 },
+      barrel: { texture: getBarrelTexture(), width: 0.85, height: 1.25, planes: 2 },
+      brokenBarrel: { texture: getBrokenBarrelTexture(), width: 0.85, height: 1.25, planes: 2 },
+      fence: { texture: getPalisadeTexture(true), width: 3, height: 1.4, planes: 1 },
+      brokenFence: { texture: getBrokenFenceTexture(), width: 3, height: 1.2, planes: 1 }
+    };
+    const definition = definitions[kind];
+    if (!definition) return null;
+    const target = {
+      id: `${zone.id}-${kind}-${options.index || 0}`,
+      x,
+      z,
+      yaw: options.yaw || 0,
+      size: options.scale || 1
+    };
+    const model = createEmptyTargetModel(zone, target, `r2:${kind}`);
+    model.name = options.name || `mission1-${zone.id}-${kind}-${options.index || 0}`;
+    model.userData.kind = kind;
+    model.userData.targetId = "";
+    model.userData.procedural3D = false;
+    model.userData.r2Pattern = true;
+    for (let plane = 0; plane < definition.planes; plane += 1) {
+      createBillboard(model, [], {
+        texture: definition.texture,
+        position: [0, 0, 0],
+        width: options.width || definition.width,
+        height: options.height || definition.height,
+        tint: plane === 0 ? "#9298a6" : "#737b88",
+        yaw: target.yaw + plane * Math.PI / 2,
+        parent: model,
+        name: `${model.name}-plane-${plane}`
+      });
+    }
+    model.scale.setScalar(target.size);
+    group.add(model);
+    return model;
+  }
+
+  function createR2HousePatternModel(zone, target, data, presentation) {
+    // Reproduit HOUSE_SPRITES dans standalone-app-prefix.js : mêmes textures,
+    // mêmes proportions, mêmes teintes et même toit, sans nouveau modèle 3D.
+    const group = createEmptyTargetModel(zone, target, presentation);
+    group.userData.r2Pattern = true;
+    const metrics = getHouseMetrics({ ...data, x: target.x });
+    const roofMetrics = getHouseRoofMetrics(data);
+    const depth = metrics.depth;
+    const height = data.ruined ? data.h * 0.58 : data.h;
+    const wallHeight = roofMetrics ? height * (roofMetrics.rasterHeight - roofMetrics.eaveCanvasY) / roofMetrics.rasterHeight : height;
+    const ridgeHeight = roofMetrics ? height * (roofMetrics.rasterHeight - roofMetrics.ridgeCanvasY) / roofMetrics.rasterHeight : height;
+    const texture = data.ruined ? getCollapsedHouseTexture(data.variant) : getHouseTexture(data.variant);
+    const sideTexture = data.ruined
+      ? getCollapsedHouseSideTexture(data.variant)
+      : roofMetrics ? getHouseWallSideTexture(data.variant) : getHouseSideTexture(data.variant);
+    const tint = data.ruined ? "#737983" : "#a2a5b0";
+    group.rotation.y = target.yaw;
+    createBillboard(group, [], { texture, position: [0, 0, depth / 2], width: data.w, height, tint, parent: group, name: `${group.name}-front` });
+    createBillboard(group, [], { texture: roofMetrics ? texture : sideTexture, position: [0, 0, -depth / 2], width: data.w, height, tint: data.ruined ? "#555d67" : "#737983", yaw: Math.PI, parent: group, name: `${group.name}-back` });
+    createBillboard(group, [], { texture: sideTexture, position: [-data.w / 2, 0, 0], width: depth, height: wallHeight, tint: data.ruined ? "#4b535d" : "#686f7a", yaw: -Math.PI / 2, parent: group, name: `${group.name}-left` });
+    createBillboard(group, [], { texture: sideTexture, position: [data.w / 2, 0, 0], width: depth, height: wallHeight, tint: data.ruined ? "#626a74" : "#7b818b", yaw: Math.PI / 2, parent: group, name: `${group.name}-right` });
+    if (roofMetrics) {
+      ["left", "right"].forEach((side) => {
+        createHouseRoofMesh(group, {
+          name: `${group.name}-roof-${side}`,
+          width: data.w,
+          depth,
+          eaveY: wallHeight,
+          ridgeY: ridgeHeight,
+          overhangX: roofMetrics.overhangX,
+          overhangZ: roofMetrics.overhangZ,
+          texture: getRoofTexture(data.variant),
+          tint: side === "left" ? "#8b929e" : "#a2a5b0",
+          side
+        });
+      });
+    }
+    group.scale.setScalar(target.size);
+    return group;
+  }
+
+  function createProceduralTargetModel(zone, target, presentation) {
+    const furnishedInterior = ["house1", "house2", "house3", "chapel"].includes(zone.id);
+    const kind = presentation === "signpost" || presentation === "fullDoor" ? "door" : presentation === "pew" ? "pew" : target.icon;
+    const mesh = createProceduralObjectModel(kind, {
+      name: `mission1-target-${target.id}`,
+      target,
+      scale: target.modelScale,
+      yaw: target.yaw,
+      interior: furnishedInterior,
+      staticDoor: target.staticDoor,
+      overturned: target.overturned,
+      forceFullDoor: presentation === "fullDoor",
+      forceSignpost: presentation === "signpost"
+    });
+    mesh.position.set(target.x, 0, target.z);
+    mesh.userData.presentation = presentation;
+    mesh.userData.targetId = target.id;
+    mesh.userData.procedural3D = true;
+    return mesh;
+  }
+
+  function createTargetModel(zone, target) {
+    const furnishedInterior = ["house1", "house2", "house3", "chapel"].includes(zone.id);
+    const requested = target.hideIcon ? "existingFacade" : target.presentation;
+    // Le procédural reste réservé aux intérieurs. Tout extérieur non explicitement
+    // corrigé retrouve son icône R2 d'origine au lieu d'hériter d'une nouvelle 3D.
+    const presentation = requested === "procedural" && !furnishedInterior ? "legacyIcon" : requested;
+    if (presentation === "existingFacade" || presentation === "existingR2") {
+      return { mesh: createEmptyTargetModel(zone, target, presentation), presentation };
+    }
+    if (presentation === "legacyIcon") {
+      return { mesh: createLegacyIconTargetModel(zone, target), presentation };
+    }
+    if (presentation === "r2Cart") {
+      return { mesh: createR2CrossedTargetModel(zone, target, getBrokenCartTexture(), presentation, 2.5, 1.2), presentation };
+    }
+    if (presentation === "r2Corpse") {
+      return { mesh: createR2GroundTargetModel(zone, target, getCorpseTexture(1), presentation, 2.0, 1.0), presentation };
+    }
+    if (presentation === "r2Bell") {
+      return { mesh: createR2CrossedTargetModel(zone, target, getBellTexture(), presentation, 0.85, 1.0), presentation };
+    }
+    if (presentation === "r2CollapsedHouse") {
+      const mesh = createR2HousePatternModel(zone, target, { w: 5.8, h: 5.5, variant: 0, ruined: true }, presentation);
+      return { mesh, presentation };
+    }
+    if (presentation === "r2Refuge") {
+      const mesh = createR2HousePatternModel(zone, target, { w: 4.8, h: 3.84, variant: 1 }, presentation);
+      return { mesh, presentation };
+    }
+    const mesh = createProceduralTargetModel(zone, target, presentation);
+    return { mesh, presentation };
+  }
+
+  function addVillageRoadSegment(group, name, width, length, x, z, rotationZ) {
+    const texture = getRoadTexture().clone();
+    texture.wrapS = THREE.RepeatWrapping;
+    texture.wrapT = THREE.RepeatWrapping;
+    texture.repeat.set(1, Math.max(1, length / 8));
+    texture.needsUpdate = true;
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(width, length), makeLambert("#777d8c", texture));
+    mesh.name = name;
+    mesh.rotation.set(-Math.PI / 2, 0, rotationZ);
+    mesh.position.set(x, -0.02, z);
+    group.add(mesh);
+    return mesh;
+  }
+
+  function buildVillageMillPath(group) {
+    addVillageRoadSegment(group, "village-mill-path", 3.6, 7, 2.5, -27, -Math.PI / 2);
+    addVillageRoadSegment(group, "village-mill-path-onward", 3.6, 24, 4.4, -39, 0);
+  }
+
   function makeLambert(color, map = null, interior = false) {
     return new THREE.MeshLambertMaterial({
       color: interior ? proceduralLinearColor(color) : color,
@@ -455,10 +685,10 @@ function createMission1System(scene, camera, options = {}) {
   function buildInteriorDetails(zone, group) {
     const [cx, cz] = zone.center;
     const chapel = zone.id === "chapel";
-    addZoneModel(group, zone, "rug", cx, cz + (chapel ? 1 : 4), {
+    addZoneModel(group, zone, "rug", cx, cz + (chapel ? -1 : 4), {
       name: `mission1-${zone.id}-rug`,
       width: chapel ? 2.6 : 3.2,
-      depth: chapel ? 20 : 4.2,
+      depth: chapel ? 24 : 4.2,
       color: chapel ? "#4b5848" : "#58483a"
     });
     const wallX = zone.width / 2 - 0.30;
@@ -509,39 +739,44 @@ function createMission1System(scene, camera, options = {}) {
       addBox(group, { x: cx + zone.width / 2, z: cz, w: 0.5, d: zone.depth }, wallHeight, wallColor, null, furnishedInterior);
     }
     (zone.rects || []).forEach((rect, index) => {
-      if (rect.visual === false) return;
-      if (furnishedInterior) {
-        if (rect.targetId) return;
-        if (rect.kind) {
-          addZoneModel(group, zone, rect.kind, rect.x, rect.z, {
-            index,
-            width: Math.max(0.5, rect.w - 0.4),
-            yaw: rect.yaw || 0,
-            overturned: rect.overturned
-          });
-          return;
-        }
+      if (rect.visual === false || rect.targetId) return;
+      if (rect.kind) {
+        addZoneModel(group, zone, rect.kind, rect.x, rect.z, {
+          index,
+          width: rect.kind === "pew" ? 4.6 : Math.max(0.5, rect.w - 0.4),
+          depth: rect.d,
+          height: rect.height,
+          yaw: rect.yaw || 0,
+          scale: rect.scale,
+          color: rect.color,
+          overturned: rect.overturned,
+          broken: rect.broken
+        });
+        return;
       }
       addBox(group, rect, zone.outdoor ? 1.6 : 2.5, wallColor, null, furnishedInterior);
     });
 
     (zone.obstacles || []).forEach((obstacle, index) => {
       const pillar = zone.id === "arena" || zone.id === "millInterior";
-      if (furnishedInterior) {
-        if (obstacle.targetId) return;
-        if (obstacle.kind && !pillar) {
-          addZoneModel(group, zone, obstacle.kind, obstacle.x, obstacle.z, {
-            index,
-            width: obstacle.width,
-            depth: obstacle.depth,
-            height: obstacle.height,
-            yaw: obstacle.yaw || 0,
-            scale: obstacle.scale,
-            color: obstacle.color,
-            overturned: obstacle.overturned
-          });
-          return;
-        }
+      if (obstacle.targetId) return;
+      if (obstacle.kind && !pillar) {
+        const modelOptions = {
+          index,
+          name: `mission1-${zone.id}-${obstacle.kind}-${index}`,
+          width: obstacle.width,
+          depth: obstacle.depth,
+          height: obstacle.height,
+          yaw: obstacle.yaw || 0,
+          scale: obstacle.scale,
+          color: obstacle.color,
+          overturned: obstacle.overturned,
+          broken: obstacle.broken
+        };
+        const r2Model = zone.id === "millPath" ? addR2ZoneProp(group, zone, obstacle.kind, obstacle.x, obstacle.z, modelOptions) : null;
+        if (r2Model) return;
+        addZoneModel(group, zone, obstacle.kind, obstacle.x, obstacle.z, modelOptions);
+        return;
       }
       const geometry = pillar
         ? new THREE.CylinderGeometry(obstacle.r * 0.88, obstacle.r, 4.2, 8)
@@ -555,9 +790,59 @@ function createMission1System(scene, camera, options = {}) {
     if (["house1", "house2", "house3", "chapel"].includes(zone.id)) buildInteriorDetails(zone, group);
 
     if (outdoorPath) {
-      for (let index = 0; index < 5; index += 1) {
+      const outerGroundTexture = getGroundTexture().clone();
+      outerGroundTexture.wrapS = THREE.RepeatWrapping;
+      outerGroundTexture.wrapT = THREE.RepeatWrapping;
+      outerGroundTexture.repeat.set(72, 120);
+      outerGroundTexture.needsUpdate = true;
+      const outerGround = new THREE.Mesh(new THREE.PlaneGeometry(360, 600), makeLambert("#777d8c", outerGroundTexture));
+      outerGround.name = "mission1-mill-outer-ground";
+      outerGround.rotation.x = -Math.PI / 2;
+      outerGround.position.set(cx, -0.09, cz);
+      group.add(outerGround);
+
+      const roadTexture = getRoadTexture().clone();
+      roadTexture.wrapS = THREE.RepeatWrapping;
+      roadTexture.wrapT = THREE.RepeatWrapping;
+      roadTexture.repeat.set(1, 75);
+      roadTexture.needsUpdate = true;
+      const road = new THREE.Mesh(new THREE.PlaneGeometry(7.4, 600), makeLambert("#777d8c", roadTexture));
+      road.name = "mission1-mill-road";
+      road.rotation.x = -Math.PI / 2;
+      road.position.set(cx, -0.025, cz);
+      group.add(road);
+
+      const treeLanes = [16, 10, 4, 64, 70, 76];
+      let treeIndex = 0;
+      for (let row = 0; row < 34; row += 1) {
+        const z = 270 - row * 18;
+        treeLanes.forEach((x, lane) => {
+          const treeTarget = {
+            id: `mill-outer-tree-${treeIndex}`,
+            x,
+            z,
+            yaw: (treeIndex * 0.37) % (Math.PI / 2),
+            size: 0.90 + (treeIndex % 4) * 0.08
+          };
+          const tree = createR2CrossedTargetModel(
+            zone,
+            treeTarget,
+            getTreeTexture(),
+            "r2Tree",
+            2.6 + (treeIndex % 3) * 0.35,
+            5.2 + (treeIndex % 4) * 0.45,
+            lane % 2 ? ["#626b7d", "#707684"] : ["#8a8d99", "#707684"]
+          );
+          tree.name = `mission1-mill-outer-tree-${treeIndex}`;
+          tree.children.forEach((child, plane) => { child.name = `${tree.name}-plane-${plane}`; });
+          group.add(tree);
+          treeIndex += 1;
+        });
+      }
+
+      for (let index = 0; index < 4; index += 1) {
         const light = new THREE.PointLight("#8294b8", 0.62, 95, 2);
-        light.position.set(cx, 5.5, cz - zone.depth / 2 + 50 + index * 100);
+        light.position.set(cx, 5.5, cz - zone.depth / 2 + 40 + index * 70);
         group.add(light);
       }
     } else {
@@ -597,36 +882,11 @@ function createMission1System(scene, camera, options = {}) {
     root.add(group);
     zoneGroups[zone.id] = group;
     if (!zone.existingEnvironment) buildGenericZone(zone, group);
+    if (zone.id === "village") buildVillageMillPath(group);
 
     zone.targets.forEach((target) => {
-      const furnishedInterior = ["house1", "house2", "house3", "chapel"].includes(zone.id);
-      let mesh;
-      if (furnishedInterior) {
-        // Les intérieurs conservent le mobilier procédural, sans le déclarer validé visuellement.
-        mesh = createProceduralObjectModel(target.icon, {
-          name: `mission1-target-${target.id}`,
-          target,
-          scale: target.size,
-          yaw: target.yaw,
-          interior: true
-        });
-        mesh.position.set(target.x, 0, target.z);
-      } else {
-        // Extérieur : retour strict aux icônes pixel et aux décors de la version R2.
-        const material = new THREE.MeshBasicMaterial({
-          map: getIconTexture(target.icon),
-          color: target.optional ? "#90827e" : "#d2d0d0",
-          transparent: true,
-          alphaTest: 0.12,
-          side: THREE.DoubleSide,
-          depthWrite: true,
-          toneMapped: false
-        });
-        mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), material);
-        mesh.scale.set(target.size, target.size, 1);
-        mesh.position.set(target.x, target.y + target.size / 2, target.z);
-        mesh.name = `mission1-target-${target.id}`;
-      }
+      const built = createTargetModel(zone, target);
+      const mesh = built.mesh;
       group.add(mesh);
       const ring = new THREE.Mesh(
         new THREE.RingGeometry(target.size * 0.52, target.size * 0.60, 24),
@@ -636,7 +896,7 @@ function createMission1System(scene, camera, options = {}) {
       ring.position.set(target.x, 0.045, target.z);
       ring.visible = false;
       group.add(ring);
-      targetViews.set(target.id, { target, zone: zone.id, mesh, ring, legacyIcon: !furnishedInterior });
+      targetViews.set(target.id, { target, zone: zone.id, mesh, ring, presentation: built.presentation, legacyIcon: built.presentation === "legacyIcon" });
     });
   });
 
@@ -1398,7 +1658,7 @@ function createMission1System(scene, camera, options = {}) {
       const pages = [...target.pages];
       if (state.chimes.length === chimeSolution.length) {
         setFlag("pathChimeSolved");
-        setCheckpoint("eclats", "millPath", { x: 40, z: -68, yaw: 0 });
+        setCheckpoint("eclats", "millPath", { x: 40, z: 4, yaw: 0 });
         emit("chimeSolved");
         pages.push(m1Page("Phrase terminée", "[ les trois notes se rejoignent. Ce puzzle facultatif ne bloque pas la route vers le moulin ]"));
       }
@@ -1482,7 +1742,7 @@ function createMission1System(scene, camera, options = {}) {
   function completeDialogue(id) {
     if (!id) return;
     if (!state.seen.includes(id)) state.seen.push(id);
-    if (id === "registry") setCheckpoint("registre", "chapel", { x: -194, z: -8 }, 0);
+    if (id === "registry") setCheckpoint("registre", "chapel", { x: -190.5, z: -8 }, 0);
     else if (id === "boss-intro" && state.zone === "arena" && !flag("bossDefeated")) {
       state.boss.state = "chase";
       if (state.bossStartedTime === null) state.bossStartedTime = state.activeTime;
@@ -1770,21 +2030,23 @@ function createMission1System(scene, camera, options = {}) {
   function updateVisuals(time, animationEnabled) {
     const guidance = getGuidanceTarget();
     targetViews.forEach((view) => {
-      // Les façades gardent leur interaction E, mais aucune icône volante ne
-      // doit réapparaître dans updateVisuals après avoir été masquée une fois.
-      const visible = view.zone === state.zone && isTargetVisible(view.target) && !view.target.hideIcon;
-      view.mesh.visible = visible;
-      view.ring.visible = Boolean(visible && guidance && guidance.id === view.target.id && isTargetEnabled(view.target));
+      const visible = view.zone === state.zone && isTargetVisible(view.target);
+      // hideIcon masque une icône, jamais le meuble ou la porte physique qui
+      // porte l'interaction. Les façades existantes restent ainsi visibles.
+      view.mesh.visible = visible && !(view.legacyIcon && view.target.hideIcon);
+      view.ring.visible = Boolean(visible && !view.target.hideIcon && guidance && guidance.id === view.target.id && isTargetEnabled(view.target));
       if (!visible) return;
       const done = isTargetDone(view.target);
       const enabled = isTargetEnabled(view.target);
       view.ring.material.color.set(done || !enabled ? "#646b6a" : view.target.optional ? "#90827e" : "#d2d0d0");
       view.ring.material.opacity = done || !enabled ? 0.22 : 0.46;
       if (view.legacyIcon) {
+        if (!view.mesh.visible) return;
         view.mesh.rotation.y = billboardYaw(camera.position, view.target.x, view.target.z);
         view.mesh.material.color.set(done || !enabled ? "#646b6a" : view.target.optional ? "#90827e" : "#d2d0d0");
+        view.mesh.position.y = view.target.y + view.target.size / 2;
         if (animationEnabled && guidance && guidance.id === view.target.id) {
-          view.mesh.position.y = view.target.y + view.target.size / 2 + Math.sin(time * 2.4) * 0.035;
+          view.mesh.position.y += Math.sin(time * 2.4) * 0.035;
         }
       } else if (view.mesh.userData.doorSlab) {
         setProceduralDoorOpen(view.mesh, done);

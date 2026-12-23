@@ -23,6 +23,12 @@ const MISSION1_OPTIONAL_FLAGS = Object.freeze([
   "letter", "dollReturned", "house3Names", "drawing", "millToken", "brokenCart", "maelOptional"
 ]);
 
+const MILL_HOUSE_SPRITE = HOUSE_SPRITES.find((house) => house.variant === 4);
+const MILL_FACADE_POINT = Object.freeze({
+  x: MILL_HOUSE_SPRITE.x,
+  z: MILL_HOUSE_SPRITE.z + getHouseMetrics(MILL_HOUSE_SPRITE).depth / 2
+});
+
 function m1Page(title, text) {
   return Object.freeze({ title, text });
 }
@@ -30,7 +36,10 @@ function m1Page(title, text) {
 function m1Target(id, label, x, z, icon, options = {}) {
   const previouslyOptional = Boolean(options.optional);
   const exploration = !MISSION1_CORE_TARGET_IDS.includes(id);
-  const stripProgressionGates = exploration && !previouslyOptional;
+  // Cette barricade partage le seuil de la porte : ses prérequis physiques
+  // doivent être conservés pour ne jamais masquer les examens précédents.
+  const preservePhysicalSequence = id === "house2-barricade";
+  const stripProgressionGates = exploration && !previouslyOptional && !preservePhysicalSequence;
   return Object.freeze({
     id,
     label,
@@ -46,6 +55,10 @@ function m1Target(id, label, x, z, icon, options = {}) {
     visibleIf: Object.freeze(stripProgressionGates ? [] : (options.visibleIf || [])),
     hiddenIf: Object.freeze(options.hiddenIf || []),
     hideIcon: Boolean(options.hideIcon),
+    presentation: options.presentation || "procedural",
+    modelScale: Number.isFinite(options.modelScale) ? options.modelScale : 1,
+    staticDoor: Boolean(options.staticDoor),
+    overturned: Boolean(options.overturned),
     pages: Object.freeze(options.pages || []),
     dialogueId: options.dialogueId || id,
     lockedMessage: options.lockedMessage || "Cet élément appartient à une étape ultérieure de l’enquête.",
@@ -108,30 +121,23 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
         flag: "doorBlood", required: true, visibleIf: ["house3Complete"], hideIcon: true,
         pages: [m1Page("Porte marquée", "[ trois entailles noires traversent le bois. Derrière la porte, une main frappe trois fois puis se tait ]")]
       }),
-      m1Target("place-tracks", "SUIVRE LES TRACES VERS LA CHAPELLE", 2.0, -18.5, "clue", {
-        flag: "placeTracks", required: true, visibleIf: ["doorMan", "doorShadow", "doorBlood"], y: 0.30,
-        pages: [m1Page("Traces dans les cendres", "[ des pas d’habitants transformés mènent vers la chapelle. D’autres traces, plus larges, reviennent vers le moulin ]")]
-      }),
-      m1Target("place-corpse", "EXAMINER LE CORPS PRÈS DU CHARIOT", -1.8, -17.5, "clue", {
-        flag: "placeCorpse", required: true, visibleIf: ["doorMan", "doorShadow", "doorBlood"], y: 0.30,
-        pages: [m1Page("Corps près du chariot", "[ la victime porte des veines noires. Une roue fumante a écrasé les traces autour d’elle ]")]
-      }),
       m1Target("chapel-door", "ENTRER DANS LA CHAPELLE", -2.4, -25.8, "door", {
         action: "transition", to: "chapel", required: true, hideIcon: true,
-        requires: ["doorMan", "doorShadow", "doorBlood", "brokenBell", "placeTracks", "placeCorpse"],
+        requires: ["doorMan", "doorShadow", "doorBlood", "brokenBell"],
         spawn: { x: -200, z: 12.5, yaw: 0 },
-        lockedMessage: "La place doit être examinée : les portes, la cloche brisée, les traces et le corps."
+        lockedMessage: "Les portes et la cloche brisée doivent être examinées."
       }),
       m1Target("well", "EXAMINER LE PUITS", 2.8, -22.0, "well", {
-        action: "well", required: true, radius: 2.0, y: 0.85
+        action: "well", required: true, radius: 2.0, y: 0.85, presentation: "existingR2"
       }),
-      m1Target("mill-door", "PRENDRE LE CHEMIN DU MOULIN", 6.2, -27.0, "door", {
-        action: "transition", to: "millPath", required: true,
-        spawn: { x: 40, z: 130, yaw: 0 },
+      m1Target("mill-door", "PRENDRE LE CHEMIN DU MOULIN", MILL_FACADE_POINT.x, MILL_FACADE_POINT.z, "door", {
+        action: "transition", to: "millPath", required: true, hideIcon: true,
+        presentation: "existingFacade", radius: 2.6,
+        spawn: { x: 40, z: 100, yaw: 0 },
         lockedMessage: "Le chemin du moulin est directement accessible."
       }),
       m1Target("exit-path", "REJOINDRE LE CHEMIN DE SORTIE", 0, 6.4, "exit", {
-        action: "transition", to: "exit", required: true, visibleIf: ["riteDone"],
+        action: "transition", to: "exit", required: true, visibleIf: ["riteDone"], presentation: "existingR2",
         spawn: { x: 200, z: 18, yaw: 0 }
       })
     ]),
@@ -144,42 +150,39 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
   house1: Object.freeze({
     id: "house1", title: "Première maison", center: Object.freeze([-80, 0]), width: 20, depth: 24,
     spawn: Object.freeze({ x: -80, z: 9.5, yaw: 0 }),
-    rects: Object.freeze([
-      Object.freeze({ x: -85, z: -8.5, w: 5, d: 1.0 }),
-      Object.freeze({ x: -75, z: -8.5, w: 5, d: 1.0 })
-    ]),
+    rects: Object.freeze([]),
     obstacles: Object.freeze([
-      Object.freeze({ x: -85, z: -6, r: 0.95, targetId: "house1-hearth" }),
-      Object.freeze({ x: -75, z: -6, r: 0.65, targetId: "house1-lamp" }),
-      Object.freeze({ x: -85, z: 3, r: 0.70, targetId: "house1-letter" }),
-      Object.freeze({ x: -75, z: 4, r: 1.05, targetId: "house1-hide" }),
-      Object.freeze({ x: -80, z: 3, r: 0.65, kind: "cabinet", yaw: Math.PI / 2 }),
-      Object.freeze({ x: -87.8, z: 7.5, r: 0.55, kind: "crate", yaw: 0.18 }),
-      Object.freeze({ x: -72.2, z: 7.5, r: 0.45, kind: "barrel" }),
-      Object.freeze({ x: -87.8, z: -1, r: 0.50, kind: "shelf", yaw: Math.PI / 2 }),
-      Object.freeze({ x: -82, z: 6.5, r: 0.42, kind: "chair", yaw: -0.35 })
+      Object.freeze({ x: -85, z: -11.06, r: 1.37, targetId: "house1-hearth" }),
+      Object.freeze({ x: -70.715, z: -6.5, r: 0.78, targetId: "house1-lamp" }),
+      Object.freeze({ x: -89.285, z: 3, r: 0.82, targetId: "house1-letter" }),
+      Object.freeze({ x: -71.63, z: 4, r: 1.65, targetId: "house1-hide" }),
+      Object.freeze({ x: -89.39, z: 7.5, r: 0.89, kind: "cabinet", yaw: Math.PI / 2 }),
+      Object.freeze({ x: -87.8, z: 11.34, r: 0.70, kind: "crate", yaw: Math.PI }),
+      Object.freeze({ x: -72.2, z: 11.215, r: 0.76, kind: "barrel" }),
+      Object.freeze({ x: -89.48, z: -1, r: 0.84, kind: "shelf", yaw: Math.PI / 2 }),
+      Object.freeze({ x: -87.6, z: 3, r: 0.51, kind: "chair", yaw: -Math.PI / 2 })
     ]),
     targets: Object.freeze([
-      m1Target("house1-hearth", "EXAMINER LE FOYER FROID", -85, -6, "clue", {
-        flag: "house1Hearth", required: true,
+      m1Target("house1-hearth", "EXAMINER LE FOYER FROID", -85, -11.06, "clue", {
+        flag: "house1Hearth", required: true, radius: 2.5,
         pages: [
           m1Page("Foyer froid", "[ la soupe a brûlé bien après le départ des habitants. Une cuillère est encore plantée dans la croûte ]"),
           m1Page("Trace sur le mur", "[ une trainée noire monte contre la pente du mur, puis s’arrête net au niveau d’une botte ]")
         ]
       }),
-      m1Target("house1-lamp", "EXAMINER LA LAMPE GRÉSILLANTE", -75, -6, "lamp", {
-        flag: "house1Lamp", required: true,
+      m1Target("house1-lamp", "EXAMINER LA LAMPE GRÉSILLANTE", -70.715, -6.5, "lamp", {
+        flag: "house1Lamp", required: true, yaw: -Math.PI / 2,
         pages: [
           m1Page("Lampe grésillante", "[ le verre est chaud. La flamme se couche lorsque tu approches, comme si elle attendait ton souffle ]"),
           m1Page("Apprentissage", "Approche du Rôdeur et touche-le avec l’épée [Clic]. Il n’est pas nécessaire de le tuer. Éteins ensuite ta lanterne avec [F].")
         ]
       }),
-      m1Target("house1-letter", "LIRE LA LETTRE OPTIONNELLE", -85, 3, "letter", {
-        flag: "letter", optional: true, y: 0.45,
+      m1Target("house1-letter", "LIRE LA LETTRE OPTIONNELLE", -89.285, 3, "letter", {
+        flag: "letter", optional: true, y: 0.45, yaw: Math.PI / 2,
         pages: [m1Page("Lettre sans signature", "Les cloches sonnent seules depuis trois nuits. Je n’ose plus ouvrir après la deuxième. Le moulin n’était pas silencieux hier.")]
       }),
-      m1Target("house1-hide", "SE CACHER SOUS LE LIT", -75, 4, "hatch", {
-        action: "hide", required: true, requires: ["house1Hit", "lanternTutorial"],
+      m1Target("house1-hide", "SE CACHER SOUS LE LIT", -71.63, 4, "hatch", {
+        action: "hide", required: true, requires: ["house1Hit", "lanternTutorial"], yaw: Math.PI / 2, radius: 2.8,
         lockedMessage: "Touche le Rôdeur avec l’épée et éteins la lanterne avant d’utiliser ta cachette."
       }),
       m1Target("house1-exit", "SORTIR DE LA MAISON", -80, 10.5, "exit", {
@@ -195,45 +198,39 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
   house2: Object.freeze({
     id: "house2", title: "Deuxième maison", center: Object.freeze([-120, 0]), width: 24, depth: 26,
     spawn: Object.freeze({ x: -120, z: 10.5, yaw: 0 }),
-    rects: Object.freeze([
-      Object.freeze({ x: -120, z: 0, w: 1.0, d: 7.0 }),
-      Object.freeze({ x: -126, z: -9.5, w: 6.0, d: 1.0 }),
-      Object.freeze({ x: -114, z: -9.5, w: 6.0, d: 1.0 })
-    ]),
+    rects: Object.freeze([]),
     obstacles: Object.freeze([
-      Object.freeze({ x: -126, z: -6.5, r: 1.00, targetId: "house2-table" }),
-      Object.freeze({ x: -114, z: -6.5, r: 0.55, targetId: "house2-window" }),
-      Object.freeze({ x: -126, z: 5, r: 0.45, targetId: "house2-inner-door" }),
-      Object.freeze({ x: -114, z: 5, r: 0.40, targetId: "house2-doll" }),
-      Object.freeze({ x: -126, z: -2, r: 0.60, targetId: "house2-doll-return" }),
-      Object.freeze({ x: -120, z: -10.5, r: 0.85, targetId: "house2-barricade" }),
-      Object.freeze({ x: -130.5, z: 7.5, r: 0.65, kind: "cabinet", yaw: Math.PI / 2 }),
-      Object.freeze({ x: -110, z: 7.5, r: 1.05, kind: "bed", yaw: Math.PI / 2 }),
-      Object.freeze({ x: -128, z: 1, r: 0.42, kind: "chair", yaw: 0.40 }),
-      Object.freeze({ x: -111, z: -1, r: 0.55, kind: "crate", yaw: -0.20 }),
-      Object.freeze({ x: -130.5, z: -1, r: 0.50, kind: "shelf", yaw: Math.PI / 2 })
+      Object.freeze({ x: -131.085, z: -6.5, r: 1.72, targetId: "house2-table" }),
+      Object.freeze({ x: -120, z: -12.66, r: 0.93, targetId: "house2-window" }),
+      Object.freeze({ x: -131.625, z: 5, r: 1.25, targetId: "house2-inner-door" }),
+      Object.freeze({ x: -131.39, z: 7.5, r: 0.89, kind: "cabinet", yaw: Math.PI / 2 }),
+      Object.freeze({ x: -109.63, z: 8.5, r: 1.61, kind: "bed", yaw: Math.PI }),
+      Object.freeze({ x: -128.8, z: -6.5, r: 0.51, kind: "chair", yaw: -Math.PI / 2 }),
+      Object.freeze({ x: -108.66, z: -1, r: 0.70, kind: "crate", yaw: -Math.PI / 2 }),
+      Object.freeze({ x: -131.48, z: 2, r: 0.84, kind: "shelf", yaw: Math.PI / 2 })
     ]),
     targets: Object.freeze([
-      m1Target("house2-table", "EXAMINER LA TABLE BOULEVERSÉE", -126, -6.5, "clue", {
-        flag: "house2Table", required: true,
+      m1Target("house2-table", "EXAMINER LA TABLE BOULEVERSÉE", -131.085, -6.5, "clue", {
+        flag: "house2Table", required: true, yaw: Math.PI / 2, radius: 2.9,
         pages: [
           m1Page("Table bouleversée", "[ cinq bols sont alignés. Six personnes vivaient ici. Le sixième bol est brisé depuis l’intérieur ]"),
           m1Page("Inscription grattée", "[ sous la table, une phrase a été effacée avec soin. Il reste seulement : « nous attendions » ]")
         ]
       }),
-      m1Target("house2-window", "OBSERVER LA FENÊTRE CONDAMNÉE", -114, -6.5, "clue", {
-        flag: "house2Window", required: true,
+      m1Target("house2-window", "OBSERVER LA FENÊTRE CONDAMNÉE", -120, -12.66, "clue", {
+        flag: "house2Window", required: true, radius: 2.3,
         pages: [
           m1Page("Fenêtre condamnée", "[ les planches ont été clouées de l’intérieur. Les entailles sont tournées vers la pièce, pas vers la forêt ]"),
           m1Page("Empreinte", "[ une paume noire marque le montant. Elle est trop haute pour être celle d’un enfant ]")
         ]
       }),
-      m1Target("house2-inner-door", "EXAMINER LA PORTE INTÉRIEURE", -126, 5, "door", {
-        flag: "house2Door", required: true,
+      m1Target("house2-inner-door", "EXAMINER LA PORTE INTÉRIEURE", -131.625, 5, "door", {
+        flag: "house2Door", required: true, presentation: "fullDoor", staticDoor: true, yaw: Math.PI / 2,
         pages: [m1Page("Porte intérieure", "[ le verrou est intact. Quelqu’un est sorti par la fenêtre après avoir barricadé cette porte ]")]
       }),
-      m1Target("house2-barricade", "RENFORCER LA BARRICADE", -120, -10.5, "barricade", {
-        flag: "house2Barricade", required: true,
+      m1Target("house2-barricade", "RENFORCER LA BARRICADE", -131.40, 5, "barricade", {
+        flag: "house2Barricade", required: true, radius: 2.6, yaw: Math.PI / 2,
+        visibleIf: ["house2Table", "house2Window", "house2Door"],
         requires: ["house2Table", "house2Window", "house2Door"],
         lockedMessage: "Examine la table, la fenêtre et la porte intérieure avant de renforcer la barricade.",
         pages: [
@@ -241,12 +238,12 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
           m1Page("Trace découverte", "[ sous la dernière planche, une fresque minuscule montre une auréole brisée. Elle renvoie au symbole de la chapelle ]")
         ]
       }),
-      m1Target("house2-doll", "RAMASSER LE JOUET OPTIONNEL", -114, 5, "clue", {
-        flag: "dollPicked", optional: true, y: 0.35,
+      m1Target("house2-doll", "RAMASSER LE JOUET OPTIONNEL", -130.85, -5.85, "clue", {
+        flag: "dollPicked", optional: true, y: 0.35, radius: 2.8, yaw: Math.PI / 2,
         pages: [m1Page("Jouet de chiffon", "[ un petit chevalier sans visage git sous la table. Le ramasser ne donne aucun pouvoir ]")]
       }),
-      m1Target("house2-doll-return", "POSER LE JOUET SUR LA TABLE", -126, -2, "clue", {
-        flag: "dollReturned", optional: true, visibleIf: ["dollPicked"], hiddenIf: ["dollReturned"], y: 0.45,
+      m1Target("house2-doll-return", "POSER LE JOUET SUR LA TABLE", -131.085, -7.25, "clue", {
+        flag: "dollReturned", optional: true, visibleIf: ["dollPicked"], hiddenIf: ["dollReturned"], y: 0.89, radius: 2.8, yaw: Math.PI / 2,
         pages: [m1Page("Jouet remplacé", "[ tu poses le chevalier près des cinq bols. Ce geste facultatif ne débloque ni clef ni capacité ]")]
       }),
       m1Target("house2-exit", "SORTIR DE LA MAISON", -120, 11.5, "exit", {
@@ -262,20 +259,20 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
   house3: Object.freeze({
     id: "house3", title: "Troisième maison", center: Object.freeze([-160, 0]), width: 20, depth: 24,
     spawn: Object.freeze({ x: -160, z: 9.5, yaw: 0 }),
-    rects: Object.freeze([Object.freeze({ x: -165, z: -8.5, w: 5, d: 1.0 })]),
+    rects: Object.freeze([]),
     obstacles: Object.freeze([
-      Object.freeze({ x: -165, z: -6, r: 1.05, targetId: "house3-bed" }),
-      Object.freeze({ x: -155, z: 4, r: 0.55, targetId: "house3-names" }),
-      Object.freeze({ x: -167, z: 5, r: 0.65, kind: "cabinet", yaw: Math.PI / 2 }),
-      Object.freeze({ x: -157, z: 7, r: 0.85, kind: "table", yaw: 0.12 }),
-      Object.freeze({ x: -162, z: 5, r: 0.42, kind: "chair", yaw: -0.45 }),
-      Object.freeze({ x: -167, z: -1, r: 0.55, kind: "crate", yaw: 0.25 }),
-      Object.freeze({ x: -153, z: -1, r: 0.50, kind: "shelf", yaw: -Math.PI / 2 })
+      Object.freeze({ x: -168.295, z: -6, r: 1.74, targetId: "house3-bed" }),
+      Object.freeze({ x: -150.35, z: 4, r: 1.04, targetId: "house3-names" }),
+      Object.freeze({ x: -169.39, z: 5, r: 0.89, kind: "cabinet", yaw: Math.PI / 2 }),
+      Object.freeze({ x: -150.84, z: 7, r: 1.25, kind: "table", yaw: -Math.PI / 2 }),
+      Object.freeze({ x: -152.6, z: 7, r: 0.51, kind: "chair", yaw: Math.PI / 2 }),
+      Object.freeze({ x: -167, z: 11.34, r: 0.70, kind: "crate", yaw: Math.PI }),
+      Object.freeze({ x: -150.52, z: -1, r: 0.84, kind: "shelf", yaw: -Math.PI / 2 })
     ]),
     hazards: Object.freeze([Object.freeze({ type: "blackPool", x: -160, z: -1, radius: 1.55, retreatRadius: 3.0 })]),
     targets: Object.freeze([
-      m1Target("house3-bed", "EXAMINER LE LIT DÉFAIT", -165, -6, "clue", {
-        flag: "house3Bed", required: true,
+      m1Target("house3-bed", "EXAMINER LE LIT DÉFAIT", -168.295, -6, "clue", {
+        flag: "house3Bed", required: true, radius: 2.9,
         pages: [m1Page("Lit défait", "[ les draps sont froids. Une botte a laissé une empreinte de cendre sur le bord, puis une seconde empreinte sur le sol ]")]
       }),
       m1Target("house3-mark", "SUIVRE LA TRACE APRÈS LA FLAQUE", -155, -6, "clue", {
@@ -285,8 +282,8 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
           m1Page("Observation", "[ le phénomène semble lié à ta présence, mais rien ne prouve encore son origine ]")
         ]
       }),
-      m1Target("house3-names", "LIRE LES NOMS OPTIONNELS", -155, 4, "clue", {
-        flag: "house3Names", optional: true, y: 0.45,
+      m1Target("house3-names", "LIRE LES NOMS OPTIONNELS", -150.35, 4, "clue", {
+        flag: "house3Names", optional: true, y: 0.45, yaw: -Math.PI / 2,
         pages: [m1Page("Noms sur une poutre", "[ sept prénoms sont gravés. Le dernier a été recouvert de cendre. Cette trace facultative ne donne aucune direction ]")]
       }),
       m1Target("house3-exit", "SORTIR DE LA MAISON", -160, 10.5, "exit", {
@@ -303,45 +300,45 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
     id: "chapel", title: "Chapelle de Valmire", center: Object.freeze([-200, 0]), width: 24, depth: 30,
     spawn: Object.freeze({ x: -200, z: 12.5, yaw: 0 }),
     rects: Object.freeze([
-      Object.freeze({ x: -206, z: 3, w: 5, d: 1.2, targetId: "chapel-pews" }),
-      Object.freeze({ x: -194, z: 3, w: 5, d: 1.2, kind: "pew", overturned: true }),
-      Object.freeze({ x: -206, z: -3, w: 5, d: 1.2, kind: "pew" }),
-      Object.freeze({ x: -194, z: -3, w: 5, d: 1.2, kind: "pew", overturned: true })
+      Object.freeze({ x: -196, z: 3, w: 4.9, d: 1.8, targetId: "chapel-pews", yaw: Math.PI }),
+      Object.freeze({ x: -204, z: 3, w: 4.9, d: 1.8, kind: "pew", yaw: Math.PI }),
+      Object.freeze({ x: -204, z: -3, w: 4.9, d: 1.8, kind: "pew", yaw: Math.PI }),
+      Object.freeze({ x: -196, z: -3, w: 4.9, d: 1.8, kind: "pew", overturned: true, yaw: Math.PI })
     ]),
     obstacles: Object.freeze([
-      Object.freeze({ x: -200, z: -10, r: 1.00, kind: "altar" }),
-      Object.freeze({ x: -206, z: -10, r: 0.65, targetId: "fresco" }),
-      Object.freeze({ x: -194, z: -10, r: 0.70, targetId: "registry" }),
-      Object.freeze({ x: -210, z: 10, r: 0.50, kind: "column" }),
-      Object.freeze({ x: -190, z: 10, r: 0.50, kind: "column" }),
-      Object.freeze({ x: -210, z: -12, r: 0.50, kind: "column" }),
-      Object.freeze({ x: -190, z: -12, r: 0.50, kind: "column" }),
-      Object.freeze({ x: -209, z: 7, r: 0.55, kind: "crate", yaw: 0.20 }),
-      Object.freeze({ x: -191, z: 7, r: 0.45, kind: "candles" })
+      Object.freeze({ x: -200, z: -14.08, r: 1.49, kind: "altar", yaw: 0 }),
+      Object.freeze({ x: -211.425, z: -10, r: 0.98, targetId: "fresco" }),
+      Object.freeze({ x: -188.715, z: -10, r: 0.82, targetId: "registry" }),
+      Object.freeze({ x: -210, z: 10, r: 0.80, kind: "column" }),
+      Object.freeze({ x: -190, z: 10, r: 0.80, kind: "column" }),
+      Object.freeze({ x: -210, z: -12, r: 0.80, kind: "column" }),
+      Object.freeze({ x: -190, z: -12, r: 0.80, kind: "column" }),
+      Object.freeze({ x: -211.34, z: 7, r: 0.70, kind: "crate", yaw: Math.PI / 2 }),
+      Object.freeze({ x: -191, z: 7, r: 0.49, kind: "candles" })
     ]),
     targets: Object.freeze([
-      m1Target("fresco", "EXAMINER LA FRESQUE ABÎMÉE", -206, -10, "fresco", {
-        flag: "frescoRead", required: true,
+      m1Target("fresco", "EXAMINER LA FRESQUE ABÎMÉE", -211.425, -10, "fresco", {
+        flag: "frescoRead", required: true, yaw: Math.PI / 2,
         pages: [
           m1Page("Fresque abîmée", "[ deux personnages. L’un porte une auréole brisée. L’autre possède une tache noire à la place du visage ]"),
           m1Page("Inscription", "L’un porte la lumière. L’autre porte le fléau.")
         ]
       }),
-      m1Target("registry", "LIRE LE REGISTRE PAROISSIAL", -194, -10, "registry", {
-        flag: "registryRead", required: true,
+      m1Target("registry", "LIRE LE REGISTRE PAROISSIAL", -188.715, -10, "registry", {
+        flag: "registryRead", required: true, yaw: -Math.PI / 2,
         pages: [
           m1Page("Registre paroissial", "L’œil voit. La main retient. Le cœur saigne. Que le sang ouvre la voie."),
           m1Page("Note de lecture", "[ les trois premières phrases décrivent un ordre. La dernière est une formule à prononcer après avoir récupéré une relique ]")
         ]
       }),
-      m1Target("chapel-pews", "EXAMINER LES BANCS RENVERSÉS", -206, 3, "clue", {
-        flag: "chapelPews", required: true,
+      m1Target("chapel-pews", "EXAMINER LES BANCS RENVERSÉS", -196, 3, "clue", {
+        flag: "chapelPews", required: true, presentation: "pew", yaw: Math.PI, overturned: true,
         pages: [
           m1Page("Bancs renversés", "[ les fidèles se sont enfuis vers l’arrière. Une trace noire contourne l’autel sans le toucher ]"),
           m1Page("Corde immobile", "[ la corde de la cloche est arrachée. Pourtant, une vibration faible court encore dans le bois ]")
         ]
       }),
-      m1Target("drawing", "RAMASSER LE DESSIN OPTIONNEL", -194, 4, "clue", {
+      m1Target("drawing", "RAMASSER LE DESSIN OPTIONNEL", -200, 4, "clue", {
         flag: "drawing", optional: true, y: 0.40,
         pages: [
           m1Page("Dessin à la craie", "[ deux silhouettes se tenaient devant une cloche brisée. L’une a été effacée par une main d’enfant ]"),
@@ -359,71 +356,86 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
   }),
 
   millPath: Object.freeze({
-    id: "millPath", title: "Chemin des cendres", center: Object.freeze([40, -115]), width: 44, depth: 500,
+    id: "millPath", title: "Chemin des cendres", center: Object.freeze([40, -20]), width: 44, depth: 260,
     outdoor: true,
-    spawn: Object.freeze({ x: 40, z: 130, yaw: 0 }),
+    spawn: Object.freeze({ x: 40, z: 100, yaw: 0 }),
     // Deux limites latérales seulement. Aucun mur ne traverse la route.
     rects: Object.freeze([
-      Object.freeze({ x: 19.5, z: -115, w: 0.8, d: 500, visual: false }),
-      Object.freeze({ x: 60.5, z: -115, w: 0.8, d: 500, visual: false })
+      Object.freeze({ x: 19.5, z: -20, w: 0.8, d: 260, visual: false }),
+      Object.freeze({ x: 60.5, z: -20, w: 0.8, d: 260, visual: false })
     ]),
     obstacles: Object.freeze([
-      Object.freeze({ x: 46, z: 88, r: 1.35, targetId: "path-cart" }),
-      Object.freeze({ x: 46, z: 40, r: 0.55, targetId: "path-corpse" }),
-      Object.freeze({ x: 28, z: -44, r: 0.65, targetId: "path-chime-large" }),
-      Object.freeze({ x: 52, z: -44, r: 0.65, targetId: "path-chime-medium" }),
-      Object.freeze({ x: 52, z: -68, r: 0.65, targetId: "path-chime-small" }),
-      Object.freeze({ x: 50, z: -160, r: 1.50, targetId: "path-collapsed-house" }),
-      Object.freeze({ x: 50, z: -300, r: 2.20, targetId: "path-refuge" }),
-      Object.freeze({ x: 28, z: -325, r: 0.55, targetId: "path-mill-sign" }),
+      Object.freeze({ x: 46, z: 72, r: 1.51, targetId: "path-cart" }),
+      Object.freeze({ x: 46, z: 48, r: 1.12, targetId: "path-corpse" }),
+      Object.freeze({ x: 28, z: 20, r: 0.73, targetId: "path-chime-large" }),
+      Object.freeze({ x: 52, z: 20, r: 0.65, targetId: "path-chime-medium" }),
+      Object.freeze({ x: 52, z: 4, r: 0.65, targetId: "path-chime-small" }),
+      Object.freeze({ x: 50, z: -20, r: 3.22, targetId: "path-collapsed-house" }),
+      Object.freeze({ x: 50, z: -70, r: 3.07, targetId: "path-refuge" }),
+      Object.freeze({ x: 28, z: -95, r: 0.55, targetId: "path-mill-sign" }),
+      Object.freeze({ x: 25, z: 88, r: 1.80, kind: "brokenCart", yaw: Math.PI / 2 }),
+      Object.freeze({ x: 55, z: 60, r: 0.65, kind: "barrel", yaw: 0 }),
+      Object.freeze({ x: 24, z: 36, r: 1.51, kind: "brokenFence", yaw: Math.PI / 2, width: 3 }),
+      Object.freeze({ x: 56, z: 12, r: 0.65, kind: "brokenBarrel", yaw: 0 }),
+      Object.freeze({ x: 25, z: -12, r: 0.65, kind: "brokenBarrel", yaw: 0 }),
+      Object.freeze({ x: 55, z: -36, r: 1.51, kind: "fence", yaw: Math.PI / 2, width: 3 }),
+      Object.freeze({ x: 24, z: -60, r: 0.65, kind: "barrel", yaw: 0 }),
+      Object.freeze({ x: 56, z: -84, r: 0.65, kind: "brokenBarrel", yaw: 0 }),
+      Object.freeze({ x: 25, z: -108, r: 1.51, kind: "brokenFence", yaw: Math.PI / 2, width: 3 }),
+      Object.freeze({ x: 55, z: -132, r: 1.80, kind: "brokenCart", yaw: -Math.PI / 2 }),
+      Object.freeze({ x: 24, z: -144, r: 0.65, kind: "brokenBarrel", yaw: 0 }),
+      Object.freeze({ x: 56, z: 96, r: 0.65, kind: "barrel", yaw: 0 })
     ]),
     hazards: Object.freeze([
-      Object.freeze({ type: "blackPool", x: 36, z: 14, radius: 1.55, retreatRadius: 3.0 }),
-      Object.freeze({ type: "blackPool", x: 44, z: -208, radius: 1.55, retreatRadius: 3.0 })
+      Object.freeze({ type: "blackPool", x: 36, z: 34, radius: 1.55, retreatRadius: 3.0 }),
+      Object.freeze({ type: "blackPool", x: 44, z: -44, radius: 1.55, retreatRadius: 3.0 })
     ]),
     targets: Object.freeze([
-      m1Target("path-cart", "EXAMINER LE CHARIOT RENVERSÉ", 46, 88, "clue", {
-        flag: "pathCart", optional: true, size: 0.85, radius: 2.8,
+      m1Target("path-cart", "EXAMINER LE CHARIOT RENVERSÉ", 46, 72, "clue", {
+        flag: "pathCart", optional: true, size: 0.85, radius: 2.8, presentation: "r2Cart", yaw: Math.PI / 2,
         pages: [m1Page("Chariot renversé", "[ des planches de barricade sont encore attachées au chariot. Les habitants ont fui dans la même direction ]")]
       }),
-      m1Target("path-corpse", "EXAMINER LE CORPS DU CHEMIN", 46, 40, "clue", {
-        flag: "pathCorpse", optional: true, y: 0.30,
+      m1Target("path-corpse", "EXAMINER LE CORPS DU CHEMIN", 46, 48, "clue", {
+        flag: "pathCorpse", optional: true, y: 0.035, size: 1, presentation: "r2Corpse", yaw: Math.PI / 2,
         pages: [m1Page("Corps du chemin", "[ les veines sont noires. Sa main pointe vers une flaque qui semble suivre la pente ]")]
       }),
-      m1Target("path-chime-large", "FRAPPER LE GRAND ÉCLAT", 28, -44, "clue", {
-        action: "chime", chime: "large", flag: "pathChimeLarge", optional: true,
+      m1Target("path-chime-large", "FRAPPER LE GRAND ÉCLAT", 28, 20, "clue", {
+        action: "chime", chime: "large", flag: "pathChimeLarge", optional: true, presentation: "r2Bell", size: 1.20,
         pages: [m1Page("Grand éclat", "[ une note grave traverse le chemin ]")]
       }),
-      m1Target("path-chime-medium", "FRAPPER L’ÉCLAT MOYEN", 52, -44, "clue", {
-        action: "chime", chime: "medium", flag: "pathChimeMedium", optional: true,
+      m1Target("path-chime-medium", "FRAPPER L’ÉCLAT MOYEN", 52, 20, "clue", {
+        action: "chime", chime: "medium", flag: "pathChimeMedium", optional: true, presentation: "r2Bell", size: 1.00,
         pages: [m1Page("Éclat moyen", "[ une note intermédiaire répond ]")]
       }),
-      m1Target("path-chime-small", "FRAPPER LE PETIT ÉCLAT", 52, -68, "clue", {
-        action: "chime", chime: "small", flag: "pathChimeSmall", optional: true,
+      m1Target("path-chime-small", "FRAPPER LE PETIT ÉCLAT", 52, 4, "clue", {
+        action: "chime", chime: "small", flag: "pathChimeSmall", optional: true, presentation: "r2Bell", size: 0.80,
         pages: [m1Page("Petit éclat", "[ une note aiguë achève la phrase ]")]
       }),
-      m1Target("path-collapsed-house", "EXAMINER LA MAISON EFFONDRÉE", 50, -160, "clue", {
-        flag: "pathCollapsedHouse", optional: true, size: 1, radius: 3.0,
+      m1Target("path-collapsed-house", "EXAMINER LA MAISON EFFONDRÉE", 50, -20, "clue", {
+        flag: "pathCollapsedHouse", optional: true, size: 1, radius: 4.5,
+        presentation: "r2CollapsedHouse", yaw: -Math.PI / 2,
         pages: [m1Page("Maison effondrée", "[ le toit est tombé vers l’intérieur. Les habitants ont barricadé la porte avant de fuir par l’arrière ]")]
       }),
-      m1Target("path-refuge", "EXAMINER LE REFUGE DES FUYARDS", 50, -300, "door", {
-        flag: "pathRefuge", optional: true, size: 1, radius: 3.4,
+      m1Target("path-refuge", "EXAMINER LE REFUGE DES FUYARDS", 50, -70, "door", {
+        flag: "pathRefuge", optional: true, size: 1, radius: 4.2, presentation: "r2Refuge", yaw: -Math.PI / 2,
         pages: [
           m1Page("Refuge des fuyards", "[ des couvertures sont encore tièdes. Les survivants sont partis avant toi, vers le moulin ]"),
           m1Page("Marques de peur", "[ toutes les ouvertures sont tournées vers le chemin. Personne ne surveillait la forêt ]")
         ]
       }),
-      m1Target("path-mill-sign", "LIRE L’ENSEIGNE DU MEUNIER", 28, -325, "letter", {
-        flag: "pathMillSign", optional: true, size: 1,
+      // Au-delà du refuge, hors du périmètre de playtest demandé, l'ancienne
+      // présentation R2 est conservée au lieu d'introduire un nouveau panneau 3D.
+      m1Target("path-mill-sign", "LIRE L’ENSEIGNE DU MEUNIER", 28, -95, "letter", {
+        flag: "pathMillSign", optional: true, size: 1, presentation: "legacyIcon",
         pages: [m1Page("Enseigne du meunier", "[ une meule, un œil, une main et un cœur. Une flèche indique les vannes souterraines ]")]
       }),
-      m1Target("mill-path-exit", "REJOINDRE L’EXTÉRIEUR DU MOULIN", 40, -350, "exit", {
-        action: "transition", to: "millExterior", required: true, completeFlag: "millPathComplete",
+      m1Target("mill-path-exit", "REJOINDRE L’EXTÉRIEUR DU MOULIN", 46, -120, "exit", {
+        action: "transition", to: "millExterior", required: true, completeFlag: "millPathComplete", presentation: "legacyIcon",
         spawn: { x: 80, z: 24, yaw: 0 },
         lockedMessage: "Le chemin reste ouvert, avec ou sans les lectures facultatives."
       }),
-      m1Target("mill-path-shortcut", "PRENDRE LE RACCOURCI VERS LE MOULIN", 40, 130, "exit", {
-        action: "transition", to: "millExterior", optional: true, visibleIf: ["millPathComplete"],
+      m1Target("mill-path-shortcut", "PRENDRE LE RACCOURCI VERS LE MOULIN", 46, 100, "exit", {
+        action: "transition", to: "millExterior", optional: true, visibleIf: ["millPathComplete"], presentation: "existingR2",
         spawn: { x: 80, z: 24, yaw: 0 }
       })
     ]),
@@ -548,7 +560,7 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
     ]),
     targets: Object.freeze([
       m1Target("exit-finish", "QUITTER VALMIRE", 200, -18, "exit", {
-        action: "finish", required: true, requires: ["holeCrossed", "flameCrossed"],
+        action: "finish", required: true, requires: ["holeCrossed", "flameCrossed"], presentation: "existingR2",
         lockedMessage: "Franchis le trou de 5 mètres puis la ligne de flammes avec Pas de cendre [Maj gauche].",
         pages: [
           m1Page("Villageois 1", "Il est venu avant la cloche."),

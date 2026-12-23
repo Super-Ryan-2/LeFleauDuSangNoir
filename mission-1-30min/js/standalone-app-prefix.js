@@ -379,6 +379,28 @@ function proceduralCircle(group, name, radius, position, color, rotation = [-Mat
   return proceduralPart(group, new THREE.CircleGeometry(radius, 16), color, name, position, rotation, unlit);
 }
 
+function liftProceduralGroupToGround(group) {
+  // Relève seulement le groupe incliné, dans les coordonnées de son parent.
+  // Les murs ou meubles voisins ne sont jamais déplacés avec lui.
+  group.updateWorldMatrix(true, true);
+  const inverseParent = group.parent ? group.parent.matrixWorld.clone().invert() : new THREE.Matrix4();
+  const vertex = new THREE.Vector3();
+  let minimumY = Infinity;
+  group.traverse((object) => {
+    if (!object.isMesh || !object.geometry || !object.geometry.attributes.position) return;
+    const positions = object.geometry.attributes.position;
+    for (let index = 0; index < positions.count; index += 1) {
+      vertex.fromBufferAttribute(positions, index).applyMatrix4(object.matrixWorld).applyMatrix4(inverseParent);
+      minimumY = Math.min(minimumY, vertex.y);
+    }
+  });
+  if (Number.isFinite(minimumY) && minimumY < 0) {
+    group.position.y -= minimumY;
+    group.updateWorldMatrix(true, true);
+  }
+  return minimumY;
+}
+
 function proceduralTable(group, x, z, width = 2.2, depth = 1.1, color = "#58483a") {
   for (let index = 0; index < 4; index += 1) {
     const plankDepth = depth / 4 - 0.015;
@@ -496,7 +518,7 @@ function proceduralShelf(group, x, z) {
   [-0.72, 0.72].forEach((dx, index) => proceduralBox(group, `shelf-side-${index}`, [0.14, 1.85, 0.48], [x + dx, 0.93, z], "#302822"));
   [0.18, 0.72, 1.26, 1.80].forEach((y, index) => {
     proceduralBox(group, `shelf-board-${index}`, [1.55, 0.12, 0.52], [x, y, z], "#58483a");
-    [-0.62, 0.62].forEach((dx, bracket) => proceduralBox(group, `shelf-bracket-${index}-${bracket}`, [0.10, 0.18, 0.40], [x + dx, y - 0.13, z], "#303741"));
+    [-0.62, 0.62].forEach((dx, bracket) => proceduralBox(group, `shelf-bracket-${index}-${bracket}`, [0.10, 0.18, 0.40], [x + dx, Math.max(0.09, y - 0.13), z], "#303741"));
     if (index < 3) {
       for (let book = 0; book < 4; book += 1) {
         const bookY = y + 0.23;
@@ -584,7 +606,7 @@ function proceduralClothDoll(group, baseY = 0.05) {
   proceduralSphere(group, "doll-head", 0.16, [0, baseY + 0.57, 0], "#d2d0d0", [1, 1, 0.85]);
   proceduralCylinder(group, "doll-arm-left", 0.055, 0.055, 0.38, 6, [-0.20, baseY + 0.32, 0], "#90827e", [0, 0, Math.PI / 2]);
   proceduralCylinder(group, "doll-arm-right", 0.055, 0.055, 0.38, 6, [0.20, baseY + 0.32, 0], "#90827e", [0, 0, Math.PI / 2]);
-  [-0.09, 0.09].forEach((x, index) => proceduralCylinder(group, `doll-leg-${index}`, 0.06, 0.06, 0.26, 6, [x, baseY + 0.02, 0], "#4b5848"));
+  [-0.09, 0.09].forEach((x, index) => proceduralCylinder(group, `doll-leg-${index}`, 0.06, 0.06, 0.26, 6, [x, baseY + 0.13, 0], "#4b5848"));
 }
 
 function proceduralCart(group, broken = false) {
@@ -601,6 +623,7 @@ function proceduralCart(group, broken = false) {
   });
   proceduralBox(cart, "handle", [1.8, 0.12, 0.12], [1.85, 0.72, 0], "#58483a", [0, 0, broken ? -0.35 : 0.12]);
   if (broken) proceduralBox(cart, "broken-plank", [1.3, 0.12, 0.18], [-0.3, 0.22, 0.9], "#6f5040", [0.2, 0.4, 0.3]);
+  liftProceduralGroupToGround(cart);
 }
 
 function proceduralBell(group) {
@@ -692,8 +715,15 @@ function createProceduralObjectModel(kind, options = {}) {
   } else if (kind === "cart" || kind === "brokenCart") {
     proceduralCart(group, kind === "brokenCart");
   } else if (kind === "barrel" || kind === "brokenBarrel") {
-    proceduralCylinder(group, "barrel-body", 0.48, 0.48, 1.15, 10, [0, 0.58, 0], wood, kind === "brokenBarrel" ? [0, 0, 0.35] : [0, 0, 0]);
-    [0.22, 0.58, 0.94].forEach((y, index) => proceduralTorus(group, `barrel-band-${index}`, 0.49, 0.045, [0, y, 0], metal, [Math.PI / 2, 0, 0]));
+    const barrel = new THREE.Group();
+    barrel.name = `${group.name}-barrel`;
+    group.add(barrel);
+    proceduralCylinder(barrel, "barrel-body", 0.48, 0.48, 1.15, 10, [0, 0.58, 0], wood);
+    [0.22, 0.58, 0.94].forEach((y, index) => proceduralTorus(barrel, `barrel-band-${index}`, 0.49, 0.045, [0, y, 0], metal, [Math.PI / 2, 0, 0]));
+    if (kind === "brokenBarrel") {
+      barrel.rotation.z = 0.35;
+      liftProceduralGroupToGround(barrel);
+    }
   } else if (kind === "bed") {
     proceduralBed(group, 0, 0, 0);
   } else if (kind === "table") {
@@ -710,10 +740,14 @@ function createProceduralObjectModel(kind, options = {}) {
   } else if (kind === "shelf") {
     proceduralShelf(group, 0, 0);
   } else if (kind === "pew") {
-    proceduralPew(group, 0, 0, options.width || 4.6);
+    const pew = new THREE.Group();
+    pew.name = `${group.name}-pew`;
+    group.add(pew);
+    proceduralPew(pew, 0, 0, options.width || 4.6);
     if (options.overturned) {
-      group.rotation.x = -0.30;
-      group.rotation.z = 0.08;
+      pew.rotation.x = -0.30;
+      pew.rotation.z = 0.08;
+      liftProceduralGroupToGround(pew);
     }
   } else if (kind === "altar") {
     proceduralAltar(group, 0, 0);
@@ -737,7 +771,7 @@ function createProceduralObjectModel(kind, options = {}) {
     proceduralCone(group, "flame-inner", 0.23, 0.78, 7, [0, 0.67, 0.03], "#ffb34d", [0, 0, 0], true);
     group.userData.flameParts = group.children.filter((child) => child.name.includes("flame-"));
   } else if (kind === "door" || kind === "exit") {
-    const signpost = !options.forceFullDoor && ["mill-door", "exit-path", "mill-path-exit", "mill-path-shortcut", "arena-return", "mill-return"].includes(id);
+    const signpost = !options.forceFullDoor && (options.forceSignpost || ["mill-door", "exit-path", "mill-path-exit", "mill-path-shortcut", "arena-return", "mill-return"].includes(id));
     const fullDoor = Boolean(options.forceFullDoor) || ["mill-exterior-door", "arena-door", "path-door", "path-refuge", "exit-finish"].includes(id);
     if (signpost) {
       proceduralCylinder(group, "sign-post", 0.09, 0.12, 1.85, 7, [0, 0.93, 0], wood);
@@ -752,7 +786,7 @@ function createProceduralObjectModel(kind, options = {}) {
       group.add(pivot);
       proceduralBox(pivot, "door-slab", [1.16, 1.95, 0.14], [0.58, 1.02, 0], wood);
       proceduralSphere(pivot, "door-handle", 0.07, [1.02, 1.02, 0.12], lightMetal);
-      group.userData.doorSlab = pivot;
+      group.userData.doorSlab = options.staticDoor ? null : pivot;
     } else {
       // Les portes de maisons sont déjà portées par leur façade. On ne crée
       // qu’un seuil au sol, jamais une deuxième porte flottante devant elles.
@@ -761,7 +795,7 @@ function createProceduralObjectModel(kind, options = {}) {
     }
     if (kind === "exit" && !signpost && !fullDoor) {
       proceduralBox(group, "exit-arrow-stem", [0.65, 0.035, 0.10], [0, 0.12, 0.42], bone);
-      proceduralCone(group, "exit-arrow-head", 0.18, 0.32, 4, [0.42, 0.12, 0.42], bone, [Math.PI / 2, 0, -Math.PI / 2]);
+      proceduralCone(group, "exit-arrow-head", 0.12, 0.32, 4, [0.42, 0.12, 0.42], bone, [0, 0, -Math.PI / 2]);
     }
   } else if (kind === "letter" || kind === "registry") {
     proceduralTable(group, 0, 0, 1.35, 0.85, darkWood);
@@ -800,8 +834,8 @@ function createProceduralObjectModel(kind, options = {}) {
   } else if (kind === "clue") {
     if (id.includes("doll")) {
       const onTable = id.includes("return");
-      if (onTable) proceduralTable(group, 0, 0, 1.15, 0.80, darkWood);
-      proceduralClothDoll(group, onTable ? 0.94 : 0.05);
+      // Le jouet est posé sur la table existante, sans dupliquer celle-ci.
+      proceduralClothDoll(group, onTable ? 0.89 : 0);
     } else if (id.includes("names")) {
       [-0.82, 0.82].forEach((x, index) => proceduralBox(group, `names-post-${index}`, [0.16, 1.55, 0.18], [x, 0.78, 0], darkWood));
       proceduralBox(group, "names-beam", [2.05, 0.92, 0.20], [0, 1.30, 0], wood);
@@ -827,7 +861,12 @@ function createProceduralObjectModel(kind, options = {}) {
       proceduralHearth(group, 0, 0);
     } else if (id.includes("table")) {
       proceduralTable(group, 0, 0, 2.4, 1.25, wood);
-      proceduralBox(group, "table-fallen-top", [1.1, 0.12, 0.75], [0.8, 0.32, 0.5], lightMetal, [0.2, 0.3, 0.4]);
+      for (let index = 0; index < 5; index += 1) {
+        proceduralCylinder(group, `table-bowl-${index}`, 0.16, 0.11, 0.10, 9, [-0.80 + index * 0.40, 0.94, -0.30], lightMetal);
+      }
+      proceduralCylinder(group, "table-bowl-broken", 0.16, 0.11, 0.08, 9, [0.82, 0.93, 0.20], metal);
+      proceduralBox(group, "table-bowl-crack", [0.20, 0.025, 0.035], [0.82, 0.975, 0.20], black, [0, 0.35, 0], true);
+      proceduralBox(group, "table-fallen-top", [1.1, 0.12, 0.75], [0.8, 0.37, 0.5], lightMetal, [0.2, 0.3, 0.4]);
     } else if (id.includes("window")) {
       proceduralBox(group, "window-frame", [1.65, 1.45, 0.18], [0, 1.25, 0], darkWood);
       proceduralBox(group, "window-board-a", [1.85, 0.16, 0.12], [0, 1.25, 0.14], wood, [0, 0, 0.35]);
@@ -855,10 +894,10 @@ function createProceduralObjectModel(kind, options = {}) {
       proceduralBox(group, "collapsed-side-left", [0.28, 1.25, 2.8], [-1.78, 0.63, 0], lightMetal);
       proceduralBox(group, "collapsed-side-right", [0.28, 0.85, 2.1], [1.78, 0.43, -0.30], metal);
       proceduralBox(group, "collapsed-front-low", [1.25, 0.55, 0.25], [-1.15, 0.28, 1.35], lightMetal);
-      proceduralBox(group, "collapsed-beam-a", [2.4, 0.20, 0.22], [0, 0.42, 0], wood, [0.2, 0.3, 0.55]);
-      proceduralBox(group, "collapsed-beam-b", [1.8, 0.18, 0.20], [0.3, 0.28, 0.4], darkWood, [-0.2, -0.4, -0.35]);
-      proceduralBox(group, "collapsed-roof-beam", [3.2, 0.20, 0.24], [0.25, 1.10, -0.25], wood, [0.15, 0.25, -0.42]);
-      proceduralSphere(group, "collapsed-stone", 0.52, [-0.65, 0.32, 0], metal, [1.2, 0.7, 1]);
+      liftProceduralGroupToGround(proceduralBox(group, "collapsed-beam-a", [2.4, 0.20, 0.22], [0, 0.42, 0], wood, [0.2, 0.3, 0.55]));
+      liftProceduralGroupToGround(proceduralBox(group, "collapsed-beam-b", [1.8, 0.18, 0.20], [0.3, 0.28, 0.4], darkWood, [-0.2, -0.4, -0.35]));
+      liftProceduralGroupToGround(proceduralBox(group, "collapsed-roof-beam", [3.2, 0.20, 0.24], [0.25, 1.10, -0.25], wood, [0.15, 0.25, -0.42]));
+      proceduralSphere(group, "collapsed-stone", 0.52, [-0.65, 0.364, 0], metal, [1.2, 0.7, 1]);
     } else {
       proceduralSphere(group, "evidence-stone", 0.38, [0, 0.25, 0], metal, [1.2, 0.65, 0.9]);
       proceduralCylinder(group, "evidence-stake", 0.055, 0.075, 0.85, 6, [0.42, 0.43, 0], wood);
