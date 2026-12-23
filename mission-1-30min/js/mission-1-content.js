@@ -160,7 +160,7 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
       Object.freeze({ x: -87.8, z: 11.34, r: 0.70, kind: "crate", yaw: Math.PI }),
       Object.freeze({ x: -72.2, z: 11.215, r: 0.76, kind: "barrel" }),
       Object.freeze({ x: -89.48, z: -1, r: 0.84, kind: "shelf", yaw: Math.PI / 2 }),
-      Object.freeze({ x: -87.6, z: 3, r: 0.51, kind: "chair", yaw: -Math.PI / 2 })
+      Object.freeze({ x: -88.38, z: 3, r: 0.51, kind: "chair", yaw: -Math.PI / 2 })
     ]),
     targets: Object.freeze([
       m1Target("house1-hearth", "EXAMINER LE FOYER FROID", -85, -11.06, "clue", {
@@ -205,7 +205,7 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
       Object.freeze({ x: -131.625, z: 5, r: 1.25, targetId: "house2-inner-door" }),
       Object.freeze({ x: -131.39, z: 7.5, r: 0.89, kind: "cabinet", yaw: Math.PI / 2 }),
       Object.freeze({ x: -109.63, z: 8.5, r: 1.61, kind: "bed", yaw: Math.PI }),
-      Object.freeze({ x: -128.8, z: -6.5, r: 0.51, kind: "chair", yaw: -Math.PI / 2 }),
+      Object.freeze({ x: -129.68, z: -6.5, r: 0.51, kind: "chair", yaw: -Math.PI / 2 }),
       Object.freeze({ x: -108.66, z: -1, r: 0.70, kind: "crate", yaw: -Math.PI / 2 }),
       Object.freeze({ x: -131.48, z: 2, r: 0.84, kind: "shelf", yaw: Math.PI / 2 })
     ]),
@@ -265,7 +265,7 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
       Object.freeze({ x: -150.35, z: 4, r: 1.04, targetId: "house3-names" }),
       Object.freeze({ x: -169.39, z: 5, r: 0.89, kind: "cabinet", yaw: Math.PI / 2 }),
       Object.freeze({ x: -150.84, z: 7, r: 1.25, kind: "table", yaw: -Math.PI / 2 }),
-      Object.freeze({ x: -152.6, z: 7, r: 0.51, kind: "chair", yaw: Math.PI / 2 }),
+      Object.freeze({ x: -151.86, z: 7, r: 0.51, kind: "chair", yaw: Math.PI / 2 }),
       Object.freeze({ x: -167, z: 11.34, r: 0.70, kind: "crate", yaw: Math.PI }),
       Object.freeze({ x: -150.52, z: -1, r: 0.84, kind: "shelf", yaw: -Math.PI / 2 })
     ]),
