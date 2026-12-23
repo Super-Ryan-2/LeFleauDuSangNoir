@@ -1,0 +1,1933 @@
+// Système jouable de la mission 1. Les zones séparées réutilisent les textures
+// R2 et ajoutent uniquement des géométries/icônes déclarées dans le manifeste DA.
+let MISSION1_ACTIVE = null;
+
+function missionClampPlayer(next) {
+  return MISSION1_ACTIVE ? MISSION1_ACTIVE.clampPlayer(next) : false;
+}
+
+function createMission1System(scene, camera, options = {}) {
+  const villageObjects = options.villageObjects || [];
+  const villageVisibility = new Map(villageObjects.map((object) => [object, object.visible]));
+  const root = new THREE.Group();
+  root.name = "mission-1-root";
+  scene.add(root);
+
+  const zoneGroups = {};
+  const targetViews = new Map();
+  const enemyViews = new Map();
+  const events = [];
+  const iconNames = ["door", "clue", "letter", "lamp", "hatch", "exit", "barricade", "well", "fresco", "registry", "eye", "hand", "heart", "fire", "boss", "flame"];
+  const solution = ["eye", "hand", "heart"];
+  const chimeSolution = ["large", "medium", "small"];
+  const transitionCompletionFlags = Object.freeze({
+    "house1-door": "house1Complete",
+    "house2-door": "house2Complete",
+    "house3-door": "house3Complete",
+    "chapel-door": "chapelComplete",
+    "mill-door": "bossDefeated",
+    "exit-path": "endingSeen"
+  });
+  const tempRight = new THREE.Vector3();
+
+  function emit(type, data = {}) {
+    events.push({ type, time: state.activeTime, ...data });
+    if (events.length > 256) events.shift();
+  }
+
+  function drainEvents() {
+    return events.splice(0, events.length);
+  }
+
+  function defaultFlags() {
+    const names = new Set([
+      ...MISSION1_REQUIRED_FLAGS,
+      ...MISSION1_OPTIONAL_FLAGS,
+      "arrived", "house1Hearth", "house1Lamp", "house1Hit", "lanternTutorial", "house1Hidden",
+      "house2Table", "house2Window", "house2Door", "house2Barricade", "dollPicked",
+      "house3Bed", "house3PoolApproach", "house3Pool", "house3Mark",
+      "frescoRead", "registryRead", "chapelPews", "wellReflection",
+      "millWheel", "millBarricade1", "millBarricade2", "millHidden",
+      "pathChimeSolved", "millPathComplete",
+      "puzzleSolved", "bossDefeated", "heartCollected", "heartDeposited", "riteDone",
+      "holeCrossed", "flameCrossed", "endingSeen"
+    ]);
+    Object.values(MISSION1_ZONE_DEFINITIONS).forEach((zone) => {
+      zone.targets.forEach((target) => names.add(target.flag));
+    });
+    const flags = {};
+    names.forEach((name) => { flags[name] = false; });
+    return flags;
+  }
+
+  function freshPlayer() {
+    return {
+      maxHp: 100,
+      fioles: 2,
+      dashUnlocked: false,
+      dashRequested: false,
+      dashTimer: 0,
+      dashCooldown: 0,
+      dashX: 0,
+      dashZ: -1,
+      invulnerable: 0,
+      jumpHeight: 0,
+      verticalVelocity: 0,
+      jumpLatch: false,
+      healTimer: 0,
+      hidden: false
+    };
+  }
+
+  function freshBoss() {
+    return {
+      x: 160,
+      z: -2,
+      hp: 450,
+      maxHp: 450,
+      phase: 1,
+      state: "dormant",
+      timer: 0,
+      cooldown: 1.2,
+      attackIndex: 0,
+      attack: null,
+      addsSpawned: false,
+      flash: 0,
+      deathTimer: 0
+    };
+  }
+
+  const state = {
+    zone: "village",
+    flags: defaultFlags(),
+    player: freshPlayer(),
+    boss: freshBoss(),
+    activeTime: 0,
+    bossTime: null,
+    bossStartedTime: null,
+    bossFightDuration: null,
+    riteTime: null,
+    deaths: 0,
+    tutorialResets: 0,
+    checkpoint: { zone: "village", x: 0, z: 38, yaw: 0, id: "entree" },
+    valves: [],
+    chimes: [],
+    pursuit: null,
+    lanternOn: true,
+    seen: [],
+    relicLocation: null,
+    ritualStep: 0,
+    stats: { distance: 0, enemyKills: 0, bossHits: 0, damageTaken: 0, healing: 0, dashes: 0, clues: 0 }
+  };
+
+  function flag(name) {
+    return Boolean(state.flags[name]);
+  }
+
+  function setFlag(name, value = true) {
+    if (!name) return;
+    state.flags[name] = value;
+  }
+
+  function allRequirements(names) {
+    return names.every((name) => flag(name));
+  }
+
+  function isTargetVisible(target) {
+    return allRequirements(target.visibleIf) && !target.hiddenIf.some((name) => flag(name));
+  }
+
+  function isTargetDone(target) {
+    if (target.completeFlag) return flag(target.completeFlag);
+    if (target.action === "transition") {
+      const completionFlag = transitionCompletionFlags[target.id];
+      return completionFlag ? flag(completionFlag) : false;
+    }
+    if (target.action === "valve") return flag("puzzleSolved") || state.valves.includes(target.valve);
+    if (target.action === "chime") return flag("pathChimeSolved") || state.chimes.includes(target.chime);
+    if (target.action === "well") return flag("heartCollected") ? flag("riteDone") : flag("wellReflection");
+    if (target.action === "heart") return flag("heartCollected");
+    if (target.action === "hide") {
+      if (target.id === "house1-hide") return flag("house1Hidden");
+      return !state.pursuit || flag("millHidden");
+    }
+    if (target.action === "finish") return flag("endingSeen");
+    return flag(target.flag);
+  }
+
+  function lockedMessage(target) {
+    if (target.action === "well" && !flag("chapelComplete") && !flag("heartCollected") && !flag("riteDone")) {
+      return "Termine d’abord l’examen de la chapelle. Le puits garde son reflet pour la suite de l’enquête.";
+    }
+    if (target.action === "hide" && state.pursuit && state.lanternOn) {
+      return "La lanterne trahit ta cachette. Éteins-la avec F avant de te cacher.";
+    }
+    if (target.action === "valve" && state.pursuit) {
+      return "Le flux te repère. Éteins la lanterne et cache-toi sous le plancher avant de réessayer.";
+    }
+    if (target.action === "valve" && flag("puzzleSolved")) {
+      return "Le Cœur de cendre est déjà exposé. Entre dans l’arène.";
+    }
+    if (target.action === "valve" && state.valves.includes(target.valve)) {
+      return "Cette vanne est déjà actionnée. Consulte le registre et choisis la vanne suivante.";
+    }
+    if (target.action === "chime" && flag("pathChimeSolved")) {
+      return "Les trois éclats ont déjà ouvert le passage.";
+    }
+    if (target.action === "chime" && state.chimes.includes(target.chime)) {
+      return "Cet éclat a déjà répondu. Frappe le suivant dans l’ordre entendu.";
+    }
+    return target.lockedMessage;
+  }
+
+  function isTargetEnabled(target) {
+    if (target.action === "well") {
+      return flag("heartCollected") || flag("riteDone") || flag("chapelComplete");
+    }
+    if (target.action === "hide" && state.hidden) return true;
+    if (target.action === "hide" && state.pursuit && state.lanternOn) return false;
+    if (target.action === "valve" && (state.pursuit || flag("puzzleSolved") || state.valves.includes(target.valve))) return false;
+    if (target.action === "chime" && (flag("pathChimeSolved") || state.chimes.includes(target.chime))) return false;
+    return allRequirements(target.requires);
+  }
+
+  function getNearestInteraction(position) {
+    const zone = MISSION1_ZONE_DEFINITIONS[state.zone];
+    let nearest = null;
+    let nearestDistance = Infinity;
+    let nearestPriority = Infinity;
+    zone.targets.forEach((target) => {
+      if (!isTargetVisible(target)) return;
+      const distance = Math.hypot(position.x - target.x, position.z - target.z);
+      if (distance > target.radius) return;
+      // Une cible déjà exploitée ne doit jamais masquer une nouvelle interaction
+      // au même endroit, comme la porte d’entrée et le chemin de sortie.
+      const priority = state.player.hidden && target.action === "hide" ? 0 : isTargetDone(target) ? 1 : 0;
+      if (priority < nearestPriority || (priority === nearestPriority && distance < nearestDistance)) {
+        nearest = target;
+        nearestDistance = distance;
+        nearestPriority = priority;
+      }
+    });
+    if (!nearest) return null;
+    return {
+      target: nearest,
+      id: nearest.id,
+      label: nearest.label,
+      distance: nearestDistance,
+      locked: !isTargetEnabled(nearest),
+      done: isTargetDone(nearest)
+    };
+  }
+
+  function getGuidanceTarget() {
+    const zone = MISSION1_ZONE_DEFINITIONS[state.zone];
+    const f = state.flags;
+    const target = (id) => zone.targets.find((candidate) => candidate.id === id) || null;
+    const synthetic = (id, label, x, z) => ({ id, label, x, z });
+
+    // Les actions qui n'ont pas de cible interactive propre doivent elles aussi
+    // avoir un marqueur. Sinon le HUD pointe vers une porte encore verrouillée.
+    if (state.player.hidden) {
+      const hide = zone.targets.find((candidate) => candidate.action === "hide");
+      return hide ? { ...hide, label: "RESSORTIR DE LA CACHETTE [E]" } : null;
+    }
+    if (state.zone === "village") {
+      if (allRequirements(["doorMan", "doorShadow", "doorBlood"]) && !f.brokenBell) {
+        return synthetic("broken-bell", "EXAMINER LA CLOCHE BRISÉE", BROKEN_BELL_POSITION[0], BROKEN_BELL_POSITION[2]);
+      }
+      if (f.riteDone) return target("exit-path");
+    } else if (state.zone === "house1") {
+      if (!f.house1Hearth) return target("house1-hearth");
+      if (!f.house1Lamp) return target("house1-lamp");
+      if (!f.house1Hit) {
+        const actor = enemyViews.get("rodeur-house");
+        if (actor) return synthetic("house1-hit", "TOUCHER LE RÔDEUR AVEC L’ÉPÉE [CLIC]", actor.mesh.position.x, actor.mesh.position.z);
+      }
+      if (!f.lanternTutorial) {
+        const lamp = target("house1-lamp");
+        return lamp ? { ...lamp, label: "ÉTEINDRE LA LANTERNE [F]" } : null;
+      }
+      if (!f.house1Hidden) return target("house1-hide");
+      return target("house1-exit");
+    } else if (state.zone === "house3") {
+      if (!f.house3Bed) return target("house3-bed");
+      if (!f.house3PoolApproach) return synthetic("house3-pool-approach", "APPROCHER DE LA FLAQUE DE SANG NOIR", -160, -1);
+      if (!f.house3Pool) return synthetic("house3-pool-retreat", "RECULER DEVANT LA FLAQUE", -160, 4);
+      if (!f.house3Mark) return target("house3-mark");
+      return target("house3-exit");
+    } else if (state.zone === "millPath") {
+      if (f.pathListen && !f.pathChimeSolved) {
+        const expected = chimeSolution[state.chimes.length] || chimeSolution[0];
+        return target(`path-chime-${expected}`);
+      }
+      return zone.targets.find((candidate) => candidate.required && isTargetVisible(candidate) && !isTargetDone(candidate)) || target("mill-path-shortcut");
+    } else if (state.zone === "millInterior") {
+      if (state.pursuit) {
+        const hide = target("mill-hide");
+        return hide ? { ...hide, label: state.lanternOn ? "ÉTEINDRE LA LANTERNE [F] PUIS SE CACHER" : "SE CACHER SOUS LE PLANCHER [E]" } : null;
+      }
+      if (!f.puzzleSolved) {
+        const expected = solution[state.valves.length] || solution[0];
+        return target(`valve-${expected}`);
+      }
+      return target("arena-door");
+    } else if (state.zone === "arena") {
+      if (!f.bossDefeated) return synthetic("mere-des-cendres", "VAINCRE LA MÈRE DES CENDRES", state.boss.x, state.boss.z);
+      if (!f.heartCollected) return target("heart-relic");
+      return target("arena-return");
+    } else if (state.zone === "exit") {
+      if (!f.holeCrossed) return synthetic("exit-hole", "FRANCHIR LE TROU AVEC PAS DE CENDRE [MAJ]", 200, -6);
+      if (!f.flameCrossed) return synthetic("exit-flames", "TRAVERSER LES FLAMMES AVEC PAS DE CENDRE [MAJ]", 200, -11);
+      return target("exit-finish");
+    }
+    return zone.targets.find((candidate) => candidate.required && isTargetVisible(candidate) && !isTargetDone(candidate)) || null;
+  }
+
+  function formatTime(seconds) {
+    const value = Number.isFinite(seconds) ? Math.max(0, Math.floor(seconds)) : null;
+    if (value === null) return "--:--";
+    return `${String(Math.floor(value / 60)).padStart(2, "0")}:${String(value % 60).padStart(2, "0")}`;
+  }
+
+  function getObjective() {
+    const f = state.flags;
+    if (state.player.hidden) return "RESSORTIR DE LA CACHETTE AVEC E";
+    if (state.zone === "village") {
+      if (!f.gateOpen) return "OUVRIR LA PORTE ET ENTRER DANS VALMIRE";
+      if (!f.firstCorpse) return "EXAMINER LE CORPS AU SEUIL";
+      if (!f.house1Complete) return "EXPLORER LA PREMIÈRE MAISON · PORTE OUEST";
+      if (!f.house2Complete) return "EXPLORER LA DEUXIÈME MAISON · PORTE EST";
+      if (!f.house3Complete) return "EXPLORER LA TROISIÈME MAISON · RUE NORD";
+      if (!f.doorMan || !f.doorShadow || !f.doorBlood) return "ÉCOUTER LES TROIS PORTES DE LA RUE";
+      if (!f.brokenBell || !f.placeTracks || !f.placeCorpse) return "ENQUÊTER SUR LA PLACE DE LA CHAPELLE";
+      if (!f.chapelComplete) return "ENTRER DANS LA CHAPELLE";
+      if (!f.wellReflection) return "OBSERVER LE REFLET DU PUITS";
+      if (!f.bossDefeated) return "PRENDRE LE CHEMIN DU MOULIN ET TROUVER LA MÈRE DES CENDRES";
+      if (!f.heartCollected) return "RÉCUPÉRER LE CŒUR DE CENDRE DANS LE MOULIN";
+      if (!f.heartDeposited) return "RAPPORTER LE CŒUR DE CENDRE AU PUITS";
+      if (!f.riteDone) return "ACCOMPLIR LE RITE DU PUITS";
+      return "REJOINDRE LE CHEMIN DE SORTIE ET TESTER PAS DE CENDRE";
+    }
+    if (state.zone === "house1") {
+      if (!f.house1Hearth) return "EXAMINER LE FOYER FROID";
+      if (!f.house1Lamp) return "EXAMINER LA LAMPE GRÉSILLANTE";
+      if (!f.house1Hit) return "TOUCHER LE RÔDEUR AVEC L’ÉPÉE · AUCUN KILL REQUIS";
+      if (!f.lanternTutorial) return "ÉTEINDRE LA LANTERNE AVEC F";
+      if (!f.house1Hidden) return "SE CACHER SOUS LE LIT POUR LAISSER LE RÔDEUR PASSER";
+      return "SORTIR DE LA PREMIÈRE MAISON";
+    }
+    if (state.zone === "house2") {
+      if (!f.house2Table || !f.house2Window || !f.house2Door) return "EXAMINER LA TABLE, LA FENÊTRE ET LA PORTE";
+      if (!f.house2Barricade) return "RENFORCER LA BARRICADE";
+      return "SORTIR DE LA DEUXIÈME MAISON";
+    }
+    if (state.zone === "house3") {
+      if (!f.house3Bed) return "EXAMINER LE LIT DÉFAIT";
+      if (!f.house3PoolApproach) return "APPROCHER DE LA FLAQUE DE SANG NOIR";
+      if (!f.house3Pool) return "RECULER DEVANT LA FLAQUE POUR OBSERVER SA RÉACTION";
+      if (!f.house3Mark) return "SUIVRE LA TRACE LAISSÉE PAR LA FLAQUE";
+      return "SORTIR DE LA TROISIÈME MAISON";
+    }
+    if (state.zone === "chapel") {
+      if (!f.frescoRead) return "EXAMINER LA FRESQUE ABÎMÉE";
+      if (!f.registryRead) return "LIRE LE REGISTRE PAROISSIAL";
+      if (!f.chapelPews) return "EXAMINER LES BANCS RENVERSÉS";
+      return "SORTIR DE LA CHAPELLE PUIS REJOINDRE LE PUITS";
+    }
+    if (state.zone === "millPath") {
+      if (!f.pathTracks) return "SUIVRE LES TRACES VERS LE MOULIN";
+      if (!f.pathCart) return "EXAMINER LE CHARIOT RENVERSÉ";
+      if (!f.pathDoor) return "ÉCOUTER LA PORTE DES BOIS";
+      if (!f.pathCorpse) return "EXAMINER LE CORPS DU CHEMIN";
+      if (!f.pathPoolApproach) return "APPROCHER DE LA FLAQUE DE SANG NOIR";
+      if (!f.pathPoolRetreat) return "RECULER DEVANT LA FLAQUE POUR OBSERVER SA RÉACTION";
+      if (!f.pathListen) return "ÉCOUTER LES TROIS ÉCLATS SUSPENDUS";
+      if (!f.pathChimeSolved) {
+        const expected = chimeSolution[state.chimes.length] || chimeSolution[0];
+        const labels = { large: "GRAND", medium: "MOYEN", small: "PETIT" };
+        return `FRAPPER L’ÉCLAT ${labels[expected]} · DU PLUS GRAVE AU PLUS AIGU`;
+      }
+      if (!f.pathGate) return "OUVRIR LE PASSAGE DES VANNES";
+      if (!f.pathAshWall) return "LIRE LES SYMBOLES SUR LE MUR DE CENDRE";
+      if (!f.pathCollapsedHouse) return "EXAMINER LA MAISON EFFONDRÉE";
+      if (!f.pathNames) return "LIRE LES PRÉNOMS EFFACÉS";
+      if (!f.pathStreamApproach) return "APPROCHER DU RUISSEAU NOIR";
+      if (!f.pathStreamRetreat) return "RECULER DEVANT LE RUISSEAU POUR OBSERVER SA RÉACTION";
+      if (!f.pathLastDoor) return "LIRE LA NOTE DU MEUNIER";
+      if (!f.pathBellFrame) return "EXAMINER LE CLOCHER SANS CORDE";
+      if (!f.pathRefuge) return "EXAMINER LE REFUGE DES FUYARDS";
+      if (!f.pathMillSign) return "LIRE L’ENSEIGNE DU MEUNIER";
+      if (!f.millPathComplete) return "REJOINDRE L’EXTÉRIEUR DU MOULIN";
+      return "PRENDRE LE RACCOURCI VERS LE MOULIN";
+    }
+    if (state.zone === "millExterior") {
+      if (!f.millWheel) return "EXAMINER LA ROUE DU MOULIN";
+      if (!f.millBarricade1) return "DÉPLACER LA PREMIÈRE BARRICADE";
+      if (!f.millBarricade2) return "DÉPLACER LA SECONDE BARRICADE";
+      return "ENTRER DANS LE MOULIN · LES KILLS NE SONT PAS REQUIS";
+    }
+    if (state.zone === "millInterior") {
+      if (state.pursuit) return "ÉTEINS LA LANTERNE [F] ET CACHE-TOI SOUS LE PLANCHER";
+      if (!f.puzzleSolved) return "ACTIONNER LES VANNES DANS L’ORDRE DU REGISTRE";
+      return "ENTRER DANS L’ARÈNE DE LA MÈRE DES CENDRES";
+    }
+    if (state.zone === "arena") {
+      if (!f.bossDefeated) return "VAINCRE LA MÈRE DES CENDRES · FRAPPE LE CŒUR PENDANT LES RÉCUPÉRATIONS";
+      if (!f.heartCollected) return "RÉCUPÉRER LE CŒUR DE CENDRE";
+      return "RAPPORTER LE CŒUR AU PUITS DE VALMIRE";
+    }
+    if (state.zone === "exit") {
+      if (!f.holeCrossed) return "FRANCHIR LE TROU DE 5 MÈTRES AVEC PAS DE CENDRE [MAJ]";
+      if (!f.flameCrossed) return "TRAVERSER LA LIGNE DE FLAMMES AVEC PAS DE CENDRE [MAJ]";
+      return "QUITTER VALMIRE";
+    }
+    return "ENQUÊTER SUR VALMIRE";
+  }
+
+  function getProgress() {
+    const required = MISSION1_REQUIRED_FLAGS.filter((name) => flag(name)).length;
+    const optional = MISSION1_OPTIONAL_FLAGS.filter((name) => flag(name)).length;
+    return { required, requiredTotal: MISSION1_REQUIRED_FLAGS.length, optional, optionalTotal: MISSION1_OPTIONAL_FLAGS.length };
+  }
+
+  function getStats() {
+    return {
+      zone: state.zone,
+      activeTime: state.activeTime,
+      activeTimeLabel: formatTime(state.activeTime),
+      bossTime: state.bossTime,
+      bossTimeLabel: formatTime(state.bossTime),
+      bossStartedTime: state.bossStartedTime,
+      bossFightDuration: state.bossFightDuration,
+      bossFightDurationLabel: formatTime(state.bossFightDuration),
+      riteTime: state.riteTime,
+      riteTimeLabel: formatTime(state.riteTime),
+      deaths: state.deaths,
+      tutorialResets: state.tutorialResets,
+      progress: getProgress(),
+      stats: { ...state.stats },
+      relicLocation: state.relicLocation,
+      ritualStep: state.ritualStep
+    };
+  }
+
+  // ---------- Géométrie et icônes ----------
+
+  function drawIcon(context, name, ox, oy) {
+    const light = "#d2d0d0";
+    const mid = "#90827e";
+    const dark = "#302822";
+    const black = "#000000";
+    if (name === "door" || name === "exit") {
+      px(context, mid, ox + 7, oy + 3, 18, 26);
+      px(context, black, ox + 10, oy + 6, 12, 23);
+      px(context, light, ox + 19, oy + 17, 2, 2);
+      if (name === "exit") pixelLine(context, light, ox + 2, oy + 16, ox + 28, oy + 16, 2);
+    } else if (name === "letter" || name === "registry") {
+      px(context, light, ox + 4, oy + 7, 24, 19);
+      px(context, dark, ox + 7, oy + 11, 18, 2);
+      px(context, dark, ox + 7, oy + 16, 18, 2);
+      px(context, dark, ox + 7, oy + 21, 12, 2);
+      if (name === "registry") px(context, mid, ox + 2, oy + 5, 3, 23);
+    } else if (name === "eye") {
+      pixelLine(context, light, ox + 3, oy + 16, ox + 16, oy + 7, 2);
+      pixelLine(context, light, ox + 16, oy + 7, ox + 29, oy + 16, 2);
+      pixelLine(context, light, ox + 3, oy + 16, ox + 16, oy + 25, 2);
+      pixelLine(context, light, ox + 16, oy + 25, ox + 29, oy + 16, 2);
+      pixelCircle(context, mid, ox + 16, oy + 16, 4);
+      px(context, black, ox + 15, oy + 15, 3, 3);
+    } else if (name === "hand") {
+      px(context, light, ox + 11, oy + 12, 12, 15);
+      for (let index = 0; index < 4; index += 1) px(context, light, ox + 7 + index * 5, oy + 4 + (index % 2) * 2, 3, 13);
+      pixelLine(context, light, ox + 11, oy + 18, ox + 4, oy + 12, 3);
+    } else if (name === "heart" || name === "boss") {
+      pixelCircle(context, light, ox + 11, oy + 12, 7);
+      pixelCircle(context, light, ox + 21, oy + 12, 7);
+      px(context, light, ox + 5, oy + 12, 22, 8);
+      pixelLine(context, light, ox + 6, oy + 18, ox + 16, oy + 28, 4);
+      pixelLine(context, light, ox + 26, oy + 18, ox + 16, oy + 28, 4);
+      px(context, black, ox + 14, oy + 12, 4, 8);
+    } else if (name === "well") {
+      px(context, mid, ox + 4, oy + 15, 24, 12);
+      px(context, black, ox + 8, oy + 17, 16, 7);
+      pixelLine(context, light, ox + 6, oy + 14, ox + 6, oy + 4, 2);
+      pixelLine(context, light, ox + 26, oy + 14, ox + 26, oy + 4, 2);
+      pixelLine(context, light, ox + 4, oy + 4, ox + 28, oy + 4, 2);
+    } else if (name === "fresco") {
+      px(context, mid, ox + 3, oy + 3, 26, 26);
+      pixelCircle(context, light, ox + 11, oy + 11, 4);
+      pixelCircle(context, black, ox + 22, oy + 11, 4);
+      pixelLine(context, light, ox + 11, oy + 15, ox + 11, oy + 25, 3);
+      pixelLine(context, black, ox + 22, oy + 15, ox + 22, oy + 25, 3);
+      pixelLine(context, light, ox + 5, oy + 6, ox + 15, oy + 2, 2);
+    } else if (name === "hatch") {
+      px(context, mid, ox + 3, oy + 8, 26, 18);
+      for (let index = 0; index < 4; index += 1) px(context, black, ox + 6 + index * 6, oy + 10, 2, 14);
+      pixelCircle(context, light, ox + 16, oy + 17, 2);
+    } else if (name === "lamp" || name === "fire" || name === "flame") {
+      px(context, mid, ox + 10, oy + 12, 13, 15);
+      px(context, light, ox + 13, oy + 14, 7, 10);
+      pixelLine(context, light, ox + 9, oy + 12, ox + 16, oy + 3, 2);
+      pixelLine(context, light, ox + 16, oy + 3, ox + 23, oy + 12, 2);
+      if (name !== "lamp") pixelLine(context, light, ox + 16, oy + 4, ox + 16, oy + 28, 2);
+    } else if (name === "barricade") {
+      pixelLine(context, light, ox + 4, oy + 6, ox + 28, oy + 26, 4);
+      pixelLine(context, light, ox + 28, oy + 6, ox + 4, oy + 26, 4);
+      px(context, mid, ox + 2, oy + 14, 28, 4);
+    } else {
+      pixelCircle(context, light, ox + 16, oy + 16, 10);
+      px(context, black, ox + 13, oy + 11, 6, 6);
+      pixelLine(context, mid, ox + 8, oy + 24, ox + 24, oy + 8, 2);
+    }
+  }
+
+  const iconAtlas = pixelTexture("mission1-icons", 128, 128, (context) => {
+    iconNames.forEach((name, index) => {
+      drawIcon(context, name, (index % 4) * 32, Math.floor(index / 4) * 32);
+    });
+  });
+
+  function getIconTexture(name) {
+    const index = Math.max(0, iconNames.indexOf(name));
+    const texture = iconAtlas.clone();
+    texture.repeat.set(0.25, 0.25);
+    texture.offset.set((index % 4) * 0.25, 1 - (Math.floor(index / 4) + 1) * 0.25);
+    texture.needsUpdate = true;
+    return texture;
+  }
+
+  function makeLambert(color, map = null) {
+    return new THREE.MeshLambertMaterial({
+      color,
+      map,
+      emissive: "#11141d",
+      emissiveIntensity: 0.25,
+      toneMapped: false
+    });
+  }
+
+  function addBox(group, rect, height, color = "#454c52", y = null) {
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(rect.w, height, rect.d), makeLambert(color, getHouseSideTexture(1)));
+    mesh.position.set(rect.x, y === null ? height / 2 : y, rect.z);
+    group.add(mesh);
+    return mesh;
+  }
+
+  function buildGenericZone(zone, group) {
+    const [cx, cz] = zone.center;
+    const floorTexture = getGroundTexture().clone();
+    floorTexture.wrapS = THREE.RepeatWrapping;
+    floorTexture.wrapT = THREE.RepeatWrapping;
+    floorTexture.repeat.set(Math.max(1, zone.width / 5), Math.max(1, zone.depth / 5));
+    floorTexture.needsUpdate = true;
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(zone.width, zone.depth), makeLambert("#777d8c", floorTexture));
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.set(cx, -0.06, cz);
+    group.add(floor);
+
+    if (!zone.outdoor) {
+      const ceiling = new THREE.Mesh(new THREE.PlaneGeometry(zone.width, zone.depth), new THREE.MeshBasicMaterial({ color: "#11141b", side: THREE.DoubleSide, toneMapped: false }));
+      ceiling.rotation.x = Math.PI / 2;
+      ceiling.position.set(cx, 4.2, cz);
+      group.add(ceiling);
+    }
+
+    const wallColor = zone.id === "chapel" ? "#4b5848" : "#454c52";
+    const wallHeight = zone.outdoor ? 1.4 : 4.2;
+    addBox(group, { x: cx, z: cz - zone.depth / 2, w: zone.width + 1, d: 0.5 }, wallHeight, wallColor);
+    addBox(group, { x: cx, z: cz + zone.depth / 2, w: zone.width + 1, d: 0.5 }, wallHeight, wallColor);
+    addBox(group, { x: cx - zone.width / 2, z: cz, w: 0.5, d: zone.depth }, wallHeight, wallColor);
+    addBox(group, { x: cx + zone.width / 2, z: cz, w: 0.5, d: zone.depth }, wallHeight, wallColor);
+    (zone.rects || []).forEach((rect) => addBox(group, rect, zone.outdoor ? 1.6 : 2.5, wallColor));
+
+    (zone.obstacles || []).forEach((obstacle, index) => {
+      const pillar = zone.id === "arena" || zone.id === "millInterior";
+      const geometry = pillar
+        ? new THREE.CylinderGeometry(obstacle.r * 0.88, obstacle.r, 4.2, 8)
+        : new THREE.BoxGeometry(obstacle.r * 1.7, 1.25, obstacle.r * 1.7);
+      const mesh = new THREE.Mesh(geometry, makeLambert(pillar ? "#646b6a" : "#58483a", getHouseSideTexture(index % 3)));
+      mesh.position.set(obstacle.x, pillar ? 2.1 : 0.625, obstacle.z);
+      mesh.name = `mission1-${zone.id}-obstacle-${index}`;
+      group.add(mesh);
+    });
+
+    const light = new THREE.PointLight("#8294b8", 0.72, Math.max(zone.width, zone.depth) * 1.4, 2);
+    light.position.set(cx, 3.6, cz);
+    group.add(light);
+
+    (zone.hazards || []).forEach((hazard) => {
+      if (hazard.type === "blackPool") {
+        const material = new THREE.MeshBasicMaterial({ map: getPuddleTexture(), transparent: true, alphaTest: 0.08, depthWrite: false, side: THREE.DoubleSide, toneMapped: false });
+        const mesh = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 2.6), material);
+        mesh.rotation.x = -Math.PI / 2;
+        mesh.position.set(hazard.x, 0.025, hazard.z);
+        group.add(mesh);
+      } else if (hazard.type === "hole") {
+        const mesh = new THREE.Mesh(new THREE.PlaneGeometry(hazard.width, hazard.depth), new THREE.MeshBasicMaterial({ color: "#000000", side: THREE.DoubleSide, toneMapped: false }));
+        mesh.rotation.x = -Math.PI / 2;
+        mesh.position.set(hazard.x, 0.035, hazard.z);
+        mesh.name = "mission1-exit-hole-5m";
+        group.add(mesh);
+      } else if (hazard.type === "flames") {
+        for (let index = 0; index < 10; index += 1) {
+          const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: getGlowTexture(), color: "#f07d28", transparent: true, opacity: 0.82, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
+          sprite.position.set(hazard.x - hazard.width / 2 + 0.5 + index, 0.65, hazard.z);
+          sprite.scale.set(1.1, 1.8, 1);
+          sprite.name = `mission1-exit-flame-${index}`;
+          group.add(sprite);
+        }
+      }
+    });
+  }
+
+  Object.values(MISSION1_ZONE_DEFINITIONS).forEach((zone) => {
+    const group = new THREE.Group();
+    group.name = `mission1-zone-${zone.id}`;
+    root.add(group);
+    zoneGroups[zone.id] = group;
+    if (!zone.existingEnvironment) buildGenericZone(zone, group);
+
+    zone.targets.forEach((target) => {
+      const material = new THREE.MeshBasicMaterial({
+        map: getIconTexture(target.icon),
+        color: target.optional ? "#90827e" : "#d2d0d0",
+        transparent: true,
+        alphaTest: 0.12,
+        side: THREE.DoubleSide,
+        depthWrite: true,
+        toneMapped: false
+      });
+      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), material);
+      mesh.scale.set(target.size, target.size, 1);
+      mesh.position.set(target.x, target.y + target.size / 2, target.z);
+      mesh.name = `mission1-target-${target.id}`;
+      group.add(mesh);
+      const ring = new THREE.Mesh(
+        new THREE.RingGeometry(target.size * 0.52, target.size * 0.60, 24),
+        new THREE.MeshBasicMaterial({ color: "#90827e", transparent: true, opacity: 0.46, side: THREE.DoubleSide, depthWrite: false, toneMapped: false })
+      );
+      ring.rotation.x = -Math.PI / 2;
+      ring.position.set(target.x, 0.045, target.z);
+      ring.visible = false;
+      group.add(ring);
+      targetViews.set(target.id, { target, zone: zone.id, mesh, ring });
+    });
+  });
+
+  // ---------- Rôdeurs : cinq rencontres principales et deux invocations ----------
+
+  const enemyDefinitions = [];
+  Object.values(MISSION1_ZONE_DEFINITIONS).forEach((zone) => {
+    zone.enemies.forEach((definition) => enemyDefinitions.push(definition));
+  });
+  enemyDefinitions.push(
+    m1Enemy("boss-add-1", "arena", 155, -1, { hp: 25, damage: 8, speed: 1.2, summoned: true, phase: 5 }),
+    m1Enemy("boss-add-2", "arena", 165, -1, { hp: 25, damage: 8, speed: 1.2, summoned: true, phase: 6 })
+  );
+
+  function createEnemyView(definition) {
+    const views = {
+      front: { walk: getRodeurTextures("front", false), attack: getRodeurTextures("front", true) },
+      back: { walk: getRodeurTextures("back", false), attack: getRodeurTextures("back", true) },
+      side: { walk: getRodeurTextures("side", false), attack: getRodeurTextures("side", true) }
+    };
+    const registry = [];
+    const mesh = createBillboard(scene, registry, {
+      frames: views.front.walk,
+      position: [definition.x, 0, definition.z],
+      width: 1.08,
+      height: 1.8,
+      tint: "#afafb5",
+      unlit: true,
+      frameRate: 8,
+      phase: definition.phase,
+      alphaTest: 0.25,
+      billboard: true,
+      parent: zoneGroups[definition.zone],
+      name: `mission1-${definition.id}`
+    });
+    const actor = {
+      definition,
+      id: definition.id,
+      zone: definition.zone,
+      mesh,
+      views,
+      hp: definition.hp,
+      maxHp: definition.hp,
+      state: definition.summoned ? "dormant" : "idle",
+      stateTime: 0,
+      cooldown: 0.6,
+      flash: 0,
+      deathTime: 0,
+      forward: { x: 0, z: 1 },
+      lockedForward: { x: 0, z: 1 },
+      radius: 0.38,
+      width: 1.08,
+      height: 1.8,
+      currentView: "front",
+      lastFrameKey: ""
+    };
+    enemyViews.set(definition.id, actor);
+    return actor;
+  }
+
+  enemyDefinitions.forEach(createEnemyView);
+
+  function living(actor) {
+    return actor.hp > 0 && actor.state !== "dead" && actor.state !== "dormant";
+  }
+
+  function actorPosition(actor) {
+    return actor.mesh.position;
+  }
+
+  function resolveCircle(position, obstacle, radius) {
+    let dx = position.x - obstacle.x;
+    let dz = position.z - obstacle.z;
+    let distance = Math.hypot(dx, dz);
+    const minimum = obstacle.r + radius;
+    if (distance >= minimum) return;
+    if (distance < 0.001) {
+      dx = 1;
+      dz = 0;
+      distance = 1;
+    }
+    position.x = obstacle.x + (dx / distance) * minimum;
+    position.z = obstacle.z + (dz / distance) * minimum;
+  }
+
+  function resolveRect(position, rect, radius) {
+    const dx = position.x - rect.x;
+    const dz = position.z - rect.z;
+    const maximumX = rect.w / 2 + radius;
+    const maximumZ = rect.d / 2 + radius;
+    if (Math.abs(dx) >= maximumX || Math.abs(dz) >= maximumZ) return;
+    const pushX = maximumX - Math.abs(dx);
+    const pushZ = maximumZ - Math.abs(dz);
+    if (pushX < pushZ) position.x = rect.x + (dx < 0 ? -1 : 1) * maximumX;
+    else position.z = rect.z + (dz < 0 ? -1 : 1) * maximumZ;
+  }
+
+  function clampToZone(position, radius = PLAYER_COLLISION_RADIUS) {
+    const zone = MISSION1_ZONE_DEFINITIONS[state.zone];
+    if (zone.existingEnvironment) {
+      position.x = clampNumber(position.x, PLAYER_BOUNDS.minX + radius, PLAYER_BOUNDS.maxX - radius);
+      position.z = clampNumber(position.z, PLAYER_BOUNDS.minZ + radius, PLAYER_BOUNDS.maxZ - radius);
+      if (position.z > VILLAGE_ENTRY_Z) position.x = clampNumber(position.x, -APPROACH_HALF_WIDTH + radius, APPROACH_HALF_WIDTH - radius);
+      return;
+    }
+    const [cx, cz] = zone.center;
+    position.x = clampNumber(position.x, cx - zone.width / 2 + radius, cx + zone.width / 2 - radius);
+    position.z = clampNumber(position.z, cz - zone.depth / 2 + radius, cz + zone.depth / 2 - radius);
+    if (zone.arenaRadius) {
+      const dx = position.x - cx;
+      const dz = position.z - cz;
+      const distance = Math.hypot(dx, dz);
+      const maximum = zone.arenaRadius - radius;
+      if (distance > maximum) {
+        position.x = cx + (dx / distance) * maximum;
+        position.z = cz + (dz / distance) * maximum;
+      }
+    }
+  }
+
+  function constrainZone(position, radius = PLAYER_COLLISION_RADIUS) {
+    const zone = MISSION1_ZONE_DEFINITIONS[state.zone];
+    for (let iteration = 0; iteration < 4; iteration += 1) {
+      clampToZone(position, radius);
+      (zone.rects || []).forEach((rect) => resolveRect(position, rect, radius));
+      (zone.obstacles || []).forEach((obstacle) => resolveCircle(position, obstacle, radius));
+    }
+    clampToZone(position, radius);
+    return position;
+  }
+
+  function clampPlayer(position) {
+    const zone = MISSION1_ZONE_DEFINITIONS[state.zone];
+    if (zone.existingEnvironment) return false;
+    clampToZone(position, PLAYER_COLLISION_RADIUS);
+    return true;
+  }
+
+  function moveWithCollisions(position, dx, dz, radius = PLAYER_COLLISION_RADIUS, player = false) {
+    const distance = Math.hypot(dx, dz);
+    const substeps = Math.max(1, Math.ceil(distance / COLLISION_SUBSTEP));
+    for (let index = 0; index < substeps; index += 1) {
+      position.x += dx / substeps;
+      position.z += dz / substeps;
+      clampPlayerToWorld(position);
+      if (state.zone === "village") {
+        // Conserve la résolution R2 du village : les murs priment sur les petits
+        // obstacles et plusieurs itérations évitent les repousses en chaîne.
+        for (let iteration = 0; iteration < 4; iteration += 1) {
+          resolveCircleCollisions(position, radius);
+          clampPlayerToWorld(position);
+          resolveHouseCollisions(position, radius);
+        }
+        clampPlayerToWorld(position);
+        resolveHouseCollisions(position, radius);
+      }
+      constrainZone(position, radius);
+      if (player && state.zone === "village" && options.rodeurs) options.rodeurs.constrainPlayer(position);
+    }
+    return position;
+  }
+
+  function hasLineOfSight(a, b) {
+    const dx = b.x - a.x;
+    const dz = b.z - a.z;
+    const distance = Math.hypot(dx, dz);
+    const steps = Math.max(1, Math.ceil(distance / 0.25));
+    const zone = MISSION1_ZONE_DEFINITIONS[state.zone];
+    for (let index = 1; index < steps; index += 1) {
+      const amount = index / steps;
+      const x = a.x + dx * amount;
+      const z = a.z + dz * amount;
+      if (HOUSE_COLLIDERS.some((house) => houseContainsPosition(house, x, z, 0))) return false;
+      if ((zone.rects || []).some((rect) => Math.abs(x - rect.x) < rect.w / 2 && Math.abs(z - rect.z) < rect.d / 2)) return false;
+      if ((zone.obstacles || []).some((obstacle) => Math.hypot(x - obstacle.x, z - obstacle.z) < obstacle.r * 0.88)) return false;
+    }
+    return true;
+  }
+
+  function segmentDistance(px, pz, ax, az, bx, bz) {
+    const vx = bx - ax;
+    const vz = bz - az;
+    const lengthSq = vx * vx + vz * vz;
+    const amount = lengthSq > 0 ? clampNumber(((px - ax) * vx + (pz - az) * vz) / lengthSq, 0, 1) : 0;
+    return Math.hypot(px - (ax + vx * amount), pz - (az + vz * amount));
+  }
+
+  // ---------- Mère des Cendres et télégraphes ----------
+
+  function drawMere(context, variant) {
+    const black = "#000000";
+    const char = "#1c1816";
+    const ash = "#454c52";
+    const bone = "#90827e";
+    const signal = "#d2d0d0";
+    pixelCircle(context, char, 32, 42, 20);
+    px(context, char, 18, 40, 28, 42);
+    pixelCircle(context, ash, 32, 24, 13);
+    px(context, black, 25, 20, 5, 4);
+    px(context, black, 35, 20, 5, 4);
+    const armY = variant === "windup" ? 4 : 30;
+    pixelLine(context, ash, 18, 42, 4, armY, 7);
+    pixelLine(context, ash, 46, 42, 60, armY, 7);
+    pixelLine(context, black, 20, 44, 7, armY + 4, 2);
+    pixelLine(context, black, 44, 44, 57, armY + 4, 2);
+    for (let index = 0; index < 5; index += 1) {
+      pixelLine(context, black, 22 + index * 5, 42, 18 + index * 7, 78, 2);
+      pixelLine(context, ash, 24 + index * 4, 48, 28 + index * 3, 74, 1);
+    }
+    pixelCircle(context, black, 32, 52, 12);
+    pixelCircle(context, variant === "windup" ? signal : bone, 32, 52, 7);
+    px(context, black, 29, 48, 6, 9);
+    if (variant === "dead") {
+      px(context, black, 8, 82, 48, 8);
+      pixelLine(context, ash, 12, 84, 52, 88, 4);
+    }
+  }
+
+  const mereFrames = {
+    idle: pixelTexture("mission1-mere-idle", 64, 96, (context) => drawMere(context, "idle")),
+    windup: pixelTexture("mission1-mere-windup", 64, 96, (context) => drawMere(context, "windup")),
+    dead: pixelTexture("mission1-mere-dead", 64, 96, (context) => drawMere(context, "dead"))
+  };
+  const mereRegistry = [];
+  const mereMesh = createBillboard(scene, mereRegistry, {
+    frames: [mereFrames.idle],
+    position: [160, 0, -2],
+    width: 3.2,
+    height: 4.8,
+    tint: "#afafb5",
+    unlit: true,
+    billboard: true,
+    parent: zoneGroups.arena,
+    name: "mission1-mere-des-cendres"
+  });
+  const mereHeart = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: getGlowTexture(), color: "#f07d28", transparent: true, opacity: 0.88,
+    blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false
+  }));
+  mereHeart.scale.set(1.25, 1.25, 1);
+  mereHeart.name = "mission1-coeur-de-cendre";
+  zoneGroups.arena.add(mereHeart);
+
+  function ringMesh(inner, outer, color) {
+    const mesh = new THREE.Mesh(
+      new THREE.RingGeometry(inner, outer, 40),
+      new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false, toneMapped: false })
+    );
+    mesh.rotation.x = -Math.PI / 2;
+    mesh.position.y = 0.07;
+    mesh.visible = false;
+    zoneGroups.arena.add(mesh);
+    return mesh;
+  }
+
+  const telegraphs = {
+    sweep: ringMesh(0.8, 3.0, "#d2d0d0"),
+    embrace: ringMesh(2.15, 2.35, "#d2d0d0"),
+    rain: [ringMesh(1.35, 1.52, "#afafb5"), ringMesh(1.35, 1.52, "#afafb5"), ringMesh(1.35, 1.52, "#afafb5")],
+    fireline: new THREE.Mesh(
+      new THREE.BoxGeometry(0.42, 0.035, 1),
+      new THREE.MeshBasicMaterial({ color: "#f07d28", transparent: true, opacity: 0.72, depthWrite: false, toneMapped: false })
+    )
+  };
+  telegraphs.fireline.visible = false;
+  zoneGroups.arena.add(telegraphs.fireline);
+
+  function hideTelegraphs() {
+    telegraphs.sweep.visible = false;
+    telegraphs.embrace.visible = false;
+    telegraphs.rain.forEach((mesh) => { mesh.visible = false; });
+    telegraphs.fireline.visible = false;
+  }
+
+  function resetBoss() {
+    state.boss = freshBoss();
+    hideTelegraphs();
+    enemyViews.forEach((actor) => {
+      if (actor.definition.summoned) {
+        actor.hp = actor.maxHp;
+        actor.state = "dormant";
+        actor.mesh.visible = false;
+      }
+    });
+  }
+
+  function spawnBossAdds() {
+    if (state.boss.addsSpawned) return;
+    state.boss.addsSpawned = true;
+    ["boss-add-1", "boss-add-2"].forEach((id) => {
+      const actor = enemyViews.get(id);
+      actor.hp = actor.maxHp;
+      actor.state = "chase";
+      actor.cooldown = 1;
+      actor.mesh.visible = true;
+    });
+    emit("bossAdds", { count: 2 });
+  }
+
+  function triggerBossPhase2() {
+    const boss = state.boss;
+    if (boss.phase !== 1 || boss.hp <= 0) return;
+    boss.phase = 2;
+    boss.state = "transition";
+    boss.timer = 1.6;
+    boss.attack = null;
+    hideTelegraphs();
+    spawnBossAdds();
+    emit("bossPhase", { phase: 2 });
+  }
+
+  function killBoss() {
+    const boss = state.boss;
+    boss.hp = 0;
+    boss.state = "dead";
+    boss.deathTimer = 0;
+    boss.attack = null;
+    setFlag("bossDefeated");
+    state.bossTime = state.activeTime;
+    state.bossFightDuration = state.bossStartedTime === null ? 0 : Math.max(0, state.activeTime - state.bossStartedTime);
+    hideTelegraphs();
+    enemyViews.forEach((actor) => {
+      if (actor.definition.summoned && living(actor)) {
+        actor.hp = 0;
+        actor.state = "dead";
+        actor.deathTime = 0;
+      }
+    });
+    emit("bossDown", { activeTime: state.activeTime });
+  }
+
+  function rayDistance(originX, originZ, dx, dz, maximum = 12) {
+    for (let distance = 0.3; distance <= maximum; distance += 0.2) {
+      const x = originX + dx * distance;
+      const z = originZ + dz * distance;
+      const zone = MISSION1_ZONE_DEFINITIONS.arena;
+      if (Math.hypot(x - 160, z) > zone.arenaRadius - 0.3) return Math.max(0.3, distance - 0.2);
+      if (zone.obstacles.some((obstacle) => Math.hypot(x - obstacle.x, z - obstacle.z) < obstacle.r + 0.15)) return Math.max(0.3, distance - 0.2);
+    }
+    return maximum;
+  }
+
+  function chooseBossAttack() {
+    const boss = state.boss;
+    const dx = camera.position.x - boss.x;
+    const dz = camera.position.z - boss.z;
+    const distance = Math.hypot(dx, dz) || 1;
+    const nx = dx / distance;
+    const nz = dz / distance;
+    const angle = Math.atan2(dx, dz);
+    const phaseOne = ["sweep", "rain", "embrace"];
+    const phaseTwo = ["sweep", "fireline", "rain", "embrace"];
+    const sequence = boss.phase === 1 ? phaseOne : phaseTwo;
+    const type = sequence[boss.attackIndex % sequence.length];
+    boss.attackIndex += 1;
+    boss.state = "windup";
+    if (type === "sweep") {
+      boss.timer = 0.9;
+      boss.attack = { type, angle, nx, nz, range: 3 };
+    } else if (type === "rain") {
+      boss.timer = 1.2;
+      boss.attack = {
+        type,
+        circles: [
+          { x: camera.position.x, z: camera.position.z, r: 1.5 },
+          { x: camera.position.x + 3, z: camera.position.z, r: 1.5 },
+          { x: camera.position.x - 3, z: camera.position.z, r: 1.5 }
+        ]
+      };
+    } else if (type === "embrace") {
+      boss.timer = 1.1;
+      boss.attack = { type, range: 2.3 };
+    } else {
+      boss.timer = 1;
+      const length = rayDistance(boss.x, boss.z, nx, nz, 12);
+      boss.attack = { type, x1: boss.x, z1: boss.z, x2: boss.x + nx * length, z2: boss.z + nz * length };
+    }
+    emit("bossTelegraph", { attack: type, phase: boss.phase, duration: boss.timer });
+  }
+
+  function executeBossAttack() {
+    const boss = state.boss;
+    const attack = boss.attack;
+    if (!attack) return;
+    let hit = false;
+    const dx = camera.position.x - boss.x;
+    const dz = camera.position.z - boss.z;
+    const distance = Math.hypot(dx, dz);
+    if (attack.type === "sweep") {
+      const dot = distance > 0 ? (dx * attack.nx + dz * attack.nz) / distance : 1;
+      hit = distance <= attack.range && dot >= Math.cos(0.95) && hasLineOfSight(boss, camera.position);
+    } else if (attack.type === "rain") {
+      hit = attack.circles.some((circle) => Math.hypot(camera.position.x - circle.x, camera.position.z - circle.z) <= circle.r);
+    } else if (attack.type === "embrace") {
+      hit = distance <= attack.range && hasLineOfSight(boss, camera.position);
+    } else if (attack.type === "fireline") {
+      hit = segmentDistance(camera.position.x, camera.position.z, attack.x1, attack.z1, attack.x2, attack.z2) < 0.65;
+    }
+    if (hit) emit("playerHit", { damage: attack.type === "embrace" ? 25 : 18, source: "boss", attack: attack.type });
+    emit("bossStrike", { attack: attack.type });
+    boss.state = "recovery";
+    boss.timer = boss.phase === 1 ? 1.4 : 1.0;
+    boss.cooldown = boss.phase === 1 ? 0.45 : 0.3;
+    hideTelegraphs();
+  }
+
+  function updateBoss(step) {
+    const boss = state.boss;
+    if (state.zone !== "arena" || flag("bossDefeated") || boss.state === "dormant" || boss.state === "intro") return;
+    boss.flash = Math.max(0, boss.flash - step);
+    boss.cooldown = Math.max(0, boss.cooldown - step);
+    if (boss.state === "dead") {
+      boss.deathTimer += step;
+      return;
+    }
+    if (boss.state === "transition") {
+      boss.timer -= step;
+      if (boss.timer <= 0) {
+        boss.state = "chase";
+        boss.cooldown = 0.6;
+      }
+      return;
+    }
+    const dx = camera.position.x - boss.x;
+    const dz = camera.position.z - boss.z;
+    const distance = Math.hypot(dx, dz) || 1;
+    if (boss.state === "chase") {
+      if (state.bossStartedTime === null) state.bossStartedTime = state.activeTime;
+      if (distance > 1.9) {
+        const speed = boss.phase === 1 ? 0.65 : 0.85;
+        const position = { x: boss.x, z: boss.z };
+        moveWithCollisions(position, (dx / distance) * speed * step, (dz / distance) * speed * step, 0.62, false);
+        boss.x = position.x;
+        boss.z = position.z;
+      }
+      if (boss.cooldown <= 0 && distance < 10) chooseBossAttack();
+    } else if (boss.state === "windup") {
+      boss.timer -= step;
+      if (boss.timer <= 0) executeBossAttack();
+    } else if (boss.state === "recovery") {
+      boss.timer -= step;
+      if (boss.timer <= 0) {
+        boss.state = "chase";
+        boss.attack = null;
+      }
+    }
+  }
+
+  // ---------- IA des Rôdeurs ----------
+
+  function resetEnemy(actor) {
+    const definition = actor.definition;
+    actor.hp = actor.maxHp;
+    actor.state = definition.summoned ? "dormant" : "idle";
+    actor.stateTime = 0;
+    actor.cooldown = 0.6;
+    actor.flash = 0;
+    actor.deathTime = 0;
+    actor.forward.x = 0;
+    actor.forward.z = 1;
+    actor.lockedForward.x = 0;
+    actor.lockedForward.z = 1;
+    actor.mesh.position.set(definition.x, actor.height / 2, definition.z);
+    actor.mesh.rotation.set(0, 0, 0);
+    actor.mesh.scale.set(actor.width, actor.height, 1);
+    actor.mesh.visible = !definition.summoned;
+    actor.mesh.material.map = actor.views.front.walk[0];
+    actor.mesh.material.color.set("#afafb5");
+    actor.mesh.material.needsUpdate = true;
+    actor.lastFrameKey = "";
+  }
+
+  function resetEnemies() {
+    enemyViews.forEach(resetEnemy);
+  }
+
+  function facePlayer(actor) {
+    const position = actorPosition(actor);
+    const dx = camera.position.x - position.x;
+    const dz = camera.position.z - position.z;
+    const length = Math.hypot(dx, dz) || 1;
+    actor.forward.x = dx / length;
+    actor.forward.z = dz / length;
+  }
+
+  function updateEnemy(actor, step, time, animationEnabled, attackers) {
+    const definition = actor.definition;
+    if (actor.zone !== state.zone || actor.state === "dormant") return;
+    actor.flash = Math.max(0, actor.flash - step);
+    if (actor.state === "dead") {
+      actor.deathTime += step;
+      return;
+    }
+    actor.cooldown = Math.max(0, actor.cooldown - step);
+    const position = actorPosition(actor);
+    const dx = camera.position.x - position.x;
+    const dz = camera.position.z - position.z;
+    const distance = Math.hypot(dx, dz) || 1;
+    if (actor.state === "idle") {
+      if (distance <= RODEUR_AGGRO_RANGE && hasLineOfSight(position, camera.position)) {
+        actor.state = "chase";
+        facePlayer(actor);
+        emit("alert", { id: actor.id });
+      }
+    }
+    if (actor.state === "chase") {
+      facePlayer(actor);
+      if (distance > RODEUR_ATTACK_RANGE * 0.86) {
+        moveWithCollisions(position, actor.forward.x * definition.speed * step, actor.forward.z * definition.speed * step, actor.radius, false);
+      }
+      if (distance <= RODEUR_ATTACK_RANGE && actor.cooldown <= 0 && attackers < 2 && hasLineOfSight(position, camera.position)) {
+        actor.state = "telegraph";
+        actor.stateTime = 0;
+        actor.lockedForward.x = actor.forward.x;
+        actor.lockedForward.z = actor.forward.z;
+        emit("telegraph", { id: actor.id, duration: RODEUR_TELEGRAPH_SECONDS });
+      }
+    } else if (actor.state === "telegraph") {
+      actor.stateTime += step;
+      if (actor.stateTime >= RODEUR_TELEGRAPH_SECONDS) {
+        const currentDistance = Math.hypot(camera.position.x - position.x, camera.position.z - position.z) || 1;
+        const dot = ((camera.position.x - position.x) * actor.lockedForward.x + (camera.position.z - position.z) * actor.lockedForward.z) / currentDistance;
+        const hit = currentDistance <= RODEUR_ATTACK_RANGE && dot >= Math.cos(Math.PI / 3) && hasLineOfSight(position, camera.position);
+        emit("attack", { id: actor.id, hit });
+        if (hit) emit("playerHit", { damage: definition.damage, source: actor.id });
+        actor.state = "recover";
+        actor.stateTime = 0;
+        actor.cooldown = RODEUR_COOLDOWN_SECONDS;
+      }
+    } else if (actor.state === "recover") {
+      actor.stateTime += step;
+      if (actor.stateTime >= RODEUR_RECOVER_SECONDS) {
+        actor.state = "chase";
+        actor.stateTime = 0;
+      }
+    }
+    updateEnemyVisual(actor, time, animationEnabled);
+  }
+
+  function updateEnemyVisual(actor, time, animationEnabled) {
+    const position = actorPosition(actor);
+    actor.mesh.rotation.y = billboardYaw(camera.position, position.x, position.z);
+    if (actor.state === "dead") {
+      const progress = clampNumber(actor.deathTime / 0.9, 0, 1);
+      actor.mesh.rotation.z = (actor.definition.phase % 2 ? 1 : -1) * progress * 1.35;
+      actor.mesh.position.y = actor.height / 2 - progress * 0.55;
+      actor.mesh.visible = progress < 1;
+      return;
+    }
+    if (actor.state === "dormant") {
+      actor.mesh.visible = false;
+      return;
+    }
+    actor.mesh.visible = true;
+    actor.mesh.rotation.z = 0;
+    const moving = actor.state === "chase";
+    actor.mesh.position.y = actor.height / 2 + (moving && animationEnabled ? Math.abs(Math.sin(time * 9 + actor.definition.phase)) * 0.035 : 0);
+    const toCameraX = camera.position.x - position.x;
+    const toCameraZ = camera.position.z - position.z;
+    const length = Math.hypot(toCameraX, toCameraZ) || 1;
+    const facingDot = (toCameraX * actor.forward.x + toCameraZ * actor.forward.z) / length;
+    const view = facingDot > 0.45 ? "front" : facingDot < -0.45 ? "back" : "side";
+    const attack = actor.state === "telegraph";
+    const frame = moving && animationEnabled ? Math.floor(time * 8 + actor.definition.phase) % actor.views[view].walk.length : 0;
+    const frameKey = `${view}:${attack ? "attack" : frame}`;
+    tempRight.set(1, 0, 0).applyQuaternion(camera.quaternion);
+    const mirrored = view === "side" && actor.forward.x * tempRight.x + actor.forward.z * tempRight.z > 0;
+    actor.mesh.scale.x = actor.width * (mirrored ? -1 : 1);
+    actor.mesh.scale.y = actor.height;
+    if (frameKey !== actor.lastFrameKey) {
+      const frames = attack ? actor.views[view].attack : actor.views[view].walk;
+      actor.mesh.material.map = frames[attack ? 0 : frame % frames.length];
+      actor.mesh.material.needsUpdate = true;
+      actor.lastFrameKey = frameKey;
+    }
+    actor.mesh.material.color.set(actor.flash > 0 || attack ? "#d2d0d0" : "#afafb5");
+  }
+
+  function updateEnemies(step, time, animationEnabled) {
+    const attackers = [...enemyViews.values()].filter((actor) => actor.zone === state.zone && actor.state === "telegraph").length;
+    enemyViews.forEach((actor) => updateEnemy(actor, step, time, animationEnabled, attackers));
+  }
+
+  function playerAttack(position, yaw) {
+    if (state.player.dashTimer > 0 || state.player.hidden) return { hit: false };
+    const forwardX = -Math.sin(yaw);
+    const forwardZ = -Math.cos(yaw);
+    const minimumDot = Math.cos(PLAYER_SWORD_ARC_DEGREES * Math.PI / 360);
+    let hit = false;
+    enemyViews.forEach((actor) => {
+      if (actor.zone !== state.zone || !living(actor)) return;
+      const actorPos = actorPosition(actor);
+      const dx = actorPos.x - position.x;
+      const dz = actorPos.z - position.z;
+      const distance = Math.hypot(dx, dz);
+      if (distance > PLAYER_SWORD_RANGE || distance < 0.001) return;
+      const dot = (dx * forwardX + dz * forwardZ) / distance;
+      if (dot < minimumDot || !hasLineOfSight(position, actorPos)) return;
+      actor.hp = Math.max(0, actor.hp - PLAYER_SWORD_DAMAGE);
+      actor.flash = 0.12;
+      hit = true;
+      if (actor.id === "rodeur-house") setFlag("house1Hit");
+      emit("hit", { id: actor.id, damage: PLAYER_SWORD_DAMAGE, hp: actor.hp });
+      if (actor.hp <= 0) {
+        actor.state = "dead";
+        actor.deathTime = 0;
+        state.stats.enemyKills += 1;
+        emit("kill", { id: actor.id });
+      }
+    });
+
+    const boss = state.boss;
+    if (state.zone === "arena" && flag("puzzleSolved") && !flag("bossDefeated") && boss.hp > 0 && !["dormant", "intro", "transition"].includes(boss.state)) {
+      const dx = boss.x - position.x;
+      const dz = boss.z - position.z;
+      const distance = Math.hypot(dx, dz);
+      if (distance <= 2.65 && distance > 0.001) {
+        const dot = (dx * forwardX + dz * forwardZ) / distance;
+        if (dot >= minimumDot && hasLineOfSight(position, boss)) {
+          const heart = boss.state === "recovery" || boss.phase === 2;
+          const damage = PLAYER_SWORD_DAMAGE * (heart ? 2 : 1);
+          boss.hp = Math.max(0, boss.hp - damage);
+          boss.flash = 0.18;
+          state.stats.bossHits += 1;
+          hit = true;
+          emit("bossHit", { damage, heart, hp: boss.hp });
+          if (boss.hp <= 0) killBoss();
+          else if (boss.phase === 1 && boss.hp <= boss.maxHp * 0.5) triggerBossPhase2();
+        }
+      }
+    }
+    return { hit };
+  }
+
+  // ---------- Checkpoints, transitions et interactions ----------
+
+  function setZoneVisibility() {
+    villageObjects.forEach((object) => {
+      if (object.isLight) return;
+      object.visible = state.zone === "village" ? villageVisibility.get(object) : false;
+    });
+    Object.entries(zoneGroups).forEach(([id, group]) => {
+      group.visible = id === state.zone;
+    });
+  }
+
+  function setCheckpoint(id, zoneId, spawn, yaw = 0) {
+    state.checkpoint = { id, zone: zoneId, x: spawn.x, z: spawn.z, yaw };
+    state.player.fioles = 2;
+    state.player.healTimer = 0;
+    emit("checkpoint", { id, zone: zoneId, maxHp: state.player.maxHp, fioles: 2 });
+  }
+
+  function transitionTo(zoneId, spawn, yaw = 0, options = {}) {
+    if (!MISSION1_ZONE_DEFINITIONS[zoneId]) return false;
+    state.zone = zoneId;
+    state.player.hidden = false;
+    state.player.dashTimer = 0;
+    state.player.dashRequested = false;
+    state.player.jumpHeight = 0;
+    state.player.verticalVelocity = 0;
+    state.pursuit = null;
+    camera.position.set(spawn.x, 1.6, spawn.z);
+    setZoneVisibility();
+    emit("zone", { zone: zoneId, title: MISSION1_ZONE_DEFINITIONS[zoneId].title });
+
+    if (zoneId === "millExterior" && !options.respawn) setCheckpoint("porte-moulin", zoneId, spawn, yaw);
+    if (zoneId === "millInterior" && !options.respawn) setCheckpoint("moulin", zoneId, spawn, yaw);
+    if (zoneId === "arena" && !options.respawn) {
+      if (!flag("bossDefeated")) {
+        resetBoss();
+        state.boss.state = "intro";
+        state.bossStartedTime = state.activeTime;
+        state.bossFightDuration = null;
+      }
+      setCheckpoint("arene", zoneId, spawn, yaw);
+    }
+    if (zoneId === "exit" && !options.respawn) setCheckpoint("sortie", zoneId, spawn, yaw);
+    if (zoneId === "village" && flag("heartCollected") && !flag("riteDone") && !options.respawn) {
+      setCheckpoint("retour-puits", zoneId, spawn, yaw);
+    }
+    return true;
+  }
+
+  function performRite() {
+    if (flag("riteDone")) return;
+    setFlag("riteDone");
+    state.ritualStep = 1;
+    state.relicLocation = "Déposé physiquement sur le puits de Valmire ; continuité ultérieure non arbitrée";
+    state.riteTime = state.activeTime;
+    state.player.dashUnlocked = true;
+    state.player.maxHp = 125;
+    state.player.fioles = 2;
+    setCheckpoint("rite", "village", { x: 2.8, z: -20.5 }, 0);
+    emit("reward", { ability: "Pas de cendre", maxHp: 125, heal: 25, activeTime: state.activeTime });
+  }
+
+  function interact(position) {
+    const nearest = getNearestInteraction(position);
+    if (!nearest) return null;
+    const target = nearest.target;
+    if (nearest.locked) return { id: target.id, locked: true, message: lockedMessage(target) };
+
+    if (target.action === "transition") {
+      if (target.completeFlag) setFlag(target.completeFlag);
+      transitionTo(target.to, target.spawn, target.yaw);
+      if (target.completeFlag) setCheckpoint(target.completeFlag, state.zone, target.spawn, target.yaw);
+      return {
+        id: target.dialogueId,
+        pages: target.pages,
+        teleport: true,
+        x: target.spawn.x,
+        z: target.spawn.z,
+        yaw: target.yaw,
+        zone: target.to
+      };
+    }
+
+    if (target.action === "hide") {
+      if (state.player.hidden) {
+        state.player.hidden = false;
+        emit("unhidden", { id: target.id });
+        return { id: `${target.id}-exit`, pages: [m1Page("Cachette", "Tu sors de sous le plancher. Les bruits du moulin reprennent.")] };
+      }
+      if (state.pursuit && state.lanternOn) return { id: target.id, locked: true, message: lockedMessage(target) };
+      if (state.pursuit) {
+        state.pursuit = null;
+        state.valves = [];
+        setFlag("millHidden");
+        emit("pursuitEnd", { id: target.id });
+      }
+      state.player.hidden = true;
+      if (target.id === "house1-hide") setFlag("house1Hidden");
+      enemyViews.forEach((actor) => {
+        if (actor.zone === state.zone && actor.state !== "dead") {
+          actor.state = actor.definition.summoned ? "dormant" : "idle";
+          actor.cooldown = 1;
+        }
+      });
+      emit("hidden", { id: target.id });
+      return {
+        id: `${target.id}-enter`,
+        pages: [m1Page("Cachette", state.zone === "house1" ? "[ sous le lit, le Rôdeur perd ta trace. Ressors avec E lorsque tu es prêt ]" : "[ sous le plancher, le flux passe sans te voir. Les vannes ont été réinitialisées ]")]
+      };
+    }
+
+    if (target.action === "chime") {
+      const expected = chimeSolution[state.chimes.length];
+      if (target.chime !== expected) {
+        state.chimes = [];
+        emit("chimeError", { chime: target.chime });
+        return {
+          id: "chime-error",
+          pages: [m1Page("Phrase brisée", "[ les éclats se taisent. La séquence est réinitialisée. Reprends par le grand éclat, du plus grave au plus aigu ]")]
+        };
+      }
+      state.chimes.push(target.chime);
+      emit("chime", { chime: target.chime, step: state.chimes.length });
+      const pages = [...target.pages];
+      if (state.chimes.length === chimeSolution.length) {
+        setFlag("pathChimeSolved");
+        setCheckpoint("eclats", "millPath", { x: 40, z: -68, yaw: 0 });
+        emit("chimeSolved");
+        pages.push(m1Page("Passage ouvert", "[ les trois notes se rejoignent. La barricade du passage des vannes peut maintenant être déplacée ]"));
+      }
+      return { id: target.dialogueId, pages };
+    }
+
+    if (target.action === "valve") {
+      const expected = solution[state.valves.length];
+      if (target.valve !== expected) {
+        state.valves = [];
+        setFlag("millHidden", false);
+        state.pursuit = { x: 120, z: -11 };
+        emit("pursuit", { valve: target.valve });
+        return {
+          id: "valve-error",
+          pages: [m1Page("Flux de Sang Noir", "[ un flux noir jaillit et te repère. Éteins la lanterne avec F, puis cache-toi sous le plancher. Tu pourras revenir lire le registre ]")]
+        };
+      }
+      state.valves.push(target.valve);
+      emit("valve", { valve: target.valve, step: state.valves.length });
+      const pages = [...target.pages];
+      if (state.valves.length === 3) {
+        setFlag("puzzleSolved");
+        state.pursuit = null;
+        setCheckpoint("vannes", "millInterior", { x: 120, z: 9 }, 0);
+        emit("puzzleSolved");
+        pages.push(m1Page("Cœur exposé", "[ le Sang Noir se retire du moulin. Le Cœur de cendre de la Mère est exposé ]"));
+      }
+      return { id: target.dialogueId, pages };
+    }
+
+    if (target.action === "well") {
+      if (flag("heartCollected") && !flag("heartDeposited")) {
+        setFlag("heartDeposited");
+        state.relicLocation = "Déposé physiquement sur le puits de Valmire ; continuité ultérieure non arbitrée";
+        emit("relicDeposit", { location: "Puits de Valmire" });
+        return { id: "well-deposit", pages: [m1Page("Dépôt de la relique", "[ tu déposes le Cœur de cendre sur la margelle. Il reste à prononcer la formule du registre ]")] };
+      }
+      if (flag("heartDeposited") && !flag("riteDone")) {
+        return {
+          id: "rite-formula",
+          pages: [
+            m1Page("Première formule", "Que le sang ouvre la voie."),
+            m1Page("Puits apaisé", "[ les flammes noires reculent et le puits se calme. Tu crois avoir accompli une purification ]"),
+            m1Page("Capacité débloquée", "Pas de cendre : 7 mètres en 0,22 seconde, invulnérabilité de 0,16 seconde et récupération de 0,75 seconde. Vie maximale : 125. Utilise Maj gauche.")
+          ]
+        };
+      }
+      if (flag("riteDone")) return { id: "well-calm", pages: [m1Page("Puits apaisé", "Les flammes noires ont reculé. Le puits est calme.")] };
+      setFlag("wellReflection");
+      emit("wellReflection", { duration: 0.65 });
+      return {
+        id: "well-reflection",
+        pages: [
+          m1Page("Reflet du puits", "[ dans l’eau sombre, ton reflet semble avoir les yeux rouges une fraction de seconde ]"),
+          m1Page("Lanterne", "[ la lanterne vacille. Le reflet redevient ordinaire. La trace du moulin est maintenant visible ]")
+        ]
+      };
+    }
+
+    if (target.action === "heart") {
+      setFlag("heartCollected");
+      state.relicLocation = "Portée par le joueur, à rapporter au puits de Valmire";
+      emit("relic", { relic: "Cœur de cendre" });
+      return { id: "heart-collected", pages: [m1Page("Cœur de cendre", "[ la relique est chaude. Rapporte-la au puits de Valmire pour accomplir le rite ]")] };
+    }
+
+    if (target.action === "finish") {
+      const stats = getStats();
+      const pages = [...target.pages];
+      pages.push(m1Page("Fin de la vertical slice", `Combat du boss : ${stats.bossFightDurationLabel}. Temps actif au rite : ${stats.riteTimeLabel}. La mission 2 et l’emplacement de la clef de cire ne sont pas inclus dans ce build.`));
+      return { id: "ending", pages };
+    }
+
+    setFlag(target.flag);
+    state.stats.clues += 1;
+    emit("clue", { id: target.id, optional: target.optional });
+    return { id: target.dialogueId, pages: target.pages };
+  }
+
+  function completeDialogue(id) {
+    if (!id) return;
+    if (!state.seen.includes(id)) state.seen.push(id);
+    if (id === "registry") setCheckpoint("registre", "chapel", { x: -194, z: -8 }, 0);
+    else if (id === "boss-intro" && state.zone === "arena" && !flag("bossDefeated")) {
+      state.boss.state = "chase";
+      if (state.bossStartedTime === null) state.bossStartedTime = state.activeTime;
+      state.boss.cooldown = 1.2;
+    } else if (id === "well-deposit") setCheckpoint("relique", "village", { x: 2.8, z: -20.5 }, 0);
+    else if (id === "rite-formula") performRite();
+    else if (id === "ending") {
+      setFlag("endingSeen");
+      emit("complete", getStats());
+    }
+  }
+
+  function notifyVillageInteraction(id) {
+    if (id === "broken-bell" && allRequirements(["doorMan", "doorShadow", "doorBlood"])) {
+      setFlag("brokenBell");
+      state.stats.clues += 1;
+      emit("clue", { id: "broken-bell" });
+    } else if (id === "broken-cart") {
+      setFlag("brokenCart");
+      emit("clue", { id: "broken-cart", optional: true });
+    } else if (id === "mael") {
+      // Témoignage strictement facultatif : aucun objectif, checkpoint ou récompense.
+      setFlag("maelOptional");
+    }
+  }
+
+  function respawn() {
+    const checkpoint = state.checkpoint;
+    state.deaths += 1;
+    state.zone = checkpoint.zone;
+    state.player = freshPlayer();
+    state.player.maxHp = flag("riteDone") ? 125 : 100;
+    state.player.dashUnlocked = flag("riteDone");
+    state.player.invulnerable = 0.65;
+    state.valves = flag("puzzleSolved") ? ["eye", "hand", "heart"] : [];
+    state.chimes = flag("pathChimeSolved") ? ["large", "medium", "small"] : [];
+    state.pursuit = null;
+    resetEnemies();
+    if (flag("bossDefeated")) {
+      resetBoss();
+      state.boss.hp = 0;
+      state.boss.state = "dead";
+    } else {
+      resetBoss();
+      if (state.zone === "arena") {
+        state.boss.state = "chase";
+        state.bossStartedTime = state.activeTime;
+        state.bossFightDuration = null;
+      }
+    }
+    camera.position.set(checkpoint.x, 1.6, checkpoint.z);
+    setZoneVisibility();
+    emit("respawn", { x: checkpoint.x, z: checkpoint.z, yaw: checkpoint.yaw, maxHp: state.player.maxHp, fioles: 2, deaths: state.deaths });
+    emit("zone", { zone: state.zone, title: MISSION1_ZONE_DEFINITIONS[state.zone].title });
+    return { teleport: true, x: checkpoint.x, z: checkpoint.z, yaw: checkpoint.yaw, zone: state.zone };
+  }
+
+  function reset() {
+    state.zone = "village";
+    state.flags = defaultFlags();
+    state.player = freshPlayer();
+    state.boss = freshBoss();
+    state.activeTime = 0;
+    state.bossTime = null;
+    state.bossStartedTime = null;
+    state.bossFightDuration = null;
+    state.riteTime = null;
+    state.deaths = 0;
+    state.tutorialResets = 0;
+    state.checkpoint = { zone: "village", x: 0, z: 38, yaw: 0, id: "entree" };
+    state.valves = [];
+    state.chimes = [];
+    state.pursuit = null;
+    state.lanternOn = true;
+    state.seen = [];
+    state.relicLocation = null;
+    state.ritualStep = 0;
+    state.stats = { distance: 0, enemyKills: 0, bossHits: 0, damageTaken: 0, healing: 0, dashes: 0, clues: 0 };
+    events.length = 0;
+    resetEnemies();
+    hideTelegraphs();
+    camera.position.set(...PLAYER_START);
+    setZoneVisibility();
+    return { x: PLAYER_START[0], z: PLAYER_START[2], yaw: 0 };
+  }
+
+  // ---------- Mouvement, soin, dash et dangers ----------
+
+  function queueDash() {
+    if (!state.player.dashUnlocked) return { ok: false, message: "Aucune capacité spéciale n’est encore débloquée." };
+    if (state.player.dashCooldown > 0 || state.player.healTimer > 0 || state.player.hidden) return { ok: false, message: "Pas de cendre n’est pas encore disponible." };
+    state.player.dashRequested = true;
+    return { ok: true };
+  }
+
+  function requestHeal(currentHealth = null) {
+    const player = state.player;
+    if (Number.isFinite(currentHealth) && currentHealth >= player.maxHp) return { ok: false, message: "Ta vie est déjà pleine. La fiole est conservée." };
+    if (player.fioles <= 0) return { ok: false, message: "Aucune fiole restante. Les checkpoints les réapprovisionnent." };
+    if (player.healTimer > 0 || player.dashTimer > 0 || player.hidden) return { ok: false, message: "Le soin ne peut pas commencer maintenant." };
+    player.fioles -= 1;
+    player.healTimer = 1;
+    emit("healStart", { duration: 1 });
+    return { ok: true, message: "Soin en cours · tu restes vulnérable pendant 1 seconde." };
+  }
+
+  function notifyDamage(amount) {
+    const wasHealing = state.player.healTimer > 0;
+    state.player.healTimer = 0;
+    state.player.invulnerable = Math.max(state.player.invulnerable, 0.45);
+    state.stats.damageTaken += amount;
+    if (wasHealing) emit("healInterrupt");
+  }
+
+  function canTakeDamage() {
+    return !state.player.hidden && state.player.invulnerable <= 0;
+  }
+
+  function resetTutorial(kind, position) {
+    state.tutorialResets += 1;
+    state.player.dashTimer = 0;
+    state.player.dashRequested = false;
+    state.player.invulnerable = 0.55;
+    state.player.jumpHeight = 0;
+    state.player.verticalVelocity = 0;
+    position.x = 200;
+    position.z = 6;
+    emit("tutorialReset", { kind, message: kind === "hole" ? "La chute ramène au début du passage. Place-toi au bord et utilise Maj." : "Les flammes ramènent au début du passage. Traverse-les avec Maj." });
+  }
+
+  function checkHazards(position) {
+    if (state.zone === "house3") {
+      const distance = Math.hypot(position.x + 160, position.z + 1);
+      if (!flag("house3PoolApproach") && distance < 1.55) {
+        setFlag("house3PoolApproach");
+        emit("dialogue", { value: { id: "black-pool-approach", pages: [m1Page("Flaque ascendante", "[ la flaque de Sang Noir suit la pente ascendante et touche ta botte. Recule pour observer sa réaction ]")] } });
+      } else if (flag("house3PoolApproach") && !flag("house3Pool") && distance > 3.0) {
+        setFlag("house3Pool");
+        emit("dialogue", { value: { id: "black-pool-retreat", pages: [m1Page("Réaction du Sang Noir", "[ tu recules. Le sang se retire. Une lampe grésille au même moment ]")] } });
+        emit("clue", { id: "black-pool" });
+      }
+    }
+    if (state.zone !== "exit") return;
+    const inHole = position.x > 195 && position.x < 205 && position.z < -0.15 && position.z > -5.15;
+    if (inHole && state.player.dashTimer <= 0 && state.player.jumpHeight < 0.25) {
+      resetTutorial("hole", position);
+      return;
+    }
+    if (position.z < -5.15 && !flag("holeCrossed")) {
+      setFlag("holeCrossed");
+      emit("tutorialCrossed", { kind: "hole" });
+    }
+    const inFlames = position.x > 195 && position.x < 205 && Math.abs(position.z + 10) < 0.62;
+    if (inFlames && state.player.dashTimer <= 0) {
+      resetTutorial("flames", position);
+      return;
+    }
+    if (position.z < -10.65 && !flag("flameCrossed")) {
+      setFlag("flameCrossed");
+      emit("tutorialCrossed", { kind: "flames" });
+    }
+  }
+
+  function movePlayer(position, yaw, keys, step, dialogue = false) {
+    const next = { x: position.x, y: position.y, z: position.z };
+    const player = state.player;
+    if (step <= 0 || dialogue || player.hidden) {
+      next.y = 1.6 + player.jumpHeight;
+      return next;
+    }
+    const previousX = next.x;
+    const previousZ = next.z;
+
+    if (keys.Space && !player.jumpLatch && player.jumpHeight <= 0 && player.dashTimer <= 0) {
+      player.verticalVelocity = 4.4;
+      player.jumpHeight = 0.001;
+      player.jumpLatch = true;
+      emit("jump");
+    }
+    if (!keys.Space) player.jumpLatch = false;
+    if (player.jumpHeight > 0) {
+      player.verticalVelocity -= 12 * step;
+      player.jumpHeight += player.verticalVelocity * step;
+      if (player.jumpHeight <= 0) {
+        player.jumpHeight = 0;
+        player.verticalVelocity = 0;
+      }
+    }
+
+    if (player.dashRequested) {
+      player.dashRequested = false;
+      let forward = (keys.KeyW ? 1 : 0) - (keys.KeyS ? 1 : 0);
+      let side = (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0);
+      if (Math.abs(forward) + Math.abs(side) < 0.1) forward = 1;
+      const length = Math.hypot(forward, side) || 1;
+      forward /= length;
+      side /= length;
+      player.dashX = -Math.sin(yaw) * forward + Math.cos(yaw) * side;
+      player.dashZ = -Math.cos(yaw) * forward - Math.sin(yaw) * side;
+      player.dashTimer = 0.22;
+      // 0,22 s de ruée + 0,75 s de récupération après la ruée.
+      player.dashCooldown = 0.97;
+      player.invulnerable = Math.max(player.invulnerable, 0.16);
+      state.stats.dashes += 1;
+      emit("dash", { distance: 7, duration: 0.22, invulnerability: 0.16 });
+    }
+
+    if (player.dashTimer > 0) {
+      const dashStep = Math.min(step, player.dashTimer);
+      const speed = 7 / 0.22;
+      moveWithCollisions(next, player.dashX * speed * dashStep, player.dashZ * speed * dashStep, PLAYER_COLLISION_RADIUS, true);
+      player.dashTimer = Math.max(0, player.dashTimer - dashStep);
+    } else {
+      let forward = (keys.KeyW ? 1 : 0) - (keys.KeyS ? 1 : 0);
+      let side = (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0);
+      const length = Math.hypot(forward, side);
+      if (length > 1) {
+        forward /= length;
+        side /= length;
+      }
+      let speed = GAME_SPEED;
+      if (player.healTimer > 0) speed *= 0.35;
+      if (options.isAttacking && options.isAttacking()) speed *= 0.55;
+      const dx = (-Math.sin(yaw) * forward + Math.cos(yaw) * side) * speed * step;
+      const dz = (-Math.cos(yaw) * forward - Math.sin(yaw) * side) * speed * step;
+      moveWithCollisions(next, dx, dz, PLAYER_COLLISION_RADIUS, true);
+    }
+
+    // Les corps vivants bloquent le joueur sans conditionner la progression.
+    enemyViews.forEach((actor) => {
+      if (actor.zone !== state.zone || !living(actor)) return;
+      resolveCircle(next, { x: actor.mesh.position.x, z: actor.mesh.position.z, r: actor.radius }, PLAYER_COLLISION_RADIUS);
+    });
+    if (state.zone === "arena" && !flag("bossDefeated") && state.boss.state !== "dormant") {
+      resolveCircle(next, { x: state.boss.x, z: state.boss.z, r: 0.62 }, PLAYER_COLLISION_RADIUS);
+    }
+    constrainZone(next, PLAYER_COLLISION_RADIUS);
+    state.stats.distance += Math.hypot(next.x - previousX, next.z - previousZ);
+    next.y = 1.6 + player.jumpHeight;
+    checkHazards(next);
+    next.y = 1.6 + player.jumpHeight;
+    return next;
+  }
+
+  function updatePursuit(step) {
+    if (!state.pursuit || state.zone !== "millInterior" || state.player.hidden) return;
+    const dx = camera.position.x - state.pursuit.x;
+    const dz = camera.position.z - state.pursuit.z;
+    const distance = Math.hypot(dx, dz) || 1;
+    const speed = state.lanternOn ? 1.85 : 0.45;
+    if (distance > 0.55) {
+      state.pursuit.x += (dx / distance) * speed * step;
+      state.pursuit.z += (dz / distance) * speed * step;
+    }
+    if (distance < 0.72 && state.lanternOn) emit("playerHit", { damage: 20, source: "pursuit" });
+  }
+
+  function update(step, time, context = {}) {
+    const active = Boolean(context.active);
+    const animationEnabled = context.animationEnabled !== false;
+    if (context.mode === "playing" && context.timerActive) state.activeTime += Math.max(0, step);
+    state.lanternOn = Boolean(context.lanternOn);
+
+    if (active) {
+      const player = state.player;
+      player.dashCooldown = Math.max(0, player.dashCooldown - step);
+      player.invulnerable = Math.max(0, player.invulnerable - step);
+      if (player.healTimer > 0) {
+        player.healTimer -= step;
+        if (player.healTimer <= 0) {
+          player.healTimer = 0;
+          state.stats.healing += 1;
+          emit("healEnd", { amount: 45 });
+        }
+      }
+      updateEnemies(step, time, animationEnabled);
+      updateBoss(step);
+      updatePursuit(step);
+    }
+
+    updateVisuals(time, animationEnabled);
+    return drainEvents();
+  }
+
+  function updateVisuals(time, animationEnabled) {
+    const guidance = getGuidanceTarget();
+    targetViews.forEach((view) => {
+      const visible = view.zone === state.zone && isTargetVisible(view.target);
+      view.mesh.visible = visible;
+      view.ring.visible = Boolean(visible && guidance && guidance.id === view.target.id && isTargetEnabled(view.target));
+      if (!visible) return;
+      view.mesh.rotation.y = billboardYaw(camera.position, view.target.x, view.target.z);
+      const done = isTargetDone(view.target);
+      const enabled = isTargetEnabled(view.target);
+      view.mesh.material.color.set(done || !enabled ? "#646b6a" : view.target.optional ? "#90827e" : "#d2d0d0");
+      if (animationEnabled && guidance && guidance.id === view.target.id) {
+        view.mesh.position.y = view.target.y + view.target.size / 2 + Math.sin(time * 2.4) * 0.035;
+      }
+    });
+
+    enemyViews.forEach((actor) => {
+      if (actor.zone === state.zone && actor.state !== "dormant") updateEnemyVisual(actor, time, animationEnabled);
+      else actor.mesh.visible = false;
+    });
+
+    const boss = state.boss;
+    const bossVisible = state.zone === "arena";
+    mereMesh.visible = bossVisible && (!flag("bossDefeated") || boss.deathTimer < 2.5);
+    mereHeart.visible = bossVisible && (!flag("heartCollected")) && (flag("puzzleSolved") || flag("bossDefeated"));
+    if (bossVisible) {
+      mereMesh.position.x = boss.x;
+      mereMesh.position.z = boss.z;
+      mereMesh.rotation.y = billboardYaw(camera.position, boss.x, boss.z);
+      const deadProgress = flag("bossDefeated") ? clampNumber(boss.deathTimer / 1.2, 0, 1) : 0;
+      mereMesh.rotation.z = deadProgress * 1.35;
+      mereMesh.position.y = 2.4 - deadProgress * 1.5;
+      const frame = flag("bossDefeated") ? mereFrames.dead : boss.state === "windup" ? mereFrames.windup : mereFrames.idle;
+      if (mereMesh.material.map !== frame) {
+        mereMesh.material.map = frame;
+        mereMesh.material.needsUpdate = true;
+      }
+      mereMesh.material.color.set(boss.flash > 0 ? "#d2d0d0" : "#afafb5");
+      mereHeart.position.set(boss.x, 1.55 - deadProgress, boss.z + 0.15);
+      mereHeart.material.opacity = animationEnabled ? 0.72 + Math.sin(time * 5) * 0.16 : 0.82;
+      updateTelegraphVisuals();
+    } else {
+      hideTelegraphs();
+    }
+  }
+
+  function updateTelegraphVisuals() {
+    hideTelegraphs();
+    const boss = state.boss;
+    if (state.zone !== "arena" || boss.state !== "windup" || !boss.attack) return;
+    const attack = boss.attack;
+    if (attack.type === "sweep") {
+      telegraphs.sweep.visible = true;
+      telegraphs.sweep.position.x = boss.x;
+      telegraphs.sweep.position.z = boss.z;
+      telegraphs.sweep.rotation.z = -attack.angle;
+    } else if (attack.type === "embrace") {
+      telegraphs.embrace.visible = true;
+      telegraphs.embrace.position.x = boss.x;
+      telegraphs.embrace.position.z = boss.z;
+    } else if (attack.type === "rain") {
+      attack.circles.forEach((circle, index) => {
+        const mesh = telegraphs.rain[index];
+        mesh.visible = true;
+        mesh.position.x = circle.x;
+        mesh.position.z = circle.z;
+      });
+    } else if (attack.type === "fireline") {
+      const dx = attack.x2 - attack.x1;
+      const dz = attack.z2 - attack.z1;
+      const length = Math.hypot(dx, dz);
+      telegraphs.fireline.visible = true;
+      telegraphs.fireline.position.set((attack.x1 + attack.x2) / 2, 0.07, (attack.z1 + attack.z2) / 2);
+      telegraphs.fireline.scale.set(1, 1, Math.max(0.1, length));
+      telegraphs.fireline.rotation.y = Math.atan2(dx, dz);
+    }
+  }
+
+  function getNearestTelegraph() {
+    if (state.zone === "arena" && state.boss.state === "windup" && state.boss.attack) return { type: state.boss.attack.type, source: "boss" };
+    let nearest = null;
+    let distance = Infinity;
+    enemyViews.forEach((actor) => {
+      if (actor.zone !== state.zone || actor.state !== "telegraph") return;
+      const current = Math.hypot(camera.position.x - actor.mesh.position.x, camera.position.z - actor.mesh.position.z);
+      if (current < distance) {
+        nearest = { type: "rodeur", source: actor.id };
+        distance = current;
+      }
+    });
+    return nearest;
+  }
+
+  function getThreatLevel() {
+    let threat = 0;
+    enemyViews.forEach((actor) => {
+      if (actor.zone !== state.zone || !living(actor) || actor.state === "idle") return;
+      const distance = Math.hypot(camera.position.x - actor.mesh.position.x, camera.position.z - actor.mesh.position.z);
+      threat = Math.max(threat, clampNumber(1 - distance / RODEUR_AGGRO_RANGE, 0, 1));
+    });
+    if (state.zone === "arena" && !flag("bossDefeated") && !["dormant", "intro"].includes(state.boss.state)) threat = Math.max(threat, 0.85);
+    return threat;
+  }
+
+  function getHudState(yaw = 0) {
+    const guidance = getGuidanceTarget();
+    let marker = "";
+    if (guidance) {
+      const dx = guidance.x - camera.position.x;
+      const dz = guidance.z - camera.position.z;
+      const distance = Math.hypot(dx, dz);
+      const forwardX = -Math.sin(yaw);
+      const forwardZ = -Math.cos(yaw);
+      const rightX = Math.cos(yaw);
+      const rightZ = -Math.sin(yaw);
+      const forward = dx * forwardX + dz * forwardZ;
+      const right = dx * rightX + dz * rightZ;
+      const arrow = Math.abs(forward) > Math.abs(right) ? (forward >= 0 ? "↑" : "↓") : (right >= 0 ? "→" : "←");
+      marker = `${guidance.label} · ${Math.round(distance)} M ${arrow}`;
+    }
+    const bossVisible = state.zone === "arena" && !flag("bossDefeated") && state.boss.state !== "dormant";
+    return {
+      objective: getObjective(),
+      marker,
+      progress: getProgress(),
+      activeTime: state.activeTime,
+      activeTimeLabel: formatTime(state.activeTime),
+      bossTimeLabel: formatTime(state.bossTime),
+      bossFightDurationLabel: formatTime(state.bossFightDuration),
+      riteTimeLabel: formatTime(state.riteTime),
+      zone: state.zone,
+      zoneTitle: MISSION1_ZONE_DEFINITIONS[state.zone].title,
+      maxHp: state.player.maxHp,
+      fioles: state.player.fioles,
+      healTimer: state.player.healTimer,
+      dashUnlocked: state.player.dashUnlocked,
+      dashCooldown: state.player.dashCooldown,
+      hidden: state.player.hidden,
+      pursuit: Boolean(state.pursuit),
+      bossVisible,
+      bossHp: state.boss.hp,
+      bossMaxHp: state.boss.maxHp,
+      bossPhase: state.boss.phase,
+      stats: getStats()
+    };
+  }
+
+  const api = {
+    clampPlayer,
+    reset,
+    respawn,
+    update,
+    movePlayer,
+    playerAttack,
+    interact,
+    completeDialogue,
+    notifyVillageInteraction,
+    getNearestInteraction,
+    getObjective,
+    getProgress,
+    getStats,
+    getHudState,
+    getNearestTelegraph,
+    getThreatLevel,
+    drainEvents,
+    queueDash,
+    requestHeal,
+    clearRequestedActions: () => { state.player.dashRequested = false; },
+    notifyDamage,
+    canTakeDamage,
+    isDashing: () => state.player.dashTimer > 0,
+    getMaxHp: () => state.player.maxHp,
+    getFioles: () => state.player.fioles,
+    onLanternChanged: (enabled) => {
+      state.lanternOn = Boolean(enabled);
+      if (!enabled && state.zone === "house1" && flag("house1Lamp")) setFlag("lanternTutorial");
+    },
+    getState: () => state,
+    getZoneGroups: () => zoneGroups,
+    getTargetViews: () => targetViews,
+    getEnemyViews: () => enemyViews,
+    getBossMesh: () => mereMesh,
+    getTelegraphs: () => telegraphs
+  };
+
+  MISSION1_ACTIVE = api;
+  reset();
+  return api;
+}

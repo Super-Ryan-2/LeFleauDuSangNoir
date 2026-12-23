@@ -1,0 +1,181 @@
+// Villageois aveugle et interactions de ce prototype. Témoin optionnel, sans mission ni récompense ;
+// les cinq pages sont un texte de travail non validé, à réécrire par Ryan.
+const MAEL_DIALOGUE_PAGES = Object.freeze([
+  Object.freeze({
+    title: "Villageois aveugle · prototype",
+    text: "Approche. Je t’entends respirer. Les autres ne font que te regarder et fermer leurs portes."
+  }),
+  Object.freeze({
+    title: "Villageois aveugle · prototype",
+    text: "Moi, je ne vois pas ce qu’ils voient. Alors je peux encore te parler."
+  }),
+  Object.freeze({
+    title: "Villageois aveugle · prototype",
+    text: "Ils sont venus pendant la nuit. Des habitants, d’abord. Leur sang avait noirci et leurs yeux brillaient dans le noir. La cloche a sonné une fois, puis les toits se sont effondrés."
+  }),
+  Object.freeze({
+    title: "Villageois aveugle · prototype",
+    text: "J’ai voulu rejoindre les miens, mais le sang m’a sorti des yeux. Ce bandeau sale ne me rend pas la vue. Il empêche seulement les autres de regarder ma blessure."
+  }),
+  Object.freeze({
+    title: "Villageois aveugle · prototype",
+    text: "Ceux qui restent ont peur de toi. Ne les poursuis pas. La chapelle est vide et la cloche ne sonnera plus. Si tu cherches une trace, cherche parmi les cendres."
+  })
+]);
+
+function createVillageInteractionSystem(scene, camera, environment) {
+  const registry = [];
+  const views = {
+    front: getMaelTextures("front"),
+    back: getMaelTextures("back"),
+    side: getMaelTextures("side")
+  };
+  const width = 1.30;
+  const height = 1.62;
+  const mesh = createBillboard(scene, registry, {
+    frames: views.front,
+    position: MAEL_POSITION,
+    width,
+    height,
+    tint: "#aaa79f",
+    frameRate: 2,
+    alphaTest: 0.30,
+    billboard: true,
+    name: "mael-blesse"
+  });
+  const mael = {
+    mesh,
+    item: registry[registry.length - 1],
+    views,
+    width,
+    height,
+    forward: { x: 0, z: 1 },
+    currentView: "front",
+    mirrored: false,
+    lastMirrored: false,
+    lastFrameKey: ""
+  };
+
+  function propPosition(kind) {
+    const prop = PROP_SPRITES.find((candidate) => candidate.kind === kind);
+    if (!prop) throw new Error("Prop interactable introuvable : " + kind);
+    return [prop.x, 0, prop.z];
+  }
+
+  const targets = [
+    {
+      id: "mael",
+      kind: "person",
+      label: "PARLER AU VILLAGEOIS AVEUGLE",
+      position: MAEL_POSITION,
+      radius: MAEL_INTERACTION_DISTANCE,
+      pages: MAEL_DIALOGUE_PAGES
+    },
+    {
+      id: "broken-bell",
+      kind: "object",
+      label: "EXAMINER LA CLOCHE",
+      position: BROKEN_BELL_POSITION,
+      radius: 2.15,
+      pages: [Object.freeze({
+        title: "Cloche brisée · prototype",
+        text: "Le battant est arraché. Une trace noire court du métal jusqu’aux marches de la chapelle. L’impact semble récent."
+      })]
+    },
+    {
+      id: "broken-cart",
+      kind: "object",
+      label: "EXAMINER LE CHARIOT",
+      position: propPosition("brokenCart"),
+      radius: 2.25,
+      pages: [Object.freeze({
+        title: "Chariot brisé · prototype",
+        text: "Le chariot a été renversé pendant l’attaque. Une roue est encore fumante et les débris encombrent la rue."
+      })]
+    }
+  ];
+
+  let current = null;
+  const cameraRight = new THREE.Vector3();
+
+  function getNearestInteraction(position) {
+    let nearest = null;
+    let nearestDistance = Infinity;
+    targets.forEach((target) => {
+      const distance = Math.hypot(position.x - target.position[0], position.z - target.position[2]);
+      if (distance <= target.radius && distance < nearestDistance) {
+        nearest = target;
+        nearestDistance = distance;
+      }
+    });
+    return nearest;
+  }
+
+  function setMaelFrame(view, frame) {
+    const frameKey = view + ":" + frame;
+    cameraRight.set(1, 0, 0).applyQuaternion(camera.quaternion);
+    const screenDirection = mael.forward.x * cameraRight.x + mael.forward.z * cameraRight.z;
+    const mirrored = view === "side" && screenDirection > 0;
+    mesh.scale.x = width * (mirrored ? -1 : 1);
+    mael.mirrored = mirrored;
+    mael.currentView = view;
+    if (frameKey !== mael.lastFrameKey || mirrored !== mael.lastMirrored) {
+      mesh.material.map = views[view][frame];
+      mesh.material.needsUpdate = true;
+      mael.lastFrameKey = frameKey;
+      mael.lastMirrored = mirrored;
+    }
+  }
+
+  function update(time, animationEnabled = true) {
+    const toCameraX = camera.position.x - MAEL_POSITION[0];
+    const toCameraZ = camera.position.z - MAEL_POSITION[2];
+    const length = Math.hypot(toCameraX, toCameraZ) || 1;
+    const facingDot = toCameraZ / length;
+    const view = facingDot > 0.45 ? "front" : facingDot < -0.45 ? "back" : "side";
+    const frame = animationEnabled ? Math.floor(time * 2) % views[view].length : 0;
+    mesh.position.set(MAEL_POSITION[0], height / 2 + (animationEnabled ? Math.sin(time * 2) * 0.012 : 0), MAEL_POSITION[2]);
+    mesh.rotation.x = 0;
+    mesh.rotation.z = 0;
+    mesh.rotation.y = billboardYaw(camera.position, MAEL_POSITION[0], MAEL_POSITION[2]);
+    mael.item.x = MAEL_POSITION[0];
+    mael.item.z = MAEL_POSITION[2];
+    setMaelFrame(view, frame);
+    current = getNearestInteraction(camera.position);
+    return current;
+  }
+
+  function interact(position) {
+    const target = getNearestInteraction(position);
+    if (!target) return null;
+    return {
+      id: target.id,
+      kind: target.kind,
+      pages: target.pages
+    };
+  }
+
+  function reset() {
+    current = null;
+    mael.currentView = "front";
+    mael.mirrored = false;
+    mael.lastMirrored = false;
+    mael.lastFrameKey = "front:0";
+    mesh.position.set(MAEL_POSITION[0], height / 2, MAEL_POSITION[2]);
+    mesh.scale.set(width, height, 1);
+    mesh.rotation.set(0, 0, 0);
+    mesh.material.map = views.front[0];
+    mesh.material.needsUpdate = true;
+  }
+
+  reset();
+  return {
+    update,
+    interact,
+    reset,
+    targets,
+    mael,
+    getNearestInteraction,
+    getCurrent: () => current
+  };
+}
