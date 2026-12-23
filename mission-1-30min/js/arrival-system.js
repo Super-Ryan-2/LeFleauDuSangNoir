@@ -6,18 +6,27 @@ const VILLAGER_ARRIVAL = [
 ];
 
 function createArrivalSystem(scene, camera, environment) {
+  const openDoor = getDoorTexture(true);
+  const closedDoor = getDoorTexture(false);
   const doors = VILLAGER_ARRIVAL.map((config, index) => {
     const house = environment.houses[config.houseIndex];
     if (!house) throw new Error("Maison d’arrivée introuvable : " + config.houseIndex);
-    // La porte est un volume enfant de la maison, pas un plan enfant du
-    // billboard mis à l’échelle. Elle reste donc alignée avec la façade.
-    const door = createProceduralObjectModel("door", {
-      name: `arrival-door-${index}`,
-      forceFullDoor: true
+    const material = new THREE.MeshBasicMaterial({
+      map: openDoor,
+      transparent: false,
+      alphaTest: 0.2,
+      side: THREE.DoubleSide,
+      depthWrite: true,
+      toneMapped: false,
+      polygonOffset: true,
+      polygonOffsetFactor: -2
     });
-    door.position.set(0, 0, house.depth / 2 + 0.08);
-    house.group.add(door);
-    setProceduralDoorOpen(door, true);
+    const door = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), material);
+    door.name = `arrival-door-${index}`;
+    door.position.set(0, -0.34, 0.035);
+    door.scale.set(0.19, 0.26, 1);
+    door.renderOrder = 4;
+    house.front.add(door);
     return door;
   });
 
@@ -25,7 +34,7 @@ function createArrivalSystem(scene, camera, environment) {
   const registry = [];
   const actors = VILLAGER_ARRIVAL.map((config, index) => {
     const house = environment.houses[config.houseIndex];
-    const doorPosition = doors[index].getWorldPosition(new THREE.Vector3());
+    const doorPosition = house.group.localToWorld(new THREE.Vector3(0, 0, house.depth / 2 + 0.08));
     // Le point d’arrivée est devant la façade, jamais dans son collider.
     const target = [
       doorPosition.x + Math.sin(house.yaw) * 0.95,
@@ -127,7 +136,10 @@ function createArrivalSystem(scene, camera, environment) {
       actor.mesh.material.map = actor.views.front[0];
       actor.mesh.material.needsUpdate = true;
     });
-    doors.forEach((door) => setProceduralDoorOpen(door, true));
+    doors.forEach((door) => {
+      door.material.map = openDoor;
+      door.material.needsUpdate = true;
+    });
   }
 
   function trigger() {
@@ -195,7 +207,8 @@ function createArrivalSystem(scene, camera, environment) {
         actor.hidden = true;
         actor.mesh.visible = false;
         const door = doors[index];
-        setProceduralDoorOpen(door, false);
+        door.material.map = closedDoor;
+        door.material.needsUpdate = true;
         closedDoors += 1;
       }
     });

@@ -525,42 +525,6 @@ function createProceduralObjectModel(kind, options = {}) {
       proceduralCylinder(group, `stand-candle-${index}`, 0.055, 0.065, 0.34 + index * 0.08, 7, [x, 1.34, 0], bone);
       proceduralCone(group, `stand-flame-${index}`, 0.07, 0.22, 7, [x, 1.60 + index * 0.04, 0], "#ffb34d", [0, 0, 0], true);
     });
-  } else if (kind === "roadFence") {
-    const width = options.width || 22;
-    const height = options.height || 1.35;
-    const count = Math.max(2, Math.round(width / 2.4));
-    for (let index = 0; index < count; index += 1) {
-      const x = -width / 2 + (index + 0.5) * width / count;
-      const lean = options.broken && index % 3 === 0 ? 0.20 : 0;
-      proceduralBox(group, `road-fence-post-${index}`, [0.18, height, 0.18], [x, height / 2, 0], darkWood, [0, 0, lean]);
-    }
-    proceduralBox(group, "road-fence-rail-low", [width, 0.14, 0.16], [0, height * 0.38, 0], wood, [0, 0, options.broken ? 0.025 : 0]);
-    proceduralBox(group, "road-fence-rail-high", [width, 0.14, 0.16], [0, height * 0.78, 0], lightMetal, [0, 0, options.broken ? -0.035 : 0]);
-  } else if (kind === "rock") {
-    proceduralSphere(group, "rock-main", 0.65, [0, 0.38, 0], metal, [1.25, 0.72, 1.0]);
-    proceduralSphere(group, "rock-side", 0.42, [0.55, 0.25, 0.18], lightMetal, [1.10, 0.65, 0.90]);
-    proceduralSphere(group, "rock-back", 0.34, [-0.48, 0.22, -0.20], "#454c52", [1.0, 0.70, 1.15]);
-  } else if (kind === "sign") {
-    proceduralCylinder(group, "mill-sign-post", 0.10, 0.14, 2.15, 7, [0, 1.08, 0], darkWood);
-    proceduralBox(group, "mill-sign-board", [1.85, 0.95, 0.16], [0, 1.72, 0], wood);
-    proceduralTorus(group, "mill-sign-stone", 0.30, 0.09, [-0.42, 1.75, 0.12], lightMetal);
-    for (let index = 0; index < 4; index += 1) proceduralBox(group, `mill-sign-spoke-${index}`, [0.055, 0.52, 0.055], [-0.42, 1.75, 0.13], metal, [0, 0, index * Math.PI / 4]);
-    proceduralBox(group, "mill-sign-arrow-stem", [0.72, 0.10, 0.08], [0.38, 1.72, 0.13], bone);
-    proceduralCone(group, "mill-sign-arrow-head", 0.20, 0.34, 4, [0.82, 1.72, 0.13], bone, [0, 0, -Math.PI / 2]);
-  } else if (kind === "refuge") {
-    proceduralBox(group, "refuge-floor", [5.0, 0.16, 4.0], [0, 0.08, 0], "#454c52");
-    proceduralBox(group, "refuge-back-wall", [5.0, 2.35, 0.25], [0, 1.25, -1.88], "#58483a");
-    [-2.38, 2.38].forEach((x, index) => {
-      proceduralBox(group, `refuge-side-wall-${index}`, [0.25, 2.35, 3.8], [x, 1.25, 0], "#6f5040");
-      proceduralBox(group, `refuge-front-post-${index}`, [0.20, 2.45, 0.20], [x, 1.23, 1.82], "#302822");
-      proceduralBox(group, `refuge-bedroll-${index}`, [1.35, 0.16, 2.25], [x * 0.48, 0.22, 0.15], "#90827e");
-      proceduralBox(group, `refuge-blanket-${index}`, [1.20, 0.08, 1.25], [x * 0.48, 0.34, 0.55], "#4b5848");
-    });
-    proceduralBox(group, "refuge-roof-left", [2.85, 0.18, 4.45], [-1.18, 2.72, 0], "#303741", [0, 0, -0.34]);
-    proceduralBox(group, "refuge-roof-right", [2.85, 0.18, 4.45], [1.18, 2.72, 0], "#303741", [0, 0, 0.34]);
-    proceduralBox(group, "refuge-ridge", [0.20, 0.20, 4.55], [0, 3.20, 0], "#302822");
-    proceduralCrate(group, -1.55, 1.15);
-    group.userData.refuge = true;
   } else if (kind === "fire" || kind === "flame") {
     proceduralCylinder(group, "fire-log-a", 0.12, 0.12, 1.25, 7, [0, 0.16, 0], darkWood, [Math.PI / 2, 0, 0.35]);
     proceduralCylinder(group, "fire-log-b", 0.12, 0.12, 1.25, 7, [0, 0.16, 0], wood, [Math.PI / 2, 0, -0.35]);
@@ -929,44 +893,68 @@ function buildEnvironment(scene) {
   });
 
   TREE_SPRITES.forEach((tree, index) => {
-    const model = createProceduralObjectModel("tree", {
-      name: `tree-${index}-3d`,
-      width: tree.w,
-      height: tree.h,
-      index,
-      yaw: index * 0.37
-    });
-    model.position.set(tree.x, 0, tree.z);
-    scene.add(model);
+    const baseYaw = index * 0.37;
+    for (let plane = 0; plane < 2; plane += 1) {
+      createBillboard(scene, billboards, {
+        texture: getTreeTexture(),
+        position: [tree.x, 0, tree.z],
+        width: tree.w,
+        height: tree.h,
+        tint: index > 9 ? "#626b7d" : plane === 0 ? "#8a8d99" : "#707684",
+        yaw: baseYaw + plane * Math.PI / 2,
+        name: `tree-${index}-plane-${plane}`
+      });
+    }
   });
 
   PROP_SPRITES.forEach((data, index) => {
-    const knownKinds = ["palisade", "fence", "well", "cart", "barrel", "brokenCart", "brokenBarrel", "brokenFence", "bell"];
-    if (!knownKinds.includes(data.kind)) throw new Error("Type de prop inconnu : " + data.kind);
+    const textureByKind = {
+      palisade: () => getPalisadeTexture(false),
+      fence: () => getPalisadeTexture(true),
+      well: () => getWellTexture(),
+      cart: () => getCartTexture(),
+      barrel: () => getBarrelTexture(),
+      brokenCart: () => getBrokenCartTexture(),
+      brokenBarrel: () => getBrokenBarrelTexture(),
+      brokenFence: () => getBrokenFenceTexture(),
+      bell: () => getBellTexture()
+    };
+    const textureFactory = textureByKind[data.kind];
+    if (!textureFactory) throw new Error("Type de prop inconnu : " + data.kind);
+    const texture = textureFactory();
+    const crossed = ["well", "cart", "barrel", "brokenCart", "brokenBarrel", "bell"].includes(data.kind);
     const alignment = data.kind === "fence" || data.kind === "brokenFence" ? Math.PI / 2 : 0;
-    let modelScale = 1;
-    if (data.kind === "well") modelScale = data.w / 2.1;
-    if (data.kind === "cart" || data.kind === "brokenCart") modelScale = data.w / 3.0;
-    if (data.kind === "barrel" || data.kind === "brokenBarrel") modelScale = data.w / 0.96;
-    if (data.kind === "bell") modelScale = 0.55;
-    const model = createProceduralObjectModel(data.kind, {
-      name: `prop-${index}-3d`,
-      width: data.w,
-      height: data.h,
-      yaw: alignment + (data.yaw || 0),
-      scale: modelScale
-    });
-    model.position.set(data.x, 0, data.z);
-    scene.add(model);
+    const baseYaw = alignment + (data.yaw || 0);
+    const planeCount = crossed ? 2 : 1;
+    for (let plane = 0; plane < planeCount; plane += 1) {
+      createBillboard(scene, billboards, {
+        texture,
+        position: [data.x, 0, data.z],
+        width: data.w,
+        height: data.h,
+        tint: plane === 0 ? "#9298a6" : "#737b88",
+        yaw: baseYaw + plane * Math.PI / 2,
+        name: `prop-${index}-plane-${plane}`
+      });
+    }
   });
 
-  const fireModels = [];
+  const fireFrames = getFireTextures();
   FIRE_SPRITES.forEach((data, index) => {
-    const model = createProceduralObjectModel("fire", { name: `fire-${index}-3d`, scale: data.scale });
-    model.position.set(data.x, 0.02, data.z);
-    model.userData.baseScale = data.scale;
-    scene.add(model);
-    fireModels.push(model);
+    createBillboard(scene, billboards, {
+      frames: fireFrames,
+      position: [data.x, 0.02, data.z],
+      width: 1.15 * data.scale,
+      height: 1.8 * data.scale,
+      unlit: true,
+      frameRate: 8,
+      phase: index * 3,
+      alphaTest: 0.2,
+      transparent: true,
+      billboard: true,
+      name: `fire-${index}`
+    });
+    createGlowSprite(scene, [data.x, 0.9 * data.scale, data.z], 4.2 * data.scale, 0.42);
     const light = new THREE.PointLight("#ff7a32", 3.2, 9, 2);
     light.position.set(data.x, 1.1, data.z);
     scene.add(light);
@@ -993,18 +981,13 @@ function buildEnvironment(scene) {
         }
       }
     });
-    fireModels.forEach((model, index) => {
-      const base = model.userData.baseScale || 1;
-      const flicker = animationEnabled ? 0.96 + noise(Math.floor(time * 12) + index * 41) * 0.10 : 1;
-      model.scale.set(base, base * flicker, base);
-    });
     fireLights.forEach(({ light, index }) => {
       const tick = Math.floor(time * 12);
       light.intensity = animationEnabled ? 2.8 + noise(tick + index * 41) * 1.8 : 3.2;
     });
   }
 
-  return { update, billboards, fireLights, fireModels, houses, ground, road, villageSquare, approachShade };
+  return { update, billboards, fireLights, houses, ground, road, villageSquare, approachShade };
 }
 
 const SWORD_ATTACK_DURATION = 0.62;

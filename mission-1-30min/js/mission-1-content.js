@@ -387,32 +387,13 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
       Object.freeze({ x: 50, z: -160, r: 1.50, targetId: "path-collapsed-house" }),
       Object.freeze({ x: 50, z: -300, r: 2.20, targetId: "path-refuge" }),
       Object.freeze({ x: 28, z: -325, r: 0.55, targetId: "path-mill-sign" }),
-      Object.freeze({ x: 25, z: 105, r: 0.55, kind: "tree", width: 3.2, height: 6.8 }),
-      Object.freeze({ x: 55, z: 65, r: 0.55, kind: "tree", width: 3.5, height: 7.2 }),
-      Object.freeze({ x: 25, z: 25, r: 0.55, kind: "tree", width: 3.0, height: 6.4 }),
-      Object.freeze({ x: 55, z: -15, r: 0.55, kind: "tree", width: 3.4, height: 7.0 }),
-      Object.freeze({ x: 25, z: -55, r: 0.55, kind: "tree", width: 3.6, height: 7.4 }),
-      Object.freeze({ x: 55, z: -95, r: 0.55, kind: "tree", width: 3.1, height: 6.6 }),
-      Object.freeze({ x: 25, z: -135, r: 0.55, kind: "tree", width: 3.5, height: 7.1 }),
-      Object.freeze({ x: 55, z: -175, r: 0.55, kind: "tree", width: 3.2, height: 6.9 }),
-      Object.freeze({ x: 25, z: -215, r: 0.55, kind: "tree", width: 3.4, height: 7.3 }),
-      Object.freeze({ x: 55, z: -255, r: 0.55, kind: "tree", width: 3.0, height: 6.5 }),
-      Object.freeze({ x: 25, z: -295, r: 0.55, kind: "tree", width: 3.6, height: 7.5 }),
-      Object.freeze({ x: 55, z: -335, r: 0.55, kind: "tree", width: 3.3, height: 7.0 }),
-      Object.freeze({ x: 31, z: 112, r: 0.65, kind: "rock", scale: 0.85, yaw: 0.2 }),
-      Object.freeze({ x: 49, z: 60, r: 0.70, kind: "rock", scale: 1.0, yaw: -0.4 }),
-      Object.freeze({ x: 31, z: -5, r: 0.60, kind: "rock", scale: 0.75, yaw: 0.5 }),
-      Object.freeze({ x: 49, z: -120, r: 0.75, kind: "rock", scale: 1.1, yaw: -0.2 }),
-      Object.freeze({ x: 31, z: -185, r: 0.65, kind: "rock", scale: 0.90, yaw: 0.3 }),
-      Object.freeze({ x: 49, z: -245, r: 0.70, kind: "rock", scale: 1.0, yaw: -0.5 }),
-      Object.freeze({ x: 31, z: -340, r: 0.60, kind: "rock", scale: 0.80, yaw: 0.1 })
     ]),
     hazards: Object.freeze([
       Object.freeze({ type: "blackPool", x: 36, z: 14, radius: 1.55, retreatRadius: 3.0 }),
       Object.freeze({ type: "blackPool", x: 44, z: -208, radius: 1.55, retreatRadius: 3.0 })
     ]),
     targets: Object.freeze([
-      m1Target("path-cart", "EXAMINER LE CHARIOT RENVERSÉ", 46, 88, "brokenCart", {
+      m1Target("path-cart", "EXAMINER LE CHARIOT RENVERSÉ", 46, 88, "clue", {
         flag: "pathCart", optional: true, size: 0.85, radius: 2.8,
         pages: [m1Page("Chariot renversé", "[ des planches de barricade sont encore attachées au chariot. Les habitants ont fui dans la même direction ]")]
       }),
@@ -436,14 +417,14 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
         flag: "pathCollapsedHouse", optional: true, size: 1, radius: 3.0,
         pages: [m1Page("Maison effondrée", "[ le toit est tombé vers l’intérieur. Les habitants ont barricadé la porte avant de fuir par l’arrière ]")]
       }),
-      m1Target("path-refuge", "EXAMINER LE REFUGE DES FUYARDS", 50, -300, "refuge", {
+      m1Target("path-refuge", "EXAMINER LE REFUGE DES FUYARDS", 50, -300, "door", {
         flag: "pathRefuge", optional: true, size: 1, radius: 3.4,
         pages: [
           m1Page("Refuge des fuyards", "[ des couvertures sont encore tièdes. Les survivants sont partis avant toi, vers le moulin ]"),
           m1Page("Marques de peur", "[ toutes les ouvertures sont tournées vers le chemin. Personne ne surveillait la forêt ]")
         ]
       }),
-      m1Target("path-mill-sign", "LIRE L’ENSEIGNE DU MEUNIER", 28, -325, "sign", {
+      m1Target("path-mill-sign", "LIRE L’ENSEIGNE DU MEUNIER", 28, -325, "letter", {
         flag: "pathMillSign", optional: true, size: 1,
         pages: [m1Page("Enseigne du meunier", "[ une meule, un œil, une main et un cœur. Une flèche indique les vannes souterraines ]")]
       }),
