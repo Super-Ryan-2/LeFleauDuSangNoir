@@ -231,7 +231,10 @@ function createArrivalSystem(scene, camera, environment) {
     actor.mesh.position.z = next.z;
   }
 
-  function update(step, time, proximityEnabled = false) {
+  function update(step, time, proximityEnabled = false, exteriorVisible = true) {
+    // La fuite continue hors écran pour qu’une entrée anticipée du joueur ne
+    // fige jamais un fuyard entre l’extérieur et sa présence intérieure.
+    // exteriorVisible évite seulement de réactiver ses sprites dans une autre zone.
     let closedDoors = 0;
     if (mode === "waiting" && proximityEnabled && camera.position.z <= VILLAGE_ENTRY_Z) {
       const playerIsClose = actors.some((actor) => !actor.hidden && Math.hypot(
@@ -266,7 +269,7 @@ function createArrivalSystem(scene, camera, environment) {
       }
 
       constrainActorPosition(actor);
-      actor.mesh.visible = true;
+      actor.mesh.visible = exteriorVisible;
       actor.item.x = actor.mesh.position.x;
       actor.item.z = actor.mesh.position.z;
       actor.mesh.rotation.x = 0;

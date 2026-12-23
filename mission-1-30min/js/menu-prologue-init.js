@@ -1011,10 +1011,11 @@ function init() {
         return;
       }
       const inVillage = mission.getState().zone === "village";
-      if (inVillage) {
-        const closedDoors = arrival.update(step, time, true);
-        if (closedDoors > 0) playDoorSlam(closedDoors);
-      }
+      // Les fuyards poursuivent leur course hors écran. Leurs sprites extérieurs
+      // restent masqués dans les autres zones, mais leurs états intérieur/extérieur
+      // restent cohérents si le joueur entre avant la fin de la fuite.
+      const closedDoors = arrival.update(step, time, inVillage, inVillage);
+      if (inVillage && closedDoors > 0) playDoorSlam(closedDoors);
       arrival.updateInteriors(time, animationEnabled);
       if (inVillage) interactions.update(time, animationEnabled);
       updateReticle(getCurrentInteraction());
