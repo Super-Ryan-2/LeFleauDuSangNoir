@@ -1563,3 +1563,208 @@ function createMission1System(scene, camera, options = {}) {
     if (active) {
       const player = state.player;
       player.dashCooldown = Math.max(0, player.dashCooldown - step);
+      player.invulnerable = Math.max(0, player.invulnerable - step);
+      if (player.healTimer > 0) {
+        player.healTimer -= step;
+        if (player.healTimer <= 0) {
+          player.healTimer = 0;
+          state.stats.healing += 1;
+          emit("healEnd", { amount: 45 });
+        }
+      }
+      updateEnemies(step, time, animationEnabled);
+      updateBoss(step);
+      updatePursuit(step);
+    }
+
+    updateVisuals(time, animationEnabled);
+    return drainEvents();
+  }
+
+  function updateVisuals(time, animationEnabled) {
+    const guidance = getGuidanceTarget();
+    targetViews.forEach((view) => {
+      const visible = view.zone === state.zone && isTargetVisible(view.target);
+      view.mesh.visible = visible;
+      view.ring.visible = Boolean(visible && guidance && guidance.id === view.target.id && isTargetEnabled(view.target));
+      if (!visible) return;
+      const done = isTargetDone(view.target);
+      const enabled = isTargetEnabled(view.target);
+      view.ring.material.color.set(done || !enabled ? "#646b6a" : view.target.optional ? "#90827e" : "#d2d0d0");
+      view.ring.material.opacity = done || !enabled ? 0.22 : 0.46;
+      if (view.mesh.userData.doorSlab) setProceduralDoorOpen(view.mesh, view.target.id === "gate" || done);
+    });
+
+    enemyViews.forEach((actor) => {
+      if (actor.zone === state.zone && actor.state !== "dormant") updateEnemyVisual(actor, time, animationEnabled);
+      else actor.mesh.visible = false;
+    });
+
+    const boss = state.boss;
+    const bossVisible = state.zone === "arena";
+    mereMesh.visible = bossVisible && (!flag("bossDefeated") || boss.deathTimer < 2.5);
+    mereHeart.visible = bossVisible && (!flag("heartCollected")) && (flag("puzzleSolved") || flag("bossDefeated"));
+    if (bossVisible) {
+      mereMesh.position.x = boss.x;
+      mereMesh.position.z = boss.z;
+      mereMesh.rotation.y = billboardYaw(camera.position, boss.x, boss.z);
+      const deadProgress = flag("bossDefeated") ? clampNumber(boss.deathTimer / 1.2, 0, 1) : 0;
+      mereMesh.rotation.z = deadProgress * 1.35;
+      mereMesh.position.y = 2.4 - deadProgress * 1.5;
+      const frame = flag("bossDefeated") ? mereFrames.dead : boss.state === "windup" ? mereFrames.windup : mereFrames.idle;
+      if (mereMesh.material.map !== frame) {
+        mereMesh.material.map = frame;
+        mereMesh.material.needsUpdate = true;
+      }
+      mereMesh.material.color.set(boss.flash > 0 ? "#d2d0d0" : "#afafb5");
+      mereHeart.position.set(boss.x, 1.55 - deadProgress, boss.z + 0.15);
+      mereHeart.material.opacity = animationEnabled ? 0.72 + Math.sin(time * 5) * 0.16 : 0.82;
+      updateTelegraphVisuals();
+    } else {
+      hideTelegraphs();
+    }
+  }
+
+  function updateTelegraphVisuals() {
+    hideTelegraphs();
+    const boss = state.boss;
+    if (state.zone !== "arena" || boss.state !== "windup" || !boss.attack) return;
+    const attack = boss.attack;
+    if (attack.type === "sweep") {
+      telegraphs.sweep.visible = true;
+      telegraphs.sweep.position.x = boss.x;
+      telegraphs.sweep.position.z = boss.z;
+      telegraphs.sweep.rotation.z = -attack.angle;
+    } else if (attack.type === "embrace") {
+      telegraphs.embrace.visible = true;
+      telegraphs.embrace.position.x = boss.x;
+      telegraphs.embrace.position.z = boss.z;
+    } else if (attack.type === "rain") {
+      attack.circles.forEach((circle, index) => {
+        const mesh = telegraphs.rain[index];
+        mesh.visible = true;
+        mesh.position.x = circle.x;
+        mesh.position.z = circle.z;
+      });
+    } else if (attack.type === "fireline") {
+      const dx = attack.x2 - attack.x1;
+      const dz = attack.z2 - attack.z1;
+      const length = Math.hypot(dx, dz);
+      telegraphs.fireline.visible = true;
+      telegraphs.fireline.position.set((attack.x1 + attack.x2) / 2, 0.07, (attack.z1 + attack.z2) / 2);
+      telegraphs.fireline.scale.set(1, 1, Math.max(0.1, length));
+      telegraphs.fireline.rotation.y = Math.atan2(dx, dz);
+    }
+  }
+
+  function getNearestTelegraph() {
+    if (state.zone === "arena" && state.boss.state === "windup" && state.boss.attack) return { type: state.boss.attack.type, source: "boss" };
+    let nearest = null;
+    let distance = Infinity;
+    enemyViews.forEach((actor) => {
+      if (actor.zone !== state.zone || actor.state !== "telegraph") return;
+      const current = Math.hypot(camera.position.x - actor.mesh.position.x, camera.position.z - actor.mesh.position.z);
+      if (current < distance) {
+        nearest = { type: "rodeur", source: actor.id };
+        distance = current;
+      }
+    });
+    return nearest;
+  }
+
+  function getThreatLevel() {
+    let threat = 0;
+    enemyViews.forEach((actor) => {
+      if (actor.zone !== state.zone || !living(actor) || actor.state === "idle") return;
+      const distance = Math.hypot(camera.position.x - actor.mesh.position.x, camera.position.z - actor.mesh.position.z);
+      threat = Math.max(threat, clampNumber(1 - distance / RODEUR_AGGRO_RANGE, 0, 1));
+    });
+    if (state.zone === "arena" && !flag("bossDefeated") && !["dormant", "intro"].includes(state.boss.state)) threat = Math.max(threat, 0.85);
+    return threat;
+  }
+
+  function getHudState(yaw = 0) {
+    const guidance = getGuidanceTarget();
+    let marker = "";
+    if (guidance) {
+      const dx = guidance.x - camera.position.x;
+      const dz = guidance.z - camera.position.z;
+      const distance = Math.hypot(dx, dz);
+      const forwardX = -Math.sin(yaw);
+      const forwardZ = -Math.cos(yaw);
+      const rightX = Math.cos(yaw);
+      const rightZ = -Math.sin(yaw);
+      const forward = dx * forwardX + dz * forwardZ;
+      const right = dx * rightX + dz * rightZ;
+      const arrow = Math.abs(forward) > Math.abs(right) ? (forward >= 0 ? "↑" : "↓") : (right >= 0 ? "→" : "←");
+      marker = `${guidance.label} · ${Math.round(distance)} M ${arrow}`;
+    }
+    const bossVisible = state.zone === "arena" && !flag("bossDefeated") && state.boss.state !== "dormant";
+    return {
+      objective: getObjective(),
+      marker,
+      progress: getProgress(),
+      activeTime: state.activeTime,
+      activeTimeLabel: formatTime(state.activeTime),
+      bossTimeLabel: formatTime(state.bossTime),
+      bossFightDurationLabel: formatTime(state.bossFightDuration),
+      riteTimeLabel: formatTime(state.riteTime),
+      zone: state.zone,
+      zoneTitle: MISSION1_ZONE_DEFINITIONS[state.zone].title,
+      maxHp: state.player.maxHp,
+      fioles: state.player.fioles,
+      healTimer: state.player.healTimer,
+      dashUnlocked: state.player.dashUnlocked,
+      dashCooldown: state.player.dashCooldown,
+      hidden: state.player.hidden,
+      pursuit: Boolean(state.pursuit),
+      bossVisible,
+      bossHp: state.boss.hp,
+      bossMaxHp: state.boss.maxHp,
+      bossPhase: state.boss.phase,
+      stats: getStats()
+    };
+  }
+
+  const api = {
+    clampPlayer,
+    reset,
+    respawn,
+    update,
+    movePlayer,
+    playerAttack,
+    interact,
+    completeDialogue,
+    notifyVillageInteraction,
+    getNearestInteraction,
+    getObjective,
+    getProgress,
+    getStats,
+    getHudState,
+    getNearestTelegraph,
+    getThreatLevel,
+    drainEvents,
+    queueDash,
+    requestHeal,
+    clearRequestedActions: () => { state.player.dashRequested = false; },
+    notifyDamage,
+    canTakeDamage,
+    isDashing: () => state.player.dashTimer > 0,
+    getMaxHp: () => state.player.maxHp,
+    getFioles: () => state.player.fioles,
+    onLanternChanged: (enabled) => {
+      state.lanternOn = Boolean(enabled);
+      if (!enabled && state.zone === "house1" && flag("house1Lamp")) setFlag("lanternTutorial");
+    },
+    getState: () => state,
+    getZoneGroups: () => zoneGroups,
+    getTargetViews: () => targetViews,
+    getEnemyViews: () => enemyViews,
+    getBossMesh: () => mereMesh,
+    getTelegraphs: () => telegraphs
+  };
+
+  MISSION1_ACTIVE = api;
+  reset();
+  return api;
+}
