@@ -17,7 +17,6 @@ function createMission1System(scene, camera, options = {}) {
   const targetViews = new Map();
   const enemyViews = new Map();
   const events = [];
-  const iconNames = ["door", "clue", "letter", "lamp", "hatch", "exit", "barricade", "well", "fresco", "registry", "eye", "hand", "heart", "fire", "boss", "flame"];
   const solution = ["eye", "hand", "heart"];
   const chimeSolution = ["large", "medium", "small"];
   const transitionCompletionFlags = Object.freeze({
@@ -332,88 +331,7 @@ function createMission1System(scene, camera, options = {}) {
 
   // ---------- Géométrie et icônes ----------
 
-  function drawIcon(context, name, ox, oy) {
-    const light = "#d2d0d0";
-    const mid = "#90827e";
-    const dark = "#302822";
-    const black = "#000000";
-    if (name === "door" || name === "exit") {
-      px(context, mid, ox + 7, oy + 3, 18, 26);
-      px(context, black, ox + 10, oy + 6, 12, 23);
-      px(context, light, ox + 19, oy + 17, 2, 2);
-      if (name === "exit") pixelLine(context, light, ox + 2, oy + 16, ox + 28, oy + 16, 2);
-    } else if (name === "letter" || name === "registry") {
-      px(context, light, ox + 4, oy + 7, 24, 19);
-      px(context, dark, ox + 7, oy + 11, 18, 2);
-      px(context, dark, ox + 7, oy + 16, 18, 2);
-      px(context, dark, ox + 7, oy + 21, 12, 2);
-      if (name === "registry") px(context, mid, ox + 2, oy + 5, 3, 23);
-    } else if (name === "eye") {
-      pixelLine(context, light, ox + 3, oy + 16, ox + 16, oy + 7, 2);
-      pixelLine(context, light, ox + 16, oy + 7, ox + 29, oy + 16, 2);
-      pixelLine(context, light, ox + 3, oy + 16, ox + 16, oy + 25, 2);
-      pixelLine(context, light, ox + 16, oy + 25, ox + 29, oy + 16, 2);
-      pixelCircle(context, mid, ox + 16, oy + 16, 4);
-      px(context, black, ox + 15, oy + 15, 3, 3);
-    } else if (name === "hand") {
-      px(context, light, ox + 11, oy + 12, 12, 15);
-      for (let index = 0; index < 4; index += 1) px(context, light, ox + 7 + index * 5, oy + 4 + (index % 2) * 2, 3, 13);
-      pixelLine(context, light, ox + 11, oy + 18, ox + 4, oy + 12, 3);
-    } else if (name === "heart" || name === "boss") {
-      pixelCircle(context, light, ox + 11, oy + 12, 7);
-      pixelCircle(context, light, ox + 21, oy + 12, 7);
-      px(context, light, ox + 5, oy + 12, 22, 8);
-      pixelLine(context, light, ox + 6, oy + 18, ox + 16, oy + 28, 4);
-      pixelLine(context, light, ox + 26, oy + 18, ox + 16, oy + 28, 4);
-      px(context, black, ox + 14, oy + 12, 4, 8);
-    } else if (name === "well") {
-      px(context, mid, ox + 4, oy + 15, 24, 12);
-      px(context, black, ox + 8, oy + 17, 16, 7);
-      pixelLine(context, light, ox + 6, oy + 14, ox + 6, oy + 4, 2);
-      pixelLine(context, light, ox + 26, oy + 14, ox + 26, oy + 4, 2);
-      pixelLine(context, light, ox + 4, oy + 4, ox + 28, oy + 4, 2);
-    } else if (name === "fresco") {
-      px(context, mid, ox + 3, oy + 3, 26, 26);
-      pixelCircle(context, light, ox + 11, oy + 11, 4);
-      pixelCircle(context, black, ox + 22, oy + 11, 4);
-      pixelLine(context, light, ox + 11, oy + 15, ox + 11, oy + 25, 3);
-      pixelLine(context, black, ox + 22, oy + 15, ox + 22, oy + 25, 3);
-      pixelLine(context, light, ox + 5, oy + 6, ox + 15, oy + 2, 2);
-    } else if (name === "hatch") {
-      px(context, mid, ox + 3, oy + 8, 26, 18);
-      for (let index = 0; index < 4; index += 1) px(context, black, ox + 6 + index * 6, oy + 10, 2, 14);
-      pixelCircle(context, light, ox + 16, oy + 17, 2);
-    } else if (name === "lamp" || name === "fire" || name === "flame") {
-      px(context, mid, ox + 10, oy + 12, 13, 15);
-      px(context, light, ox + 13, oy + 14, 7, 10);
-      pixelLine(context, light, ox + 9, oy + 12, ox + 16, oy + 3, 2);
-      pixelLine(context, light, ox + 16, oy + 3, ox + 23, oy + 12, 2);
-      if (name !== "lamp") pixelLine(context, light, ox + 16, oy + 4, ox + 16, oy + 28, 2);
-    } else if (name === "barricade") {
-      pixelLine(context, light, ox + 4, oy + 6, ox + 28, oy + 26, 4);
-      pixelLine(context, light, ox + 28, oy + 6, ox + 4, oy + 26, 4);
-      px(context, mid, ox + 2, oy + 14, 28, 4);
-    } else {
-      pixelCircle(context, light, ox + 16, oy + 16, 10);
-      px(context, black, ox + 13, oy + 11, 6, 6);
-      pixelLine(context, mid, ox + 8, oy + 24, ox + 24, oy + 8, 2);
-    }
-  }
-
-  const iconAtlas = pixelTexture("mission1-icons", 128, 128, (context) => {
-    iconNames.forEach((name, index) => {
-      drawIcon(context, name, (index % 4) * 32, Math.floor(index / 4) * 32);
-    });
-  });
-
-  function getIconTexture(name) {
-    const index = Math.max(0, iconNames.indexOf(name));
-    const texture = iconAtlas.clone();
-    texture.repeat.set(0.25, 0.25);
-    texture.offset.set((index % 4) * 0.25, 1 - (Math.floor(index / 4) + 1) * 0.25);
-    texture.needsUpdate = true;
-    return texture;
-  }
+  // Les anciennes icônes atlas sont supprimées : les interactions sont des volumes ancrés.
 
   function makeLambert(color, map = null) {
     return new THREE.MeshLambertMaterial({
@@ -507,23 +425,27 @@ function createMission1System(scene, camera, options = {}) {
     if (!zone.existingEnvironment) buildGenericZone(zone, group);
 
     zone.targets.forEach((target) => {
-      const material = new THREE.MeshBasicMaterial({
-        map: getIconTexture(target.icon),
-        color: target.optional ? "#90827e" : "#d2d0d0",
-        transparent: true,
-        alphaTest: 0.12,
-        side: THREE.DoubleSide,
-        depthWrite: true,
-        toneMapped: false
-      });
-      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), material);
-      mesh.scale.set(target.size, target.size, 1);
-      mesh.position.set(target.x, target.y + target.size / 2, target.z);
-      mesh.name = `mission1-target-${target.id}`;
+      // Le puits du village est déjà construit en 3D par buildEnvironment.
+      // Les autres cibles reçoivent un modèle procédural posé au sol ou sur
+      // son support, sans billboard, sans oscillation et sans image volante.
+      const mesh = target.icon === "well"
+        ? new THREE.Group()
+        : createProceduralObjectModel(target.icon, {
+            name: `mission1-target-${target.id}`,
+            target,
+            scale: target.size,
+            yaw: target.yaw
+          });
+      if (target.icon === "well") {
+        mesh.name = `mission1-target-${target.id}`;
+        mesh.userData.procedural3D = true;
+        mesh.userData.externalModel = "prop-well-3d";
+      }
+      mesh.position.set(target.x, 0, target.z);
       group.add(mesh);
       const ring = new THREE.Mesh(
         new THREE.RingGeometry(target.size * 0.52, target.size * 0.60, 24),
-        new THREE.MeshBasicMaterial({ color: "#90827e", transparent: true, opacity: 0.46, side: THREE.DoubleSide, depthWrite: false, toneMapped: false })
+        new THREE.MeshBasicMaterial({ color: target.optional ? "#90827e" : "#d2d0d0", transparent: true, opacity: 0.46, side: THREE.DoubleSide, depthWrite: false, toneMapped: false })
       );
       ring.rotation.x = -Math.PI / 2;
       ring.position.set(target.x, 0.045, target.z);
@@ -1548,3 +1470,96 @@ function createMission1System(scene, camera, options = {}) {
     const previousX = next.x;
     const previousZ = next.z;
 
+    if (keys.Space && !player.jumpLatch && player.jumpHeight <= 0 && player.dashTimer <= 0) {
+      player.verticalVelocity = 4.4;
+      player.jumpHeight = 0.001;
+      player.jumpLatch = true;
+      emit("jump");
+    }
+    if (!keys.Space) player.jumpLatch = false;
+    if (player.jumpHeight > 0) {
+      player.verticalVelocity -= 12 * step;
+      player.jumpHeight += player.verticalVelocity * step;
+      if (player.jumpHeight <= 0) {
+        player.jumpHeight = 0;
+        player.verticalVelocity = 0;
+      }
+    }
+
+    if (player.dashRequested) {
+      player.dashRequested = false;
+      let forward = (keys.KeyW ? 1 : 0) - (keys.KeyS ? 1 : 0);
+      let side = (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0);
+      if (Math.abs(forward) + Math.abs(side) < 0.1) forward = 1;
+      const length = Math.hypot(forward, side) || 1;
+      forward /= length;
+      side /= length;
+      player.dashX = -Math.sin(yaw) * forward + Math.cos(yaw) * side;
+      player.dashZ = -Math.cos(yaw) * forward - Math.sin(yaw) * side;
+      player.dashTimer = 0.22;
+      // 0,22 s de ruée + 0,75 s de récupération après la ruée.
+      player.dashCooldown = 0.97;
+      player.invulnerable = Math.max(player.invulnerable, 0.16);
+      state.stats.dashes += 1;
+      emit("dash", { distance: 7, duration: 0.22, invulnerability: 0.16 });
+    }
+
+    if (player.dashTimer > 0) {
+      const dashStep = Math.min(step, player.dashTimer);
+      const speed = 7 / 0.22;
+      moveWithCollisions(next, player.dashX * speed * dashStep, player.dashZ * speed * dashStep, PLAYER_COLLISION_RADIUS, true);
+      player.dashTimer = Math.max(0, player.dashTimer - dashStep);
+    } else {
+      let forward = (keys.KeyW ? 1 : 0) - (keys.KeyS ? 1 : 0);
+      let side = (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0);
+      const length = Math.hypot(forward, side);
+      if (length > 1) {
+        forward /= length;
+        side /= length;
+      }
+      let speed = GAME_SPEED;
+      if (player.healTimer > 0) speed *= 0.35;
+      if (options.isAttacking && options.isAttacking()) speed *= 0.55;
+      const dx = (-Math.sin(yaw) * forward + Math.cos(yaw) * side) * speed * step;
+      const dz = (-Math.cos(yaw) * forward - Math.sin(yaw) * side) * speed * step;
+      moveWithCollisions(next, dx, dz, PLAYER_COLLISION_RADIUS, true);
+    }
+
+    // Les corps vivants bloquent le joueur sans conditionner la progression.
+    enemyViews.forEach((actor) => {
+      if (actor.zone !== state.zone || !living(actor)) return;
+      resolveCircle(next, { x: actor.mesh.position.x, z: actor.mesh.position.z, r: actor.radius }, PLAYER_COLLISION_RADIUS);
+    });
+    if (state.zone === "arena" && !flag("bossDefeated") && state.boss.state !== "dormant") {
+      resolveCircle(next, { x: state.boss.x, z: state.boss.z, r: 0.62 }, PLAYER_COLLISION_RADIUS);
+    }
+    constrainZone(next, PLAYER_COLLISION_RADIUS);
+    state.stats.distance += Math.hypot(next.x - previousX, next.z - previousZ);
+    next.y = 1.6 + player.jumpHeight;
+    checkHazards(next);
+    next.y = 1.6 + player.jumpHeight;
+    return next;
+  }
+
+  function updatePursuit(step) {
+    if (!state.pursuit || state.zone !== "millInterior" || state.player.hidden) return;
+    const dx = camera.position.x - state.pursuit.x;
+    const dz = camera.position.z - state.pursuit.z;
+    const distance = Math.hypot(dx, dz) || 1;
+    const speed = state.lanternOn ? 1.85 : 0.45;
+    if (distance > 0.55) {
+      state.pursuit.x += (dx / distance) * speed * step;
+      state.pursuit.z += (dz / distance) * speed * step;
+    }
+    if (distance < 0.72 && state.lanternOn) emit("playerHit", { damage: 20, source: "pursuit" });
+  }
+
+  function update(step, time, context = {}) {
+    const active = Boolean(context.active);
+    const animationEnabled = context.animationEnabled !== false;
+    if (context.mode === "playing" && context.timerActive) state.activeTime += Math.max(0, step);
+    state.lanternOn = Boolean(context.lanternOn);
+
+    if (active) {
+      const player = state.player;
+      player.dashCooldown = Math.max(0, player.dashCooldown - step);

@@ -6,35 +6,32 @@ const VILLAGER_ARRIVAL = [
 ];
 
 function createArrivalSystem(scene, camera, environment) {
-  const openDoor = getDoorTexture(true);
-  const closedDoor = getDoorTexture(false);
   const doors = VILLAGER_ARRIVAL.map((config, index) => {
     const house = environment.houses[config.houseIndex];
     if (!house) throw new Error("Maison d’arrivée introuvable : " + config.houseIndex);
-    const material = new THREE.MeshBasicMaterial({
-      map: openDoor,
-      transparent: false,
-      alphaTest: 0.2,
-      side: THREE.DoubleSide,
-      depthWrite: true,
-      toneMapped: false,
-      polygonOffset: true,
-      polygonOffsetFactor: -2
+    // La porte est un volume enfant de la maison, pas un plan enfant du
+    // billboard mis à l’échelle. Elle reste donc alignée avec la façade.
+    const door = createProceduralObjectModel("door", {
+      name: `arrival-door-${index}`,
+      forceFullDoor: true
     });
-    const door = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), material);
-    door.name = `arrival-door-${index}`;
-    door.position.set(0, -0.34, 0.035);
-    door.scale.set(0.19, 0.26, 1);
-    door.renderOrder = 4;
-    house.front.add(door);
+    door.position.set(0, 0, house.depth / 2 + 0.08);
+    house.group.add(door);
+    setProceduralDoorOpen(door, true);
     return door;
   });
 
   scene.updateMatrixWorld(true);
   const registry = [];
   const actors = VILLAGER_ARRIVAL.map((config, index) => {
+    const house = environment.houses[config.houseIndex];
     const doorPosition = doors[index].getWorldPosition(new THREE.Vector3());
-    const target = [doorPosition.x, 0, doorPosition.z];
+    // Le point d’arrivée est devant la façade, jamais dans son collider.
+    const target = [
+      doorPosition.x + Math.sin(house.yaw) * 0.95,
+      0,
+      doorPosition.z + Math.cos(house.yaw) * 0.95
+    ];
     const deltaX = target[0] - config.start[0];
     const deltaZ = target[2] - config.start[2];
     const distance = Math.max(0.001, Math.hypot(deltaX, deltaZ));
@@ -130,10 +127,7 @@ function createArrivalSystem(scene, camera, environment) {
       actor.mesh.material.map = actor.views.front[0];
       actor.mesh.material.needsUpdate = true;
     });
-    doors.forEach((door) => {
-      door.material.map = openDoor;
-      door.material.needsUpdate = true;
-    });
+    doors.forEach((door) => setProceduralDoorOpen(door, true));
   }
 
   function trigger() {
@@ -188,8 +182,7 @@ function createArrivalSystem(scene, camera, environment) {
         actor.hidden = true;
         actor.mesh.visible = false;
         const door = doors[index];
-        door.material.map = closedDoor;
-        door.material.needsUpdate = true;
+        setProceduralDoorOpen(door, false);
         closedDoors += 1;
       }
     });
