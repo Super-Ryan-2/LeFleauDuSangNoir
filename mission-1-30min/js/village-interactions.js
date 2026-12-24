@@ -49,12 +49,47 @@ function createVillageInteractionSystem(scene, camera, environment) {
     views,
     width,
     height,
+    hp: PNJ_MAX_HP,
+    maxHp: PNJ_MAX_HP,
+    state: "alive",
+    deathTime: 0,
+    flash: 0,
     forward: { x: 0, z: 1 },
     currentView: "front",
     mirrored: false,
     lastMirrored: false,
     lastFrameKey: ""
   };
+
+  function living() {
+    return mael.state !== "dead" && mael.hp > 0;
+  }
+
+  function damageMael(amount) {
+    if (!living()) return { hit: false, hp: mael.hp, killed: false };
+    const damage = Math.max(0, Number(amount) || 0);
+    if (damage <= 0) return { hit: false, hp: mael.hp, killed: false };
+    mael.hp = Math.max(0, mael.hp - damage);
+    mael.flash = 0.12;
+    const killed = mael.hp <= 0;
+    if (killed) {
+      mael.state = "dead";
+      mael.deathTime = 0;
+      current = null;
+    }
+    return { hit: true, hp: mael.hp, killed };
+  }
+
+  function getAttackTargets() {
+    if (!living() || !mesh.visible) return [];
+    return [{
+      id: "mael",
+      zone: "village",
+      position: mesh.position,
+      living: () => living() && mesh.visible,
+      damage: damageMael
+    }];
+  }
 
   function propPosition(kind) {
     const prop = PROP_SPRITES.find((candidate) => candidate.kind === kind);
@@ -105,6 +140,7 @@ function createVillageInteractionSystem(scene, camera, environment) {
     let nearest = null;
     let nearestDistance = Infinity;
     targets.forEach((target) => {
+      if (target.id === "mael" && !living()) return;
       if (expectedId !== null && target.id !== expectedId) return;
       const distance = Math.hypot(position.x - target.position[0], position.z - target.position[2]);
       if (distance > target.radius || distance >= nearestDistance) return;
@@ -138,17 +174,31 @@ function createVillageInteractionSystem(scene, camera, environment) {
     }
   }
 
-  function update(time, animationEnabled = true) {
+  function update(time, animationEnabled = true, step = 0) {
+    mael.flash = Math.max(0, mael.flash - step);
+    if (!living()) {
+      mael.deathTime += Math.max(0, step);
+      const progress = clampNumber(mael.deathTime / PNJ_DEATH_SECONDS, 0, 1);
+      mesh.visible = progress < 1;
+      mesh.position.set(MAEL_POSITION[0], height / 2 - progress * 0.45, MAEL_POSITION[2]);
+      mesh.rotation.y = billboardYaw(camera.position, MAEL_POSITION[0], MAEL_POSITION[2]);
+      mesh.rotation.z = -progress * 1.35;
+      mesh.material.color.set(mael.flash > 0 ? "#d2d0d0" : "#aaa79f");
+      current = null;
+      return null;
+    }
     const toCameraX = camera.position.x - MAEL_POSITION[0];
     const toCameraZ = camera.position.z - MAEL_POSITION[2];
     const length = Math.hypot(toCameraX, toCameraZ) || 1;
     const facingDot = toCameraZ / length;
     const view = facingDot > 0.45 ? "front" : facingDot < -0.45 ? "back" : "side";
     const frame = animationEnabled ? Math.floor(time * 2) % views[view].length : 0;
+    mesh.visible = true;
     mesh.position.set(MAEL_POSITION[0], height / 2 + (animationEnabled ? Math.sin(time * 2) * 0.012 : 0), MAEL_POSITION[2]);
     mesh.rotation.x = 0;
     mesh.rotation.z = 0;
     mesh.rotation.y = billboardYaw(camera.position, MAEL_POSITION[0], MAEL_POSITION[2]);
+    mesh.material.color.set(mael.flash > 0 ? "#d2d0d0" : "#aaa79f");
     mael.item.x = MAEL_POSITION[0];
     mael.item.z = MAEL_POSITION[2];
     setMaelFrame(view, frame);
@@ -168,15 +218,24 @@ function createVillageInteractionSystem(scene, camera, environment) {
 
   function reset() {
     current = null;
+    mael.hp = mael.maxHp;
+    mael.state = "alive";
+    mael.deathTime = 0;
+    mael.flash = 0;
     mael.currentView = "front";
     mael.mirrored = false;
     mael.lastMirrored = false;
     mael.lastFrameKey = "front:0";
+    mesh.visible = true;
     mesh.position.set(MAEL_POSITION[0], height / 2, MAEL_POSITION[2]);
     mesh.scale.set(width, height, 1);
     mesh.rotation.set(0, 0, 0);
+    mesh.material.color.set("#aaa79f");
     mesh.material.map = views.front[0];
     mesh.material.needsUpdate = true;
+    mael.item.x = MAEL_POSITION[0];
+    mael.item.z = MAEL_POSITION[2];
+    mael.item.lastFrame = -1;
   }
 
   reset();
@@ -186,6 +245,7 @@ function createVillageInteractionSystem(scene, camera, environment) {
     reset,
     targets,
     mael,
+    getAttackTargets,
     getNearestInteraction,
     getCurrent: () => current
   };

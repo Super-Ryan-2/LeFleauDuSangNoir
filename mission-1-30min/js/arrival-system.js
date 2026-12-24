@@ -1,3 +1,6 @@
+const INTERIOR_FLEE_SPEED = 2.35;
+const INTERIOR_ACTOR_RADIUS = 0.24;
+
 const VILLAGER_ARRIVAL = [
   { variant: 0, start: [-1.4, 0, 5.4], houseIndex: 0, delay: 0, speed: 3.2, phase: 0, interiorZone: "house1", interiorEntryPosition: [-80, 0, 10.5], interiorPosition: [-83.2, 0, 6.8] },
   { variant: 1, start: [0.8, 0, 2.8], houseIndex: 1, delay: 0.3, speed: 3.0, phase: 1, interiorZone: "house2", interiorEntryPosition: [-120, 0, 11.5], interiorPosition: [-122.5, 0, 7.2] },
@@ -84,19 +87,49 @@ function createArrivalSystem(scene, camera, environment) {
       item: registry[registry.length - 1],
       hidden: false,
       progress: 0,
+      arrived: false,
       fear: 0,
+      hp: PNJ_MAX_HP,
+      maxHp: PNJ_MAX_HP,
+      state: "alive",
+      deathTime: 0,
+      flash: 0,
       currentView: "front",
       mirrored: false,
       lastFrameKey: ""
     };
   });
   const interiorActors = [];
+  let missionApi = null;
+
+  function villagerTint(actor) {
+    return actor.config.variant === 1 ? "#b7adb9" : "#aeb8c4";
+  }
+
+  function living(actor) {
+    return actor.state !== "dead" && actor.hp > 0;
+  }
+
+  function damageActor(actor, amount) {
+    if (!living(actor)) return { hit: false, hp: actor.hp, killed: false };
+    const damage = Math.max(0, Number(amount) || 0);
+    if (damage <= 0) return { hit: false, hp: actor.hp, killed: false };
+    actor.hp = Math.max(0, actor.hp - damage);
+    actor.flash = 0.12;
+    const killed = actor.hp <= 0;
+    if (killed) {
+      actor.state = "dead";
+      actor.deathTime = 0;
+    }
+    return { hit: true, hp: actor.hp, killed };
+  }
 
   // Les trois fuyards qui rejoignent une maison accessible y restent après
   // leur entrée. Ces sprites sont créés après le snapshot villageObjects et
   // parentés à la zone : la transition ne les confond donc pas avec le décor
   // extérieur à masquer. Le quatrième fuyard n'a pas d'intérieur accessible.
-  function attachInteriors(zoneGroups) {
+  function attachInteriors(zoneGroups, mission = null) {
+    if (mission) missionApi = mission;
     if (interiorActors.length > 0) return;
     actors.forEach((actor, index) => {
       const { interiorZone, interiorEntryPosition, interiorPosition } = actor.config;
@@ -109,7 +142,7 @@ function createArrivalSystem(scene, camera, environment) {
         position: interiorPosition,
         width: actor.width,
         height: actor.height,
-        tint: actor.config.variant === 1 ? "#b7adb9" : "#aeb8c4",
+        tint: villagerTint(actor),
         animation: false,
         billboard: false,
         alphaTest: 0.25,
@@ -125,60 +158,55 @@ function createArrivalSystem(scene, camera, environment) {
         parent,
         interiorZone,
         presenceState: "idle",
-        enteredAt: 0
+        enteredAt: 0,
+        x: interiorPosition[0],
+        z: interiorPosition[2],
+        forward: { x: 0, z: -1 },
+        currentView: "front",
+        mirrored: false,
+        lastMirrored: false,
+        lastFrameKey: ""
       });
     });
   }
 
-  function updateInteriors(time, animationEnabled = true) {
-    // setZoneVisibility restaure les objets du village à la sortie. Un fuyard
-    // dont l’entrée est terminée doit malgré tout rester masqué dehors.
-    actors.forEach((actor) => {
-      if (actor.hidden) actor.mesh.visible = false;
+  function makeAttackTarget(id, zone, actor, mesh, afterDamage = null) {
+    return {
+      id,
+      zone,
+      position: mesh.position,
+      living: () => living(actor) && mesh.visible,
+      damage: (amount) => {
+        const result = damageActor(actor, amount);
+        if (result.hit && afterDamage) afterDamage();
+        return result;
+      }
+    };
+  }
+
+  function getAttackTargets() {
+    const targets = [];
+    actors.forEach((actor, index) => {
+      if (actor.hidden || !actor.mesh.visible || !living(actor)) return;
+      targets.push(makeAttackTarget(`arrival-villager-${index}`, "village", actor, actor.mesh, trigger));
     });
     interiorActors.forEach((entry) => {
-      const { actor, mesh, item } = entry;
-      mesh.visible = actor.hidden;
-      if (!actor.hidden) return;
-      // Une course extérieure terminée installe directement le fuyard. Lors
-      // d’une entrée anticipée du joueur, la transition par le seuil est jouée
-      // au lieu de faire apparaître le sprite directement à sa place finale.
-      if (entry.presenceState === "idle") entry.presenceState = "inside";
-      const [finalX, , finalZ] = actor.config.interiorPosition;
-      const [entryX, , entryZ] = actor.config.interiorEntryPosition;
-      let x = finalX;
-      let z = finalZ;
-      if (entry.presenceState === "entering") {
-        const progress = clampNumber((time - entry.enteredAt) / INTERIOR_ENTRY_DURATION, 0, 1);
-        const eased = progress * progress * (3 - 2 * progress);
-        x = entryX + (finalX - entryX) * eased;
-        z = entryZ + (finalZ - entryZ) * eased;
-        if (progress >= 1) entry.presenceState = "inside";
-      }
-      const bob = animationEnabled && entry.presenceState === "inside"
-        ? Math.sin(time * 1.7 + actor.config.phase) * 0.012
-        : 0;
-      mesh.position.set(x, actor.height / 2 + bob, z);
-      mesh.rotation.y = billboardYaw(camera.position, x, z);
-      item.x = x;
-      item.z = z;
-      item.lastFrame = 0;
-      if (mesh.material.map !== actor.views.front[0]) {
-        mesh.material.map = actor.views.front[0];
-        mesh.material.needsUpdate = true;
-      }
+      const { actor, mesh, interiorZone } = entry;
+      if (!actor.hidden || !mesh.visible || !living(actor)) return;
+      targets.push(makeAttackTarget(`arrival-villager-${entry.index}`, interiorZone, actor, mesh));
     });
+    return targets;
   }
 
   let mode = "waiting";
   let elapsed = 0;
   const cameraRight = new THREE.Vector3();
 
-  function selectView(actor) {
-    const toCameraX = camera.position.x - actor.mesh.position.x;
-    const toCameraZ = camera.position.z - actor.mesh.position.z;
+  function selectView(actor, position = actor.mesh.position, forward = actor.forward) {
+    const toCameraX = camera.position.x - position.x;
+    const toCameraZ = camera.position.z - position.z;
     const length = Math.hypot(toCameraX, toCameraZ) || 1;
-    const facingDot = (toCameraX * actor.forward.x + toCameraZ * actor.forward.z) / length;
+    const facingDot = (toCameraX * forward.x + toCameraZ * forward.z) / length;
     if (facingDot > 0.45) return "front";
     if (facingDot < -0.45) return "back";
     return "side";
@@ -200,6 +228,25 @@ function createArrivalSystem(scene, camera, environment) {
     }
   }
 
+  function setInteriorFrame(entry, view, frame) {
+    const { actor, mesh } = entry;
+    const frameKey = view + ":" + frame;
+    cameraRight.set(1, 0, 0).applyQuaternion(camera.quaternion);
+    const screenDirection = entry.forward.x * cameraRight.x + entry.forward.z * cameraRight.z;
+    const mirrored = view === "side" && screenDirection > 0;
+    mesh.scale.x = actor.width * (mirrored ? -1 : 1);
+    mesh.scale.y = actor.height;
+    entry.mirrored = mirrored;
+    entry.currentView = view;
+    if (frameKey !== entry.lastFrameKey || mirrored !== entry.lastMirrored) {
+      mesh.material.map = actor.views[view][frame];
+      mesh.material.needsUpdate = true;
+      entry.lastFrameKey = frameKey;
+      entry.lastMirrored = mirrored;
+    }
+    entry.item.lastFrame = frame;
+  }
+
   function reset() {
     mode = "waiting";
     elapsed = 0;
@@ -207,10 +254,17 @@ function createArrivalSystem(scene, camera, environment) {
       const start = actor.config.start;
       actor.hidden = false;
       actor.progress = 0;
+      actor.arrived = false;
       actor.fear = 0;
+      actor.hp = actor.maxHp;
+      actor.state = "alive";
+      actor.deathTime = 0;
+      actor.flash = 0;
       actor.mesh.visible = true;
       actor.mesh.position.set(start[0], actor.height / 2, start[2]);
       actor.mesh.scale.set(actor.width, actor.height, 1);
+      actor.mesh.rotation.set(0, 0, 0);
+      actor.mesh.material.color.set(villagerTint(actor));
       actor.item.x = start[0];
       actor.item.z = start[2];
       actor.item.lastFrame = -1;
@@ -224,8 +278,21 @@ function createArrivalSystem(scene, camera, environment) {
     interiorActors.forEach((entry) => {
       const { mesh, item, actor } = entry;
       mesh.visible = false;
+      mesh.scale.set(actor.width, actor.height, 1);
+      mesh.rotation.set(0, 0, 0);
+      mesh.material.color.set(villagerTint(actor));
+      mesh.material.map = actor.views.front[0];
+      mesh.material.needsUpdate = true;
       entry.presenceState = "idle";
       entry.enteredAt = 0;
+      entry.x = actor.config.interiorPosition[0];
+      entry.z = actor.config.interiorPosition[2];
+      entry.forward.x = 0;
+      entry.forward.z = -1;
+      entry.currentView = "front";
+      entry.mirrored = false;
+      entry.lastMirrored = false;
+      entry.lastFrameKey = "front:0";
       const [x, , z] = actor.config.interiorPosition;
       mesh.position.set(x, actor.height / 2, z);
       item.x = x;
@@ -264,6 +331,8 @@ function createArrivalSystem(scene, camera, environment) {
     entry.presenceState = "entering";
     entry.enteredAt = time;
     const [x, , z] = actor.config.interiorEntryPosition;
+    entry.x = x;
+    entry.z = z;
     entry.mesh.position.set(x, actor.height / 2, z);
     entry.item.x = x;
     entry.item.z = z;
@@ -272,13 +341,176 @@ function createArrivalSystem(scene, camera, environment) {
     door.material.needsUpdate = true;
   }
 
+  function resolveInteriorCircle(position, obstacle, radius) {
+    let dx = position.x - obstacle.x;
+    let dz = position.z - obstacle.z;
+    let distance = Math.hypot(dx, dz);
+    const minimum = obstacle.r + radius;
+    if (distance >= minimum) return;
+    if (distance < 0.001) {
+      dx = 1;
+      dz = 0;
+      distance = 1;
+    }
+    position.x = obstacle.x + (dx / distance) * minimum;
+    position.z = obstacle.z + (dz / distance) * minimum;
+  }
+
+  function resolveInteriorRect(position, rect, radius) {
+    const dx = position.x - rect.x;
+    const dz = position.z - rect.z;
+    const maximumX = rect.w / 2 + radius;
+    const maximumZ = rect.d / 2 + radius;
+    if (Math.abs(dx) >= maximumX || Math.abs(dz) >= maximumZ) return;
+    const pushX = maximumX - Math.abs(dx);
+    const pushZ = maximumZ - Math.abs(dz);
+    if (pushX < pushZ) position.x = rect.x + (dx < 0 ? -1 : 1) * maximumX;
+    else position.z = rect.z + (dz < 0 ? -1 : 1) * maximumZ;
+  }
+
+  function interiorGeometry(entry, activeZone) {
+    if (missionApi && activeZone === entry.interiorZone) return missionApi.getZoneGeometry();
+    const zone = MISSION1_ZONE_DEFINITIONS[entry.interiorZone];
+    return { rects: zone.rects || [], obstacles: zone.obstacles || [] };
+  }
+
+  function constrainInteriorPosition(entry, position, geometry) {
+    const zone = MISSION1_ZONE_DEFINITIONS[entry.interiorZone];
+    const [centerX, centerZ] = zone.center;
+    const radius = INTERIOR_ACTOR_RADIUS;
+    for (let iteration = 0; iteration < 4; iteration += 1) {
+      position.x = clampNumber(position.x, centerX - zone.width / 2 + radius, centerX + zone.width / 2 - radius);
+      position.z = clampNumber(position.z, centerZ - zone.depth / 2 + radius, centerZ + zone.depth / 2 - radius);
+      (geometry.rects || []).forEach((rect) => resolveInteriorRect(position, rect, radius));
+      (geometry.obstacles || []).forEach((obstacle) => resolveInteriorCircle(position, obstacle, radius));
+    }
+    position.x = clampNumber(position.x, centerX - zone.width / 2 + radius, centerX + zone.width / 2 - radius);
+    position.z = clampNumber(position.z, centerZ - zone.depth / 2 + radius, centerZ + zone.depth / 2 - radius);
+    return position;
+  }
+
+  function moveInteriorActor(entry, dx, dz, geometry) {
+    const startX = entry.x;
+    const startZ = entry.z;
+    const attempt = (moveX, moveZ) => {
+      const position = { x: startX, z: startZ };
+      const distance = Math.hypot(moveX, moveZ);
+      const substeps = Math.max(1, Math.ceil(distance / 0.12));
+      for (let index = 0; index < substeps; index += 1) {
+        position.x += moveX / substeps;
+        position.z += moveZ / substeps;
+        constrainInteriorPosition(entry, position, geometry);
+      }
+      return position;
+    };
+    const direct = attempt(dx, dz);
+    let best = direct;
+    let bestDistance = Math.hypot(direct.x - startX, direct.z - startZ);
+    if (bestDistance < Math.hypot(dx, dz) * 0.35) {
+      [attempt(-dz, dx), attempt(dz, -dx)].forEach((candidate) => {
+        const distance = Math.hypot(candidate.x - startX, candidate.z - startZ);
+        if (distance > bestDistance) {
+          best = candidate;
+          bestDistance = distance;
+        }
+      });
+    }
+    entry.x = best.x;
+    entry.z = best.z;
+  }
+
+  function updateInteriors(time, animationEnabled = true, step = 0, activeZone = null) {
+    // setZoneVisibility restaure les objets du village à la sortie. Un fuyard
+    // dont l’entrée est terminée doit malgré tout rester masqué dehors.
+    actors.forEach((actor) => {
+      if (actor.hidden) actor.mesh.visible = false;
+    });
+    interiorActors.forEach((entry) => {
+      const { actor, mesh, item } = entry;
+      if (!living(actor)) {
+        if (!actor.hidden) {
+          mesh.visible = false;
+          return;
+        }
+        actor.deathTime += Math.max(0, step);
+        const progress = clampNumber(actor.deathTime / PNJ_DEATH_SECONDS, 0, 1);
+        mesh.visible = progress < 1;
+        mesh.rotation.z = (actor.config.phase % 2 ? 1 : -1) * progress * 1.35;
+        mesh.position.y = actor.height / 2 - progress * 0.55;
+        mesh.material.color.set(actor.flash > 0 ? "#d2d0d0" : villagerTint(actor));
+        return;
+      }
+      mesh.visible = actor.hidden;
+      if (!actor.hidden) return;
+      // Une frame de pause ne change ni la position, ni la frame de fuite.
+      if (step <= 0 && entry.presenceState === "fleeing") return;
+      if (entry.presenceState === "idle") entry.presenceState = "inside";
+      const [finalX, , finalZ] = actor.config.interiorPosition;
+      const [entryX, , entryZ] = actor.config.interiorEntryPosition;
+      if (entry.presenceState === "entering") {
+        const progress = clampNumber((time - entry.enteredAt) / INTERIOR_ENTRY_DURATION, 0, 1);
+        const eased = progress * progress * (3 - 2 * progress);
+        entry.x = entryX + (finalX - entryX) * eased;
+        entry.z = entryZ + (finalZ - entryZ) * eased;
+        if (progress >= 1) entry.presenceState = "inside";
+      }
+      const playerHere = activeZone === entry.interiorZone && step > 0;
+      if (step > 0 && playerHere && entry.presenceState === "inside") entry.presenceState = "fleeing";
+      else if (step > 0 && !playerHere && entry.presenceState === "fleeing") entry.presenceState = "inside";
+      const moving = playerHere && entry.presenceState === "fleeing";
+      if (moving) {
+        let dx = entry.x - camera.position.x;
+        let dz = entry.z - camera.position.z;
+        const distance = Math.hypot(dx, dz);
+        if (distance < 0.001) {
+          dx = entry.forward.x || 0;
+          dz = entry.forward.z || -1;
+        } else {
+          dx /= distance;
+          dz /= distance;
+        }
+        const length = Math.hypot(dx, dz) || 1;
+        entry.forward.x = dx / length;
+        entry.forward.z = dz / length;
+        moveInteriorActor(entry, entry.forward.x * INTERIOR_FLEE_SPEED * step, entry.forward.z * INTERIOR_FLEE_SPEED * step, interiorGeometry(entry, activeZone));
+      }
+      const bob = animationEnabled && entry.presenceState === "inside"
+        ? Math.sin(time * 1.7 + actor.config.phase) * 0.012
+        : 0;
+      mesh.position.set(entry.x, actor.height / 2 + bob, entry.z);
+      mesh.rotation.x = 0;
+      mesh.rotation.z = 0;
+      mesh.rotation.y = billboardYaw(camera.position, entry.x, entry.z);
+      item.x = entry.x;
+      item.z = entry.z;
+      const view = moving ? selectView(actor, mesh.position, entry.forward) : "front";
+      const frame = moving && animationEnabled ? Math.floor(time * 10 + actor.config.phase) % actor.views[view].length : 0;
+      setInteriorFrame(entry, view, frame);
+      mesh.material.color.set(actor.flash > 0 ? "#d2d0d0" : villagerTint(actor));
+    });
+  }
+
+  function updateExteriorDeath(actor, step, exteriorVisible) {
+    if (actor.hidden) {
+      actor.mesh.visible = false;
+      return;
+    }
+    actor.deathTime += Math.max(0, step);
+    const progress = clampNumber(actor.deathTime / PNJ_DEATH_SECONDS, 0, 1);
+    actor.mesh.visible = exteriorVisible && progress < 1;
+    actor.mesh.rotation.y = billboardYaw(camera.position, actor.mesh.position.x, actor.mesh.position.z);
+    actor.mesh.rotation.z = (actor.config.phase % 2 ? 1 : -1) * progress * 1.35;
+    actor.mesh.position.y = actor.height / 2 - progress * 0.55;
+    actor.mesh.material.color.set(actor.flash > 0 ? "#d2d0d0" : villagerTint(actor));
+  }
+
   function update(step, time, proximityEnabled = false, exteriorVisible = true, activeZone = null) {
     // La fuite continue hors écran pour qu’une entrée anticipée du joueur ne
     // fige jamais un fuyard entre l’extérieur et sa présence intérieure.
     // exteriorVisible évite seulement de réactiver ses sprites dans une autre zone.
     let closedDoors = 0;
     if (mode === "waiting" && proximityEnabled && camera.position.z <= VILLAGE_ENTRY_Z) {
-      const playerIsClose = actors.some((actor) => !actor.hidden && Math.hypot(
+      const playerIsClose = actors.some((actor) => !actor.hidden && living(actor) && Math.hypot(
         camera.position.x - actor.mesh.position.x,
         camera.position.z - actor.mesh.position.z
       ) < 2.65);
@@ -287,6 +519,11 @@ function createArrivalSystem(scene, camera, environment) {
     if (mode === "fleeing") elapsed += step;
 
     actors.forEach((actor, index) => {
+      actor.flash = Math.max(0, actor.flash - step);
+      if (!living(actor)) {
+        updateExteriorDeath(actor, step, exteriorVisible);
+        return;
+      }
       if (actor.hidden) {
         actor.mesh.visible = false;
         return;
@@ -295,7 +532,7 @@ function createArrivalSystem(scene, camera, environment) {
       let running = false;
       if (mode === "fleeing") {
         const localTime = elapsed - config.delay;
-        if (localTime > 0) {
+        if (localTime > 0 && !actor.arrived) {
           running = true;
           const playerDistance = Math.hypot(
             camera.position.x - actor.mesh.position.x,
@@ -332,14 +569,23 @@ function createArrivalSystem(scene, camera, environment) {
       const view = running ? selectView(actor) : "front";
       const frame = running ? Math.floor(time * 10 + config.phase) % actor.views[view].length : 0;
       setFrame(actor, view, frame);
+      actor.mesh.material.color.set(actor.flash > 0 ? "#d2d0d0" : villagerTint(actor));
 
       if (running && actor.progress >= 1) {
-        actor.hidden = true;
-        actor.mesh.visible = false;
+        actor.arrived = true;
         const door = doors[index];
         door.material.map = closedDoor;
         door.material.needsUpdate = true;
         closedDoors += 1;
+        if (interiorEntry) {
+          actor.hidden = true;
+          actor.mesh.visible = false;
+        } else {
+          // Sans intérieur accessible, le quatrième reste visible et tuable devant
+          // la façade. Aucun relais, doublon ou téléportation n'est créé.
+          actor.mesh.position.y = actor.height / 2;
+          setFrame(actor, "front", 0);
+        }
       }
     });
     return closedDoors;
@@ -350,6 +596,7 @@ function createArrivalSystem(scene, camera, environment) {
     update,
     updateInteriors,
     attachInteriors,
+    getAttackTargets,
     trigger,
     reset,
     actors,
