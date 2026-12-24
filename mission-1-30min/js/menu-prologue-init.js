@@ -144,6 +144,8 @@ function init() {
   let soundEnabled = true;
   let shakeEnabled = true;
   const BOSS_SHAKE_DURATION = 0.32;
+  const RITE_FADE_SECONDS = 2.4;
+  const RITE_BLACK_HOLD_SECONDS = 0.8;
   let bossShakeRemaining = 0;
   let reducedFlicker = false;
   let subtitleLarge = false;
@@ -158,6 +160,7 @@ function init() {
   let worldTime = 0;
   let lastPrologueDraw = -1;
   let blackoutRemaining = 0;
+  let riteFadeElapsed = 0;
   let nextHeartbeat = 0;
   let nearestFireDistance = 99;
   let blackoutNext = "start";
@@ -215,6 +218,13 @@ function init() {
     devWorldLabels.classList.toggle("hidden", !labelsVisible);
   }
 
+  function resetRiteFade() {
+    riteFadeElapsed = 0;
+    // Effacer la propriété inline rend au blackout classique son opacité CSS
+    // opaque ; seul le fondu du rite définit explicitement une opacité partielle.
+    blackout.style.opacity = "";
+  }
+
   function syncScreens() {
     const prologueBehindPanel = (mode === "paused" && pauseReturnMode === "prologue")
       || (mode === "options" && optionsReturnMode === "paused" && pauseReturnMode === "prologue");
@@ -222,8 +232,8 @@ function init() {
     prologueScreen.classList.toggle("hidden", mode !== "prologue" && !prologueBehindPanel);
     pauseScreen.classList.toggle("hidden", mode !== "paused");
     optionsScreen.classList.toggle("hidden", mode !== "options");
-    blackout.classList.toggle("hidden", mode !== "blackout");
-    hud.classList.toggle("hidden", mode !== "playing" && !(mode === "paused" && pauseReturnMode === "playing"));
+    blackout.classList.toggle("hidden", mode !== "blackout" && mode !== "rite-fade");
+    hud.classList.toggle("hidden", mode !== "playing" && mode !== "rite-fade" && !(mode === "paused" && pauseReturnMode === "playing"));
     startOverlay.classList.toggle("hidden", !(mode === "playing" && !started && !dialogue && !devOpen && !devResumePending));
     const helpVisible = mode === "playing" && !dialogue && !devOpen && (started || devResumePending);
     helpOverlay.classList.toggle("hidden", !helpVisible);
@@ -237,7 +247,7 @@ function init() {
       reticle.setAttribute("data-interaction", "");
       interactionPrompt.textContent = "";
     }
-    grain.classList.toggle("hidden", !retroEnabled || mode === "blackout" || mode === "prologue");
+    grain.classList.toggle("hidden", !retroEnabled || mode === "blackout" || mode === "rite-fade" || mode === "prologue");
     lanternStatus.textContent = lanternOn ? "LANTERNE · ALLUMÉE" : "LANTERNE · ÉTEINTE";
     devPanel.classList.toggle("hidden", !devOpen);
     syncDevOverlayVisibility();
@@ -267,6 +277,9 @@ function init() {
     let audioMode = mode;
     if (mode === "options") audioMode = optionsReturnMode === "menu" ? "menu" : "paused";
     if (mode === "paused") audioMode = pauseReturnMode === "prologue" ? "prologue" : "paused";
+    // Le fondu du rite réutilise le niveau sonore du blackout existant, sans
+    // ajouter de nouveau cue ni modifier le mixage de audio-system.js.
+    if (mode === "rite-fade") audioMode = "blackout";
     audio.update(time, audioMode, nearestFireDistance, Math.max(rodeurs.getThreatLevel(), mission.getThreatLevel()));
   }
 
@@ -753,6 +766,7 @@ function init() {
   function triggerDeath() {
     if (mode !== "playing") return;
     clearDevModeState();
+    resetRiteFade();
     audio.playDeath();
     mode = "blackout";
     blackoutNext = "respawn";
@@ -766,6 +780,7 @@ function init() {
 
   function respawnPlayer() {
     clearDevModeState();
+    resetRiteFade();
     const value = mission.respawn();
     camera.position.set(value.x, 1.6, value.z);
     yaw = value.yaw;
@@ -846,11 +861,6 @@ function init() {
         zoneBannerRemaining = 2.2;
       } else if (event.type === "dialogue") {
         setDialogue(event.value);
-      } else if (event.type === "tutorialReset") {
-        showCombatMessage(event.message, 2.2);
-        audio.playHurt();
-      } else if (event.type === "tutorialCrossed") {
-        showCombatMessage(event.kind === "hole" ? "TROU FRANCHI" : "FLAMMES FRANCHIES", 0.9);
       } else if (event.type === "dash") {
         audio.playStep();
       } else if (event.type === "hidden") {
@@ -942,6 +952,20 @@ function init() {
     syncScreens();
   }
 
+  function startRiteFade() {
+    if (mode !== "playing") return;
+    clearDevModeState();
+    clearInput();
+    exitPointerLock();
+    riteFadeElapsed = 0;
+    blackout.style.opacity = "0";
+    started = false;
+    attackHitPending = false;
+    showCombatMessage("");
+    mode = "rite-fade";
+    syncScreens();
+  }
+
   function finishDialogue(completed = true) {
     const completedId = currentDialogueId;
     clearInput();
@@ -951,6 +975,9 @@ function init() {
       handleGameEvents(mission.drainEvents());
     }
     updateMissionHud();
+    if (completed && completedId === "rite-formula" && mission.getState().flags.riteDone) {
+      startRiteFade();
+    }
   }
 
   function advanceDialogue() {
@@ -1028,6 +1055,7 @@ function init() {
   }
 
   function resetCombatState() {
+    resetRiteFade();
     playerHealth = mission ? mission.getMaxHp() : 100;
     attackTime = -10;
     attackHitPending = false;
@@ -1114,6 +1142,7 @@ function init() {
 
   function finishPrologue() {
     if (mode !== "prologue") return;
+    resetRiteFade();
     mode = "blackout";
     blackoutNext = "start";
     blackoutRemaining = PROLOGUE_BLACKOUT_SECONDS;
@@ -1416,8 +1445,6 @@ function init() {
     const zone = mission.getState().zone;
     if (zone === "village") {
       nearestFireDistance = Math.min(...FIRE_SPRITES.map((fire) => Math.hypot(camera.position.x - fire.x, camera.position.z - fire.z)));
-    } else if (zone === "exit") {
-      nearestFireDistance = Math.hypot(camera.position.x - 200, camera.position.z + 10);
     } else {
       nearestFireDistance = 99;
     }
@@ -1645,6 +1672,12 @@ function init() {
         if (blackoutNext === "respawn") respawnPlayer();
         else startPlaying();
       }
+    } else if (mode === "rite-fade") {
+      riteFadeElapsed += step;
+      const opacity = clampNumber(riteFadeElapsed / RITE_FADE_SECONDS, 0, 1);
+      blackout.style.opacity = opacity.toFixed(3);
+      renderer.render(scene, camera);
+      if (riteFadeElapsed >= RITE_FADE_SECONDS + RITE_BLACK_HOLD_SECONDS) returnToMenu();
     } else if (mode === "playing") {
       const worldRunning = !devOpen && !devResumePending;
       const timerActive = started && !dialogue && worldRunning;

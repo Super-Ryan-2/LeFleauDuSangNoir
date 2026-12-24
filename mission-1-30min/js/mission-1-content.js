@@ -7,8 +7,7 @@ const MISSION1_DURATION_TARGET_SECONDS = 30 * 60;
 
 const MISSION1_REQUIRED_FLAGS = Object.freeze([
   "millPathComplete", "millBarricade1", "millBarricade2", "millExteriorComplete",
-  "puzzleSolved", "bossDefeated", "heartCollected", "heartDeposited", "riteDone",
-  "holeCrossed", "flameCrossed"
+  "puzzleSolved", "bossDefeated", "heartCollected", "heartDeposited", "riteDone"
 ]);
 
 // Seules ces cibles font avancer la mission. Les autres sont facultatives et
@@ -16,7 +15,7 @@ const MISSION1_REQUIRED_FLAGS = Object.freeze([
 const MISSION1_CORE_TARGET_IDS = Object.freeze([
   "mill-door", "mill-path-exit", "mill-barricade-1", "mill-barricade-2",
   "mill-exterior-door", "valve-eye", "valve-hand", "valve-heart",
-  "arena-door", "heart-relic", "arena-return", "exit-path", "exit-finish"
+  "arena-door", "heart-relic", "arena-return"
 ]);
 
 const MISSION1_OPTIONAL_FLAGS = Object.freeze([
@@ -137,10 +136,6 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
         data: { automatic: true, aimY: 1.95 },
         spawn: { x: 40, z: 100, yaw: 0 },
         lockedMessage: "Approche de la façade du moulin : le chemin commence automatiquement."
-      }),
-      m1Target("exit-path", "REJOINDRE LE CHEMIN DE SORTIE", 0, 6.4, "exit", {
-        action: "transition", to: "exit", required: true, visibleIf: ["riteDone"], presentation: "existingR2",
-        spawn: { x: 200, z: 18, yaw: 0 }
       })
     ]),
     enemies: Object.freeze([
@@ -609,33 +604,6 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
         data: { doorScale: 0.5, accessX: 160, accessZ: 10.2, interactionRadius: 1.075, aimY: 1.2, openIf: ["heartCollected"] },
         spawn: { x: 2.8, z: -20.5, yaw: 0 },
         lockedMessage: "Récupère le Cœur de cendre avant de quitter l’arène."
-      })
-    ]),
-    enemies: Object.freeze([])
-  }),
-
-  exit: Object.freeze({
-    id: "exit", title: "Chemin de sortie", center: Object.freeze([200, 0]), width: 10, depth: 44,
-    spawn: Object.freeze({ x: 200, z: 18, yaw: 0 }),
-    rects: Object.freeze([]), obstacles: Object.freeze([]),
-    structures: Object.freeze([
-      Object.freeze({ kind: "r2Prop", prop: "fence", x: 197.5, z: -18, yaw: 0, width: 4.5, height: 1.4, name: "exit-gate-left" }),
-      Object.freeze({ kind: "r2Prop", prop: "fence", x: 202.5, z: -18, yaw: 0, width: 4.5, height: 1.4, name: "exit-gate-right" })
-    ]),
-    hazards: Object.freeze([
-      Object.freeze({ type: "hole", x: 200, z: -2.5, width: 10, depth: 5 }),
-      Object.freeze({ type: "flames", x: 200, z: -10, width: 10, depth: 1.1 })
-    ]),
-    targets: Object.freeze([
-      m1Target("exit-finish", "QUITTER VALMIRE", 200, -18, "exit", {
-        action: "finish", required: true, requires: ["holeCrossed", "flameCrossed"], presentation: "existingR2",
-        data: { accessX: 200, accessZ: -16.5, interactionRadius: 2, aimY: 1.0 },
-        lockedMessage: "Franchis le trou de 5 mètres puis la ligne de flammes avec Pas de cendre [Maj gauche].",
-        pages: [
-          m1Page("Villageois 1", "Il est venu avant la cloche."),
-          m1Page("Villageois 2", "Alors il était déjà ici."),
-          m1Page("Dernière image", "[ dans une flaque, ton reflet semble brièvement porter des yeux rouges. Cut sec ]")
-        ]
       })
     ]),
     enemies: Object.freeze([])

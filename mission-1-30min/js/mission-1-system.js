@@ -25,8 +25,7 @@ function createMission1System(scene, camera, options = {}) {
     "house2-door": "house2Complete",
     "house3-door": "house3Complete",
     "chapel-door": "chapelComplete",
-    "mill-door": "bossDefeated",
-    "exit-path": "endingSeen"
+    "mill-door": "bossDefeated"
   });
   const tempRight = new THREE.Vector3();
 
@@ -49,8 +48,7 @@ function createMission1System(scene, camera, options = {}) {
       "frescoRead", "registryRead", "chapelPews", "wellReflection",
       "millWheel", "millBarricade1", "millBarricade2",
       "pathChimeSolved", "millPathComplete",
-      "puzzleSolved", "bossDefeated", "heartCollected", "heartDeposited", "riteDone",
-      "holeCrossed", "flameCrossed", "endingSeen"
+      "puzzleSolved", "bossDefeated", "heartCollected", "heartDeposited", "riteDone"
     ]);
     Object.values(MISSION1_ZONE_DEFINITIONS).forEach((zone) => {
       zone.targets.forEach((target) => names.add(target.flag));
@@ -110,7 +108,6 @@ function createMission1System(scene, camera, options = {}) {
     bossFightDuration: null,
     riteTime: null,
     deaths: 0,
-    tutorialResets: 0,
     checkpoint: { zone: "village", x: 0, z: 38, yaw: 0, id: "entree" },
     valves: [],
     chimes: [],
@@ -210,7 +207,6 @@ function createMission1System(scene, camera, options = {}) {
     if (target.action === "well") return flag("heartCollected") ? flag("riteDone") : flag("wellReflection");
     if (target.action === "heart") return flag("heartCollected");
     if (target.action === "hide") return target.id === "house1-hide" ? flag("house1Hidden") : flag(target.flag);
-    if (target.action === "finish") return flag("endingSeen");
     return flag(target.flag);
   }
 
@@ -303,7 +299,7 @@ function createMission1System(scene, camera, options = {}) {
       return hide ? { ...hide, label: "RESSORTIR DE LA CACHETTE" } : null;
     }
     if (state.zone === "village") {
-      if (f.riteDone) return target("exit-path");
+      if (f.riteDone) return null;
       if (f.heartCollected || f.heartDeposited) return target("well");
       return target("mill-door");
     }
@@ -325,11 +321,6 @@ function createMission1System(scene, camera, options = {}) {
       if (!f.heartCollected) return target("heart-relic");
       return target("arena-return");
     }
-    if (state.zone === "exit") {
-      if (!f.holeCrossed) return synthetic("exit-hole", "FRANCHIR LE TROU AVEC PAS DE CENDRE [MAJ]", 200, -6);
-      if (!f.flameCrossed) return synthetic("exit-flames", "TRAVERSER LES FLAMMES AVEC PAS DE CENDRE [MAJ]", 200, -11);
-      return target("exit-finish");
-    }
     return zone.targets.find((candidate) => candidate.required && isTargetVisible(candidate) && !isTargetDone(candidate)) || null;
   }
 
@@ -343,7 +334,7 @@ function createMission1System(scene, camera, options = {}) {
     const f = state.flags;
     if (state.player.hidden) return "RESSORTIR DE LA CACHETTE AVEC E";
     if (state.zone === "village") {
-      if (f.riteDone) return "REJOINDRE LE CHEMIN DE SORTIE ET TESTER PAS DE CENDRE";
+      if (f.riteDone) return "RITUEL TERMINÉ";
       if (f.heartDeposited) return "ACCOMPLIR LE RITE DU PUITS";
       if (f.heartCollected) return "RAPPORTER LE CŒUR DE CENDRE AU PUITS";
       if (f.bossDefeated) return "RÉCUPÉRER LE CŒUR DE CENDRE DANS LE MOULIN";
@@ -368,11 +359,6 @@ function createMission1System(scene, camera, options = {}) {
       if (!f.heartCollected) return "RÉCUPÉRER LE CŒUR DE CENDRE";
       return "RAPPORTER LE CŒUR AU PUITS DE VALMIRE";
     }
-    if (state.zone === "exit") {
-      if (!f.holeCrossed) return "FRANCHIR LE TROU DE 5 MÈTRES AVEC PAS DE CENDRE [MAJ]";
-      if (!f.flameCrossed) return "TRAVERSER LA LIGNE DE FLAMMES AVEC PAS DE CENDRE [MAJ]";
-      return "QUITTER VALMIRE";
-    }
     return "REJOINDRE LE MOULIN · EXPLORATION FACULTATIVE";
   }
 
@@ -395,7 +381,6 @@ function createMission1System(scene, camera, options = {}) {
       riteTime: state.riteTime,
       riteTimeLabel: formatTime(state.riteTime),
       deaths: state.deaths,
-      tutorialResets: state.tutorialResets,
       progress: getProgress(),
       stats: { ...state.stats },
       relicLocation: state.relicLocation,
@@ -1873,7 +1858,6 @@ function createMission1System(scene, camera, options = {}) {
       }
       setCheckpoint("arene", zoneId, spawn, spawnYaw);
     }
-    if (zoneId === "exit" && !options.respawn) setCheckpoint("sortie", zoneId, spawn, spawnYaw);
     if (zoneId === "village" && flag("heartCollected") && !flag("riteDone") && !options.respawn) {
       setCheckpoint("retour-puits", zoneId, spawn, spawnYaw);
     }
@@ -1942,6 +1926,7 @@ function createMission1System(scene, camera, options = {}) {
     state.player.fioles = 2;
     setCheckpoint("rite", "village", { x: 2.8, z: -20.5 }, 0);
     emit("reward", { ability: "Pas de cendre", maxHp: 125, heal: 25, activeTime: state.activeTime });
+    emit("complete", getStats());
   }
 
   function interact(position, view = null, expectedId = null) {
@@ -2032,7 +2017,7 @@ function createMission1System(scene, camera, options = {}) {
           pages: [
             m1Page("Première formule", "Que le sang ouvre la voie."),
             m1Page("Puits apaisé", "[ les flammes noires reculent et le puits se calme. Tu crois avoir accompli une purification ]"),
-            m1Page("Capacité débloquée", "Pas de cendre : 7 mètres en 0,22 seconde, invulnérabilité de 0,16 seconde et récupération de 0,75 seconde. Vie maximale : 125. Utilise Maj gauche.")
+            m1Page("Capacité débloquée", "Pas de cendre et vie maximale portée à 125. Le rituel est terminé.")
           ]
         };
       }
@@ -2053,13 +2038,6 @@ function createMission1System(scene, camera, options = {}) {
       state.relicLocation = "Portée par le joueur, à rapporter au puits de Valmire";
       emit("relic", { relic: "Cœur de cendre" });
       return { id: "heart-collected", pages: [m1Page("Cœur de cendre", "[ la relique est chaude. Rapporte-la au puits de Valmire pour accomplir le rite ]")] };
-    }
-
-    if (target.action === "finish") {
-      const stats = getStats();
-      const pages = [...target.pages];
-      pages.push(m1Page("Fin de la vertical slice", `Combat du boss : ${stats.bossFightDurationLabel}. Temps actif au rite : ${stats.riteTimeLabel}. La mission 2 et l’emplacement de la clef de cire ne sont pas inclus dans ce build.`));
-      return { id: "ending", pages };
     }
 
     if (target.action === "note") {
@@ -2084,10 +2062,6 @@ function createMission1System(scene, camera, options = {}) {
       state.boss.cooldown = 1.2;
     } else if (id === "well-deposit") setCheckpoint("relique", "village", { x: 2.8, z: -20.5 }, 0);
     else if (id === "rite-formula") performRite();
-    else if (id === "ending") {
-      setFlag("endingSeen");
-      emit("complete", getStats());
-    }
   }
 
   function notifyVillageInteraction(id) {
@@ -2147,7 +2121,6 @@ function createMission1System(scene, camera, options = {}) {
     state.bossFightDuration = null;
     state.riteTime = null;
     state.deaths = 0;
-    state.tutorialResets = 0;
     state.checkpoint = { zone: "village", x: 0, z: 38, yaw: 0, id: "entree" };
     state.valves = [];
     state.chimes = [];
@@ -2196,47 +2169,15 @@ function createMission1System(scene, camera, options = {}) {
     return !state.player.hidden && state.player.invulnerable <= 0;
   }
 
-  function resetTutorial(kind, position) {
-    state.tutorialResets += 1;
-    state.player.dashTimer = 0;
-    state.player.dashRequested = false;
-    state.player.invulnerable = 0.55;
-    state.player.jumpHeight = 0;
-    state.player.verticalVelocity = 0;
-    position.x = 200;
-    position.z = 6;
-    emit("tutorialReset", { kind, message: kind === "hole" ? "La chute ramène au début du passage. Place-toi au bord et utilise Maj." : "Les flammes ramènent au début du passage. Traverse-les avec Maj." });
-  }
-
   function checkHazards(position) {
-    if (state.zone === "house3") {
-      const distance = Math.hypot(position.x + 160, position.z + 1);
-      if (!flag("house3PoolApproach") && distance < 1.55) {
-        setFlag("house3PoolApproach");
-        emit("clue", { id: "black-pool-approach", optional: true });
-      } else if (flag("house3PoolApproach") && !flag("house3Pool") && distance > 3.0) {
-        setFlag("house3Pool");
-        emit("clue", { id: "black-pool", optional: true });
-      }
-    }
-    if (state.zone !== "exit") return;
-    const inHole = position.x > 195 && position.x < 205 && position.z < -0.15 && position.z > -5.15;
-    if (inHole && state.player.dashTimer <= 0 && state.player.jumpHeight < 0.25) {
-      resetTutorial("hole", position);
-      return;
-    }
-    if (position.z < -5.15 && !flag("holeCrossed")) {
-      setFlag("holeCrossed");
-      emit("tutorialCrossed", { kind: "hole" });
-    }
-    const inFlames = position.x > 195 && position.x < 205 && Math.abs(position.z + 10) < 0.62;
-    if (inFlames && state.player.dashTimer <= 0) {
-      resetTutorial("flames", position);
-      return;
-    }
-    if (position.z < -10.65 && !flag("flameCrossed")) {
-      setFlag("flameCrossed");
-      emit("tutorialCrossed", { kind: "flames" });
+    if (state.zone !== "house3") return;
+    const distance = Math.hypot(position.x + 160, position.z + 1);
+    if (!flag("house3PoolApproach") && distance < 1.55) {
+      setFlag("house3PoolApproach");
+      emit("clue", { id: "black-pool-approach", optional: true });
+    } else if (flag("house3PoolApproach") && !flag("house3Pool") && distance > 3.0) {
+      setFlag("house3Pool");
+      emit("clue", { id: "black-pool", optional: true });
     }
   }
 

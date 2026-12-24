@@ -772,8 +772,8 @@ function createProceduralObjectModel(kind, options = {}) {
     proceduralCone(group, "flame-inner", 0.23, 0.78, 7, [0, 0.67, 0.03], "#ffb34d", [0, 0, 0], true);
     group.userData.flameParts = group.children.filter((child) => child.name.includes("flame-"));
   } else if (kind === "door" || kind === "exit") {
-    const signpost = !options.forceFullDoor && (options.forceSignpost || ["mill-door", "exit-path", "mill-path-exit", "arena-return", "mill-return"].includes(id));
-    const fullDoor = Boolean(options.forceFullDoor) || ["mill-exterior-door", "arena-door", "path-door", "path-refuge", "exit-finish"].includes(id);
+    const signpost = !options.forceFullDoor && (options.forceSignpost || ["mill-door", "mill-path-exit", "arena-return", "mill-return"].includes(id));
+    const fullDoor = Boolean(options.forceFullDoor) || ["mill-exterior-door", "arena-door", "path-door", "path-refuge"].includes(id);
     if (signpost) {
       proceduralCylinder(group, "sign-post", 0.09, 0.12, 1.85, 7, [0, 0.93, 0], wood);
       proceduralBox(group, "sign-board", [1.55, 0.38, 0.14], [0.35, 1.65, 0], lightMetal, [0, 0, -0.08]);
