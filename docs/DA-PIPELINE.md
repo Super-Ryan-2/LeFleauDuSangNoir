@@ -23,12 +23,20 @@ Pour la candidate Pages, les scripts sont les fichiers de `mission-1-30min/js/` 
 - Cinq textures natives **16 × 16** mutualisées, `wood`, `stone`, `metal`, `fabric` et `charred`, sont dessinées avec `pixelTexture()` et `px()`. Elles utilisent `NearestFilter`, sans mipmaps, et sont des multiplicateurs de détail en `THREE.LinearEncoding`, pas des albedos sRGB. Les planches, pieds, pierres, bûches, cendres, anses et pieds du chaudron sont détaillés sans nouveau littéral de couleur par rapport aux sources précédentes et aux palettes `surface` et `fire`. Les anciens littéraux hors palettes sont conservés, pas étendus.
 - Le village élargi, l’exploration facultative et le chemin extérieur restent en place. Le chemin compte dix cibles espacées et seule sa sortie est obligatoire. Aucune lecture ou attente obligatoire n’est ajoutée pour remplir la durée.
 
-Les compteurs de la candidate `37511de4` sont consignés dans `mission-1-30min-audit.md` et `mission-1-30min-validation.json` : Runtime feedback **26/26**, menu feedback **24/24** avec 107 rendus factices, supplément final **91/91** avec 44 rendus factices, ces deux derniers avec `finalMode: "playing"`. Assets Mère/relique **43/43**, préservation **17/17**, continuité **123/123**, chemins **7/7 avec 4/4**, interactions moulin **72/72**, chemins moulin **38/38 avec 21/21 et trois transitions automatiques**, scène **23/23** en `PASS_PARTIAL_SOFTWARE_ONLY`. Contre-tests boss **20/20 + 3/3**, moulin **16/16 + 3/3**, finaux **10/10 + 5/5**. Invariants documentaires **95**, catégorie séparée. Tous ces compteurs sont distincts et non additifs. Les planches et inspections logicielles ne constituent ni captures WebGL, ni validation des couleurs sous la lanterne, ni validation artistique. Les blobs prouvent le dépôt, pas tous les fichiers servis par Pages. Le test humain est limité aux six demandes du 24 décembre.
+Les compteurs de la candidate `cfd1345` sont consignés dans `mission-1-30min-audit.md` et `mission-1-30min-validation.json`.
+
+Syntaxe **12/12**, contrôle statique mobile **18/18**, tactile simulé **41/41** avec 90 rendus factices, runtime feedback **26/26**, menu/F3/rite PC **24/24** avec 107 rendus factices et supplément final **91/91** avec 44 rendus factices, ces trois derniers avec `finalMode: "playing"`. Préservation **17/17**, continuité **123/123**, chemins **7/7 avec 4/4**, interactions moulin **72/72**, chemins moulin **38/38 avec 21/21 et trois transitions automatiques**, scène **23/23** en `PASS_PARTIAL_SOFTWARE_ONLY`. Contre-tests finaux **10/10 + 5/5**, moulin **16/16 + 3/3**, détections boss **20/20**. Le rejeu boss est **2/3** uniquement parce que le harnais d’assets historique échoue, avec `baseUnchanged: true` et `knownAssetHarnessFailureOnly: true`.
+
+**Erratum assets :** `tests/test-mere-assets.js:172:66` lit encore `mission1Candidate.newAssets.find(...)`, alors que le manifeste courant utilise `embeddedManifestSync.newEmbeddedAssets`. Le test sort en échec après **34 contrôles réussis** sur `TypeError: Cannot read properties of undefined (reading 'find')`. L’ancien résultat **43/43 est retiré comme preuve courante**. Aucun défaut du jeu n’est confirmé par cette erreur, mais le harnais n’a pas été corrigé sans l’accord de Ryan. L’ancien invariant documentaire **95** lisait d’anciens rapports `stage4` ; il n’est pas rejoué ni revendiqué comme preuve fraîche. Tous les compteurs sont distincts et non additifs.
+
+Les planches et inspections logicielles ne constituent ni captures WebGL, ni validation des couleurs sous la lanterne, ni validation artistique. Les blobs prouvent le dépôt, pas tous les fichiers servis par Pages. Aucun test humain n’est demandé tant que l’échec du harnais local n’est pas traité ou explicitement arbitré.
+
+## Candidate Pages : socle interactions et moulin
 
 ## Candidate Pages : socle interactions et moulin
 
 - Les commits `9a93ee0` et `4268e1e` restent le socle. Les **18 portes physiques** conservent leur rayon divisé par deux et la sélection **E** par proximité et regard, sans visée d’arme. `#path-refuge` conserve son volume doublé.
-- Seules `#mill-door` et `#mill-path-exit` restent automatiques avec verrou dans la candidate courante. Les anciens `exit-path` et `exit-finish` ne sont plus créés après le rite dans `37511de4`.
+- Seules `#mill-door` et `#mill-path-exit` restent automatiques avec verrou dans la candidate courante. Les anciens `exit-path` et `exit-finish` ne sont plus créés après le rite dans la candidate courante.
 - `millExterior` demeure une zone ouverte en L de **36 × 40 m** avec les éléments R2 existants, sans nouveau décor 3D non arbitré. Les barricades et leur collider mobile sont préservés. Les icônes `legacyIcon` ne sont pas réintroduites et F3 reste un outil de développement.
 - Le sol devant `#mill-door` utilise trois segments, union **105,48 m²**, recouvrement **0** et précision **0,001 m**. Les deux anciens plans se chevauchaient sur **6,12 m² à `y=-0,02`**. Le second segment mesure 22,2 m et une bande de jointure couvre `x=[6 ; 6,2]`.
 - `#mill-puzzle-note` remplace seulement `#mill-hide` et reste facultative. Elle donne **œil, main, cœur** et la réinitialisation ; une erreur réinitialise sans poursuite ni dégât. `#house1-hide` reste. Les trois vannes ont des matières texturées et symboles colorés avec les palettes existantes.
@@ -51,6 +59,14 @@ Les compteurs de la candidate `37511de4` sont consignés dans `mission-1-30min-a
 Après le rite : récompense, fondu de **2,4 s**, maintien noir de **0,8 s** et retour au menu, choix d’implémentation non validé narrativement. Zone `exit`, `exit-path`/`exit-finish` et ancien tutoriel supprimés ; neuf objectifs requis au lieu de onze ; dash et 125 PV conservés. `resetRiteFade()` utilise `blackout.style.opacity = ""` et le contre-test `normal-blackout-transparent` couvre la régression de blackout.
 
 Les ensembles de littéraux hexadécimaux des 16 fichiers runtime comptent **445 couleurs uniques avant et après**, sans couleur unique ajoutée ou supprimée. Les occurrences peuvent être déplacées ou réutilisées. Ce contrôle statique ne valide pas les matières sous la lanterne ni l’acceptation artistique.
+
+## Candidate Pages : mode tactile navigateur
+
+Le bouton `mobile-game` « Mobile tactile » lance directement la mission 1 sans prologue. Le joystick, le glissement caméra et les boutons Épée, E, Saut, Dash, Soin, Lampe et Pause réutilisent les systèmes existants via Pointer Events multi-touch avec capture. Le viewport utilise `viewport-fit=cover` et les safe-areas, sans nouvelle couleur unique ni dépendance externe.
+
+Le mode PC et le pointer lock sont préservés. En mobile, pas de pointer lock ni d’overlay souris ; les commandes sont masquées pendant dialogues, pauses et blackouts. La reprise et le respawn restent contrôlables. `restartPrologueButton.classList.toggle("hidden", mobileMode)` évite un retour involontaire au prologue PC depuis la pause mobile, sans masquer ce bouton sur PC.
+
+Ce changement d’interface ne modifie ni les familles DA, ni les assets gelés, ni le canon. Les 41 contrôles sont une simulation DOM/Pointer Events, pas une validation tactile physique.
 
 ## Familles et exceptions
 
@@ -83,6 +99,6 @@ Les assets R2 sont des **propositions en attente de validation par Ryan**. La pl
 
 Les preuves sont logicielles : simulations, assertions et rendus factices. Elles ne valident ni le rendu artistique, ni le confort réel, ni le déploiement navigateur. Aucun vrai navigateur, WebGL interactif, console réelle, capture GPU, écoute réelle ou mesure de performance n’est disponible.
 
-Pages à `37511de4` avant le lot documentaire : `PASS_PARTIAL`, cinq textes intégraux exacts et préfixe `pixel-font.css` de 32 768 octets exact. HTML seulement extrait, zéro JavaScript comparé ou tenté, suite CSS et assets non tous comparés, `runtimeDeploymentProven: false`. `open_url` tronque ce CSS puis ajoute un marqueur : incident d’outillage, pas défaut du jeu confirmé.
+Pages à `cfd1345` avant le lot documentaire : `PASS_PARTIAL`, CSS `menu-prologue-style.css` intégral exact de 22 403 octets. HTML seulement extrait avec marqueur de version courant, HTML brut et libellés des boutons non comparés, zéro JavaScript servi comparé et `runtimeDeploymentProven: false`. Ne pas rouvrir les URL JavaScript refusées.
 
-Le test humain demandé est limité aux six points : sol, note/vannes, Mère vivante, cadavre/relique, F3 Appliquer et fondu du rite. Ne pas rouvrir les URL JavaScript Pages refusées et ne pas transformer les simulations en validation navigateur.
+Aucun playtest humain n’est demandé tant que le harnais d’assets reste en échec sans arbitrage. Après correction et rejeu, le périmètre reste limité aux six points PC et au point tactile mobile du guide. Ne pas transformer les simulations en validation navigateur ou appareil physique.

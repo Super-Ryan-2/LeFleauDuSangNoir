@@ -1,19 +1,36 @@
-# Mission 1, candidate de correction du 24 décembre 2026
+# Mission 1, candidate PC et mobile tactile
 
-Version candidate multi-fichiers de **LeFléauDuSangNoir**. Les révisions précédentes `9a93ee0` et `4268e1e` restent le socle. Les anciens designs extérieurs R2 et les assets gelés sont conservés. **Le rendu réel, la fidélité artistique, la continuité perçue et le confort ne sont pas déclarés validés.**
+Version candidate multi-fichiers de **LeFléauDuSangNoir**, runtime [`cfd1345`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/cfd1345eb82fba75de8b25236061d21d127d757c). Les anciens designs extérieurs R2 et les assets gelés sont conservés. **Le rendu réel, la fidélité artistique, la continuité perçue, le confort tactile et les performances ne sont pas déclarés validés.**
 
-## Candidate et commits
+## Candidate et lancement
 
-Ouvrir https://super-ryan-2.github.io/LeFleauDuSangNoir/LeFleauDuSangNoir-Mission1-30min.html, faire **Ctrl+F5**, choisir **« Jouer la mission 1 »** et cliquer dans le jeu.
+Ouvrir https://super-ryan-2.github.io/LeFleauDuSangNoir/LeFleauDuSangNoir-Mission1-30min.html.
+
+- **PC :** faire **Ctrl+F5**, choisir **« Jouer la mission 1 »**, puis cliquer dans le jeu.
+- **Mobile :** recharger la page sans cache et choisir **« Mobile tactile »**. La mission 1 démarre directement, sans prologue.
 
 - [`b911919`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/b911919f08022e3c3ec0356276efe9cfa362b5ff) (30/6, 3 fichiers) : Corrige le sol du moulin et la saisie des PV.
 - [`73726b5`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/73726b5f1672c003dfa2c3f599b0fd40351f269e) (38/72, 4 fichiers) : Remplace la cachette du moulin par une note et texture les vannes.
 - [`1307c7d`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/1307c7decd6f85eb8e81cc86997060a84e138c19) (285/54, 4 fichiers) : Corrige l’arène, les attaques et la relique de la Mère.
 - [`37511de`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/37511de4d6a9c2a6d3495613852e628c8b235b26) (62/120, 5 fichiers) : Termine le rite par un fondu au noir.
+- [`cfd1345`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/cfd1345eb82fba75de8b25236061d21d127d757c) (416/17, 3 fichiers) : Ajoute un mode tactile mobile à la mission 1.
 
-Le présent guide appartient à un lot documentaire distinct. Le HEAD de `main` fait foi ; le SHA de ce commit n’est pas répété dans ses documents.
+Le présent guide appartient à un lot documentaire distinct de dix fichiers. Le HEAD de `main` fait foi ; le SHA de ce commit n’est pas répété dans ses documents.
 
-## Six points à tester, sans étendre le périmètre
+## Commandes tactiles
+
+- Joystick à gauche : se déplacer.
+- Glissement dans la zone caméra : regarder.
+- Boutons **Épée, E, Saut, Dash, Soin, Lampe et Pause** : réutiliser les actions existantes.
+- Les Pointer Events multi-touch avec capture permettent de combiner déplacement, caméra et action. Le pointer lock et l’overlay souris ne sont pas utilisés en mode mobile.
+- Les commandes sont masquées pendant les dialogues, pauses et blackouts. La reprise et le respawn sont immédiatement contrôlables.
+- **Recommencer le prologue** est masqué dans la pause mobile et reste visible dans la pause PC.
+
+## Point tactile mobile à tester après levée du blocage outillage
+
+Vérifier le bouton **Mobile tactile**, le démarrage direct, le joystick, la caméra, les sept boutons, une interaction **E**, un dialogue, la pause, la reprise et un respawn. Contrôler aussi les safe-areas, l’absence de zoom ou de scroll parasite et la possibilité de combiner déplacement et action. Ne pas déduire ces ressentis des simulations.
+
+## Six points PC à tester, sans étendre le périmètre
 
 1. **Sol du moulin** : approcher `#mill-door` et vérifier qu’aucun clignotement ou chevauchement n’apparaît devant la porte. Contrôle logiciel : trois segments, union 105,48 m², recouvrement 0, précision 0,001 m.
 2. **Note et vannes** : lire `#mill-puzzle-note`, qui donne œil, main, cœur et la réinitialisation. Vérifier les matières et symboles des trois vannes. `#mill-hide` est retiré, `#house1-hide` est conservé. Une erreur réinitialise l’énigme sans poursuite ni dégât.
@@ -26,6 +43,8 @@ Le présent guide appartient à un lot documentaire distinct. Le HEAD de `main` 
 
 ## Corrections et causes
 
+- **Mobile :** le menu et les entrées étaient conçus pour clavier, souris et pointer lock. Le bouton `mobile-game` et les Pointer Events multi-touch ajoutent une interface tactile sans réécrire le noyau, les dialogues ou les assets.
+- **Pause mobile :** la relecture a détecté que « Recommencer le prologue » pouvait faire quitter le mode tactile. `restartPrologueButton.classList.toggle("hidden", mobileMode)` masque ce bouton seulement en mobile ; deux contrôles couvrent ce garde-fou et sa visibilité PC.
 - **Sol :** les deux anciens plans se chevauchaient sur 6,12 m² à `y=-0,02`. Le second segment mesure maintenant 22,2 m et une bande de jointure couvre `x=[6 ; 6,2]`.
 - **Moulin :** `#mill-puzzle-note` remplace seulement `#mill-hide` et reste facultative. Les vannes réutilisent les matières et palettes existantes.
 - **Mère :** l’ancienne hauteur de 4,2 m plaçait la tête dans le plafond. `groundSlam` remplace `embrace` dans cette candidate. Les 450 PV et les deux invocations sont préservés.
@@ -46,19 +65,21 @@ Le présent guide appartient à un lot documentaire distinct. Le HEAD de `main` 
 1. Modifier seulement les sources Pages autorisées et conserver les **12 scripts classiques et leur ordre**.
 2. Exécuter les tests et contre-tests sur les fichiers du commit exact. Injecter les régressions dans des copies temporaires, jamais dans le candidat.
 3. **Faire un commit sur `main` après chaque modification logique**, revérifier le HEAD avant chaque push, puis le diff, les blobs et les contenus.
-4. Attendre GitHub Pages, recharger avec **Ctrl+F5**, vérifier la console et jouer dans un vrai navigateur. Les blobs prouvent le dépôt, pas les fichiers rechargés.
+4. Attendre GitHub Pages, recharger sans cache, vérifier la console et tester sur PC et sur un appareil mobile réel. Les blobs prouvent le dépôt, pas les fichiers rechargés.
 5. Recharger le skill `amelioration-lefleau` et exécuter ses 18 contrôles avant tout playtest humain. Ne pas modifier sa checklist validée sans accord.
 
 Ne pas recompresser les assets gelés. Ne pas modifier les **33 frames**, les **15 frames provisoires de Rôdeur**, le Sang Noir `#000000`, les dialogues non concernés, les **cinq Rôdeurs de 45 PV**, les **deux invocations** ou le **boss de 450 PV**. Aucun kill requis, FPS, arme à feu ou voix. Ne pas ajouter de décor 3D extérieur sans arbitrage.
 
 ## Validation et limites
 
-Runtime feedback **26/26**, menu feedback **24/24** avec 107 rendus factices, supplément final **91/91** avec 44 rendus factices, ces deux derniers avec `finalMode: "playing"`. Assets Mère/relique **43/43**, préservation **17/17**, continuité **123/123**, chemins **7/7 avec 4/4**, interactions moulin **72/72**, chemins moulin **38/38 avec 21/21 et trois transitions automatiques**, scène **23/23** en `PASS_PARTIAL_SOFTWARE_ONLY`. Contre-tests boss **20/20 + 3/3**, moulin **16/16 + 3/3**, finaux **10/10 + 5/5**. Invariants documentaires **95**, catégorie séparée. Tous ces compteurs sont distincts et non additifs.
+Syntaxe **12/12**, contrôle statique mobile **18/18**, tactile simulé **41/41** avec 90 rendus factices, runtime feedback **26/26**, menu/F3/rite PC **24/24** avec 107 rendus factices et supplément final **91/91** avec 44 rendus factices, ces trois derniers avec `finalMode: "playing"`. Préservation **17/17**, continuité **123/123**, chemins **7/7 avec 4/4**, interactions moulin **72/72**, chemins moulin **38/38 avec 21/21 et trois transitions automatiques**, scène **23/23** en `PASS_PARTIAL_SOFTWARE_ONLY`. Contre-tests finaux **10/10 + 5/5**, moulin **16/16 + 3/3**, détections boss **20/20**. Le rejeu boss est **2/3** uniquement parce que le harnais d’assets historique échoue, avec `baseUnchanged: true` et `knownAssetHarnessFailureOnly: true`.
+
+**Erratum assets :** `tests/test-mere-assets.js:172:66` lit encore `mission1Candidate.newAssets.find(...)`, alors que le manifeste courant utilise `embeddedManifestSync.newEmbeddedAssets`. Le test sort en échec après **34 contrôles réussis** sur `TypeError: Cannot read properties of undefined (reading 'find')`. L’ancien résultat **43/43 est retiré comme preuve courante**. Aucun défaut du jeu n’est confirmé par cette erreur, mais le harnais n’a pas été corrigé sans l’accord de Ryan. L’ancien invariant documentaire **95** lisait d’anciens rapports `stage4` ; il n’est pas rejoué ni revendiqué comme preuve fraîche. Tous les compteurs sont distincts et non additifs.
 
 La vérification des couleurs compare les ensembles de littéraux hexadécimaux des 16 fichiers runtime : **445 avant et 445 après**, aucune couleur unique ajoutée ou supprimée. Les occurrences peuvent être déplacées ou réutilisées ; ce contrôle ne mesure pas le rendu sous la lanterne.
 
 `resetRiteFade()` utilise `blackout.style.opacity = ""`. La régression qui rendait aussi transparents les noirs de mort et de prologue est détectée par le contre-test `normal-blackout-transparent`, puis le candidat corrigé passe les 24 contrôles menu.
 
-Pages à `37511de4` avant ce lot : **PASS_PARTIAL**, cinq textes intégraux exacts et préfixe `pixel-font.css` de 32 768 octets exact. HTML seulement extrait, zéro JavaScript comparé ou tenté, suite CSS et assets non tous comparés, `runtimeDeploymentProven: false`. La troncature `open_url` est un incident d’outillage, pas un défaut du jeu confirmé. Ne pas rouvrir les URL JavaScript refusées.
+Pages à `cfd1345` avant ce lot : **PASS_PARTIAL**, CSS `menu-prologue-style.css` servi exact de **22 403 octets**, SHA-256 `9d238f72d0ca6cc50112119a0c117a006360d39726674ed926bbaa8b456a19ad`. HTML seulement extrait avec le marqueur de sous-titre courant ; HTML brut et libellés des boutons non comparés, zéro JavaScript servi comparé, `runtimeDeploymentProven: false`. Ne pas rouvrir les URL JavaScript refusées.
 
-Ces tests utilisent des DOM, renderer et Web Audio simulés ainsi que des rendus logiciels. Ils ne prouvent ni le rendu WebGL, la lumière, l’occlusion, la caméra, les performances, la console réelle ou le ressenti. **Aucun navigateur réel automatisé, playtest humain ou validation artistique de Ryan n’a été réalisé sur cette révision.**
+Ces tests utilisent des DOM, Pointer Events, renderer et Web Audio simulés ainsi que des rendus logiciels. Ils ne prouvent ni le rendu WebGL, la lumière, l’occlusion, la caméra, les performances, la console réelle, le multi-touch physique ou le ressenti. **Aucun navigateur réel automatisé, appareil mobile, playtest humain ou validation artistique de Ryan n’a été réalisé sur cette révision.** Aucun playtest n’est demandé tant que l’échec du harnais local n’est pas traité ou explicitement arbitré.
