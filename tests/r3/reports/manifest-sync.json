@@ -1,0 +1,16 @@
+{
+  "status": "PASS_LOGICIEL_SEULEMENT",
+  "manifestVersion": "1.2.0",
+  "visualRevision": "2026-12-24-R3",
+  "sourceCommit": "26105a3ccf0057c9bc31b7a5e09d30bfdca8e7e3",
+  "baselineHelperSha256": "84ba73689b3f22b2b5b659addcea78d657eb3e656b40e8e87daa2e6593832577",
+  "candidateHelperSha256": "a9ed9279ddcd733e8a281cf8cb03615cb5405e97853df43e9e52ffa7d72ce9c2",
+  "manifestSha256": "46628ff01ccff11dce0b0251a5473933804208444ffeb02c13ef751101fa87d3",
+  "paletteSha256": "ec15429daa05e49506bcc74b32e5f35381eccfdbebe4b1f44be30ed9aa6643fc",
+  "baseFrames": 15,
+  "bloodVariants": 45,
+  "basePixelSetSha256": "f825442026ca969914752f26a081c4b88d2eca7a70ad33b0c841a5749d76045c",
+  "bloodPixelSetSha256": "e942d540869d125d35788108639b280174254ccf503ebcf3cc81cace282f8f54",
+  "embeddedCandidateBlockExcluded": true,
+  "limits": "Synchronisation et empreintes logicielles seulement. Aucun rendu navigateur ou GPU."
+}

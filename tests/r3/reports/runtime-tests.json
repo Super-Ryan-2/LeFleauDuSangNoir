@@ -1,0 +1,3261 @@
+{
+  "status": "PASS_SOFTWARE_ONLY",
+  "root": ".",
+  "groups": {
+    "formule-et-textures": {
+      "passed": 8,
+      "total": 8
+    },
+    "runtime-rodeurs": {
+      "passed": 21,
+      "total": 21
+    },
+    "mael-tuable": {
+      "passed": 15,
+      "total": 15
+    },
+    "pnj-exterieur": {
+      "passed": 6,
+      "total": 6
+    },
+    "fuite-interieure": {
+      "passed": 189,
+      "total": 189
+    },
+    "continuite-et-quatrieme": {
+      "passed": 79,
+      "total": 79
+    },
+    "fuite-trois-maisons": {
+      "passed": 15,
+      "total": 15
+    },
+    "integration-statique": {
+      "passed": 5,
+      "total": 5
+    }
+  },
+  "checksPassed": 338,
+  "checksTotal": 338,
+  "error": null,
+  "limits": "Exécution Node avec THREE et canvas factices. Cela ne prouve ni WebGL, ni le rendu GPU, ni les entrées physiques, ni le déploiement Pages.",
+  "checks": [
+    {
+      "group": "formule-et-textures",
+      "name": "main-45-25-5-0",
+      "status": "PASS",
+      "detail": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "group": "formule-et-textures",
+      "name": "summon-25-5-0",
+      "status": "PASS",
+      "detail": [
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "group": "formule-et-textures",
+      "name": "invalid-and-death",
+      "status": "PASS",
+      "detail": [
+        0,
+        0,
+        3
+      ]
+    },
+    {
+      "group": "formule-et-textures",
+      "name": "stage-monotonic-hp",
+      "status": "PASS",
+      "detail": [
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "group": "formule-et-textures",
+      "name": "sixty-rodeur-textures",
+      "status": "PASS",
+      "detail": 60
+    },
+    {
+      "group": "formule-et-textures",
+      "name": "rodeur-decoder-never-px",
+      "status": "PASS",
+      "detail": 0
+    },
+    {
+      "group": "formule-et-textures",
+      "name": "nearest-no-mipmaps",
+      "status": "PASS",
+      "detail": {
+        "mag": 1003,
+        "min": 1003,
+        "mipmaps": false,
+        "nearest": 1003,
+        "smoothing": false
+      }
+    },
+    {
+      "group": "formule-et-textures",
+      "name": "preserved-decoder-still-available",
+      "status": "PASS",
+      "detail": 5059
+    },
+    {
+      "group": "runtime-rodeurs",
+      "name": "seven-actors",
+      "status": "PASS",
+      "detail": 7
+    },
+    {
+      "group": "runtime-rodeurs",
+      "name": "five-main-45",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "group": "runtime-rodeurs",
+      "name": "two-summons-25",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "group": "runtime-rodeurs",
+      "name": "four-stages-shared",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "group": "runtime-rodeurs",
+      "name": "main-hit-0",
+      "status": "PASS",
+      "detail": {
+        "hp": 25,
+        "stage": 1,
+        "events": [
+          {
+            "type": "hit",
+            "time": 0,
+            "id": "rodeur-street",
+            "damage": 20,
+            "hp": 25,
+            "bloodStage": 1
+          }
+        ]
+      }
+    },
+    {
+      "group": "runtime-rodeurs",
+      "name": "main-hit-event-0",
+      "status": "PASS",
+      "detail": [
+        {
+          "type": "hit",
+          "time": 0,
+          "id": "rodeur-street",
+          "damage": 20,
+          "hp": 25,
+          "bloodStage": 1
+        }
+      ]
+    },
+    {
+      "group": "runtime-rodeurs",
+      "name": "main-map-stage-0",
+      "status": "PASS",
+      "detail": {
+        "mapStage": 1,
+        "key": "front:0:1"
+      }
+    },
+    {
+      "group": "runtime-rodeurs",
+      "name": "main-hit-1",
+      "status": "PASS",
+      "detail": {
+        "hp": 5,
+        "stage": 2,
+        "events": [
+          {
+            "type": "hit",
+            "time": 0,
+            "id": "rodeur-street",
+            "damage": 20,
+            "hp": 5,
+            "bloodStage": 2
+          }
+        ]
+      }
+    },
+    {
+      "group": "runtime-rodeurs",
+      "name": "main-hit-event-1",
+      "status": "PASS",
+      "detail": [
+        {
+          "type": "hit",
+          "time": 0,
+          "id": "rodeur-street",
+          "damage": 20,
+          "hp": 5,
+          "bloodStage": 2
+        }
+      ]
+    },
+    {
+      "group": "runtime-rodeurs",
+      "name": "main-map-stage-1",
+      "status": "PASS",
+      "detail": {
+        "mapStage": 2,
+        "key": "front:0:2"
+      }
+    },
+    {
+      "group": "runtime-rodeurs",
+      "name": "main-hit-2",
+      "status": "PASS",
+      "detail": {
+        "hp": 0,
+        "stage": 3,
+        "events": [
+          {
+            "type": "hit",
+            "time": 0,
+            "id": "rodeur-street",
+            "damage": 20,
+            "hp": 0,
+            "bloodStage": 3
+          },
+          {
+            "type": "kill",
+            "time": 0,
+            "id": "rodeur-street"
+          }
+        ]
+      }
+    },
+    {
+      "group": "runtime-rodeurs",
+      "name": "main-hit-event-2",
+      "status": "PASS",
+      "detail": [
+        {
+          "type": "hit",
+          "time": 0,
+          "id": "rodeur-street",
+          "damage": 20,
+          "hp": 0,
+          "bloodStage": 3
+        },
+        {
+          "type": "kill",
+          "time": 0,
+          "id": "rodeur-street"
+        }
+      ]
+    },
+    {
+      "group": "runtime-rodeurs",
+      "name": "main-map-stage-2",
+      "status": "PASS",
+      "detail": {
+        "mapStage": 3,
+        "key": "front:0:3"
+      }
+    },
+    {
+      "group": "runtime-rodeurs",
+      "name": "main-kill-once",
+      "status": "PASS",
+      "detail": {
+        "distance": 0,
+        "enemyKills": 1,
+        "bossHits": 0,
+        "damageTaken": 0,
+        "healing": 0,
+        "dashes": 0,
+        "clues": 0
+      }
+    },
+    {
+      "group": "runtime-rodeurs",
+      "name": "objectives-unchanged-by-kill",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "group": "runtime-rodeurs",
+      "name": "dead-not-hit-again",
+      "status": "PASS",
+      "detail": {
+        "result": {
+          "hit": false
+        },
+        "events": []
+      }
+    },
+    {
+      "group": "runtime-rodeurs",
+      "name": "reset-restores-blood",
+      "status": "PASS",
+      "detail": {
+        "hp": 45,
+        "stage": 0,
+        "state": "idle"
+      }
+    },
+    {
+      "group": "runtime-rodeurs",
+      "name": "summon-hit-0",
+      "status": "PASS",
+      "detail": {
+        "result": {
+          "hit": true
+        },
+        "hp": 5,
+        "stage": 2,
+        "events": [
+          {
+            "type": "hit",
+            "time": 0,
+            "id": "boss-add-1",
+            "damage": 20,
+            "hp": 5,
+            "bloodStage": 2
+          }
+        ]
+      }
+    },
+    {
+      "group": "runtime-rodeurs",
+      "name": "summon-map-0",
+      "status": "PASS",
+      "detail": "front:0:2"
+    },
+    {
+      "group": "runtime-rodeurs",
+      "name": "summon-hit-1",
+      "status": "PASS",
+      "detail": {
+        "result": {
+          "hit": true
+        },
+        "hp": 0,
+        "stage": 3,
+        "events": [
+          {
+            "type": "hit",
+            "time": 0,
+            "id": "boss-add-1",
+            "damage": 20,
+            "hp": 0,
+            "bloodStage": 3
+          },
+          {
+            "type": "kill",
+            "time": 0,
+            "id": "boss-add-1"
+          }
+        ]
+      }
+    },
+    {
+      "group": "runtime-rodeurs",
+      "name": "summon-map-1",
+      "status": "PASS",
+      "detail": "front:0:3"
+    },
+    {
+      "group": "mael-tuable",
+      "name": "mael-initial-interaction",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "group": "mael-tuable",
+      "name": "mael-arc-preserved",
+      "status": "PASS",
+      "detail": {
+        "result": {
+          "hit": false
+        },
+        "events": []
+      }
+    },
+    {
+      "group": "mael-tuable",
+      "name": "mael-range-preserved",
+      "status": "PASS",
+      "detail": {
+        "result": {
+          "hit": false
+        },
+        "events": []
+      }
+    },
+    {
+      "group": "mael-tuable",
+      "name": "mael-hit-0",
+      "status": "PASS",
+      "detail": {
+        "hp": 25,
+        "state": "alive",
+        "events": [
+          {
+            "type": "pnjHit",
+            "time": 0,
+            "id": "mael",
+            "damage": 20,
+            "hp": 25
+          }
+        ]
+      }
+    },
+    {
+      "group": "mael-tuable",
+      "name": "mael-event-0",
+      "status": "PASS",
+      "detail": [
+        {
+          "type": "pnjHit",
+          "time": 0,
+          "id": "mael",
+          "damage": 20,
+          "hp": 25
+        }
+      ]
+    },
+    {
+      "group": "mael-tuable",
+      "name": "mael-hit-1",
+      "status": "PASS",
+      "detail": {
+        "hp": 5,
+        "state": "alive",
+        "events": [
+          {
+            "type": "pnjHit",
+            "time": 0,
+            "id": "mael",
+            "damage": 20,
+            "hp": 5
+          }
+        ]
+      }
+    },
+    {
+      "group": "mael-tuable",
+      "name": "mael-event-1",
+      "status": "PASS",
+      "detail": [
+        {
+          "type": "pnjHit",
+          "time": 0,
+          "id": "mael",
+          "damage": 20,
+          "hp": 5
+        }
+      ]
+    },
+    {
+      "group": "mael-tuable",
+      "name": "mael-hit-2",
+      "status": "PASS",
+      "detail": {
+        "hp": 0,
+        "state": "dead",
+        "events": [
+          {
+            "type": "pnjHit",
+            "time": 0,
+            "id": "mael",
+            "damage": 20,
+            "hp": 0
+          },
+          {
+            "type": "pnjKill",
+            "time": 0,
+            "id": "mael"
+          }
+        ]
+      }
+    },
+    {
+      "group": "mael-tuable",
+      "name": "mael-event-2",
+      "status": "PASS",
+      "detail": [
+        {
+          "type": "pnjHit",
+          "time": 0,
+          "id": "mael",
+          "damage": 20,
+          "hp": 0
+        },
+        {
+          "type": "pnjKill",
+          "time": 0,
+          "id": "mael"
+        }
+      ]
+    },
+    {
+      "group": "mael-tuable",
+      "name": "mael-kill-event",
+      "status": "PASS",
+      "detail": [
+        {
+          "type": "pnjHit",
+          "time": 0,
+          "id": "mael",
+          "damage": 20,
+          "hp": 0
+        },
+        {
+          "type": "pnjKill",
+          "time": 0,
+          "id": "mael"
+        }
+      ]
+    },
+    {
+      "group": "mael-tuable",
+      "name": "mael-no-enemy-kill-stat",
+      "status": "PASS",
+      "detail": {
+        "distance": 0,
+        "enemyKills": 0,
+        "bossHits": 0,
+        "damageTaken": 0,
+        "healing": 0,
+        "dashes": 0,
+        "clues": 0
+      }
+    },
+    {
+      "group": "mael-tuable",
+      "name": "mael-objectives-unchanged",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "group": "mael-tuable",
+      "name": "mael-interaction-disabled",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "group": "mael-tuable",
+      "name": "mael-death-completes",
+      "status": "PASS",
+      "detail": {
+        "visible": false,
+        "time": 1.0000000000000002
+      }
+    },
+    {
+      "group": "mael-tuable",
+      "name": "mael-reset",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "group": "pnj-exterieur",
+      "name": "exterior-hit-0",
+      "status": "PASS",
+      "detail": {
+        "hp": 25,
+        "events": [
+          {
+            "type": "pnjHit",
+            "time": 0,
+            "id": "arrival-villager-0",
+            "damage": 20,
+            "hp": 25
+          }
+        ]
+      }
+    },
+    {
+      "group": "pnj-exterieur",
+      "name": "exterior-hit-1",
+      "status": "PASS",
+      "detail": {
+        "hp": 5,
+        "events": [
+          {
+            "type": "pnjHit",
+            "time": 0,
+            "id": "arrival-villager-0",
+            "damage": 20,
+            "hp": 5
+          }
+        ]
+      }
+    },
+    {
+      "group": "pnj-exterieur",
+      "name": "exterior-hit-2",
+      "status": "PASS",
+      "detail": {
+        "hp": 0,
+        "events": [
+          {
+            "type": "pnjHit",
+            "time": 0,
+            "id": "arrival-villager-0",
+            "damage": 20,
+            "hp": 0
+          },
+          {
+            "type": "pnjKill",
+            "time": 0,
+            "id": "arrival-villager-0"
+          }
+        ]
+      }
+    },
+    {
+      "group": "pnj-exterieur",
+      "name": "exterior-kill-state",
+      "status": "PASS",
+      "detail": {
+        "state": "dead",
+        "hidden": false,
+        "interior": false
+      }
+    },
+    {
+      "group": "pnj-exterieur",
+      "name": "exterior-no-interior-duplicate",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "group": "pnj-exterieur",
+      "name": "exterior-reset",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "flee-0-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -122.57095327833947,
+        "z": 7.1063416725919035
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "flee-0-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -122.57095327833947,
+        "z": 7.1063416725919035
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "flee-1-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -122.64190655667895,
+        "z": 7.012683345183808
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "flee-1-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -122.64190655667895,
+        "z": 7.012683345183808
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "flee-2-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -122.71285983501842,
+        "z": 6.919025017775712
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "flee-2-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -122.71285983501842,
+        "z": 6.919025017775712
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "flee-3-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -122.7838131133579,
+        "z": 6.825366690367616
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "flee-3-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -122.7838131133579,
+        "z": 6.825366690367616
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "flee-4-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -122.85476639169737,
+        "z": 6.7317083629595205
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "flee-4-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -122.85476639169737,
+        "z": 6.7317083629595205
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "flee-5-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -122.92571967003684,
+        "z": 6.638050035551425
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "flee-5-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -122.92571967003684,
+        "z": 6.638050035551425
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "flee-6-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -122.99667294837631,
+        "z": 6.544391708143329
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "flee-6-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -122.99667294837631,
+        "z": 6.544391708143329
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "flee-7-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -123.06762622671579,
+        "z": 6.450733380735233
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "flee-7-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -123.06762622671579,
+        "z": 6.450733380735233
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "flee-8-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -123.13857950505526,
+        "z": 6.357075053327137
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "flee-8-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -123.13857950505526,
+        "z": 6.357075053327137
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "flee-9-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -123.20953278339474,
+        "z": 6.263416725919042
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "flee-9-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -123.20953278339474,
+        "z": 6.263416725919042
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "flee-moves-away",
+      "status": "PASS",
+      "detail": {
+        "initialDistance": 4.14004830889689,
+        "fledDistance": 5.315048308896928,
+        "x": -123.20953278339474,
+        "z": 6.263416725919042
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "pause-freezes-flee",
+      "status": "PASS",
+      "detail": {
+        "x": -123.20953278339474,
+        "z": 6.263416725919042,
+        "map": {
+          "metadata": {
+            "version": 4.5,
+            "type": "Texture",
+            "generator": "Texture.toJSON"
+          },
+          "uuid": "BA49C13A-C25F-4E29-B658-F00847A41602",
+          "name": "",
+          "mapping": 300,
+          "repeat": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "center": [
+            0,
+            0
+          ],
+          "rotation": 0,
+          "wrap": [
+            1001,
+            1001
+          ],
+          "format": 1023,
+          "type": 1009,
+          "encoding": 3001,
+          "minFilter": 1003,
+          "magFilter": 1003,
+          "anisotropy": 1,
+          "flipY": true,
+          "premultiplyAlpha": false,
+          "unpackAlignment": 4,
+          "image": "CC159C47-5DCB-4951-9C41-5CD8543CECA3"
+        },
+        "state": "fleeing"
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "exit-preserves-position",
+      "status": "PASS",
+      "detail": {
+        "x": -123.20953278339474,
+        "z": 6.263416725919042,
+        "state": "inside"
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "reentry-resumes_without_reset",
+      "status": "PASS",
+      "detail": {
+        "x": -123.28048606173421,
+        "z": 6.169758398510946
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-0-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -123.35143934007368,
+        "z": 6.07610007110285
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-0-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -123.35143934007368,
+        "z": 6.07610007110285
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-1-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -123.42239261841316,
+        "z": 5.982441743694754
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-1-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -123.42239261841316,
+        "z": 5.982441743694754
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-2-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -123.49334589675263,
+        "z": 5.888783416286659
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-2-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -123.49334589675263,
+        "z": 5.888783416286659
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-3-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -123.5642991750921,
+        "z": 5.795125088878564
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-3-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -123.5642991750921,
+        "z": 5.795125088878564
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-4-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -123.63525245343158,
+        "z": 5.701466761470469
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-4-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -123.63525245343158,
+        "z": 5.701466761470469
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-5-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -123.70620573177105,
+        "z": 5.607808434062374
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-5-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -123.70620573177105,
+        "z": 5.607808434062374
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-6-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -123.77715901011052,
+        "z": 5.514150106654279
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-6-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -123.77715901011052,
+        "z": 5.514150106654279
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-7-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -123.84811228845,
+        "z": 5.420491779246184
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-7-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -123.84811228845,
+        "z": 5.420491779246184
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-8-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -123.91906556678947,
+        "z": 5.326833451838089
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-8-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -123.91906556678947,
+        "z": 5.326833451838089
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-9-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -123.99001884512894,
+        "z": 5.233175124429994
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-9-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -123.99001884512894,
+        "z": 5.233175124429994
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-10-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -124.06097212346842,
+        "z": 5.1395167970219
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-10-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -124.06097212346842,
+        "z": 5.1395167970219
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-11-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -124.13192540180789,
+        "z": 5.045858469613805
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-11-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -124.13192540180789,
+        "z": 5.045858469613805
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-12-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -124.20287868014736,
+        "z": 4.95220014220571
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-12-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -124.20287868014736,
+        "z": 4.95220014220571
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-13-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -124.27383195848684,
+        "z": 4.858541814797615
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-13-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -124.27383195848684,
+        "z": 4.858541814797615
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-14-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -124.34478523682631,
+        "z": 4.76488348738952
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-14-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -124.34478523682631,
+        "z": 4.76488348738952
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-15-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -124.41573851516578,
+        "z": 4.671225159981425
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-15-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -124.41573851516578,
+        "z": 4.671225159981425
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-16-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -124.48669179350526,
+        "z": 4.57756683257333
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-16-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -124.48669179350526,
+        "z": 4.57756683257333
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-17-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -124.55764507184473,
+        "z": 4.483908505165235
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-17-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -124.55764507184473,
+        "z": 4.483908505165235
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-18-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -124.6285983501842,
+        "z": 4.3902501777571405
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-18-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -124.6285983501842,
+        "z": 4.3902501777571405
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-19-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -124.69955162852368,
+        "z": 4.296591850349046
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-19-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -124.69955162852368,
+        "z": 4.296591850349046
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-20-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -124.77050490686315,
+        "z": 4.202933522940951
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-20-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -124.77050490686315,
+        "z": 4.202933522940951
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-21-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -124.84145818520263,
+        "z": 4.109275195532856
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-21-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -124.84145818520263,
+        "z": 4.109275195532856
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-22-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -124.9124114635421,
+        "z": 4.015616868124761
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-22-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -124.9124114635421,
+        "z": 4.015616868124761
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-23-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -124.98336474188157,
+        "z": 3.9219585407166666
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-23-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -124.98336474188157,
+        "z": 3.9219585407166666
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-24-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -125.05431802022105,
+        "z": 3.828300213308572
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-24-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -125.05431802022105,
+        "z": 3.828300213308572
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-25-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -125.12527129856052,
+        "z": 3.7346418859004777
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-25-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -125.12527129856052,
+        "z": 3.7346418859004777
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-26-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -125.1962245769,
+        "z": 3.6409835584923833
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-26-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -125.1962245769,
+        "z": 3.6409835584923833
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-27-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -125.26717785523947,
+        "z": 3.547325231084289
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-27-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -125.26717785523947,
+        "z": 3.547325231084289
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-28-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -125.33813113357894,
+        "z": 3.4536669036761944
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-28-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -125.33813113357894,
+        "z": 3.4536669036761944
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-29-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -125.40908441191841,
+        "z": 3.3600085762681
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-29-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -125.40908441191841,
+        "z": 3.3600085762681
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-30-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -125.48003769025789,
+        "z": 3.2663502488600056
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-30-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -125.48003769025789,
+        "z": 3.2663502488600056
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-31-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -125.55099096859736,
+        "z": 3.172691921451911
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-31-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -125.55099096859736,
+        "z": 3.172691921451911
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-32-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -125.62194424693683,
+        "z": 3.0790335940438167
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-32-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -125.62194424693683,
+        "z": 3.0790335940438167
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-33-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -125.69289752527631,
+        "z": 2.9853752666357227
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-33-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -125.69289752527631,
+        "z": 2.9853752666357227
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-34-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -125.76385080361578,
+        "z": 2.8917169392276287
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-34-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -125.76385080361578,
+        "z": 2.8917169392276287
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-35-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -125.83480408195526,
+        "z": 2.7980586118195347
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-35-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -125.83480408195526,
+        "z": 2.7980586118195347
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-36-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -125.90575736029473,
+        "z": 2.7044002844114408
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-36-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -125.90575736029473,
+        "z": 2.7044002844114408
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-37-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -125.9767106386342,
+        "z": 2.6107419570033468
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-37-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -125.9767106386342,
+        "z": 2.6107419570033468
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-38-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -126.04766391697368,
+        "z": 2.517083629595253
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-38-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -126.04766391697368,
+        "z": 2.517083629595253
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-39-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -126.11861719531315,
+        "z": 2.423425302187159
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-39-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -126.11861719531315,
+        "z": 2.423425302187159
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-40-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -126.18957047365262,
+        "z": 2.329766974779065
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-40-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -126.18957047365262,
+        "z": 2.329766974779065
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-41-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -126.2605237519921,
+        "z": 2.236108647370971
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-41-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -126.2605237519921,
+        "z": 2.236108647370971
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-42-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -126.33147703033157,
+        "z": 2.142450319962877
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-42-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -126.33147703033157,
+        "z": 2.142450319962877
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-43-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -126.40243030867104,
+        "z": 2.048791992554783
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-43-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -126.40243030867104,
+        "z": 2.048791992554783
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-44-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -126.47338358701052,
+        "z": 1.9551336651466888
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-44-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -126.47338358701052,
+        "z": 1.9551336651466888
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-45-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -126.54433686534999,
+        "z": 1.8614753377385949
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-45-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -126.54433686534999,
+        "z": 1.8614753377385949
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-46-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -126.61529014368946,
+        "z": 1.7678170103305009
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-46-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -126.61529014368946,
+        "z": 1.7678170103305009
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-47-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -126.68624342202894,
+        "z": 1.6741586829224069
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-47-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -126.68624342202894,
+        "z": 1.6741586829224069
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-48-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -126.75719670036841,
+        "z": 1.580500355514313
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-48-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -126.75719670036841,
+        "z": 1.580500355514313
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-49-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -126.82814997870788,
+        "z": 1.4868420281062191
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-49-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -126.82814997870788,
+        "z": 1.4868420281062191
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-50-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -126.89910325704736,
+        "z": 1.3931837006981254
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-50-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -126.89910325704736,
+        "z": 1.3931837006981254
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-51-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -126.97005653538683,
+        "z": 1.2995253732900316
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-51-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -126.97005653538683,
+        "z": 1.2995253732900316
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-52-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -127.0410098137263,
+        "z": 1.2058670458819378
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-52-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -127.0410098137263,
+        "z": 1.2058670458819378
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-53-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -127.11196309206578,
+        "z": 1.112208718473844
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-53-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -127.11196309206578,
+        "z": 1.112208718473844
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-54-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -127.18291637040525,
+        "z": 1.0185503910657503
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-54-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -127.18291637040525,
+        "z": 1.0185503910657503
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-55-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -127.25386964874473,
+        "z": 0.9248920636576565
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-55-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -127.25386964874473,
+        "z": 0.9248920636576565
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-56-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -127.3248229270842,
+        "z": 0.8312337362495628
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-56-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -127.3248229270842,
+        "z": 0.8312337362495628
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-57-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -127.39577620542367,
+        "z": 0.737575408841469
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-57-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -127.39577620542367,
+        "z": 0.737575408841469
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-58-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -127.46672948376315,
+        "z": 0.6439170814333752
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-58-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -127.46672948376315,
+        "z": 0.6439170814333752
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-59-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -127.53768276210262,
+        "z": 0.5502587540252815
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-59-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -127.53768276210262,
+        "z": 0.5502587540252815
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-60-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -127.6086360404421,
+        "z": 0.45660042661718775
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-60-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -127.6086360404421,
+        "z": 0.45660042661718775
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-61-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -127.67958931878157,
+        "z": 0.3629420992090941
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-61-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -127.67958931878157,
+        "z": 0.3629420992090941
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-62-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -127.75054259712104,
+        "z": 0.26928377180100044
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-62-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -127.75054259712104,
+        "z": 0.26928377180100044
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-63-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -127.82149587546051,
+        "z": 0.17562544439290678
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-63-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -127.82149587546051,
+        "z": 0.17562544439290678
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-64-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -127.89244915379999,
+        "z": 0.08196711698481313
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-64-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -127.89244915379999,
+        "z": 0.08196711698481313
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-65-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -127.96340243213946,
+        "z": -0.011691210423280474
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-65-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -127.96340243213946,
+        "z": -0.011691210423280474
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-66-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -128.03435571047893,
+        "z": -0.10534953783137407
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-66-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -128.03435571047893,
+        "z": -0.10534953783137407
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-67-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -128.1053089888184,
+        "z": -0.19900786523946767
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-67-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -128.1053089888184,
+        "z": -0.19900786523946767
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-68-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -128.17626226715785,
+        "z": -0.29266619264756133
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-68-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -128.17626226715785,
+        "z": -0.29266619264756133
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-69-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -128.2472155454973,
+        "z": -0.386324520055655
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-69-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -128.2472155454973,
+        "z": -0.386324520055655
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-70-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -128.31816882383677,
+        "z": -0.47998284746374875
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-70-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -128.31816882383677,
+        "z": -0.47998284746374875
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-71-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -128.38912210217623,
+        "z": -0.5736411748718425
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-71-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -128.38912210217623,
+        "z": -0.5736411748718425
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-72-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -128.4600753805157,
+        "z": -0.6672995022799363
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-72-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -128.4600753805157,
+        "z": -0.6672995022799363
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-73-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -128.53102865885515,
+        "z": -0.7609578296880302
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-73-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -128.53102865885515,
+        "z": -0.7609578296880302
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-74-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -128.6019819371946,
+        "z": -0.854616157096124
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-74-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -128.6019819371946,
+        "z": -0.854616157096124
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-75-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -128.67293521553407,
+        "z": -0.9482744845042179
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-75-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -128.67293521553407,
+        "z": -0.9482744845042179
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-76-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -128.74388849387353,
+        "z": -1.041932811912312
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-76-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -128.74388849387353,
+        "z": -1.041932811912312
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-77-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -128.814841772213,
+        "z": -1.135591139320406
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-77-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -128.814841772213,
+        "z": -1.135591139320406
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-78-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -128.88579505055245,
+        "z": -1.2292494667284999
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-78-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -128.88579505055245,
+        "z": -1.2292494667284999
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-79-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -128.9567483288919,
+        "z": -1.322907794136594
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "corner-79-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -128.9567483288919,
+        "z": -1.322907794136594
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "single-interior-target",
+      "status": "PASS",
+      "detail": [
+        "arrival-villager-1"
+      ]
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "interior-hit-0",
+      "status": "PASS",
+      "detail": {
+        "hp": 25,
+        "events": [
+          {
+            "type": "pnjHit",
+            "time": 0,
+            "id": "arrival-villager-1",
+            "damage": 20,
+            "hp": 25
+          }
+        ]
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "interior-hit-1",
+      "status": "PASS",
+      "detail": {
+        "hp": 5,
+        "events": [
+          {
+            "type": "pnjHit",
+            "time": 0,
+            "id": "arrival-villager-1",
+            "damage": 20,
+            "hp": 5
+          }
+        ]
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "interior-hit-2",
+      "status": "PASS",
+      "detail": {
+        "hp": 0,
+        "events": [
+          {
+            "type": "pnjHit",
+            "time": 0,
+            "id": "arrival-villager-1",
+            "damage": 20,
+            "hp": 0
+          },
+          {
+            "type": "pnjKill",
+            "time": 0,
+            "id": "arrival-villager-1"
+          }
+        ]
+      }
+    },
+    {
+      "group": "fuite-interieure",
+      "name": "interior-death-no-duplicate",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "fourth-stays-visible",
+      "status": "PASS",
+      "detail": {
+        "closed": 1,
+        "arrived": true,
+        "hidden": false,
+        "visible": true
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "fourth-no-interior",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "fourth-no-repeat-or-teleport",
+      "status": "PASS",
+      "detail": {
+        "closedAgain": 0,
+        "position": [
+          21.78,
+          0.9,
+          3.0300000000000002
+        ]
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "fourth-killable",
+      "status": "PASS",
+      "detail": {
+        "hp": 0,
+        "state": "dead"
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "late-handoff-single-inside",
+      "status": "PASS",
+      "detail": {
+        "hidden": true,
+        "exterior": false,
+        "interior": true,
+        "state": "inside"
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "early-handoff-entering",
+      "status": "PASS",
+      "detail": {
+        "state": "entering",
+        "x": -80,
+        "z": 10.5
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-1-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -80.01923365890308,
+        "z": 10.477761081893313
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-1-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -80.01923365890308,
+        "z": 10.477761081893313
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-no-duplicate-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-2-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -80.07453042824943,
+        "z": 10.41382419233659
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-2-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -80.07453042824943,
+        "z": 10.41382419233659
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-no-duplicate-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-3-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -80.16228399699474,
+        "z": 10.312359128474831
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-3-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -80.16228399699474,
+        "z": 10.312359128474831
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-no-duplicate-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-4-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -80.27888805409466,
+        "z": 10.177535687453043
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-4-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -80.27888805409466,
+        "z": 10.177535687453043
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-no-duplicate-4",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-5-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -80.42073628850488,
+        "z": 10.013523666416228
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-5-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -80.42073628850488,
+        "z": 10.013523666416228
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-no-duplicate-5",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-6-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -80.58422238918106,
+        "z": 9.824492862509391
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-6-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -80.58422238918106,
+        "z": 9.824492862509391
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-no-duplicate-6",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-7-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -80.76574004507889,
+        "z": 9.614613072877535
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-7-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -80.76574004507889,
+        "z": 9.614613072877535
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-no-duplicate-7",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-8-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -80.96168294515402,
+        "z": 9.388054094665666
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-8-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -80.96168294515402,
+        "z": 9.388054094665666
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-no-duplicate-8",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-9-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -81.16844477836213,
+        "z": 9.148985725018782
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-9-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -81.16844477836213,
+        "z": 9.148985725018782
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-no-duplicate-9",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-10-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -81.38241923365891,
+        "z": 8.901577761081894
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-10-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -81.38241923365891,
+        "z": 8.901577761081894
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-no-duplicate-10",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-11-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -81.6,
+        "z": 8.65
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-11-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -81.6,
+        "z": 8.65
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-no-duplicate-11",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-12-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -81.8175807663411,
+        "z": 8.398422238918107
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-12-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -81.8175807663411,
+        "z": 8.398422238918107
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-no-duplicate-12",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-13-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -82.03155522163787,
+        "z": 8.151014274981218
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-13-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -82.03155522163787,
+        "z": 8.151014274981218
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-no-duplicate-13",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-14-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -82.23831705484598,
+        "z": 7.911945905334335
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-14-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -82.23831705484598,
+        "z": 7.911945905334335
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-no-duplicate-14",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-15-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -82.43425995492112,
+        "z": 7.685386927122464
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-15-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -82.43425995492112,
+        "z": 7.685386927122464
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-no-duplicate-15",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-16-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -82.61577761081894,
+        "z": 7.475507137490609
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-16-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -82.61577761081894,
+        "z": 7.475507137490609
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-no-duplicate-16",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-17-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -82.77926371149512,
+        "z": 7.286476333583772
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-17-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -82.77926371149512,
+        "z": 7.286476333583772
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-no-duplicate-17",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-18-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -82.92111194590534,
+        "z": 7.122464312546958
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-18-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -82.92111194590534,
+        "z": 7.122464312546958
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-no-duplicate-18",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-19-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -83.03771600300526,
+        "z": 6.987640871525168
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-19-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -83.03771600300526,
+        "z": 6.987640871525168
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-no-duplicate-19",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-20-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -83.12546957175057,
+        "z": 6.886175807663411
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-20-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -83.12546957175057,
+        "z": 6.886175807663411
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-no-duplicate-20",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-21-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -83.18076634109693,
+        "z": 6.822238918106686
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-21-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -83.18076634109693,
+        "z": 6.822238918106686
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-no-duplicate-21",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-22-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -83.28980424931218,
+        "z": 6.72422766464285
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-22-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -83.28980424931218,
+        "z": 6.72422766464285
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-no-duplicate-22",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-23-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -83.37960849862436,
+        "z": 6.6484553292857
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-23-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -83.37960849862436,
+        "z": 6.6484553292857
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-no-duplicate-23",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-24-bounds",
+      "status": "PASS",
+      "detail": {
+        "x": -83.46941274793654,
+        "z": 6.5726829939285505
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-24-obstacles",
+      "status": "PASS",
+      "detail": {
+        "x": -83.46941274793654,
+        "z": 6.5726829939285505
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-no-duplicate-24",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "handoff-no-pop",
+      "status": "PASS",
+      "detail": 0.3326150323610751
+    },
+    {
+      "group": "fuite-trois-maisons",
+      "name": "house1-flees",
+      "status": "PASS",
+      "detail": {
+        "initialDistance": 2.999999999999999,
+        "distanceAfterTen": 4.17499999999994
+      }
+    },
+    {
+      "group": "fuite-trois-maisons",
+      "name": "house1-all-steps-contained",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "group": "fuite-trois-maisons",
+      "name": "house1-obstacle-contact",
+      "status": "PASS",
+      "detail": {
+        "minimumCabinetClearance": -6.772360450213455e-15,
+        "cabinet": {
+          "x": -89.39,
+          "z": 7.5,
+          "r": 0.89,
+          "kind": "cabinet",
+          "yaw": 1.5707963267948966
+        }
+      }
+    },
+    {
+      "group": "fuite-trois-maisons",
+      "name": "house1-no-pop",
+      "status": "PASS",
+      "detail": 0.11763719918094341
+    },
+    {
+      "group": "fuite-trois-maisons",
+      "name": "house1-still-fleeing",
+      "status": "PASS",
+      "detail": "fleeing"
+    },
+    {
+      "group": "fuite-trois-maisons",
+      "name": "house2-flees",
+      "status": "PASS",
+      "detail": {
+        "initialDistance": 3.0000000000000018,
+        "distanceAfterTen": 4.174999999999944
+      }
+    },
+    {
+      "group": "fuite-trois-maisons",
+      "name": "house2-all-steps-contained",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "group": "fuite-trois-maisons",
+      "name": "house2-obstacle-contact",
+      "status": "PASS",
+      "detail": {
+        "minimumCabinetClearance": -5.218048215738236e-15,
+        "cabinet": {
+          "x": -131.39,
+          "z": 7.5,
+          "r": 0.89,
+          "kind": "cabinet",
+          "yaw": 1.5707963267948966
+        }
+      }
+    },
+    {
+      "group": "fuite-trois-maisons",
+      "name": "house2-no-pop",
+      "status": "PASS",
+      "detail": 0.11750000000000839
+    },
+    {
+      "group": "fuite-trois-maisons",
+      "name": "house2-still-fleeing",
+      "status": "PASS",
+      "detail": "fleeing"
+    },
+    {
+      "group": "fuite-trois-maisons",
+      "name": "house3-flees",
+      "status": "PASS",
+      "detail": {
+        "initialDistance": 3,
+        "distanceAfterTen": 4.1750000000000025
+      }
+    },
+    {
+      "group": "fuite-trois-maisons",
+      "name": "house3-all-steps-contained",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "group": "fuite-trois-maisons",
+      "name": "house3-obstacle-contact",
+      "status": "PASS",
+      "detail": {
+        "minimumCabinetClearance": -8.326672684688674e-15,
+        "cabinet": {
+          "x": -169.39,
+          "z": 5,
+          "r": 0.89,
+          "kind": "cabinet",
+          "yaw": 1.5707963267948966
+        }
+      }
+    },
+    {
+      "group": "fuite-trois-maisons",
+      "name": "house3-no-pop",
+      "status": "PASS",
+      "detail": 0.11765954397405642
+    },
+    {
+      "group": "fuite-trois-maisons",
+      "name": "house3-still-fleeing",
+      "status": "PASS",
+      "detail": "fleeing"
+    },
+    {
+      "group": "integration-statique",
+      "name": "additional-target-provider",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "group": "integration-statique",
+      "name": "mission-geometry-for-flee",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "group": "integration-statique",
+      "name": "world-step-and-zone-passed",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "group": "integration-statique",
+      "name": "pnj-events-separate",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "group": "integration-statique",
+      "name": "respawn-existing-pnj-continuity-preserved",
+      "status": "PASS",
+      "detail": null
+    }
+  ],
+  "reportPath": "tests/r3/reports/runtime-tests.json"
+}
