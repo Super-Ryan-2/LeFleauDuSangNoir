@@ -193,7 +193,7 @@ Trois vannes portent les symboles de l’œil, de la main et du cœur. Il faut l
 2. La main.
 3. Le cœur.
 
-> **Arbitrage d’implémentation du 23 décembre 2026 :** dans la candidate Pages, l’ordre **œil, main, cœur** et la vanne suivante **1/3, 2/3, 3/3** sont affichés explicitement. Les interactions exigent proximité et regard. `#path-refuge` double de volume, tandis que seules `#mill-door` et `#mill-path-exit` deviennent automatiques. `exit-path` reste manuel après le rite. Ces précisions décrivent l’implémentation demandée par Ryan, pas une réécriture du canon narratif.
+> **Arbitrages d’implémentation des 23 et 24 décembre 2026, propres à la candidate Pages :** les acquis de `9a93ee0` et `4268e1e` sont conservés. `#mill-hide` est remplacé par `#mill-puzzle-note` facultative, qui donne œil, main, cœur et la réinitialisation ; une erreur réinitialise sans poursuite ni dégât et `#house1-hide` reste. Les vannes sont texturées avec les palettes existantes. Les anciens `exit-path` et `exit-finish` ne sont plus créés dans cette candidate. Ces exceptions ne réécrivent pas silencieusement le canon de poursuite/cachette ci-dessous.
 Une erreur libère un flux de sang noir et déclenche une poursuite. Le joueur doit éteindre sa lanterne et se cacher sous le plancher du moulin avant de pouvoir réessayer. S’il reste bloqué, il peut revenir lire le registre de la chapelle ; aucun villageois ne donne la solution à sa place.
 
 Le bon enchaînement coupe l’arrivée de Sang Noir dans le moulin et expose le Cœur de cendre de la Mère des Cendres. Le boss peut alors être blessé. Sans dash ni contre, le joueur doit utiliser ses déplacements lents, le décor et les temps de récupération très annoncés du boss pour attaquer le cœur exposé.
@@ -205,6 +205,8 @@ Le bon enchaînement coupe l’arrivée de Sang Noir dans le moulin et expose le
 Les flammes noires reculent et le puits se calme. Le joueur croit avoir accompli un rite de purification. En réalité, il vient d’accomplir la première étape du rituel du Porteur.
 
 > **Capacité débloquée : Pas de cendre.** Une courte ruée dans la direction du mouvement, utilisable pour esquiver ou franchir un obstacle. Les points de vie maximum augmentent également.
+
+> **Fin de rite dans la candidate `37511de4` :** après la récompense, fondu de 2,4 s, maintien noir de 0,8 s et retour au menu. Ce retour est un choix d’implémentation, pas une validation narrative. La zone `exit`, `exit-path`/`exit-finish` et l’ancien tutoriel de sortie sont supprimés dans cette candidate ; le canon ci-dessous demeure inchangé.
 
 Sur le chemin de sortie, un trou de 5 mètres puis une ligne de flammes apprennent le dash sans ennemi. Une chute ou un contact avec le feu ramène simplement au début de ce court passage.
 
@@ -687,7 +689,9 @@ Pour les boss 4 et 5, les compteurs de contres se réinitialisent après chaque 
 - **Arène :** intérieur circulaire du moulin, avec quatre piliers et une trappe sous le plancher.
 - **Point faible :** le Cœur de cendre, exposé après l’énigme des vannes. Les coups sur le cœur infligent deux fois plus de dégâts.
 
-- **Présentation candidate :** trois frames natives **64 × 80**, `idle`, `windup` et `dead`, numérisées depuis la référence validée avec les 43 couleurs existantes, RLE hors ligne et `daRawFill` sans `px()`. Le billboard mesure **4 × 5 m**. Cette implémentation est inspectée seulement logiciellement et attend le jugement de Ryan dans le jeu.
+- **Présentation candidate `37511de4` :** trois frames natives **64 × 80** et palettes existantes conservées. Billboard vivant inchangé à **4 × 5 m** dans une arène `interiorHeight: 7`. À la mort, la frame `dead` est horizontale et persistante à `y=0.08`, sans double rotation ; `deadOpaqueBounds [2,38,61,77]` et halo thoracique masqué. `#heart-relic` utilise la cible séparée `digitizedRelic`, 17 × 27 pixels, 222 pixels opaques et sept couleurs existantes. Inspection logicielle seulement, jugement de Ryan requis.
+- **Frappe candidate `groundSlam` :** remplace `embrace` dans cette candidate. Deux mains et deux télégraphes au sol, 25 dégâts même pendant un saut, pose de 0,22 s et rayon de 0,88 m. Les autres mécanismes et les 450 PV sont préservés.
+
 **Phase 1, de 100 à 50 % de santé :**
 
 - **Balayage de braise :** 18 dégâts, bras lumineux pendant 0,9 seconde. À la demande explicite de Ryan le 23 décembre 2026, le joueur peut reculer, se placer sur le côté ou sauter : une hauteur d’au moins 0,35 m au moment de l’impact évite cette attaque uniquement. Les autres attaques restent dangereuses pendant un saut. Chaque coup du boss remplace une impulsion de tremblement d’écran bornée à **0,32 s**, désactivable dans les réglages de confort.

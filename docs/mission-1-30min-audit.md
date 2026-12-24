@@ -1,68 +1,49 @@
-# Audit de la mission 1 : interactions, moulin et Mère des Cendres
+# Audit technique de la mission 1, candidate `37511de4`
 
-**Runtime audité :** [`4268e1e`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/4268e1e24c865e37b05602fde65a3e7e731f7b79), après [`9a93ee0`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/9a93ee0826ce6608d84c176a8d70d0b185dabe2f). **Nature des preuves :** tests statiques, simulations Node avec DOM, renderer et Web Audio factices, vrais algorithmes de collision et de déplacement dans le harnais, inspections logicielles et lectures Pages partielles. **Aucun navigateur réel, WebGL interactif, console réelle, capture GPU, écoute réelle, mesure de performance ou playtest humain n’est disponible.**
+## Périmètre et commits
 
-Le commit documentaire ne contient pas son propre SHA. Le HEAD de `main` après publication et le journal post-push séparé font foi pour l’identification du lot documentaire. Les statistiques GitHub des commits runtime sont autoritaires : `9a93ee0` compte **512 ajouts et 149 suppressions sur six scripts**, `4268e1e` compte **100 ajouts et 69 suppressions sur quatre scripts**. Les diffs locaux utilisent un autre algorithme et ne sont pas confondus avec ces statistiques.
+Six demandes de Ryan du 24 décembre 2026 : sol devant `#mill-door`, note remplaçant `#mill-hide` et vannes texturées, arène plus haute et frappe des deux mains, cadavre au sol et `#heart-relic` colorée, bouton F3 Appliquer, fondu après le rite sans sortie ni mini-tutoriel.
 
-## Constat
+Baseline documentaire : `1d74805d6a54f58a5711e27b5423c8e0efcdcbbc`. Candidate runtime : `37511de4d6a9c2a6d3495613852e628c8b235b26`.
 
-Ryan a signalé des portes interactives depuis le milieu de la route, des objets sélectionnables dans le dos, un refuge trop petit, une sortie de chemin au milieu du parcours, des icônes et portes flottantes, un extérieur de moulin ressemblant à une maison étirée, des barricades qui ressemblent à des maisons, une cachette volant au-dessus du sol, une énigme peu explicite, un design de boss refusé et un besoin de retour de force visuel sur ses coups.
+- [`b911919`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/b911919f08022e3c3ec0356276efe9cfa362b5ff) (30/6, 3 fichiers) : Corrige le sol du moulin et la saisie des PV.
+- [`73726b5`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/73726b5f1672c003dfa2c3f599b0fd40351f269e) (38/72, 4 fichiers) : Remplace la cachette du moulin par une note et texture les vannes.
+- [`1307c7d`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/1307c7decd6f85eb8e81cc86997060a84e138c19) (285/54, 4 fichiers) : Corrige l’arène, les attaques et la relique de la Mère.
+- [`37511de`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/37511de4d6a9c2a6d3495613852e628c8b235b26) (62/120, 5 fichiers) : Termine le rite par un fondu au noir.
 
-## Cause probable
+Le lot documentaire est séparé et ne contient pas le SHA de son propre commit. Les statistiques GitHub ci-dessus sont autoritaires ; les diffs locaux utilisent un autre algorithme.
 
-Les anciennes cibles utilisaient surtout des zones de proximité et des représentations `legacyIcon`. Plusieurs supports visuels et colliders n’étaient pas pensés comme un ensemble dans la scène complète. Le moulin extérieur reprenait un volume fermé trop étiré. L’énigme renvoyait à une note non canonique au lieu d’afficher la séquence du registre. L’ancien `drawMere` procédural ne reprenait pas la référence validée. Le balayage ne distinguait pas le saut et les coups du boss ne déclenchaient pas d’impulsion de caméra dédiée.
+## Constats, causes et actions
 
-## Action
-
-### Interactions et chemin dans `9a93ee0`
-
-- Rayon divisé par deux sur les **18 portes physiques**, sorties comprises. Sélection **E** par proximité et cône de regard, cible la plus centrée en cas de concours. Aucune visée d’arme ajoutée.
-- `#path-refuge` double de volume, avec interaction réduite sur son seuil. Seules `#mill-door` et `#mill-path-exit` sont automatiques, avec verrou de réentrance. `exit-path` reste manuel après le rite. `exit-finish` est une action entre deux barrières R2.
-- Icônes `legacyIcon` et anneaux de guidage monde absents des dix zones inspectées. Les identifiants F3 restent des outils de développement.
-- `millExterior` ouvert en L de **36 × 40 m**, sans plafond de maison étirée et sans nouveau décor 3D non arbitré. Façade, roue et props R2 existants.
-- `#mill-barricade-1` et `#mill-barricade-2` sont des poutres et poteaux. Modèle et collider se déplacent ensemble et libèrent le passage. `#mill-hide` est une trappe à charnière au contact du plancher. Les portes de retour et d’arène sont adossées à des murs et le jeton est posé sur son tonneau.
-- Énigme explicite **œil, main, cœur**, vanne suivante **1/3, 2/3, 3/3**. Ancienne note non canonique supprimée. Seules `arena-door` et `path-mill-sign` changent ; les deux pages du registre sont préservées.
-
-### Boss et finitions dans `4268e1e`
-
-- Ancien `drawMere` supprimé. Trois frames natives **64 × 80**, RLE hors ligne décodé par `daRawFill` sans `px()`, **43 couleurs existantes**, billboard **4 × 5 m**, Cœur **[34,31]**.
-- Balayage de **18 dégâts** évitable uniquement par un saut d’au moins **0,35 m** ou en sortant du cône. Pluie, étreinte et ligne de feu restent dangereuses pendant un saut.
-- Chaque `bossStrike` remplace une impulsion de tremblement de **0,32 s**, avec enveloppe quadratique. `shakeEnabled` la désactive et la réinitialise.
-
-## Validation
-
-Les catégories suivantes sont distinctes et **ne sont pas additionnées** :
-
-| Catégorie | Résultat | Limite |
+| Demande | Constat et cause confirmée par le code | Action dans la candidate |
 | --- | --- | --- |
-| Assets de la Mère | **34 PASS** | RLE, palette et pixels, pas rendu GPU |
-| Runtime simulé | **91 PASS**, 44 rendus factices, `finalMode: "playing"` | DOM, renderer et Web Audio factices |
-| Préservation | **17 PASS** | Comparaisons statiques et simulées |
-| Invariants finaux | **98 PASS** | Méta-contrôles relisant aussi les rapports, non additifs |
-| Continuité PNJ | **123 PASS**, aucun avertissement Three.js | Continuité perçue non mesurée |
-| Chemins village et refuge | **7 PASS**, 4/4 parcours | Grille 1 m et vrai `movePlayer` simulé |
-| Interactions moulin | **72 PASS** | Runtime simulé avec vraies fonctions du jeu |
-| Chemins moulin | **38 PASS**, 21/21 parcours, 3 transitions automatiques | Pas de fluidité ou confort réel mesuré |
-| Scène moulin | **23 PASS**, `PASS_PARTIAL_SOFTWARE_ONLY` | Boxes Three.js, pas capture WebGL |
-| Contre-tests | **14 boss**, **16 moulin**, **3 finaux** détectés | Copies jetables, puis rejeux candidat 2, 3 et 3 suites |
+| Sol | Deux plans se chevauchaient sur 6,12 m² à `y=-0,02`, avec risque de z-fighting devant `#mill-door`. | Trois segments, union 105,48 m², recouvrement 0, précision 0,001 m ; second segment 22,2 m et bande `x=[6 ; 6,2]`. |
+| Note et vannes | `#mill-hide` imposait une cachette et les vannes étaient blanches. | `#mill-puzzle-note` facultative avec œil, main, cœur et réinitialisation ; erreur sans poursuite ni dégât ; trois matières texturées et symboles colorés. `#house1-hide` reste. |
+| Arène et frappe | La hauteur de 4,2 m plaçait la tête dans le plafond ; `embrace` ne produisait pas la frappe demandée. | `interiorHeight: 7`, boss vivant 4 × 5 m inchangé ; `groundSlam`, deux mains et télégraphes, 25 dégâts même en saut, pose 0,22 s, rayon 0,88 m. |
+| Mort et relique | L’ancien billboard restait vertical à `height/2`, disparaissait après 2,5 s et gardait temporairement le halo. | Frame `dead` horizontale persistante à `y=0.08`, sans double rotation, halo masqué. Relique séparée `digitizedRelic`, 17 × 27, 222 pixels opaques, sept couleurs, ancrages `[34,31]` et `[8,10]`. |
+| F3 Appliquer | Le rafraîchissement réécrivait le champ depuis `playerHealth` dès la perte de focus ; le clic lisait alors la valeur réinitialisée. | `devHealthDraft` survit au focus/rafraîchissement ; Appliquer et Entrée appellent `setDevHealth`, borné à `mission.getMaxHp()`. Vide/invalide sans effet, 0 PV tue, HTML `max="125"`. |
+| Rite | La candidate précédente enchaînait sur une sortie et un tutoriel. | Récompense puis fondu 2,4 s, noir 0,8 s et retour au menu. Zone `exit`, `exit-path`/`exit-finish` et tutoriel supprimés ; neuf objectifs requis au lieu de onze ; dash et 125 PV conservés. Retour au menu = choix d’implémentation. |
 
-Sont préservés : les **33 frames validées**, les **15 frames provisoires de Rôdeur**, les palettes et assets gelés, le Sang Noir `#000000`, l’ordre des **12 scripts**, les dialogues non concernés, les **cinq Rôdeurs de 45 PV**, les **deux invocations** et le **boss de 450 PV**. Aucun kill requis, FPS, arme à feu ou voix n’est ajouté.
+## Régression détectée et corrigée
 
-L’inspection logicielle du boss est **PASS_PARTIAL_SOFTWARE_ONLY** : silhouette, crâne, bras, griffes et Cœur sont proches de la référence, mais les détails fins restent simplifiés et les pieds de la frame de mort approchent le bord inférieur. L’inspection du moulin mesure les contacts et relations dans les scènes complètes, sans juger les textures, la lumière, l’occlusion ou la cohérence artistique réelle.
+`resetRiteFade()` utilisait temporairement `blackout.style.opacity = "0"`, ce qui rendait aussi transparents les noirs de mort et de prologue. Le contre-test `normal-blackout-transparent` détecte ce défaut. La version courante réinitialise le style inline avec `blackout.style.opacity = ""`. Le rapport `stage4-blackout-opacity-regression.json` conserve la reproduction, le correctif et le rejeu.
 
-## Publication et Pages
+## Preuves logicielles
 
-Le HEAD runtime `4268e1e` a été relu sur `main`. À ce commit, la CSS `menu-prologue-style.css`, l’ancien guide et `SHA256SUMS.txt` servis par Pages ont été comparés à l’identique par SHA-256. Le HTML est seulement extrait, pas comparé brut. Les JavaScript servis ne sont pas tous comparés et les URL déjà refusées n’ont pas été réessayées. Le texte « Error creating WebGL context » est un signal environnemental non reproduit, pas un bug confirmé.
+Runtime feedback **26/26**, menu feedback **24/24** avec 107 rendus factices, supplément final **91/91** avec 44 rendus factices, ces deux derniers avec `finalMode: "playing"`. Assets Mère/relique **43/43**, préservation **17/17**, continuité **123/123**, chemins **7/7 avec 4/4**, interactions moulin **72/72**, chemins moulin **38/38 avec 21/21 et trois transitions automatiques**, scène **23/23** en `PASS_PARTIAL_SOFTWARE_ONLY`. Contre-tests boss **20/20 + 3/3**, moulin **16/16 + 3/3**, finaux **10/10 + 5/5**. Invariants documentaires **95**, catégorie séparée. Tous ces compteurs sont distincts et non additifs.
 
-Le futur lot documentaire est limité à **11 fichiers** : `README.md`, `AGENTS.md`, `SHA256SUMS.txt`, `mission-1-30min/README.md` et les sept documents `docs/` listés dans le manifeste. Aucun JavaScript ou HTML n’y est inclus. Sa vérification post-push et le journal final des **18 contrôles** sont produits séparément et liés au HEAD documentaire, sans auto-référence dans les fichiers poussés.
+Commandes principales rejouées : `node tests/test-feedback-runtime.js`, `node tests/test-feedback-menu.js`, `node tests/test-final-runtime-supplement.js`, `node tests/test-mere-assets.js`, `node tests/audit-candidate-preservation.js`, `node tests/test-final-continuity.js`, `node tests/test-final-paths.js`, `node tests/test-mill-interactions.js`, `node tests/test-mill-paths.js`, `node tests/inspect_mill_scene.js`, puis `python3 tests/run_boss_countertests.py`, `python3 tests/run_mill_countertests.py` et `python3 tests/run_final_countertests.py`. Les rapports `stage4-*` sont les preuves de ce candidat ; les anciens rapports homonymes ne sont pas réutilisés.
 
-## Reste à tester
+Vérification locale du diff : six fichiers runtime changent entre `1d74805` et `37511de4`, guide exclu. Les ensembles de littéraux hexadécimaux comptent 445 couleurs uniques avant et après, sans couleur unique ajoutée ou supprimée. Les occurrences peuvent être déplacées ou réutilisées. Le manifeste documenté hors `mission1Candidate` est égal au `DA_MANIFEST` embarqué ; les deux nouvelles clés d’assets embarquées sont `mission1-boss-hand-charred` et `mission1-heart-relic`.
 
-- Contrôles **7, 8, 9, 12 et 13** du journal : navigateur réel et console, inspection visuelle réelle, performance, accessibilité et confort réels, comparaison Pages complète. Ils restent **BLOQUÉ** tant que les outils correspondants ne sont pas disponibles.
-- Rendu WebGL, lanterne, occlusion, caméra, lisibilité des interactions, continuité perçue, timing du saut, confort du tremblement, audio réel, FPS, frame time, mémoire et durée humaine.
-- Acceptation artistique de Ryan pour le `millExterior`, les barricades, la trappe et la Mère des Cendres. Les simulations ne ferment pas ces questions.
-- Playtest humain par défaut sur le village et le chemin **jusqu’au refuge**. Séparément, boss limité au sprite, au timing du saut et au confort du tremblement. Ne pas étendre au rite, à la sortie ou à toute la mission.
+Ces catégories sont distinctes et non additives. Les rendus factices ne sont pas des captures GPU.
 
-## Incidents d’outillage, distincts des défauts du jeu
+## Contrôles bloqués et Pages
 
-Les avertissements Node `UNDICI-EHPA` sont environnementaux. Un exécutable `git` local indisponible a été contourné par le calcul Python des blobs Git. Une erreur de chemin lors de la création de la baseline documentaire a été corrigée avant toute publication. Les anciens erreurs de harnais et lectures `open_url` refusées sont consignées dans les rapports de test ; elles ne sont pas présentées comme des défauts confirmés du jeu. Aucun incident d’outillage n’a modifié le runtime pendant la préparation documentaire.
+Aucun vrai navigateur, WebGL interactif, console réelle, capture GPU, écoute réelle ou mesure de performance n’est disponible. Les contrôles 7, 8, 9, 12 et 13 du journal final restent bloqués. Les simulations ne valident ni le rendu, ni le confort, ni l’acceptation artistique.
+
+Pages avant ce lot documentaire : `PASS_PARTIAL`. Cinq textes intégraux exacts et préfixe `pixel-font.css` de 32 768 octets exact. HTML seulement extrait, zéro JavaScript comparé ou tenté, suite CSS et assets non tous comparés, `runtimeDeploymentProven: false`. La troncature `open_url` à 32 768 octets puis marqueur de 25 octets est un incident d’outillage, pas un défaut du jeu confirmé. Le message « Error creating WebGL context » dans le texte extrait est un signal environnemental non reproduit, pas un bug confirmé.
+
+## Reste à tester par Ryan
+
+Faire **Ctrl+F5** sur la candidate puis limiter le test aux six points du guide. Recueillir le rendu du sol, la lisibilité de la note et des vannes, la hauteur et la frappe de la Mère, le cadavre et la relique, le bouton F3, le fondu et la continuité perçue. Ne pas étendre au village/refuge, à une sortie, à un mini-tutoriel ou à toute la mission.
