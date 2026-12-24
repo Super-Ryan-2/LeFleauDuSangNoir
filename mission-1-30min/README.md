@@ -1,6 +1,6 @@
-# Mission 1, candidate PC et mobile tactile
+# Mission 1, candidate PC, mobile tactile et R3
 
-Version candidate multi-fichiers de **LeFléauDuSangNoir**, runtime [`cfd1345`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/cfd1345eb82fba75de8b25236061d21d127d757c). Les anciens designs extérieurs R2 et les assets gelés sont conservés. **Le rendu réel, la fidélité artistique, la continuité perçue, le confort tactile et les performances ne sont pas déclarés validés.**
+Version candidate multi-fichiers de **LeFléauDuSangNoir**, runtime [`fc11a1f`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/fc11a1f387230eb6752f3e458c1537063dc73e04). Les anciens designs extérieurs R2 et les assets gelés sont conservés. **Le rendu réel, la fidélité artistique, la continuité perçue, le confort tactile et les performances ne sont pas déclarés validés.**
 
 ## Candidate et lancement
 
@@ -14,8 +14,15 @@ Ouvrir https://super-ryan-2.github.io/LeFleauDuSangNoir/LeFleauDuSangNoir-Missio
 - [`1307c7d`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/1307c7decd6f85eb8e81cc86997060a84e138c19) (285/54, 4 fichiers) : Corrige l’arène, les attaques et la relique de la Mère.
 - [`37511de`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/37511de4d6a9c2a6d3495613852e628c8b235b26) (62/120, 5 fichiers) : Termine le rite par un fondu au noir.
 - [`cfd1345`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/cfd1345eb82fba75de8b25236061d21d127d757c) (416/17, 3 fichiers) : Ajoute un mode tactile mobile à la mission 1.
+- [`fc11a1f`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/fc11a1f387230eb6752f3e458c1537063dc73e04) (9065/89, 21 fichiers) : Rend les PNJ tuables, ajoute la fuite intérieure et corrige les Rôdeurs R3.
 
-Le présent guide appartient à un lot documentaire distinct de dix fichiers. Le HEAD de `main` fait foi ; le SHA de ce commit n’est pas répété dans ses documents.
+Le présent guide appartient à un lot documentaire distinct de dix fichiers qui référence le runtime `fc11a1f`. Le HEAD de `main` fait foi ; le SHA du commit documentaire n’est pas répété dans ses documents.
+
+## PNJ et Rôdeurs R3
+
+Le runtime `fc11a1f` concerne seulement la candidate de la mission 1. Les cinq PNJ présents, quatre fuyards et le villageois aveugle, ont 45 PV et meurent après trois coups de 20 dégâts, avec une mort de 0,9 s. Dans les maisons accessibles, ils fuient directement à l’opposé du joueur à 2,35 m/s avec collisions et continuité aux seuils. Aucun kill ne conditionne un objectif, une clef ou une récompense. Les six frames et les cinq pages de dialogue de l’Aveugle sont inchangées.
+
+Les yeux R3 sont recalés à la demande de Ryan. Le saignement utilise 45 variantes noires ajoutées aux 15 frames de base, soit 60 rasters RLE partagés, sans changer les PV ni les dégâts. Les 33 frames gelées, les 100 couleurs, le Sang Noir `#000000`, les 12 scripts, les cinq Rôdeurs de 45 PV, les deux invocations et le boss de 450 PV sont préservés. Le design global des Rôdeurs, les aplats très massifs du stage 3 et le rendu navigateur restent en attente de validation.
 
 ## Commandes tactiles
 
@@ -39,7 +46,7 @@ Vérifier le bouton **Mobile tactile**, le démarrage direct, le joystick, la ca
 5. **Mode développement F3** : saisir une valeur de PV, quitter le champ puis cliquer **Appliquer**. Vérifier aussi Entrée, une valeur vide ou invalide sans effet, le bornage à `mission.getMaxHp()` et la mort à 0 PV. Le HTML conserve `max="125"`.
 6. **Fin du rite** : après la récompense, vérifier le fondu de 2,4 s, le maintien noir de 0,8 s et le retour au menu. La zone `exit`, `exit-path`/`exit-finish` et l’ancien tutoriel sont supprimés dans cette candidate. Ne pas tester une sortie du village ni un nouveau tutoriel.
 
-**Aucun kill n’est requis.** L’ancien fichier `LeFléauDuSangNoir.html` est une version partielle conservée séparément ; ne pas l’utiliser pour tester cette candidate.
+**Aucun kill n’est requis pour les objectifs, clefs ou récompenses.** Les cinq PNJ de cette candidate peuvent néanmoins être tués, sans généraliser ce mécanisme aux autres missions. L’ancien fichier `LeFléauDuSangNoir.html` est une version partielle conservée séparément ; ne pas l’utiliser pour tester cette candidate.
 
 ## Corrections et causes
 
@@ -68,18 +75,20 @@ Vérifier le bouton **Mobile tactile**, le démarrage direct, le joystick, la ca
 4. Attendre GitHub Pages, recharger sans cache, vérifier la console et tester sur PC et sur un appareil mobile réel. Les blobs prouvent le dépôt, pas les fichiers rechargés.
 5. Recharger le skill `amelioration-lefleau` et exécuter ses 18 contrôles avant tout playtest humain. Ne pas modifier sa checklist validée sans accord.
 
-Ne pas recompresser les assets gelés. Ne pas modifier les **33 frames**, les **15 frames provisoires de Rôdeur**, le Sang Noir `#000000`, les dialogues non concernés, les **cinq Rôdeurs de 45 PV**, les **deux invocations** ou le **boss de 450 PV**. Aucun kill requis, FPS, arme à feu ou voix. Ne pas ajouter de décor 3D extérieur sans arbitrage.
+Ne pas recompresser les assets gelés. Ne pas modifier les **33 frames**, les **15 frames de base R3 et leurs 45 variantes provisoires**, le Sang Noir `#000000`, les dialogues non concernés, les **cinq Rôdeurs de 45 PV**, les **deux invocations** ou le **boss de 450 PV**. Aucun kill requis pour les objectifs ou récompenses, FPS, arme à feu ou voix. Ne pas ajouter de décor 3D extérieur sans arbitrage.
 
 ## Validation et limites
 
-Syntaxe **12/12**, contrôle statique mobile **18/18**, tactile simulé **41/41** avec 90 rendus factices, runtime feedback **26/26**, menu/F3/rite PC **24/24** avec 107 rendus factices et supplément final **91/91** avec 44 rendus factices, ces trois derniers avec `finalMode: "playing"`. Préservation **17/17**, continuité **123/123**, chemins **7/7 avec 4/4**, interactions moulin **72/72**, chemins moulin **38/38 avec 21/21 et trois transitions automatiques**, scène **23/23** en `PASS_PARTIAL_SOFTWARE_ONLY`. Contre-tests finaux **10/10 + 5/5**, moulin **16/16 + 3/3**, détections boss **20/20**. Le rejeu boss est **2/3** uniquement parce que le harnais d’assets historique échoue, avec `baseUnchanged: true` et `knownAssetHarnessFailureOnly: true`.
+Preuves R3 rejouées sur les fichiers du runtime : syntaxe **12/12**, assets/RLE/préservation/manifestes **431/431** en `PASS_LOGICIEL_SEULEMENT`, runtime Node simulé **338/338** en `PASS_SOFTWARE_ONLY` et contre-tests jetables **9/9**. La planche native contient 60 frames et se régénère à l’identique. Ces compteurs sont distincts des compteurs mobiles précédents et non additifs.
+
+Compteurs mobiles historiques `cfd1345`, non rejoués sur R3 : syntaxe **12/12**, contrôle statique mobile **18/18**, tactile simulé **41/41** avec 90 rendus factices, runtime feedback **26/26**, menu/F3/rite PC **24/24** avec 107 rendus factices et supplément final **91/91** avec 44 rendus factices, ces trois derniers avec `finalMode: "playing"`. Préservation **17/17**, continuité **123/123**, chemins **7/7 avec 4/4**, interactions moulin **72/72**, chemins moulin **38/38 avec 21/21 et trois transitions automatiques**, scène **23/23** en `PASS_PARTIAL_SOFTWARE_ONLY`. Contre-tests finaux **10/10 + 5/5**, moulin **16/16 + 3/3**, détections boss **20/20**. Le rejeu boss est **2/3** uniquement parce que le harnais d’assets historique échoue, avec `baseUnchanged: true` et `knownAssetHarnessFailureOnly: true`.
 
 **Erratum assets :** `tests/test-mere-assets.js:172:66` lit encore `mission1Candidate.newAssets.find(...)`, alors que le manifeste courant utilise `embeddedManifestSync.newEmbeddedAssets`. Le test sort en échec après **34 contrôles réussis** sur `TypeError: Cannot read properties of undefined (reading 'find')`. L’ancien résultat **43/43 est retiré comme preuve courante**. Aucun défaut du jeu n’est confirmé par cette erreur, mais le harnais n’a pas été corrigé sans l’accord de Ryan. L’ancien invariant documentaire **95** lisait d’anciens rapports `stage4` ; il n’est pas rejoué ni revendiqué comme preuve fraîche. Tous les compteurs sont distincts et non additifs.
 
-La vérification des couleurs compare les ensembles de littéraux hexadécimaux des 16 fichiers runtime : **445 avant et 445 après**, aucune couleur unique ajoutée ou supprimée. Les occurrences peuvent être déplacées ou réutilisées ; ce contrôle ne mesure pas le rendu sous la lanterne.
+Pour la passe mobile `cfd1345`, la vérification des couleurs comparait les ensembles de littéraux hexadécimaux des 16 fichiers runtime : **445 avant et 445 après**. Pour R3, le contrôle porte sur 15 fichiers runtime : **444 avant et 444 après**, aucune couleur unique ajoutée ou supprimée, et la palette de personnages reste à **100 couleurs**. Les occurrences peuvent être déplacées ou réutilisées ; ce contrôle ne mesure pas le rendu sous la lanterne.
 
 `resetRiteFade()` utilise `blackout.style.opacity = ""`. La régression qui rendait aussi transparents les noirs de mort et de prologue est détectée par le contre-test `normal-blackout-transparent`, puis le candidat corrigé passe les 24 contrôles menu.
 
-Pages à `cfd1345` avant ce lot : **PASS_PARTIAL**, CSS `menu-prologue-style.css` servi exact de **22 403 octets**, SHA-256 `9d238f72d0ca6cc50112119a0c117a006360d39726674ed926bbaa8b456a19ad`. HTML seulement extrait avec le marqueur de sous-titre courant ; HTML brut et libellés des boutons non comparés, zéro JavaScript servi comparé, `runtimeDeploymentProven: false`. Ne pas rouvrir les URL JavaScript refusées.
+Pages à `fc11a1f` reste **PASS_PARTIAL** : le nouveau `tests/r3/reports/native-sheet.json` est servi et comparé exactement, **14 624 octets**, SHA-256 `c05cd46bfc8b37e50bd41144be4f66d106dc7d727bf454ea6efd1cf3205aba51`. Le SVG R3 est reconnu mais son contenu n’est pas lisible comme texte par l’outil. HTML seulement extrait, HTML brut et libellés non comparés, zéro JavaScript servi comparé et `runtimeDeploymentProven: false`. Ne pas rouvrir les URL JavaScript précédemment refusées.
 
-Ces tests utilisent des DOM, Pointer Events, renderer et Web Audio simulés ainsi que des rendus logiciels. Ils ne prouvent ni le rendu WebGL, la lumière, l’occlusion, la caméra, les performances, la console réelle, le multi-touch physique ou le ressenti. **Aucun navigateur réel automatisé, appareil mobile, playtest humain ou validation artistique de Ryan n’a été réalisé sur cette révision.** Aucun playtest n’est demandé tant que l’échec du harnais local n’est pas traité ou explicitement arbitré.
+Ces tests utilisent des DOM, Pointer Events, renderer et Web Audio simulés ainsi que des rendus logiciels. Ils ne prouvent ni le rendu WebGL, la lumière, l’occlusion, la caméra, les performances, la console réelle, le multi-touch physique ou le ressenti. **Aucun navigateur réel automatisé, appareil mobile, playtest humain ou validation artistique de Ryan n’a été réalisé sur cette révision R3.** Aucun playtest n’est demandé tant que l’échec du harnais local n’est pas traité ou explicitement arbitré.
