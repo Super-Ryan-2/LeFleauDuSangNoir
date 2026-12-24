@@ -47,7 +47,7 @@ function createMission1System(scene, camera, options = {}) {
       "house2Table", "house2Window", "house2Door", "house2Barricade", "dollPicked",
       "house3Bed", "house3PoolApproach", "house3Pool", "house3Mark",
       "frescoRead", "registryRead", "chapelPews", "wellReflection",
-      "millWheel", "millBarricade1", "millBarricade2", "millHidden",
+      "millWheel", "millBarricade1", "millBarricade2",
       "pathChimeSolved", "millPathComplete",
       "puzzleSolved", "bossDefeated", "heartCollected", "heartDeposited", "riteDone",
       "holeCrossed", "flameCrossed", "endingSeen"
@@ -112,7 +112,6 @@ function createMission1System(scene, camera, options = {}) {
     checkpoint: { zone: "village", x: 0, z: 38, yaw: 0, id: "entree" },
     valves: [],
     chimes: [],
-    pursuit: null,
     lanternOn: true,
     seen: [],
     relicLocation: null,
@@ -208,26 +207,17 @@ function createMission1System(scene, camera, options = {}) {
     if (target.action === "chime") return flag("pathChimeSolved") || state.chimes.includes(target.chime);
     if (target.action === "well") return flag("heartCollected") ? flag("riteDone") : flag("wellReflection");
     if (target.action === "heart") return flag("heartCollected");
-    if (target.action === "hide") {
-      if (target.id === "house1-hide") return flag("house1Hidden");
-      return !state.pursuit || flag("millHidden");
-    }
+    if (target.action === "hide") return target.id === "house1-hide" ? flag("house1Hidden") : flag(target.flag);
     if (target.action === "finish") return flag("endingSeen");
     return flag(target.flag);
   }
 
   function lockedMessage(target) {
-    if (target.action === "hide" && state.pursuit && state.lanternOn) {
-      return "La lanterne trahit ta cachette. Éteins-la avec F avant de te cacher.";
-    }
-    if (target.action === "valve" && state.pursuit) {
-      return "Le flux te repère. Éteins la lanterne et cache-toi sous le plancher avant de réessayer.";
-    }
     if (target.action === "valve" && flag("puzzleSolved")) {
       return "Le Cœur de cendre est déjà exposé. Entre dans l’arène.";
     }
     if (target.action === "valve" && state.valves.includes(target.valve)) {
-      return "Cette vanne est déjà actionnée. Relis le registre de la chapelle et choisis la vanne suivante.";
+      return "Cette vanne est déjà actionnée. Relis la note du meunier et choisis la vanne suivante.";
     }
     if (target.action === "chime" && flag("pathChimeSolved")) {
       return "Les trois éclats ont déjà répondu. La route reste libre.";
@@ -241,8 +231,7 @@ function createMission1System(scene, camera, options = {}) {
   function isTargetEnabled(target) {
     if (target.action === "well") return true;
     if (target.action === "hide" && state.hidden) return true;
-    if (target.action === "hide" && state.pursuit && state.lanternOn) return false;
-    if (target.action === "valve" && (state.pursuit || flag("puzzleSolved") || state.valves.includes(target.valve))) return false;
+    if (target.action === "valve" && (flag("puzzleSolved") || state.valves.includes(target.valve))) return false;
     if (target.action === "chime" && (flag("pathChimeSolved") || state.chimes.includes(target.chime))) return false;
     return allRequirements(target.requires);
   }
@@ -322,10 +311,6 @@ function createMission1System(scene, camera, options = {}) {
     if (state.zone === "chapel") return target("chapel-exit");
     if (state.zone === "millPath") return target("mill-path-exit");
     if (state.zone === "millInterior") {
-      if (state.pursuit) {
-        const hide = target("mill-hide");
-        return hide ? { ...hide, label: state.lanternOn ? "ÉTEINDRE LA LANTERNE PUIS SE CACHER" : "SE CACHER SOUS LE PLANCHER" } : null;
-      }
       if (!f.puzzleSolved) {
         const expected = solution[state.valves.length] || solution[0];
         const valve = target(`valve-${expected}`);
@@ -373,7 +358,6 @@ function createMission1System(scene, camera, options = {}) {
       return "ENTRER DANS LE MOULIN · LES KILLS NE SONT PAS REQUIS";
     }
     if (state.zone === "millInterior") {
-      if (state.pursuit) return "ÉTEINS TA LANTERNE [F] ET CACHE-TOI SOUS LE PLANCHER";
       if (!f.puzzleSolved) return "VANNES DU REGISTRE : 1 ŒIL → 2 MAIN → 3 CŒUR · AUCUN KILL REQUIS";
       return "ENTRER DANS L’ARÈNE DE LA MÈRE DES CENDRES";
     }
@@ -713,6 +697,7 @@ function createMission1System(scene, camera, options = {}) {
       scale: target.modelScale,
       yaw: target.yaw,
       interior: furnishedInterior,
+      texturedValve: ["valve-eye", "valve-hand", "valve-heart"].includes(target.id),
       staticDoor: target.staticDoor,
       overturned: target.overturned,
       forceFullDoor: presentation === "fullDoor",
@@ -1713,7 +1698,6 @@ function createMission1System(scene, camera, options = {}) {
     state.player.dashRequested = false;
     state.player.jumpHeight = 0;
     state.player.verticalVelocity = 0;
-    state.pursuit = null;
     camera.position.set(spawn.x, 1.6, spawn.z);
     setZoneVisibility();
     emit("zone", {
@@ -1823,13 +1807,6 @@ function createMission1System(scene, camera, options = {}) {
         emit("unhidden", { id: target.id });
         return { id: `${target.id}-exit`, pages: [m1Page("Cachette", "Tu sors de sous le plancher. Les bruits du moulin reprennent.")] };
       }
-      if (state.pursuit && state.lanternOn) return { id: target.id, locked: true, message: lockedMessage(target) };
-      if (state.pursuit) {
-        state.pursuit = null;
-        state.valves = [];
-        setFlag("millHidden");
-        emit("pursuitEnd", { id: target.id });
-      }
       state.player.hidden = true;
       if (target.id === "house1-hide") setFlag("house1Hidden");
       enemyViews.forEach((actor) => {
@@ -1841,7 +1818,7 @@ function createMission1System(scene, camera, options = {}) {
       emit("hidden", { id: target.id });
       return {
         id: `${target.id}-enter`,
-        pages: [m1Page("Cachette", state.zone === "house1" ? "[ sous le lit, le Rôdeur perd ta trace. Ressors avec E lorsque tu es prêt ]" : "[ sous le plancher, le flux passe sans te voir. Les vannes ont été réinitialisées ]")]
+        pages: [m1Page("Cachette", "[ sous le lit, le Rôdeur perd ta trace. Ressors avec E lorsque tu es prêt ]")]
       };
     }
 
@@ -1871,12 +1848,10 @@ function createMission1System(scene, camera, options = {}) {
       const expected = solution[state.valves.length];
       if (target.valve !== expected) {
         state.valves = [];
-        setFlag("millHidden", false);
-        state.pursuit = { x: 120, z: -11 };
-        emit("pursuit", { valve: target.valve });
+        emit("valveError", { valve: target.valve, expected: solution[0] });
         return {
           id: "valve-error",
-          pages: [m1Page("Flux de Sang Noir", "[ un flux noir jaillit et te repère. Éteins la lanterne avec F, puis cache-toi sous le plancher. Tu pourras revenir lire le registre de la chapelle ]")]
+          pages: [m1Page("Vannes réinitialisées", "[ les trois vannes se réinitialisent, sans te blesser. Reprends par l’œil, puis la main et le cœur. La note du meunier donne le même ordre. ]")]
         };
       }
       state.valves.push(target.valve);
@@ -1884,8 +1859,7 @@ function createMission1System(scene, camera, options = {}) {
       const pages = [...target.pages];
       if (state.valves.length === 3) {
         setFlag("puzzleSolved");
-        state.pursuit = null;
-        setCheckpoint("vannes", "millInterior", { x: 120, z: 9 }, 0);
+        setCheckpoint("vannes", "millInterior", { x: 120, z: 10.5 }, 0);
         emit("puzzleSolved");
         pages.push(m1Page("Cœur exposé", "[ le Sang Noir se retire du moulin. Le Cœur de cendre de la Mère est exposé ]"));
       }
@@ -1935,6 +1909,12 @@ function createMission1System(scene, camera, options = {}) {
       return { id: "ending", pages };
     }
 
+    if (target.action === "note") {
+      setFlag(target.flag);
+      emit("noteRead", { id: target.id });
+      return { id: target.dialogueId, pages: target.pages };
+    }
+
     setFlag(target.flag);
     state.stats.clues += 1;
     emit("clue", { id: target.id, optional: target.optional });
@@ -1982,7 +1962,6 @@ function createMission1System(scene, camera, options = {}) {
     state.player.invulnerable = 0.65;
     state.valves = flag("puzzleSolved") ? ["eye", "hand", "heart"] : [];
     state.chimes = flag("pathChimeSolved") ? ["large", "medium", "small"] : [];
-    state.pursuit = null;
     resetEnemies();
     if (flag("bossDefeated")) {
       resetBoss();
@@ -2019,7 +1998,6 @@ function createMission1System(scene, camera, options = {}) {
     state.checkpoint = { zone: "village", x: 0, z: 38, yaw: 0, id: "entree" };
     state.valves = [];
     state.chimes = [];
-    state.pursuit = null;
     state.lanternOn = true;
     state.seen = [];
     state.relicLocation = null;
@@ -2191,19 +2169,6 @@ function createMission1System(scene, camera, options = {}) {
     return next;
   }
 
-  function updatePursuit(step) {
-    if (!state.pursuit || state.zone !== "millInterior" || state.player.hidden) return;
-    const dx = camera.position.x - state.pursuit.x;
-    const dz = camera.position.z - state.pursuit.z;
-    const distance = Math.hypot(dx, dz) || 1;
-    const speed = state.lanternOn ? 1.85 : 0.45;
-    if (distance > 0.55) {
-      state.pursuit.x += (dx / distance) * speed * step;
-      state.pursuit.z += (dz / distance) * speed * step;
-    }
-    if (distance < 0.72 && state.lanternOn) emit("playerHit", { damage: 20, source: "pursuit" });
-  }
-
   function update(step, time, context = {}) {
     const active = Boolean(context.active);
     const animationEnabled = context.animationEnabled !== false;
@@ -2224,7 +2189,6 @@ function createMission1System(scene, camera, options = {}) {
       }
       updateEnemies(step, time, animationEnabled);
       updateBoss(step);
-      updatePursuit(step);
       updateAutomaticTransitions();
     }
 
@@ -2391,7 +2355,6 @@ function createMission1System(scene, camera, options = {}) {
       dashUnlocked: state.player.dashUnlocked,
       dashCooldown: state.player.dashCooldown,
       hidden: state.player.hidden,
-      pursuit: Boolean(state.pursuit),
       bossVisible,
       bossHp: state.boss.hp,
       bossMaxHp: state.boss.maxHp,

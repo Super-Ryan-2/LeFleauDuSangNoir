@@ -15,7 +15,7 @@ const MISSION1_REQUIRED_FLAGS = Object.freeze([
 // ne conservent pas les anciennes chaînes de prérequis de remplissage.
 const MISSION1_CORE_TARGET_IDS = Object.freeze([
   "mill-door", "mill-path-exit", "mill-barricade-1", "mill-barricade-2",
-  "mill-exterior-door", "valve-eye", "valve-hand", "valve-heart", "mill-hide",
+  "mill-exterior-door", "valve-eye", "valve-hand", "valve-heart",
   "arena-door", "heart-relic", "arena-return", "exit-path", "exit-finish"
 ]);
 
@@ -544,7 +544,8 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
     rects: Object.freeze([]),
     obstacles: Object.freeze([
       Object.freeze({ x: 114, z: 1, r: 0.55 }), Object.freeze({ x: 126, z: 1, r: 0.55 }),
-      Object.freeze({ x: 114, z: -4, r: 0.55 }), Object.freeze({ x: 126, z: -4, r: 0.55 })
+      Object.freeze({ x: 114, z: -4, r: 0.55 }), Object.freeze({ x: 126, z: -4, r: 0.55 }),
+      Object.freeze({ x: 120, z: 9, r: 0.72, targetId: "mill-puzzle-note" })
     ]),
     targets: Object.freeze([
       m1Target("valve-eye", "ACTIONNER LA VANNE DE L’ŒIL", 112, -9, "eye", {
@@ -559,9 +560,13 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
         action: "valve", valve: "heart", required: true, data: { aimY: 1.28 },
         pages: [m1Page("Vanne du cœur", "Le cœur saigne.")]
       }),
-      m1Target("mill-hide", "SE CACHER SOUS LE PLANCHER", 120, 9, "hatch", {
-        action: "hide", required: true, presentation: "procedural",
-        data: { accessX: 120, accessZ: 10.5, interactionRadius: 2, aimY: 0.25 }
+      m1Target("mill-puzzle-note", "LIRE LA NOTE DU MEUNIER", 120, 9, "letter", {
+        action: "note", flag: "millNoteRead", optional: true, presentation: "procedural",
+        data: { accessX: 120, accessZ: 10.5, interactionRadius: 1.6, aimY: 0.95 },
+        pages: [
+          m1Page("Note du meunier", "« L’œil voit d’abord. La main retient ensuite. Le cœur saigne en dernier. »"),
+          m1Page("Correction du meunier", "« Si une vanne se trompe, les trois se réinitialisent. Reprends par l’œil, puis la main et le cœur. »")
+        ]
       }),
       m1Target("mill-return", "REVENIR À VALMIRE", 114, 14.55, "exit", {
         action: "transition", to: "village", presentation: "fullDoor", staticDoor: true, yaw: Math.PI,

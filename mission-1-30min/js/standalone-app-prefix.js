@@ -233,7 +233,7 @@ function createHouseRoofMesh(group, options) {
 function proceduralInteriorEnabled(group) {
   let current = group;
   while (current) {
-    if (current.userData && current.userData.interior === true) return true;
+    if (current.userData && (current.userData.interior === true || current.userData.texturedValve === true)) return true;
     current = current.parent;
   }
   return false;
@@ -675,16 +675,16 @@ function proceduralValve(group, kind) {
     proceduralBox(group, `valve-spoke-${index}`, [0.08, 0.92, 0.08], [0, 1.28, 0], "#646b6a", [0, 0, index * Math.PI / 4]);
   }
   if (kind === "eye") {
-    proceduralSphere(group, "eye-white", 0.25, [0, 1.28, 0.12], "#d2d0d0", [1.35, 0.65, 0.35]);
-    proceduralSphere(group, "eye-pupil", 0.11, [0, 1.28, 0.25], "#000000", [1, 1, 0.35], true);
+    proceduralSphere(group, "valve-eye-white", 0.25, [0, 1.28, 0.12], "#afafb5", [1.35, 0.65, 0.35]);
+    proceduralSphere(group, "valve-eye-pupil", 0.11, [0, 1.28, 0.25], "#000000", [1, 1, 0.35], true);
   } else if (kind === "hand") {
-    proceduralBox(group, "hand-palm", [0.34, 0.38, 0.16], [0, 1.28, 0.18], "#d2d0d0");
-    for (let index = 0; index < 4; index += 1) proceduralCylinder(group, `hand-finger-${index}`, 0.045, 0.045, 0.38, 6, [-0.14 + index * 0.09, 1.56, 0.18], "#d2d0d0");
+    proceduralBox(group, "valve-hand-palm", [0.34, 0.38, 0.16], [0, 1.28, 0.18], "#ac8368");
+    for (let index = 0; index < 4; index += 1) proceduralCylinder(group, `valve-hand-finger-${index}`, 0.045, 0.045, 0.38, 6, [-0.14 + index * 0.09, 1.56, 0.18], "#ac8368");
   } else {
-    proceduralSphere(group, "heart-left", 0.28, [-0.18, 1.36, 0.16], "#d2d0d0", [1, 1, 0.55]);
-    proceduralSphere(group, "heart-right", 0.28, [0.18, 1.36, 0.16], "#d2d0d0", [1, 1, 0.55]);
-    proceduralCone(group, "heart-point", 0.38, 0.62, 4, [0, 1.03, 0.16], "#d2d0d0", [0, 0, Math.PI]);
-    proceduralBox(group, "heart-vein", [0.07, 0.65, 0.05], [0, 1.25, 0.34], "#000000", [0, 0, -0.35], true);
+    proceduralSphere(group, "valve-heart-left", 0.28, [-0.18, 1.36, 0.16], "#c84c1d", [1, 1, 0.55]);
+    proceduralSphere(group, "valve-heart-right", 0.28, [0.18, 1.36, 0.16], "#c84c1d", [1, 1, 0.55]);
+    proceduralCone(group, "valve-heart-point", 0.38, 0.62, 4, [0, 1.03, 0.16], "#f07d28", [0, 0, Math.PI]);
+    proceduralBox(group, "valve-heart-vein", [0.07, 0.65, 0.05], [0, 1.25, 0.34], "#000000", [0, 0, -0.35], true);
   }
 }
 
@@ -697,6 +697,7 @@ function createProceduralObjectModel(kind, options = {}) {
   group.userData.kind = kind;
   group.userData.targetId = id;
   group.userData.interior = Boolean(options.interior);
+  group.userData.texturedValve = Boolean(options.texturedValve);
   const wood = "#58483a";
   const darkWood = "#302822";
   const metal = "#646b6a";

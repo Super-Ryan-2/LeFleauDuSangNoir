@@ -579,7 +579,6 @@ function init() {
           });
         }
       }
-      if (state.pursuit) devCircle(group, state.pursuit.x, state.pursuit.z, 0.72, "#c84c1d", 0.14);
     }
 
     if (devOverlayState.sword) {
@@ -866,11 +865,9 @@ function init() {
       } else if (event.type === "chimeSolved") {
         showCombatMessage("GRAND · MOYEN · PETIT · PHRASE TERMINÉE", 1.8);
         audio.playTransition();
-      } else if (event.type === "pursuit") {
-        showCombatMessage("MAUVAISE VANNE · ÉTEINS F PUIS CACHE-TOI", 2);
-        audio.playRodeurAlert();
-      } else if (event.type === "pursuitEnd") {
-        showCombatMessage("LE FLUX PASSE · VANNES RÉINITIALISÉES", 1.5);
+      } else if (event.type === "valveError") {
+        showCombatMessage("VANNES RÉINITIALISÉES · ŒIL PUIS MAIN PUIS CŒUR", 1.8);
+        audio.playDoorSlam(1);
       } else if (event.type === "puzzleSolved") {
         showCombatMessage("ŒIL · MAIN · CŒUR · LE PASSAGE EST OUVERT", 1.8);
         audio.playTransition();
