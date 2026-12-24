@@ -68,6 +68,16 @@ Le mode PC et le pointer lock sont préservés. En mobile, pas de pointer lock n
 
 Ce changement d’interface ne modifie ni les familles DA, ni les assets gelés, ni le canon. Les 41 contrôles sont une simulation DOM/Pointer Events, pas une validation tactile physique.
 
+## Candidate Pages : PNJ tuables, fuite intérieure et Rôdeurs R3
+
+- Périmètre limité à la candidate de la **mission 1**. Les cinq PNJ présents, les quatre fuyards et l’Aveugle, ont 45 PV et peuvent être tués par trois coups d’épée de 20 dégâts. Leur mort dure 0,9 s. Aucun kill ne conditionne un objectif, une clef ou une récompense. Les cinq autres missions, Lucian, Rovan et la fin ne sont pas modifiés.
+- Les six frames et les cinq pages de dialogue de l’Aveugle sont inchangées. Son interaction est désactivée après sa mort. Cette possibilité de kill vient de la consigne récente de Ryan, pas d’une réécriture de son statut de témoin facultatif.
+- Dans une maison accessible, le PNJ fuit directement à l’opposé du joueur à **2,35 m/s**, avec un rayon de **0,24 m**, des substeps et les collisions de la zone. La pause fige le déplacement. Les sorties, réentrées et relais intérieur/extérieur conservent la position et l’état, sans doublon. Le quatrième fuyard reste devant sa façade et n’est jamais téléporté.
+- La correction ciblée des yeux R3 demandée par Ryan utilise les pixels d’iris front `[23,10]` et `[26,10]`, orbites `[23,9]` et `[26,9]`, puis iris side `[29,9]` et orbite `[29,8]`. Aucun œil de dos ni highlight clair. Cinquante pixels changent par rapport à R2. Cette correction ne valide pas le design global des Rôdeurs ni leur rendu navigateur.
+- Le saignement noir progressif ajoute **45 variantes** aux **15 frames de base**, soit **60 rasters RLE** partagés par les sept acteurs. Le Sang Noir reste strictement `#000000`. Pour les Rôdeurs principaux, les séquences sont `45/25/5/0 PV` et stages `0/1/2/3` ; pour les invocations, `25/5/0 PV` et stages `0/2/3`. Les PV, les 20 dégâts et les trois coups létaux restent inchangés. Les aplats noirs du stage 3 sont un choix provisoire très massif, pas une validation artistique.
+- Le manifeste passe en **1.2.0**, révision **2026-12-24-R3**. Il déclare les sources, les 60 empreintes RGBA, les deux empreintes d’ensembles de pixels et l’absence de nouvelle couleur. Le bloc hors `mission1Candidate` reste exactement synchronisé avec `DA_MANIFEST`.
+- La [planche native R3](../assets/images/Jeu/planche-rodeurs-r3.svg) est régénérée par `tests/r3/render_rodeur_r3.py` depuis `GENERATED_CHARACTER_FRAMES` du build. Elle incorpore les quatre PNG dans un SVG textuel. C’est une preuve logicielle inspectée, pas une capture WebGL.
+
 ## Familles et exceptions
 
 - `surface` : décors, props, épée et textures procédurales générales ; 32 couleurs fixes.
@@ -75,9 +85,9 @@ Ce changement d’interface ne modifie ni les familles DA, ni les assets gelés,
 - Personnages numérisés : palette de personnages versionnée séparément, actuellement 100 couleurs après l’ajout provisoire des Rôdeurs.
 - Prologue : union des palettes `surface` et `fire`, quantification hors ligne en RLE.
 
-Les **24 frames de villageois**, les **6 frames du villageois aveugle validé** et les **3 rasters de cadavres** sont exclus du post-traitement et doivent rester identiques. Les 15 frames de Rôdeur sont également exclues du filtre global car déjà quantifiées hors ligne, mais leur design reste **en attente de validation par Ryan**.
+Les **24 frames de villageois**, les **6 frames du villageois aveugle validé** et les **3 rasters de cadavres** sont exclus du post-traitement et doivent rester identiques. Les 15 frames de base R3 et les 45 variantes de sang des Rôdeurs sont également exclues du filtre global car déjà quantifiées hors ligne. Seule la correction ciblée demandée par Ryan est appliquée, leur design global reste **en attente de validation par Ryan**.
 
-Le Sang Noir est strictement `#000000`. Les clés `blood` et `puddle` ne sont jamais requantifiées. Le sang humain rouge est réservé au villageois aveugle non infecté. Dans la proposition R2, les yeux des Rôdeurs utilisent seulement `#6f1518` et `#b52a2d` ; l’ancien highlight `#f05a44` est supprimé. Ils ne doivent apparaître ni de dos ni sur Sir Lucian dans le prologue.
+Le Sang Noir est strictement `#000000`. Les clés `blood` et `puddle` ne sont jamais requantifiées. Le sang humain rouge est réservé au villageois aveugle non infecté. La proposition R2 utilisait seulement `#6f1518` et `#b52a2d` pour les yeux, sans highlight `#f05a44`. R3 conserve ces couleurs et déplace seulement les pixels selon la correction ciblée ci-dessus. Ils ne doivent apparaître ni de dos ni sur Sir Lucian dans le prologue.
 
 ## Pour tout nouvel asset
 

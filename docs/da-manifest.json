@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "status": "Règle de production du jeu en développement, application aux assets actuels et futurs obligatoire",
   "pipeline": [
     "Source originale conservée et empreinte SHA-256 enregistrée",
@@ -111,7 +111,15 @@
     "rodeurDesign": "EN ATTENTE DE VALIDATION PAR RYAN",
     "blackBlood": "#000000",
     "humanBlood": "Réservé aux 6 frames du villageois aveugle non infecté ; jamais utilisé pour un Rôdeur.",
-    "redEyes": "Réservés aux Rôdeurs et aux autres infectés explicitement prévus par le canon ; jamais à Sir Lucian dans le prologue."
+    "redEyes": "Réservés aux Rôdeurs et aux autres infectés explicitement prévus par le canon ; jamais à Sir Lucian dans le prologue.",
+    "rodeurFrames": {
+      "base": 15,
+      "bloodVariants": 45,
+      "total": 60,
+      "policy": "Les 15 frames de base R3 et leurs 45 variantes de sang sont exclues du post-traitement global. Seule la correction ciblée demandée par Ryan est appliquée ; le design global reste en attente."
+    },
+    "rodeurEyeCorrection": "Correction ciblée R3 demandée par Ryan ; elle ne vaut pas validation du design global ni du rendu navigateur.",
+    "rodeurBlood": "Sang Noir strictement #000000, trois stades visuels cumulatifs puis stade de mort, sans changement des PV ni des dégâts."
   },
   "prologue": {
     "raster": [
@@ -183,7 +191,7 @@
     "animation": "Recadrage lent et braises seulement ; aucun grain, tracking ou réseau de lignes noires ajouté."
   },
   "futureAssetRule": "Tout nouvel asset doit déclarer sa source, sa résolution, sa famille de palette et son statut de validation ici avant intégration. Toute nouvelle couleur impose une révision explicite du manifeste et des tests ; les clés préservées ne peuvent pas être modifiées par le post-traitement global.",
-  "visualRevision": "2026-12-22-R2",
+  "visualRevision": "2026-12-24-R3",
   "assets": {
     "first-person-sword": {
       "source": "Dessin procédural original dans patch_visual_corrections.py",
@@ -239,7 +247,7 @@
         80
       ],
       "family": "preserved-derived-rodeur",
-      "status": "PROPOSITION R2 EN ATTENTE DE VALIDATION PAR RYAN",
+      "status": "HISTORIQUE R2 · REMPLACÉ PAR rodeur-eyes-r3 POUR LA CORRECTION CIBLÉE · DESIGN GLOBAL TOUJOURS EN ATTENTE",
       "targetLandmarksBeforeWarp": {
         "front": [
           [
@@ -276,7 +284,8 @@
           ]
         ]
       },
-      "brightHighlightsUsed": false
+      "brightHighlightsUsed": false,
+      "supersededBy": "rodeur-eyes-r3"
     },
     "hud-health-r2": {
       "source": "menu-prologue-template.html, menu-prologue-style.css et mise à jour de standalone-app.js",
@@ -658,6 +667,668 @@
       "encoding": "Dessin procédural exclusif via pixelTexture/px",
       "decoder": "pixelTexture avec px, nearest-neighbor sans mipmaps",
       "status": "IMPLÉMENTÉ · TEXTURE LOGICIELLE VÉRIFIÉE, RENDU NAVIGATEUR ET VALIDATION ARTISTIQUE PAR RYAN REQUIS"
+    },
+    "rodeur-eyes-r3": {
+      "source": "mission-1-30min/js/standalone-helpers.js à 26105a3ccf0057c9bc31b7a5e09d30bfdca8e7e3, frames R2 dérivées de decoded-villager-male.png ; correction ciblée demandée par Ryan",
+      "sourceSha256": "84ba73689b3f22b2b5b659addcea78d657eb3e656b40e8e87daa2e6593832577",
+      "originalSourceSha256": "0629e48e73c2127e029d2e5d552572446f75436fde89938e7d54eaba864c8cb7",
+      "raster": [
+        48,
+        80
+      ],
+      "family": "preserved-derived-rodeur",
+      "palette": {
+        "name": "GENERATED_CHARACTER_PALETTE",
+        "size": 100,
+        "sha256": "ec15429daa05e49506bcc74b32e5f35381eccfdbebe4b1f44be30ed9aa6643fc",
+        "newColors": []
+      },
+      "encoding": "RLE hors ligne, indices déjà quantifiés ; generatedRawPixelTexture avec daRawFill, sans px ni requantification runtime",
+      "nearestNeighbor": true,
+      "finalPixels": {
+        "front": [
+          [
+            23,
+            10
+          ],
+          [
+            26,
+            10
+          ]
+        ],
+        "side": [
+          [
+            29,
+            9
+          ]
+        ]
+      },
+      "orbitFinalPixels": {
+        "front": [
+          [
+            23,
+            9
+          ],
+          [
+            26,
+            9
+          ]
+        ],
+        "side": [
+          [
+            29,
+            8
+          ]
+        ]
+      },
+      "previousFinalPixels": {
+        "front": [
+          [
+            23,
+            9
+          ],
+          [
+            26,
+            9
+          ]
+        ],
+        "side": [
+          [
+            30,
+            9
+          ]
+        ]
+      },
+      "changedPixels": 50,
+      "brightHighlightsUsed": false,
+      "backHasEyes": false,
+      "mechanicsChanged": false,
+      "frames": {
+        "rodeur-front-0": {
+          "key": "rodeur-front-0",
+          "runs": 1074,
+          "opaquePixels": 1406,
+          "pixelSha256": "ab4ce716c384a8b26a26ad0ff8abaa6f046f63f541fa9de269b815d574410f82"
+        },
+        "rodeur-front-1": {
+          "key": "rodeur-front-1",
+          "runs": 1088,
+          "opaquePixels": 1400,
+          "pixelSha256": "09149f17e572d6b276f0ccee386ee0844f35f9f63dcf1e61c06220277c67691e"
+        },
+        "rodeur-front-2": {
+          "key": "rodeur-front-2",
+          "runs": 1089,
+          "opaquePixels": 1423,
+          "pixelSha256": "56ea9ec0631b81149c2f27e01eb0df67ad7a8c1450e0798557b8228350f54766"
+        },
+        "rodeur-front-3": {
+          "key": "rodeur-front-3",
+          "runs": 1124,
+          "opaquePixels": 1418,
+          "pixelSha256": "f20447cb2d57710459457b1341c41e284d2f9ead8fcfb9e92dc511eaef59cca8"
+        },
+        "rodeur-front-attack": {
+          "key": "rodeur-front-attack",
+          "runs": 1037,
+          "opaquePixels": 1336,
+          "pixelSha256": "c43e42e9511853b3ace96979928e2c7d446b99026b7352adde3c5dd84554be38"
+        },
+        "rodeur-side-0": {
+          "key": "rodeur-side-0",
+          "runs": 720,
+          "opaquePixels": 879,
+          "pixelSha256": "a67c11640e0de36e718e00334a0641eaa8c66bd22d80da834047d675862188b9"
+        },
+        "rodeur-side-1": {
+          "key": "rodeur-side-1",
+          "runs": 785,
+          "opaquePixels": 918,
+          "pixelSha256": "da838174afb8a3f2a143e181e36ba56d10149b62d0a1e05d95c69e416e2460e9"
+        },
+        "rodeur-side-2": {
+          "key": "rodeur-side-2",
+          "runs": 697,
+          "opaquePixels": 844,
+          "pixelSha256": "c8dcf2a15f7aec60e81003311a64953e855af8d8fb5d62f193e22c8c3291e049"
+        },
+        "rodeur-side-3": {
+          "key": "rodeur-side-3",
+          "runs": 723,
+          "opaquePixels": 882,
+          "pixelSha256": "fa8aedd1c213c2b98e302baed180dbba095652e7579b1a82dd97f6e61e971087"
+        },
+        "rodeur-side-attack": {
+          "key": "rodeur-side-attack",
+          "runs": 701,
+          "opaquePixels": 823,
+          "pixelSha256": "ae567dbe28f38030bbe341514032b87ba83dd9f62ab40bfaef7ed14a4509539a"
+        },
+        "rodeur-back-0": {
+          "key": "rodeur-back-0",
+          "runs": 1052,
+          "opaquePixels": 1315,
+          "pixelSha256": "3807ae4567d020dfaa8d5b00863a6b9cab2f89f3bbcedcf51d813a7d66203d94"
+        },
+        "rodeur-back-1": {
+          "key": "rodeur-back-1",
+          "runs": 1063,
+          "opaquePixels": 1310,
+          "pixelSha256": "3cf72374e0e758eeed52668039a908e30f9fe26b82ca0caafd62e5ed27e107e1"
+        },
+        "rodeur-back-2": {
+          "key": "rodeur-back-2",
+          "runs": 1070,
+          "opaquePixels": 1332,
+          "pixelSha256": "c8221dba2621d4e1da29529bfbb5162b1370887fd71ff512d220763df9e9d9b7"
+        },
+        "rodeur-back-3": {
+          "key": "rodeur-back-3",
+          "runs": 1103,
+          "opaquePixels": 1323,
+          "pixelSha256": "a7e5fd8185858b64c07c3243a6babae1a7e4d375ea5d513d99c12f9803c2ca95"
+        },
+        "rodeur-back-attack": {
+          "key": "rodeur-back-attack",
+          "runs": 982,
+          "opaquePixels": 1223,
+          "pixelSha256": "0bdcf6969f252b91417d01c558a480d8618412501cd89ab4643fefb45959dd18"
+        }
+      },
+      "pixelSetSha256": "f825442026ca969914752f26a081c4b88d2eca7a70ad33b0c841a5749d76045c",
+      "pixelHashAlgorithm": "SHA-256 du JSON compact trié par clé, contenant width, height et pixelSha256 ; pixelSha256 porte sur les octets RGBA décodés, transparence (0,0,0,0).",
+      "verification": "tests/r3/test_assets.py",
+      "status": "CORRECTION CIBLÉE DES YEUX DEMANDÉE PAR RYAN · VÉRIFIÉE LOGICIELLEMENT · DESIGN GLOBAL ET RENDU NAVIGATEUR EN ATTENTE"
+    },
+    "rodeur-blood-stages-r3": {
+      "source": "15 frames rodeur-eyes-r3 dérivées hors ligne depuis standalone-helpers.js à 26105a3ccf0057c9bc31b7a5e09d30bfdca8e7e3, à la demande de Ryan",
+      "sourceSha256": "84ba73689b3f22b2b5b659addcea78d657eb3e656b40e8e87daa2e6593832577",
+      "baseAsset": "rodeur-eyes-r3",
+      "raster": [
+        48,
+        80
+      ],
+      "family": "preserved-derived-rodeur",
+      "palette": {
+        "name": "GENERATED_CHARACTER_PALETTE",
+        "size": 100,
+        "sha256": "ec15429daa05e49506bcc74b32e5f35381eccfdbebe4b1f44be30ed9aa6643fc",
+        "newColors": []
+      },
+      "bloodColor": "#000000",
+      "strictBlack": true,
+      "humanBloodUsed": false,
+      "encoding": "45 variantes RLE hors ligne ; generatedRawPixelTexture avec daRawFill, sans px ni requantification runtime",
+      "nearestNeighbor": true,
+      "variantCount": 45,
+      "totalRodeurFramesWithBase": 60,
+      "regionY": [
+        16,
+        58
+      ],
+      "additionalOpaqueRatios": [
+        0.06,
+        0.14,
+        0.24
+      ],
+      "stageRule": {
+        "formula": "hp <= 0 : stage 3 ; sinon min(2, floor((1 - hp / maxHp) * 3))",
+        "mainHpSequence": [
+          45,
+          25,
+          5,
+          0
+        ],
+        "mainStages": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "summonHpSequence": [
+          25,
+          5,
+          0
+        ],
+        "summonStages": [
+          0,
+          2,
+          3
+        ],
+        "regionY": [
+          16,
+          58
+        ],
+        "additionalOpaqueRatios": [
+          0.06,
+          0.14,
+          0.24
+        ],
+        "monotonic": true,
+        "transparentPixelsChanged": 0,
+        "newColors": []
+      },
+      "monotonic": true,
+      "transparentPixelsChanged": 0,
+      "eyePixelsChanged": 0,
+      "visualHealthIndicator": true,
+      "mechanicsChanged": false,
+      "hpPreserved": {
+        "main": 45,
+        "summon": 25
+      },
+      "playerSwordDamagePreserved": 20,
+      "frames": {
+        "rodeur-front-0-blood-1": {
+          "key": "rodeur-front-0-blood-1",
+          "runs": 1042,
+          "opaquePixels": 1406,
+          "pixelSha256": "02c723fdb2a4ef67bb132b6f2dd114f324dfdb524fdbea667a4192dfad91b138",
+          "baseKey": "rodeur-front-0",
+          "stage": 1,
+          "addedBlackPixels": 62
+        },
+        "rodeur-front-0-blood-2": {
+          "key": "rodeur-front-0-blood-2",
+          "runs": 991,
+          "opaquePixels": 1406,
+          "pixelSha256": "6f7bc24c431322d58dc2f6aad5a9eee010d8f1763bc5158089efad78a64ddfd5",
+          "baseKey": "rodeur-front-0",
+          "stage": 2,
+          "addedBlackPixels": 143
+        },
+        "rodeur-front-0-blood-3": {
+          "key": "rodeur-front-0-blood-3",
+          "runs": 924,
+          "opaquePixels": 1406,
+          "pixelSha256": "250281a09c75bab9b8c30889951d6547bfe663bfc062eedeb5f8c6de8c179f58",
+          "baseKey": "rodeur-front-0",
+          "stage": 3,
+          "addedBlackPixels": 245
+        },
+        "rodeur-front-1-blood-1": {
+          "key": "rodeur-front-1-blood-1",
+          "runs": 1051,
+          "opaquePixels": 1400,
+          "pixelSha256": "83ee3f0eb5af02a431d823a32cc2de7c691eae5f4f88d6d0c79cced0bc784ee9",
+          "baseKey": "rodeur-front-1",
+          "stage": 1,
+          "addedBlackPixels": 61
+        },
+        "rodeur-front-1-blood-2": {
+          "key": "rodeur-front-1-blood-2",
+          "runs": 996,
+          "opaquePixels": 1400,
+          "pixelSha256": "017acd1c6dbaaf8bcd75bfb029286ecc2ccdbe7e00f385b2bad2c3c4192a9aeb",
+          "baseKey": "rodeur-front-1",
+          "stage": 2,
+          "addedBlackPixels": 142
+        },
+        "rodeur-front-1-blood-3": {
+          "key": "rodeur-front-1-blood-3",
+          "runs": 923,
+          "opaquePixels": 1400,
+          "pixelSha256": "2534a4ee742344e928bc2e4f4c876c9d58e867fdde004215960a2b497301a18d",
+          "baseKey": "rodeur-front-1",
+          "stage": 3,
+          "addedBlackPixels": 243
+        },
+        "rodeur-front-2-blood-1": {
+          "key": "rodeur-front-2-blood-1",
+          "runs": 1060,
+          "opaquePixels": 1423,
+          "pixelSha256": "8dc440e03d4437d2617c6481331c2d9c58a54e07b464d62bc5e36abf131b7f8d",
+          "baseKey": "rodeur-front-2",
+          "stage": 1,
+          "addedBlackPixels": 63
+        },
+        "rodeur-front-2-blood-2": {
+          "key": "rodeur-front-2-blood-2",
+          "runs": 1001,
+          "opaquePixels": 1423,
+          "pixelSha256": "e8eaf0cb86357a70ab040576b640a1c2b4a103914261cd380473796f47d8af69",
+          "baseKey": "rodeur-front-2",
+          "stage": 2,
+          "addedBlackPixels": 146
+        },
+        "rodeur-front-2-blood-3": {
+          "key": "rodeur-front-2-blood-3",
+          "runs": 928,
+          "opaquePixels": 1423,
+          "pixelSha256": "d0b83ac99a36a145f363da6fa0aff31e0ab9d86637f4a7a7bbf8a847bd7eec08",
+          "baseKey": "rodeur-front-2",
+          "stage": 3,
+          "addedBlackPixels": 250
+        },
+        "rodeur-front-3-blood-1": {
+          "key": "rodeur-front-3-blood-1",
+          "runs": 1079,
+          "opaquePixels": 1418,
+          "pixelSha256": "cb92b7f613d194569ac9d6bae209da0c0fc896bc65db1fe3ffa92b7f40f48115",
+          "baseKey": "rodeur-front-3",
+          "stage": 1,
+          "addedBlackPixels": 62
+        },
+        "rodeur-front-3-blood-2": {
+          "key": "rodeur-front-3-blood-2",
+          "runs": 1021,
+          "opaquePixels": 1418,
+          "pixelSha256": "6d6b63e7dec69177ca8aa3a865ba2e83491233be3f09a74fd967b1e01c2ed220",
+          "baseKey": "rodeur-front-3",
+          "stage": 2,
+          "addedBlackPixels": 145
+        },
+        "rodeur-front-3-blood-3": {
+          "key": "rodeur-front-3-blood-3",
+          "runs": 950,
+          "opaquePixels": 1418,
+          "pixelSha256": "4c39dbaac71e2fe750505ed2b78eca776ab5b8ab26894b8117b91c97be39d0c6",
+          "baseKey": "rodeur-front-3",
+          "stage": 3,
+          "addedBlackPixels": 248
+        },
+        "rodeur-front-attack-blood-1": {
+          "key": "rodeur-front-attack-blood-1",
+          "runs": 1011,
+          "opaquePixels": 1336,
+          "pixelSha256": "a3df6d46ac24443e0e7d9d2999892bdc769ee259bdb1b4183b0bf16bf987ecdf",
+          "baseKey": "rodeur-front-attack",
+          "stage": 1,
+          "addedBlackPixels": 57
+        },
+        "rodeur-front-attack-blood-2": {
+          "key": "rodeur-front-attack-blood-2",
+          "runs": 963,
+          "opaquePixels": 1336,
+          "pixelSha256": "e13825ddbb99224b93b62f6f4925eeb62abfc6ce570b8a996db9cdd661539cc6",
+          "baseKey": "rodeur-front-attack",
+          "stage": 2,
+          "addedBlackPixels": 132
+        },
+        "rodeur-front-attack-blood-3": {
+          "key": "rodeur-front-attack-blood-3",
+          "runs": 901,
+          "opaquePixels": 1336,
+          "pixelSha256": "920625aac874b4e7203363ebc00b15380a58b61b0bbf2d361233775cc5caead2",
+          "baseKey": "rodeur-front-attack",
+          "stage": 3,
+          "addedBlackPixels": 225
+        },
+        "rodeur-side-0-blood-1": {
+          "key": "rodeur-side-0-blood-1",
+          "runs": 696,
+          "opaquePixels": 879,
+          "pixelSha256": "6e723fc791ee14dd71c5534d42643564ee52d5cc157653a1d4d6861ba4942bc7",
+          "baseKey": "rodeur-side-0",
+          "stage": 1,
+          "addedBlackPixels": 33
+        },
+        "rodeur-side-0-blood-2": {
+          "key": "rodeur-side-0-blood-2",
+          "runs": 669,
+          "opaquePixels": 879,
+          "pixelSha256": "eb920af33a0d32c964f3addf6669bb93851c7238e228410c661d9a96adbd4188",
+          "baseKey": "rodeur-side-0",
+          "stage": 2,
+          "addedBlackPixels": 77
+        },
+        "rodeur-side-0-blood-3": {
+          "key": "rodeur-side-0-blood-3",
+          "runs": 632,
+          "opaquePixels": 879,
+          "pixelSha256": "fa052ca40d8b2f40e5d069032c481a68c2c09a8bf14544a8f3c605158a7d94ab",
+          "baseKey": "rodeur-side-0",
+          "stage": 3,
+          "addedBlackPixels": 131
+        },
+        "rodeur-side-1-blood-1": {
+          "key": "rodeur-side-1-blood-1",
+          "runs": 757,
+          "opaquePixels": 918,
+          "pixelSha256": "5cf6355d3bb550c06c8b470a44c2eabcd6da966f52e8abd5ac006aaf4ef15acd",
+          "baseKey": "rodeur-side-1",
+          "stage": 1,
+          "addedBlackPixels": 33
+        },
+        "rodeur-side-1-blood-2": {
+          "key": "rodeur-side-1-blood-2",
+          "runs": 727,
+          "opaquePixels": 918,
+          "pixelSha256": "820325c23ccc8b5a0ae1ce78b77eee67469d1a5fe8d3325833d502c366f193f9",
+          "baseKey": "rodeur-side-1",
+          "stage": 2,
+          "addedBlackPixels": 77
+        },
+        "rodeur-side-1-blood-3": {
+          "key": "rodeur-side-1-blood-3",
+          "runs": 694,
+          "opaquePixels": 918,
+          "pixelSha256": "bd5d6c7090d4732171e89b60cdf44ba7fae9c26d193381bf76036e8c9f77b7a9",
+          "baseKey": "rodeur-side-1",
+          "stage": 3,
+          "addedBlackPixels": 132
+        },
+        "rodeur-side-2-blood-1": {
+          "key": "rodeur-side-2-blood-1",
+          "runs": 669,
+          "opaquePixels": 844,
+          "pixelSha256": "7d1efda8bc26551a4b9ffc8cbe81bd191fb860e51f508edb681f7816069c6a06",
+          "baseKey": "rodeur-side-2",
+          "stage": 1,
+          "addedBlackPixels": 34
+        },
+        "rodeur-side-2-blood-2": {
+          "key": "rodeur-side-2-blood-2",
+          "runs": 635,
+          "opaquePixels": 844,
+          "pixelSha256": "f6ea6afc65f10b0bc9bd43c2fd3e2c642e400ab415627f57882150341929ed4f",
+          "baseKey": "rodeur-side-2",
+          "stage": 2,
+          "addedBlackPixels": 78
+        },
+        "rodeur-side-2-blood-3": {
+          "key": "rodeur-side-2-blood-3",
+          "runs": 597,
+          "opaquePixels": 844,
+          "pixelSha256": "b748b0013d0c501be6b1d4f4b3f69da824946f0c89a6b9e91bbc90d03e3a8e1f",
+          "baseKey": "rodeur-side-2",
+          "stage": 3,
+          "addedBlackPixels": 133
+        },
+        "rodeur-side-3-blood-1": {
+          "key": "rodeur-side-3-blood-1",
+          "runs": 691,
+          "opaquePixels": 882,
+          "pixelSha256": "6340c8c9fa4b3d09a85160bfbe9cd7ab7d529e07588d03f992d9a8f8e1482056",
+          "baseKey": "rodeur-side-3",
+          "stage": 1,
+          "addedBlackPixels": 33
+        },
+        "rodeur-side-3-blood-2": {
+          "key": "rodeur-side-3-blood-2",
+          "runs": 658,
+          "opaquePixels": 882,
+          "pixelSha256": "9211cada97d314da3b38ffb02a769c2e171a3fa180bfd0ee0f06825035831d28",
+          "baseKey": "rodeur-side-3",
+          "stage": 2,
+          "addedBlackPixels": 77
+        },
+        "rodeur-side-3-blood-3": {
+          "key": "rodeur-side-3-blood-3",
+          "runs": 627,
+          "opaquePixels": 882,
+          "pixelSha256": "c636cfefdf44a71ecf6c0df2967f473d13de575547ef59c9193b12cb8540eb28",
+          "baseKey": "rodeur-side-3",
+          "stage": 3,
+          "addedBlackPixels": 132
+        },
+        "rodeur-side-attack-blood-1": {
+          "key": "rodeur-side-attack-blood-1",
+          "runs": 686,
+          "opaquePixels": 823,
+          "pixelSha256": "586a97f07b507173a036ebe17570ced3bde2d44093f25a7a4880d62c753db4c5",
+          "baseKey": "rodeur-side-attack",
+          "stage": 1,
+          "addedBlackPixels": 29
+        },
+        "rodeur-side-attack-blood-2": {
+          "key": "rodeur-side-attack-blood-2",
+          "runs": 668,
+          "opaquePixels": 823,
+          "pixelSha256": "faad80d17abdea7ecb24d5d7f0c3d72fd440539ffa0b18e94d56d8ae10a1d391",
+          "baseKey": "rodeur-side-attack",
+          "stage": 2,
+          "addedBlackPixels": 67
+        },
+        "rodeur-side-attack-blood-3": {
+          "key": "rodeur-side-attack-blood-3",
+          "runs": 639,
+          "opaquePixels": 823,
+          "pixelSha256": "9b6c1e6b49d95b988fa517d82409213d948626204bcac4d4d2b236491455bb83",
+          "baseKey": "rodeur-side-attack",
+          "stage": 3,
+          "addedBlackPixels": 115
+        },
+        "rodeur-back-0-blood-1": {
+          "key": "rodeur-back-0-blood-1",
+          "runs": 1006,
+          "opaquePixels": 1315,
+          "pixelSha256": "b1629c07a14c8ea52f7bc67ea1fd45184d0f03a239f0b4ee577720bb2c918012",
+          "baseKey": "rodeur-back-0",
+          "stage": 1,
+          "addedBlackPixels": 57
+        },
+        "rodeur-back-0-blood-2": {
+          "key": "rodeur-back-0-blood-2",
+          "runs": 969,
+          "opaquePixels": 1315,
+          "pixelSha256": "a6809248aa99674b7765d78e73353ddb7a39601b1602f99fbeeb8b56169d06cd",
+          "baseKey": "rodeur-back-0",
+          "stage": 2,
+          "addedBlackPixels": 131
+        },
+        "rodeur-back-0-blood-3": {
+          "key": "rodeur-back-0-blood-3",
+          "runs": 906,
+          "opaquePixels": 1315,
+          "pixelSha256": "4048dd64855521bd2d4b6906cb3b7d8394921e18f57c9fdca8910f2d5d5454b0",
+          "baseKey": "rodeur-back-0",
+          "stage": 3,
+          "addedBlackPixels": 225
+        },
+        "rodeur-back-1-blood-1": {
+          "key": "rodeur-back-1-blood-1",
+          "runs": 1015,
+          "opaquePixels": 1310,
+          "pixelSha256": "c2c9459ce38056ad9a83d6b70c5edd7a3b4187237cac84c45b37d9cec54d8997",
+          "baseKey": "rodeur-back-1",
+          "stage": 1,
+          "addedBlackPixels": 56
+        },
+        "rodeur-back-1-blood-2": {
+          "key": "rodeur-back-1-blood-2",
+          "runs": 970,
+          "opaquePixels": 1310,
+          "pixelSha256": "a534b9e1747d077e2c504208cfdaaf1d8d16c3625d9fc10ad4b372b579d1802e",
+          "baseKey": "rodeur-back-1",
+          "stage": 2,
+          "addedBlackPixels": 130
+        },
+        "rodeur-back-1-blood-3": {
+          "key": "rodeur-back-1-blood-3",
+          "runs": 903,
+          "opaquePixels": 1310,
+          "pixelSha256": "0d3530f49a8fab7d3fae966d7a23d42e73950e28a9de70abc09a88fea3244f68",
+          "baseKey": "rodeur-back-1",
+          "stage": 3,
+          "addedBlackPixels": 223
+        },
+        "rodeur-back-2-blood-1": {
+          "key": "rodeur-back-2-blood-1",
+          "runs": 1029,
+          "opaquePixels": 1332,
+          "pixelSha256": "4b4272dee10efc73f7785939e22afefb358285e113f3b43d083f7f16cb7e765a",
+          "baseKey": "rodeur-back-2",
+          "stage": 1,
+          "addedBlackPixels": 58
+        },
+        "rodeur-back-2-blood-2": {
+          "key": "rodeur-back-2-blood-2",
+          "runs": 983,
+          "opaquePixels": 1332,
+          "pixelSha256": "acd819d62dc72e1e62a8bc96b963fd26efcdaec5c767a34861b8df9efaddc200",
+          "baseKey": "rodeur-back-2",
+          "stage": 2,
+          "addedBlackPixels": 134
+        },
+        "rodeur-back-2-blood-3": {
+          "key": "rodeur-back-2-blood-3",
+          "runs": 925,
+          "opaquePixels": 1332,
+          "pixelSha256": "c706c3be77ac3d43bc25a1cbe489db3fae371023b50d83c59c0ab0887c336242",
+          "baseKey": "rodeur-back-2",
+          "stage": 3,
+          "addedBlackPixels": 229
+        },
+        "rodeur-back-3-blood-1": {
+          "key": "rodeur-back-3-blood-1",
+          "runs": 1053,
+          "opaquePixels": 1323,
+          "pixelSha256": "be1c58fc9a9f7b2e09cfa57553a9643f48a1ecb24c02d4ace4a30eaebd64b3f4",
+          "baseKey": "rodeur-back-3",
+          "stage": 1,
+          "addedBlackPixels": 57
+        },
+        "rodeur-back-3-blood-2": {
+          "key": "rodeur-back-3-blood-2",
+          "runs": 1010,
+          "opaquePixels": 1323,
+          "pixelSha256": "faa1229f127ece6893fcbd3c7b1a4d4c9128de93f03d45968a8008c6780e3930",
+          "baseKey": "rodeur-back-3",
+          "stage": 2,
+          "addedBlackPixels": 132
+        },
+        "rodeur-back-3-blood-3": {
+          "key": "rodeur-back-3-blood-3",
+          "runs": 948,
+          "opaquePixels": 1323,
+          "pixelSha256": "1a761f075eae8dc8a1ce5ed89f48fa1be0526fbd66648283e7c6efd4a98fafcc",
+          "baseKey": "rodeur-back-3",
+          "stage": 3,
+          "addedBlackPixels": 226
+        },
+        "rodeur-back-attack-blood-1": {
+          "key": "rodeur-back-attack-blood-1",
+          "runs": 940,
+          "opaquePixels": 1223,
+          "pixelSha256": "e6c0e51e35df7ba51f791c2ea79020d43edbd4daee9a0c4d0858fb0256f38ab8",
+          "baseKey": "rodeur-back-attack",
+          "stage": 1,
+          "addedBlackPixels": 50
+        },
+        "rodeur-back-attack-blood-2": {
+          "key": "rodeur-back-attack-blood-2",
+          "runs": 903,
+          "opaquePixels": 1223,
+          "pixelSha256": "6cf63fe6d25ae6fcc19b41081d5997b5004ce26d9da5a936b309b2d920fccf08",
+          "baseKey": "rodeur-back-attack",
+          "stage": 2,
+          "addedBlackPixels": 116
+        },
+        "rodeur-back-attack-blood-3": {
+          "key": "rodeur-back-attack-blood-3",
+          "runs": 854,
+          "opaquePixels": 1223,
+          "pixelSha256": "7186a0923ea6bf3dd0f07f4da6beed6f74aa55fd91e087f60f96dc7fcbc4a638",
+          "baseKey": "rodeur-back-attack",
+          "stage": 3,
+          "addedBlackPixels": 199
+        }
+      },
+      "pixelSetSha256": "e942d540869d125d35788108639b280174254ccf503ebcf3cc81cace282f8f54",
+      "pixelHashAlgorithm": "SHA-256 du JSON compact trié par clé, contenant width, height et pixelSha256 ; pixelSha256 porte sur les octets RGBA décodés, transparence (0,0,0,0).",
+      "verification": "tests/r3/test_assets.py et tests/r3/test_runtime.js",
+      "status": "IMPLEMENTÉ À LA DEMANDE DE RYAN · VÉRIFIÉ LOGICIELLEMENT · RENDU NAVIGATEUR ET VALIDATION ARTISTIQUE EN ATTENTE"
     }
   },
   "mission1Candidate": {
@@ -1112,9 +1783,11 @@
       "candidateBlockExcluded": true,
       "newEmbeddedAssets": [
         "mission1-boss-hand-charred",
-        "mission1-heart-relic"
+        "mission1-heart-relic",
+        "rodeur-eyes-r3",
+        "rodeur-blood-stages-r3"
       ],
-      "helpersSha256": "84ba73689b3f22b2b5b659addcea78d657eb3e656b40e8e87daa2e6593832577"
+      "helpersSha256": "a9ed9279ddcd733e8a281cf8cb03615cb5405e97853df43e9e52ffa7d72ce9c2"
     },
     "runtimePublication": {
       "schema": "mobile-runtime-publication-v1",
@@ -1292,6 +1965,116 @@
       "controls": 18,
       "report": "final-audit-18-controls.json"
     },
-    "workflow": "Commit sur main après chaque modification logique, tests et contre-tests, HEAD revérifié, puis diff, blobs et contenus. Ne pas utiliser le dossier Desktop historique."
+    "workflow": "Commit sur main après chaque modification logique, tests et contre-tests, HEAD revérifié, puis diff, blobs et contenus. Ne pas utiliser le dossier Desktop historique.",
+    "r3": {
+      "schema": "mission1-candidate-r3-v1",
+      "status": "LOCAL_PASS_SOFTWARE_ONLY_AVEC_ECHEC_DU_HARNAIS_LOCAL",
+      "scope": "Candidate Pages de la mission 1 seulement ; aucune des cinq autres missions modifiée.",
+      "requests": [
+        "Rendre les PNJ tuables et faire fuir le joueur aux PNJ dans les maisons.",
+        "Recaler les yeux rouges des Rôdeurs.",
+        "Ajouter un saignement noir progressif servant de jauge de vie visuelle."
+      ],
+      "implementation": {
+        "pnj": {
+          "killableIds": [
+            "arrival-villager-0",
+            "arrival-villager-1",
+            "arrival-villager-2",
+            "arrival-villager-3",
+            "mael"
+          ],
+          "hpEach": 45,
+          "playerSwordDamage": 20,
+          "hitsToKill": 3,
+          "deathSeconds": 0.9,
+          "interactionDisabledAfterDeath": true,
+          "objectivesKeysOrRewardsConditionedByKills": false,
+          "dialogueAndFramesOfMaelChanged": false,
+          "lucianRovanAndEndingChanged": false
+        },
+        "interiorFlee": {
+          "speed": 2.35,
+          "actorRadius": 0.24,
+          "direction": "directement à l’opposé du joueur",
+          "activeZoneRequired": true,
+          "collisionsAndSubsteps": true,
+          "pauseFreezesMovement": true,
+          "exitAndReentryContinuity": true,
+          "fourthFuyardTeleported": false
+        },
+        "rodeurs": {
+          "sharedRleTextures": 60,
+          "sharedByActors": 7,
+          "mainHpSequence": [
+            45,
+            25,
+            5,
+            0
+          ],
+          "mainStages": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "summonHpSequence": [
+            25,
+            5,
+            0
+          ],
+          "summonStages": [
+            0,
+            2,
+            3
+          ],
+          "deathStage": 3,
+          "mainRodeurs": 5,
+          "mainHpEach": 45,
+          "invocations": 2,
+          "bossHp": 450
+        }
+      },
+      "preservation": {
+        "validatedFramesExact": 33,
+        "paletteSize": 100,
+        "newColors": [],
+        "removedColors": [],
+        "scriptOrder": 12,
+        "blackBlood": "#000000",
+        "noRequiredKillFpsFirearmOrVoice": true
+      },
+      "counts": {
+        "assetsR3": {
+          "passed": 431,
+          "total": 431,
+          "status": "PASS_LOGICIEL_SEULEMENT",
+          "report": "tests/r3/reports/asset-tests.json"
+        },
+        "runtimeR3": {
+          "passed": 338,
+          "total": 338,
+          "status": "PASS_SOFTWARE_ONLY",
+          "report": "tests/r3/reports/runtime-tests.json"
+        },
+        "countertestsR3": {
+          "passed": 9,
+          "total": 9,
+          "status": "PASS",
+          "report": "tests/r3/reports/countertests.json"
+        }
+      },
+      "countsAdditive": false,
+      "knownToolingIssue": "QUICK-ASSET-HARNESS-SCHEMA inchangé ; tests/test-mere-assets.js non modifié ; aucun playtest humain demandé.",
+      "validationLimits": [
+        "Tests Node et Python avec THREE, DOM, canvas et renderer factices.",
+        "Aucun vrai navigateur, WebGL interactif, GPU, appareil physique ou mesure de performance.",
+        "Planches logicielles inspectées, pas captures navigateur ni validation artistique.",
+        "Pages et déploiement runtime non prouvés tant que les contenus servis ne sont pas comparés."
+      ],
+      "publication": {
+        "status": "NOT_PUSHED"
+      }
+    }
   }
 }

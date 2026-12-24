@@ -1,6 +1,6 @@
 # LeFléauDuSangNoir : références de direction artistique
 
-Date : 22 décembre 2026
+Date : 24 décembre 2026
 
 ## Designs Drive validés
 
@@ -13,7 +13,7 @@ Date : 22 décembre 2026
 
 Leurs copies JPG locales ont été supprimées. Seuls les liens Drive et les planches de `assets/images/Jeu` sont conservés localement.
 
-- **Rôdeur :** [ancienne proposition Drive](https://drive.google.com/file/d/1WxbSJ68yYrMUQ5v2VrSG7WSTd1KuqI9J/view?usp=drivesdk), dont le fond était trop clair. La [nouvelle planche locale](../assets/images/Jeu/apercu-rodeurs-proposition.png) contient 15 frames et **reste en attente de validation par Ryan**. Le principe est arbitré : ancien villageois infecté, corps à corps, yeux rouges, Sang Noir strictement `#000000`, distinct du Porteur.
+- **Rôdeur :** [ancienne proposition Drive](https://drive.google.com/file/d/1WxbSJ68yYrMUQ5v2VrSG7WSTd1KuqI9J/view?usp=drivesdk), dont le fond était trop clair. L’[ancienne planche R2](../assets/images/Jeu/apercu-rodeurs-proposition.png) est historique. La [planche native R3](../assets/images/Jeu/planche-rodeurs-r3.svg), décodée depuis les frames du build, montre la correction ciblée des yeux et les 45 variantes de Sang Noir. Ces deux changements viennent de la consigne récente de Ryan, mais **le design global et le rendu navigateur restent en attente de validation**. Le principe est arbitré : ancien villageois infecté, corps à corps, yeux rouges, Sang Noir strictement `#000000`, distinct du Porteur.
 - **Mère des Cendres :** [proposition Drive](https://drive.google.com/file/d/13QvC0dhz-jjlgZrfBwJQsPrTGjD3_16k/view?usp=drivesdk), en attente de validation pour sa version 16 bits.
 - **Villageois aveugle :** [référence Drive](https://drive.google.com/file/d/18T_8Ng_GrpHrcuQAFTjin_shL-qyoJxv/view?usp=drivesdk). Les **six frames retouchées du jeu sont validées par Ryan** et ne doivent plus être modifiées ; voir [leur planche locale](../assets/images/Jeu/apercu-villageois-aveugle.png). Cette validation ne porte pas sur le dialogue, qui reste à réécrire.
 - **Valmire nocturne :** [proposition Drive](https://drive.google.com/file/d/1ftF6iEdrnhtaHMNyMeIJw1_vTXEo7ln4/view?usp=drivesdk), en attente de validation pour sa version 16 bits.
@@ -25,7 +25,7 @@ Leurs copies JPG locales ont été supprimées. Seuls les liens Drive et les pla
 - **24 frames de villageois :** validées par Ryan, préservées byte pour byte.
 - **6 frames du villageois aveugle :** design validé par Ryan le 22 décembre 2026, préservées byte pour byte.
 - **3 rasters de cadavres :** préservés byte pour byte.
-- **15 frames de Rôdeur :** ajout provisoire, design non validé.
+- **15 frames de base R3 et 45 variantes de sang de Rôdeur :** correction ciblée des yeux et saignement progressif demandés par Ryan, design global non validé. Les 60 rasters sont déclarés dans le manifeste 1.2.0 avec leurs empreintes RGBA.
 
 Ces 33 frames validées ou préservées, les 72 couleurs initiales et les 85 couleurs de la palette précédente ne doivent pas être modifiés par un traitement global. La palette totale du jeu compte 100 couleurs avec les Rôdeurs provisoires.
 
@@ -33,7 +33,7 @@ Ces 33 frames validées ou préservées, les 72 couleurs initiales et les 85 cou
 
 - Direction 16 bits sombre inspirée des contraintes techniques de Basilisk SNES, sans copie de sprites ou de décors.
 - Le [pipeline DA commun](DA-PIPELINE.md) et le [manifeste](da-manifest.json) sont obligatoires pour les assets actuels et futurs du jeu : source conservée, résolution native, palette fixe déclarée, Bayer 4×4, RLE ou `pixelTexture()`/`px()`, nearest-neighbor, planche et tests.
-- Les concepts et aperçus ne sont pas des sprites SNES optimisés de production. Leur rendu réel reste à valider dans un navigateur.
+- Les concepts et aperçus ne sont pas des sprites SNES optimisés de production. Leur rendu réel reste à valider dans un navigateur. La planche R3 est une preuve logicielle reproductible par `tests/r3/render_rodeur_r3.py`, pas une capture WebGL. Ses aplats noirs du stage 3 sont très massifs et restent un choix provisoire.
 - Le villageois aveugle est un vieux villageois anonyme, blessé et aveuglé après une attaque. Son bandana est sombre, sale et vieux ; son sang humain est rouge car il n’est pas infecté. Témoin optionnel, sans mission ni clef.
 - Valmire se déroule de nuit, après une attaque d’habitants transformés en monstres. Conserver cadavres, incendies, maisons délabrées et Sang Noir strictement noir.
 - Le Porteur est un chevalier médiéval noir que le joueur incarne à la première personne. Sir Lucian est un chevalier blanc noble distinct. Le Rôdeur est un ennemi distinct, sans l’armure du Porteur.

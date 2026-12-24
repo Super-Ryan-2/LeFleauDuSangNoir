@@ -1075,11 +1075,22 @@ function createMission1System(scene, camera, options = {}) {
     m1Enemy("boss-add-2", "arena", 165, -1, { hp: 25, damage: 8, speed: 1.2, summoned: true, phase: 6 })
   );
 
+  // Les 60 rasters RLE sont décodés une seule fois et partagés par les sept acteurs.
+  // views conserve l'API R2 ; bloodViews indexe les quatre stages par orientation.
+  const bloodViews = {};
+  ["front", "back", "side"].forEach((view) => {
+    bloodViews[view] = { walk: [], attack: [] };
+    for (let stage = 0; stage <= 3; stage += 1) {
+      bloodViews[view].walk.push(getRodeurTextures(view, false, stage));
+      bloodViews[view].attack.push(getRodeurTextures(view, true, stage));
+    }
+  });
+
   function createEnemyView(definition) {
     const views = {
-      front: { walk: getRodeurTextures("front", false), attack: getRodeurTextures("front", true) },
-      back: { walk: getRodeurTextures("back", false), attack: getRodeurTextures("back", true) },
-      side: { walk: getRodeurTextures("side", false), attack: getRodeurTextures("side", true) }
+      front: { walk: bloodViews.front.walk[0], attack: bloodViews.front.attack[0] },
+      back: { walk: bloodViews.back.walk[0], attack: bloodViews.back.attack[0] },
+      side: { walk: bloodViews.side.walk[0], attack: bloodViews.side.attack[0] }
     };
     const registry = [];
     const mesh = createBillboard(scene, registry, {
@@ -1102,6 +1113,8 @@ function createMission1System(scene, camera, options = {}) {
       zone: definition.zone,
       mesh,
       views,
+      bloodViews,
+      bloodStage: 0,
       hp: definition.hp,
       maxHp: definition.hp,
       state: definition.summoned ? "dormant" : "idle",
@@ -1410,6 +1423,8 @@ function createMission1System(scene, camera, options = {}) {
     enemyViews.forEach((actor) => {
       if (actor.definition.summoned) {
         actor.hp = actor.maxHp;
+        actor.bloodStage = 0;
+        actor.lastFrameKey = "";
         actor.state = "dormant";
         actor.mesh.visible = false;
       }
@@ -1422,6 +1437,8 @@ function createMission1System(scene, camera, options = {}) {
     ["boss-add-1", "boss-add-2"].forEach((id) => {
       const actor = enemyViews.get(id);
       actor.hp = actor.maxHp;
+      actor.bloodStage = 0;
+      actor.lastFrameKey = "";
       actor.state = "chase";
       actor.cooldown = 1;
       actor.mesh.visible = true;
@@ -1642,6 +1659,7 @@ function createMission1System(scene, camera, options = {}) {
     actor.mesh.material.map = actor.views.front.walk[0];
     actor.mesh.material.color.set("#afafb5");
     actor.mesh.material.needsUpdate = true;
+    actor.bloodStage = 0;
     actor.lastFrameKey = "";
   }
 
@@ -1712,10 +1730,23 @@ function createMission1System(scene, camera, options = {}) {
     updateEnemyVisual(actor, time, animationEnabled);
   }
 
+  function setEnemyFrame(actor, view, attack, frame) {
+    const stage = actor.state === "dead" ? 3 : actor.bloodStage;
+    const frames = attack ? actor.bloodViews[view].attack[stage] : actor.bloodViews[view].walk[stage];
+    const frameKey = `${view}:${attack ? "attack" : frame}:${stage}`;
+    actor.currentView = view;
+    if (frameKey === actor.lastFrameKey) return;
+    actor.mesh.material.map = frames[attack ? 0 : frame % frames.length];
+    actor.mesh.material.needsUpdate = true;
+    actor.lastFrameKey = frameKey;
+  }
+
   function updateEnemyVisual(actor, time, animationEnabled) {
     const position = actorPosition(actor);
     actor.mesh.rotation.y = billboardYaw(camera.position, position.x, position.z);
     if (actor.state === "dead") {
+      actor.bloodStage = 3;
+      setEnemyFrame(actor, "front", false, 0);
       const progress = clampNumber(actor.deathTime / 0.9, 0, 1);
       actor.mesh.rotation.z = (actor.definition.phase % 2 ? 1 : -1) * progress * 1.35;
       actor.mesh.position.y = actor.height / 2 - progress * 0.55;
@@ -1725,6 +1756,11 @@ function createMission1System(scene, camera, options = {}) {
     if (actor.state === "dormant") {
       actor.mesh.visible = false;
       return;
+    }
+    const nextBloodStage = getRodeurBloodStage(actor.hp, actor.maxHp);
+    if (nextBloodStage !== actor.bloodStage) {
+      actor.bloodStage = nextBloodStage;
+      actor.lastFrameKey = "";
     }
     actor.mesh.visible = true;
     actor.mesh.rotation.z = 0;
@@ -1736,18 +1772,13 @@ function createMission1System(scene, camera, options = {}) {
     const facingDot = (toCameraX * actor.forward.x + toCameraZ * actor.forward.z) / length;
     const view = facingDot > 0.45 ? "front" : facingDot < -0.45 ? "back" : "side";
     const attack = actor.state === "telegraph";
-    const frame = moving && animationEnabled ? Math.floor(time * 8 + actor.definition.phase) % actor.views[view].walk.length : 0;
-    const frameKey = `${view}:${attack ? "attack" : frame}`;
+    const walkFrames = actor.bloodViews[view].walk[actor.bloodStage];
+    const frame = moving && animationEnabled ? Math.floor(time * 8 + actor.definition.phase) % walkFrames.length : 0;
     tempRight.set(1, 0, 0).applyQuaternion(camera.quaternion);
     const mirrored = view === "side" && actor.forward.x * tempRight.x + actor.forward.z * tempRight.z > 0;
     actor.mesh.scale.x = actor.width * (mirrored ? -1 : 1);
     actor.mesh.scale.y = actor.height;
-    if (frameKey !== actor.lastFrameKey) {
-      const frames = attack ? actor.views[view].attack : actor.views[view].walk;
-      actor.mesh.material.map = frames[attack ? 0 : frame % frames.length];
-      actor.mesh.material.needsUpdate = true;
-      actor.lastFrameKey = frameKey;
-    }
+    setEnemyFrame(actor, view, attack, frame);
     actor.mesh.material.color.set(actor.flash > 0 || attack ? "#d2d0d0" : "#afafb5");
   }
 
@@ -1772,16 +1803,35 @@ function createMission1System(scene, camera, options = {}) {
       const dot = (dx * forwardX + dz * forwardZ) / distance;
       if (dot < minimumDot || !hasLineOfSight(position, actorPos)) return;
       actor.hp = Math.max(0, actor.hp - PLAYER_SWORD_DAMAGE);
+      actor.bloodStage = getRodeurBloodStage(actor.hp, actor.maxHp);
+      actor.lastFrameKey = "";
       actor.flash = 0.12;
       hit = true;
       if (actor.id === "rodeur-house") setFlag("house1Hit");
-      emit("hit", { id: actor.id, damage: PLAYER_SWORD_DAMAGE, hp: actor.hp });
+      emit("hit", { id: actor.id, damage: PLAYER_SWORD_DAMAGE, hp: actor.hp, bloodStage: actor.bloodStage });
       if (actor.hp <= 0) {
         actor.state = "dead";
         actor.deathTime = 0;
         state.stats.enemyKills += 1;
         emit("kill", { id: actor.id });
       }
+    });
+
+    const additionalTargets = options.getAdditionalAttackTargets ? options.getAdditionalAttackTargets() : [];
+    additionalTargets.forEach((target) => {
+      if (!target || target.zone !== state.zone || !target.living()) return;
+      const targetPos = target.position;
+      const dx = targetPos.x - position.x;
+      const dz = targetPos.z - position.z;
+      const distance = Math.hypot(dx, dz);
+      if (distance > PLAYER_SWORD_RANGE || distance < 0.001) return;
+      const dot = (dx * forwardX + dz * forwardZ) / distance;
+      if (dot < minimumDot || !hasLineOfSight(position, targetPos)) return;
+      const result = target.damage(PLAYER_SWORD_DAMAGE);
+      if (!result || result.hit === false) return;
+      hit = true;
+      emit("pnjHit", { id: target.id, damage: PLAYER_SWORD_DAMAGE, hp: result.hp });
+      if (result.killed) emit("pnjKill", { id: target.id });
     });
 
     const boss = state.boss;

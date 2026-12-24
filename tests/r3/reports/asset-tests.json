@@ -1,0 +1,2569 @@
+{
+  "status": "PASS_LOGICIEL_SEULEMENT",
+  "checksPassed": 431,
+  "checksTotal": 431,
+  "paletteSize": 100,
+  "preservedFramesExact": 33,
+  "framesTotal": 93,
+  "eyeChanges": 50,
+  "bloodVariants": 45,
+  "bloodAddedPixels": {
+    "rodeur-front-0": [
+      62,
+      143,
+      245
+    ],
+    "rodeur-front-1": [
+      61,
+      142,
+      243
+    ],
+    "rodeur-front-2": [
+      63,
+      146,
+      250
+    ],
+    "rodeur-front-3": [
+      62,
+      145,
+      248
+    ],
+    "rodeur-front-attack": [
+      57,
+      132,
+      225
+    ],
+    "rodeur-side-0": [
+      33,
+      77,
+      131
+    ],
+    "rodeur-side-1": [
+      33,
+      77,
+      132
+    ],
+    "rodeur-side-2": [
+      34,
+      78,
+      133
+    ],
+    "rodeur-side-3": [
+      33,
+      77,
+      132
+    ],
+    "rodeur-side-attack": [
+      29,
+      67,
+      115
+    ],
+    "rodeur-back-0": [
+      57,
+      131,
+      225
+    ],
+    "rodeur-back-1": [
+      56,
+      130,
+      223
+    ],
+    "rodeur-back-2": [
+      58,
+      134,
+      229
+    ],
+    "rodeur-back-3": [
+      57,
+      132,
+      226
+    ],
+    "rodeur-back-attack": [
+      50,
+      116,
+      199
+    ]
+  },
+  "uniqueAddedColors": [],
+  "uniqueRemovedColors": [],
+  "unchangedRuntimeFiles": [
+    "LeFleauDuSangNoir-Mission1-30min.html",
+    "mission-1-30min/css/menu-prologue-style.css",
+    "mission-1-30min/css/pixel-font.css",
+    "mission-1-30min/js/prologue-frames.js",
+    "mission-1-30min/js/standalone-app-prefix.js",
+    "mission-1-30min/js/audio-system.js",
+    "mission-1-30min/js/rodeur-system.js",
+    "mission-1-30min/js/prologue-draw.js",
+    "mission-1-30min/js/mission-1-content.js",
+    "mission-1-30min/js/three.r128.min.js"
+  ],
+  "scripts": [
+    [
+      "three-r128",
+      "mission-1-30min/js/three.r128.min.js"
+    ],
+    [
+      "gallia-helpers",
+      "mission-1-30min/js/standalone-helpers.js"
+    ],
+    [
+      "gallia-script-3",
+      "mission-1-30min/js/prologue-frames.js"
+    ],
+    [
+      "gallia-script-4",
+      "mission-1-30min/js/standalone-app-prefix.js"
+    ],
+    [
+      "gallia-script-5",
+      "mission-1-30min/js/audio-system.js"
+    ],
+    [
+      "gallia-script-6",
+      "mission-1-30min/js/rodeur-system.js"
+    ],
+    [
+      "gallia-script-7",
+      "mission-1-30min/js/arrival-system.js"
+    ],
+    [
+      "gallia-script-8",
+      "mission-1-30min/js/village-interactions.js"
+    ],
+    [
+      "gallia-script-9",
+      "mission-1-30min/js/prologue-draw.js"
+    ],
+    [
+      "gallia-script-10",
+      "mission-1-30min/js/mission-1-content.js"
+    ],
+    [
+      "gallia-script-11",
+      "mission-1-30min/js/mission-1-system.js"
+    ],
+    [
+      "gallia-script-12",
+      "mission-1-30min/js/menu-prologue-init.js"
+    ]
+  ],
+  "manifest": {
+    "rodeur-eyes-r3": {
+      "frames": 15,
+      "pixelSetSha256": "f825442026ca969914752f26a081c4b88d2eca7a70ad33b0c841a5749d76045c"
+    },
+    "rodeur-blood-stages-r3": {
+      "frames": 45,
+      "pixelSetSha256": "e942d540869d125d35788108639b280174254ccf503ebcf3cc81cace282f8f54"
+    }
+  },
+  "limits": "Tests statiques et décodage logiciel. Aucun navigateur, WebGL, GPU, appareil physique ou validation artistique.",
+  "checks": [
+    {
+      "name": "palette-id-x100",
+      "status": "PASS",
+      "detail": 100
+    },
+    {
+      "name": "preserved-count-33",
+      "status": "PASS",
+      "detail": 33
+    },
+    {
+      "name": "preserved-frames-exact",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "frame-count-93",
+      "status": "PASS",
+      "detail": 93
+    },
+    {
+      "name": "rodeur-frame-count-60",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "rle-decode-all-93",
+      "status": "PASS",
+      "detail": 93
+    },
+    {
+      "name": "eye-scope-rodeur-front-0",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "name": "eye-scope-rodeur-front-1",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "name": "eye-scope-rodeur-front-2",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "name": "eye-scope-rodeur-front-3",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "name": "eye-scope-rodeur-front-attack",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "name": "eye-scope-rodeur-side-0",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "name": "eye-scope-rodeur-side-1",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "name": "eye-scope-rodeur-side-2",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "name": "eye-scope-rodeur-side-3",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "name": "eye-scope-rodeur-side-attack",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "name": "eye-scope-rodeur-back-0",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "name": "eye-back-unchanged-0",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "eye-scope-rodeur-back-1",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "name": "eye-back-unchanged-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "eye-scope-rodeur-back-2",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "name": "eye-back-unchanged-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "eye-scope-rodeur-back-3",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "name": "eye-back-unchanged-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "eye-scope-rodeur-back-attack",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "name": "eye-back-unchanged-attack",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "eye-change-count-50",
+      "status": "PASS",
+      "detail": 50
+    },
+    {
+      "name": "eye-front-iris-0",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "eye-front-orbit-0",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "eye-side-iris-0",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "eye-side-orbit-0",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "eye-back-none-0",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "eye-front-iris-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "eye-front-orbit-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "eye-side-iris-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "eye-side-orbit-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "eye-back-none-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "eye-front-iris-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "eye-front-orbit-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "eye-side-iris-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "eye-side-orbit-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "eye-back-none-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "eye-front-iris-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "eye-front-orbit-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "eye-side-iris-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "eye-side-orbit-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "eye-back-none-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "eye-front-iris-attack",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "eye-front-orbit-attack",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "eye-side-iris-attack",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "eye-side-orbit-attack",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "eye-back-none-attack",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "eye-meta-r3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "eye-previous-meta",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-variant-count-45",
+      "status": "PASS",
+      "detail": 45
+    },
+    {
+      "name": "blood-strict-black",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-key-rodeur-front-0-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-count-rodeur-front-0-blood-1",
+      "status": "PASS",
+      "detail": {
+        "actual": 62,
+        "expected": 62
+      }
+    },
+    {
+      "name": "blood-only-black-rodeur-front-0-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-region-rodeur-front-0-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-transparency-rodeur-front-0-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-eyes-rodeur-front-0-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-key-rodeur-front-0-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-count-rodeur-front-0-blood-2",
+      "status": "PASS",
+      "detail": {
+        "actual": 143,
+        "expected": 143
+      }
+    },
+    {
+      "name": "blood-only-black-rodeur-front-0-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-region-rodeur-front-0-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-transparency-rodeur-front-0-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-eyes-rodeur-front-0-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-key-rodeur-front-0-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-count-rodeur-front-0-blood-3",
+      "status": "PASS",
+      "detail": {
+        "actual": 245,
+        "expected": 245
+      }
+    },
+    {
+      "name": "blood-only-black-rodeur-front-0-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-region-rodeur-front-0-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-transparency-rodeur-front-0-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-eyes-rodeur-front-0-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-monotonic-rodeur-front-0",
+      "status": "PASS",
+      "detail": [
+        62,
+        143,
+        245
+      ]
+    },
+    {
+      "name": "blood-key-rodeur-front-1-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-count-rodeur-front-1-blood-1",
+      "status": "PASS",
+      "detail": {
+        "actual": 61,
+        "expected": 61
+      }
+    },
+    {
+      "name": "blood-only-black-rodeur-front-1-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-region-rodeur-front-1-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-transparency-rodeur-front-1-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-eyes-rodeur-front-1-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-key-rodeur-front-1-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-count-rodeur-front-1-blood-2",
+      "status": "PASS",
+      "detail": {
+        "actual": 142,
+        "expected": 142
+      }
+    },
+    {
+      "name": "blood-only-black-rodeur-front-1-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-region-rodeur-front-1-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-transparency-rodeur-front-1-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-eyes-rodeur-front-1-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-key-rodeur-front-1-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-count-rodeur-front-1-blood-3",
+      "status": "PASS",
+      "detail": {
+        "actual": 243,
+        "expected": 243
+      }
+    },
+    {
+      "name": "blood-only-black-rodeur-front-1-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-region-rodeur-front-1-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-transparency-rodeur-front-1-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-eyes-rodeur-front-1-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-monotonic-rodeur-front-1",
+      "status": "PASS",
+      "detail": [
+        61,
+        142,
+        243
+      ]
+    },
+    {
+      "name": "blood-key-rodeur-front-2-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-count-rodeur-front-2-blood-1",
+      "status": "PASS",
+      "detail": {
+        "actual": 63,
+        "expected": 63
+      }
+    },
+    {
+      "name": "blood-only-black-rodeur-front-2-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-region-rodeur-front-2-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-transparency-rodeur-front-2-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-eyes-rodeur-front-2-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-key-rodeur-front-2-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-count-rodeur-front-2-blood-2",
+      "status": "PASS",
+      "detail": {
+        "actual": 146,
+        "expected": 146
+      }
+    },
+    {
+      "name": "blood-only-black-rodeur-front-2-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-region-rodeur-front-2-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-transparency-rodeur-front-2-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-eyes-rodeur-front-2-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-key-rodeur-front-2-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-count-rodeur-front-2-blood-3",
+      "status": "PASS",
+      "detail": {
+        "actual": 250,
+        "expected": 250
+      }
+    },
+    {
+      "name": "blood-only-black-rodeur-front-2-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-region-rodeur-front-2-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-transparency-rodeur-front-2-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-eyes-rodeur-front-2-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-monotonic-rodeur-front-2",
+      "status": "PASS",
+      "detail": [
+        63,
+        146,
+        250
+      ]
+    },
+    {
+      "name": "blood-key-rodeur-front-3-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-count-rodeur-front-3-blood-1",
+      "status": "PASS",
+      "detail": {
+        "actual": 62,
+        "expected": 62
+      }
+    },
+    {
+      "name": "blood-only-black-rodeur-front-3-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-region-rodeur-front-3-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-transparency-rodeur-front-3-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-eyes-rodeur-front-3-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-key-rodeur-front-3-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-count-rodeur-front-3-blood-2",
+      "status": "PASS",
+      "detail": {
+        "actual": 145,
+        "expected": 145
+      }
+    },
+    {
+      "name": "blood-only-black-rodeur-front-3-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-region-rodeur-front-3-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-transparency-rodeur-front-3-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-eyes-rodeur-front-3-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-key-rodeur-front-3-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-count-rodeur-front-3-blood-3",
+      "status": "PASS",
+      "detail": {
+        "actual": 248,
+        "expected": 248
+      }
+    },
+    {
+      "name": "blood-only-black-rodeur-front-3-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-region-rodeur-front-3-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-transparency-rodeur-front-3-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-eyes-rodeur-front-3-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-monotonic-rodeur-front-3",
+      "status": "PASS",
+      "detail": [
+        62,
+        145,
+        248
+      ]
+    },
+    {
+      "name": "blood-key-rodeur-front-attack-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-count-rodeur-front-attack-blood-1",
+      "status": "PASS",
+      "detail": {
+        "actual": 57,
+        "expected": 57
+      }
+    },
+    {
+      "name": "blood-only-black-rodeur-front-attack-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-region-rodeur-front-attack-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-transparency-rodeur-front-attack-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-eyes-rodeur-front-attack-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-key-rodeur-front-attack-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-count-rodeur-front-attack-blood-2",
+      "status": "PASS",
+      "detail": {
+        "actual": 132,
+        "expected": 132
+      }
+    },
+    {
+      "name": "blood-only-black-rodeur-front-attack-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-region-rodeur-front-attack-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-transparency-rodeur-front-attack-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-eyes-rodeur-front-attack-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-key-rodeur-front-attack-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-count-rodeur-front-attack-blood-3",
+      "status": "PASS",
+      "detail": {
+        "actual": 225,
+        "expected": 225
+      }
+    },
+    {
+      "name": "blood-only-black-rodeur-front-attack-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-region-rodeur-front-attack-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-transparency-rodeur-front-attack-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-eyes-rodeur-front-attack-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-monotonic-rodeur-front-attack",
+      "status": "PASS",
+      "detail": [
+        57,
+        132,
+        225
+      ]
+    },
+    {
+      "name": "blood-key-rodeur-side-0-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-count-rodeur-side-0-blood-1",
+      "status": "PASS",
+      "detail": {
+        "actual": 33,
+        "expected": 33
+      }
+    },
+    {
+      "name": "blood-only-black-rodeur-side-0-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-region-rodeur-side-0-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-transparency-rodeur-side-0-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-eyes-rodeur-side-0-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-key-rodeur-side-0-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-count-rodeur-side-0-blood-2",
+      "status": "PASS",
+      "detail": {
+        "actual": 77,
+        "expected": 77
+      }
+    },
+    {
+      "name": "blood-only-black-rodeur-side-0-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-region-rodeur-side-0-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-transparency-rodeur-side-0-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-eyes-rodeur-side-0-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-key-rodeur-side-0-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-count-rodeur-side-0-blood-3",
+      "status": "PASS",
+      "detail": {
+        "actual": 131,
+        "expected": 131
+      }
+    },
+    {
+      "name": "blood-only-black-rodeur-side-0-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-region-rodeur-side-0-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-transparency-rodeur-side-0-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-eyes-rodeur-side-0-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-monotonic-rodeur-side-0",
+      "status": "PASS",
+      "detail": [
+        33,
+        77,
+        131
+      ]
+    },
+    {
+      "name": "blood-key-rodeur-side-1-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-count-rodeur-side-1-blood-1",
+      "status": "PASS",
+      "detail": {
+        "actual": 33,
+        "expected": 33
+      }
+    },
+    {
+      "name": "blood-only-black-rodeur-side-1-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-region-rodeur-side-1-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-transparency-rodeur-side-1-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-eyes-rodeur-side-1-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-key-rodeur-side-1-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-count-rodeur-side-1-blood-2",
+      "status": "PASS",
+      "detail": {
+        "actual": 77,
+        "expected": 77
+      }
+    },
+    {
+      "name": "blood-only-black-rodeur-side-1-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-region-rodeur-side-1-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-transparency-rodeur-side-1-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-eyes-rodeur-side-1-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-key-rodeur-side-1-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-count-rodeur-side-1-blood-3",
+      "status": "PASS",
+      "detail": {
+        "actual": 132,
+        "expected": 132
+      }
+    },
+    {
+      "name": "blood-only-black-rodeur-side-1-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-region-rodeur-side-1-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-transparency-rodeur-side-1-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-eyes-rodeur-side-1-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-monotonic-rodeur-side-1",
+      "status": "PASS",
+      "detail": [
+        33,
+        77,
+        132
+      ]
+    },
+    {
+      "name": "blood-key-rodeur-side-2-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-count-rodeur-side-2-blood-1",
+      "status": "PASS",
+      "detail": {
+        "actual": 34,
+        "expected": 34
+      }
+    },
+    {
+      "name": "blood-only-black-rodeur-side-2-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-region-rodeur-side-2-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-transparency-rodeur-side-2-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-eyes-rodeur-side-2-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-key-rodeur-side-2-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-count-rodeur-side-2-blood-2",
+      "status": "PASS",
+      "detail": {
+        "actual": 78,
+        "expected": 78
+      }
+    },
+    {
+      "name": "blood-only-black-rodeur-side-2-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-region-rodeur-side-2-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-transparency-rodeur-side-2-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-eyes-rodeur-side-2-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-key-rodeur-side-2-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-count-rodeur-side-2-blood-3",
+      "status": "PASS",
+      "detail": {
+        "actual": 133,
+        "expected": 133
+      }
+    },
+    {
+      "name": "blood-only-black-rodeur-side-2-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-region-rodeur-side-2-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-transparency-rodeur-side-2-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-eyes-rodeur-side-2-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-monotonic-rodeur-side-2",
+      "status": "PASS",
+      "detail": [
+        34,
+        78,
+        133
+      ]
+    },
+    {
+      "name": "blood-key-rodeur-side-3-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-count-rodeur-side-3-blood-1",
+      "status": "PASS",
+      "detail": {
+        "actual": 33,
+        "expected": 33
+      }
+    },
+    {
+      "name": "blood-only-black-rodeur-side-3-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-region-rodeur-side-3-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-transparency-rodeur-side-3-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-eyes-rodeur-side-3-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-key-rodeur-side-3-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-count-rodeur-side-3-blood-2",
+      "status": "PASS",
+      "detail": {
+        "actual": 77,
+        "expected": 77
+      }
+    },
+    {
+      "name": "blood-only-black-rodeur-side-3-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-region-rodeur-side-3-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-transparency-rodeur-side-3-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-eyes-rodeur-side-3-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-key-rodeur-side-3-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-count-rodeur-side-3-blood-3",
+      "status": "PASS",
+      "detail": {
+        "actual": 132,
+        "expected": 132
+      }
+    },
+    {
+      "name": "blood-only-black-rodeur-side-3-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-region-rodeur-side-3-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-transparency-rodeur-side-3-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-eyes-rodeur-side-3-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-monotonic-rodeur-side-3",
+      "status": "PASS",
+      "detail": [
+        33,
+        77,
+        132
+      ]
+    },
+    {
+      "name": "blood-key-rodeur-side-attack-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-count-rodeur-side-attack-blood-1",
+      "status": "PASS",
+      "detail": {
+        "actual": 29,
+        "expected": 29
+      }
+    },
+    {
+      "name": "blood-only-black-rodeur-side-attack-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-region-rodeur-side-attack-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-transparency-rodeur-side-attack-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-eyes-rodeur-side-attack-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-key-rodeur-side-attack-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-count-rodeur-side-attack-blood-2",
+      "status": "PASS",
+      "detail": {
+        "actual": 67,
+        "expected": 67
+      }
+    },
+    {
+      "name": "blood-only-black-rodeur-side-attack-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-region-rodeur-side-attack-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-transparency-rodeur-side-attack-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-eyes-rodeur-side-attack-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-key-rodeur-side-attack-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-count-rodeur-side-attack-blood-3",
+      "status": "PASS",
+      "detail": {
+        "actual": 115,
+        "expected": 115
+      }
+    },
+    {
+      "name": "blood-only-black-rodeur-side-attack-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-region-rodeur-side-attack-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-transparency-rodeur-side-attack-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-eyes-rodeur-side-attack-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-monotonic-rodeur-side-attack",
+      "status": "PASS",
+      "detail": [
+        29,
+        67,
+        115
+      ]
+    },
+    {
+      "name": "blood-key-rodeur-back-0-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-count-rodeur-back-0-blood-1",
+      "status": "PASS",
+      "detail": {
+        "actual": 57,
+        "expected": 57
+      }
+    },
+    {
+      "name": "blood-only-black-rodeur-back-0-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-region-rodeur-back-0-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-transparency-rodeur-back-0-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-eyes-rodeur-back-0-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-key-rodeur-back-0-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-count-rodeur-back-0-blood-2",
+      "status": "PASS",
+      "detail": {
+        "actual": 131,
+        "expected": 131
+      }
+    },
+    {
+      "name": "blood-only-black-rodeur-back-0-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-region-rodeur-back-0-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-transparency-rodeur-back-0-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-eyes-rodeur-back-0-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-key-rodeur-back-0-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-count-rodeur-back-0-blood-3",
+      "status": "PASS",
+      "detail": {
+        "actual": 225,
+        "expected": 225
+      }
+    },
+    {
+      "name": "blood-only-black-rodeur-back-0-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-region-rodeur-back-0-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-transparency-rodeur-back-0-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-eyes-rodeur-back-0-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-monotonic-rodeur-back-0",
+      "status": "PASS",
+      "detail": [
+        57,
+        131,
+        225
+      ]
+    },
+    {
+      "name": "blood-key-rodeur-back-1-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-count-rodeur-back-1-blood-1",
+      "status": "PASS",
+      "detail": {
+        "actual": 56,
+        "expected": 56
+      }
+    },
+    {
+      "name": "blood-only-black-rodeur-back-1-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-region-rodeur-back-1-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-transparency-rodeur-back-1-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-eyes-rodeur-back-1-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-key-rodeur-back-1-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-count-rodeur-back-1-blood-2",
+      "status": "PASS",
+      "detail": {
+        "actual": 130,
+        "expected": 130
+      }
+    },
+    {
+      "name": "blood-only-black-rodeur-back-1-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-region-rodeur-back-1-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-transparency-rodeur-back-1-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-eyes-rodeur-back-1-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-key-rodeur-back-1-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-count-rodeur-back-1-blood-3",
+      "status": "PASS",
+      "detail": {
+        "actual": 223,
+        "expected": 223
+      }
+    },
+    {
+      "name": "blood-only-black-rodeur-back-1-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-region-rodeur-back-1-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-transparency-rodeur-back-1-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-eyes-rodeur-back-1-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-monotonic-rodeur-back-1",
+      "status": "PASS",
+      "detail": [
+        56,
+        130,
+        223
+      ]
+    },
+    {
+      "name": "blood-key-rodeur-back-2-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-count-rodeur-back-2-blood-1",
+      "status": "PASS",
+      "detail": {
+        "actual": 58,
+        "expected": 58
+      }
+    },
+    {
+      "name": "blood-only-black-rodeur-back-2-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-region-rodeur-back-2-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-transparency-rodeur-back-2-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-eyes-rodeur-back-2-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-key-rodeur-back-2-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-count-rodeur-back-2-blood-2",
+      "status": "PASS",
+      "detail": {
+        "actual": 134,
+        "expected": 134
+      }
+    },
+    {
+      "name": "blood-only-black-rodeur-back-2-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-region-rodeur-back-2-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-transparency-rodeur-back-2-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-eyes-rodeur-back-2-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-key-rodeur-back-2-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-count-rodeur-back-2-blood-3",
+      "status": "PASS",
+      "detail": {
+        "actual": 229,
+        "expected": 229
+      }
+    },
+    {
+      "name": "blood-only-black-rodeur-back-2-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-region-rodeur-back-2-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-transparency-rodeur-back-2-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-eyes-rodeur-back-2-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-monotonic-rodeur-back-2",
+      "status": "PASS",
+      "detail": [
+        58,
+        134,
+        229
+      ]
+    },
+    {
+      "name": "blood-key-rodeur-back-3-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-count-rodeur-back-3-blood-1",
+      "status": "PASS",
+      "detail": {
+        "actual": 57,
+        "expected": 57
+      }
+    },
+    {
+      "name": "blood-only-black-rodeur-back-3-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-region-rodeur-back-3-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-transparency-rodeur-back-3-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-eyes-rodeur-back-3-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-key-rodeur-back-3-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-count-rodeur-back-3-blood-2",
+      "status": "PASS",
+      "detail": {
+        "actual": 132,
+        "expected": 132
+      }
+    },
+    {
+      "name": "blood-only-black-rodeur-back-3-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-region-rodeur-back-3-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-transparency-rodeur-back-3-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-eyes-rodeur-back-3-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-key-rodeur-back-3-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-count-rodeur-back-3-blood-3",
+      "status": "PASS",
+      "detail": {
+        "actual": 226,
+        "expected": 226
+      }
+    },
+    {
+      "name": "blood-only-black-rodeur-back-3-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-region-rodeur-back-3-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-transparency-rodeur-back-3-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-eyes-rodeur-back-3-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-monotonic-rodeur-back-3",
+      "status": "PASS",
+      "detail": [
+        57,
+        132,
+        226
+      ]
+    },
+    {
+      "name": "blood-key-rodeur-back-attack-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-count-rodeur-back-attack-blood-1",
+      "status": "PASS",
+      "detail": {
+        "actual": 50,
+        "expected": 50
+      }
+    },
+    {
+      "name": "blood-only-black-rodeur-back-attack-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-region-rodeur-back-attack-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-transparency-rodeur-back-attack-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-eyes-rodeur-back-attack-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-key-rodeur-back-attack-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-count-rodeur-back-attack-blood-2",
+      "status": "PASS",
+      "detail": {
+        "actual": 116,
+        "expected": 116
+      }
+    },
+    {
+      "name": "blood-only-black-rodeur-back-attack-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-region-rodeur-back-attack-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-transparency-rodeur-back-attack-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-eyes-rodeur-back-attack-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-key-rodeur-back-attack-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-count-rodeur-back-attack-blood-3",
+      "status": "PASS",
+      "detail": {
+        "actual": 199,
+        "expected": 199
+      }
+    },
+    {
+      "name": "blood-only-black-rodeur-back-attack-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-region-rodeur-back-attack-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-transparency-rodeur-back-attack-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-eyes-rodeur-back-attack-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "blood-monotonic-rodeur-back-attack",
+      "status": "PASS",
+      "detail": [
+        50,
+        116,
+        199
+      ]
+    },
+    {
+      "name": "rodeur-raw-decoder",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "rodeur-stage-api",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "shared-pnj-constants",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "no-new-colors",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "name": "no-removed-colors",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "name": "unchanged-LeFleauDuSangNoir-Mission1-30min.html",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "unchanged-mission-1-30min/css/menu-prologue-style.css",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "unchanged-mission-1-30min/css/pixel-font.css",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "unchanged-mission-1-30min/js/prologue-frames.js",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "unchanged-mission-1-30min/js/standalone-app-prefix.js",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "unchanged-mission-1-30min/js/audio-system.js",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "unchanged-mission-1-30min/js/rodeur-system.js",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "unchanged-mission-1-30min/js/prologue-draw.js",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "unchanged-mission-1-30min/js/mission-1-content.js",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "unchanged-mission-1-30min/js/three.r128.min.js",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "twelve-scripts-order",
+      "status": "PASS",
+      "detail": [
+        [
+          "three-r128",
+          "mission-1-30min/js/three.r128.min.js"
+        ],
+        [
+          "gallia-helpers",
+          "mission-1-30min/js/standalone-helpers.js"
+        ],
+        [
+          "gallia-script-3",
+          "mission-1-30min/js/prologue-frames.js"
+        ],
+        [
+          "gallia-script-4",
+          "mission-1-30min/js/standalone-app-prefix.js"
+        ],
+        [
+          "gallia-script-5",
+          "mission-1-30min/js/audio-system.js"
+        ],
+        [
+          "gallia-script-6",
+          "mission-1-30min/js/rodeur-system.js"
+        ],
+        [
+          "gallia-script-7",
+          "mission-1-30min/js/arrival-system.js"
+        ],
+        [
+          "gallia-script-8",
+          "mission-1-30min/js/village-interactions.js"
+        ],
+        [
+          "gallia-script-9",
+          "mission-1-30min/js/prologue-draw.js"
+        ],
+        [
+          "gallia-script-10",
+          "mission-1-30min/js/mission-1-content.js"
+        ],
+        [
+          "gallia-script-11",
+          "mission-1-30min/js/mission-1-system.js"
+        ],
+        [
+          "gallia-script-12",
+          "mission-1-30min/js/menu-prologue-init.js"
+        ]
+      ]
+    },
+    {
+      "name": "manifest-version-r3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-embedded-exact",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-helper-sha",
+      "status": "PASS",
+      "detail": "a9ed9279ddcd733e8a281cf8cb03615cb5405e97853df43e9e52ffa7d72ce9c2"
+    },
+    {
+      "name": "manifest-new-asset-declarations",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-rodeur-design-still-pending",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-r2-superseded",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-key-set-rodeur-eyes-r3",
+      "status": "PASS",
+      "detail": {
+        "declared": 15,
+        "expected": 15
+      }
+    },
+    {
+      "name": "manifest-source-rodeur-eyes-r3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-palette-rodeur-eyes-r3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-front-0",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-front-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-front-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-front-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-front-attack",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-side-0",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-side-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-side-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-side-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-side-attack",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-back-0",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-back-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-back-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-back-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-back-attack",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-pixel-set-rodeur-eyes-r3",
+      "status": "PASS",
+      "detail": "f825442026ca969914752f26a081c4b88d2eca7a70ad33b0c841a5749d76045c"
+    },
+    {
+      "name": "manifest-key-set-rodeur-blood-stages-r3",
+      "status": "PASS",
+      "detail": {
+        "declared": 45,
+        "expected": 45
+      }
+    },
+    {
+      "name": "manifest-source-rodeur-blood-stages-r3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-palette-rodeur-blood-stages-r3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-front-0-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-front-0-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-front-0-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-front-1-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-front-1-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-front-1-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-front-2-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-front-2-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-front-2-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-front-3-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-front-3-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-front-3-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-front-attack-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-front-attack-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-front-attack-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-side-0-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-side-0-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-side-0-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-side-1-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-side-1-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-side-1-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-side-2-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-side-2-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-side-2-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-side-3-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-side-3-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-side-3-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-side-attack-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-side-attack-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-side-attack-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-back-0-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-back-0-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-back-0-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-back-1-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-back-1-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-back-1-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-back-2-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-back-2-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-back-2-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-back-3-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-back-3-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-back-3-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-back-attack-blood-1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-back-attack-blood-2",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-rodeur-back-attack-blood-3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-pixel-set-rodeur-blood-stages-r3",
+      "status": "PASS",
+      "detail": "e942d540869d125d35788108639b280174254ccf503ebcf3cc81cace282f8f54"
+    }
+  ]
+}

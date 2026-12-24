@@ -118,9 +118,13 @@ function init() {
     villageObjects,
     rodeurs,
     isAttacking: () => attackHitPending,
-    getSpeedMultiplier: () => devSpeedMultiplier
+    getSpeedMultiplier: () => devSpeedMultiplier,
+    getAdditionalAttackTargets: () => [
+      ...arrival.getAttackTargets(),
+      ...interactions.getAttackTargets()
+    ]
   });
-  arrival.attachInteriors(mission.getZoneGroups());
+  arrival.attachInteriors(mission.getZoneGroups(), mission);
 
   // Cette racine est créée après le snapshot du village : les transitions de zone
   // ne peuvent donc pas masquer les repères de développement avec le décor.
@@ -685,8 +689,10 @@ function init() {
           labelEntries.push({ key: `pnj:arrival-${index}`, id: `arrival-villager-${index}`, x: position.x, y: position.y + actor.height / 2 + 0.25, z: position.z, maxDistance: 28 });
         });
         const maelPosition = interactions.mael.mesh.position;
-        devBox(group, maelPosition.x, maelPosition.y, maelPosition.z, 1.30, 1.62, 0.24, interactions.mael.mesh.rotation.y, "#90827e");
-        labelEntries.push({ key: "pnj:mael", id: "mael", x: maelPosition.x, y: maelPosition.y + 1.05, z: maelPosition.z, maxDistance: 28 });
+        if (interactions.mael.mesh.visible) {
+          devBox(group, maelPosition.x, maelPosition.y, maelPosition.z, 1.30, 1.62, 0.24, interactions.mael.mesh.rotation.y, "#90827e");
+          labelEntries.push({ key: "pnj:mael", id: "mael", x: maelPosition.x, y: maelPosition.y + 1.05, z: maelPosition.z, maxDistance: 28 });
+        }
       }
       arrival.getInteriorActors().forEach((entry) => {
         if (!entry.actor.hidden || !entry.mesh.visible || entry.parent !== mission.getZoneGroups()[state.zone]) return;
@@ -878,6 +884,7 @@ function init() {
     let incomingDamage = 0;
     let confirmedHits = 0;
     let confirmedKills = 0;
+    let confirmedPnjKills = 0;
     let heartHits = 0;
     events.forEach((event) => {
       if (event.type === "alert" || event.type === "bossPhase") audio.playRodeurAlert();
@@ -896,10 +903,11 @@ function init() {
         } else if (mission.isDashing()) {
           showCombatMessage("PAS DE CENDRE · ATTAQUE ÉVITÉE", 0.55);
         }
-      } else if (event.type === "hit" || event.type === "bossHit") {
+      } else if (event.type === "hit" || event.type === "bossHit" || event.type === "pnjHit") {
         confirmedHits += 1;
         if (event.type === "bossHit" && event.heart) heartHits += 1;
       } else if (event.type === "kill") confirmedKills += 1;
+      else if (event.type === "pnjKill") confirmedPnjKills += 1;
       else if (event.type === "healStart") showCombatMessage("SOIN EN COURS · 1 SECONDE VULNÉRABLE", 1);
       else if (event.type === "healInterrupt") showCombatMessage("SOIN INTERROMPU · FIOLE PERDUE", 1.2);
       else if (event.type === "healEnd") {
@@ -968,7 +976,7 @@ function init() {
     });
     if (confirmedHits > 0) {
       audio.playImpact();
-      showCombatMessage(heartHits > 0 ? `CŒUR TOUCHÉ · ${heartHits} COUP(S) RENFORCÉ(S)` : confirmedKills > 0 ? "RÔDEUR ABATTU" : "COUP CONFIRMÉ", 0.65);
+      showCombatMessage(heartHits > 0 ? `CŒUR TOUCHÉ · ${heartHits} COUP(S) RENFORCÉ(S)` : confirmedKills > 0 ? "RÔDEUR ABATTU" : confirmedPnjKills > 0 ? "PNJ ABATTU" : "COUP CONFIRMÉ", 0.65);
     }
     if (zoneChanged && mode === "playing" && devOverlaysEngaged) rebuildDevDebug();
     if (incomingDamage > 0 && mode === "playing") {
@@ -1942,8 +1950,8 @@ function init() {
         worldRunning ? mission.getState().zone : null
       );
       if (inVillage && closedDoors > 0) playDoorSlam(closedDoors);
-      arrival.updateInteriors(worldTime, animationEnabled);
-      if (inVillage) interactions.update(worldTime, animationEnabled);
+      arrival.updateInteriors(worldTime, animationEnabled, worldStep, worldRunning ? mission.getState().zone : null);
+      if (inVillage) interactions.update(worldTime, animationEnabled, worldStep);
       updateReticle(getCurrentInteraction());
       updateCombatHud(worldStep);
       updateMissionHud();

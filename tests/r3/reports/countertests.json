@@ -1,0 +1,89 @@
+{
+  "status": "PASS",
+  "passed": 9,
+  "total": 9,
+  "method": "Copies jetables du candidate. Chaque mutation doit faire échouer le contrôle précis attendu. Aucun fichier du candidate ou du baseline est modifié.",
+  "results": [
+    {
+      "name": "frame-gelee-altere",
+      "kind": "asset",
+      "expectedFailure": "preserved-frames-exact",
+      "actualFailure": "Traceback (most recent call last):\n  File \"[candidate]/tests/r3/test_assets.py\", line 76, in <module>\n    check('preserved-frames-exact', all(candidate_frames.get(key) == baseline_frames[key] for key in preserved))\n  File \"[candidate]/tests/r3/test_assets.py\", line 21, in check\n    raise AssertionError(f'{name}: {detail}')\nAssertionError: preserved-frames-exact: None\n",
+      "mutantStatus": "NO_REPORT",
+      "returnCode": 1,
+      "status": "PASS"
+    },
+    {
+      "name": "variante-sang-supprimee",
+      "kind": "asset",
+      "expectedFailure": "frame-count-93",
+      "actualFailure": "Traceback (most recent call last):\n  File \"[candidate]/tests/r3/test_assets.py\", line 77, in <module>\n    check('frame-count-93', len(candidate_frames) == 93, len(candidate_frames))\n  File \"[candidate]/tests/r3/test_assets.py\", line 21, in check\n    raise AssertionError(f'{name}: {detail}')\nAssertionError: frame-count-93: 92\n",
+      "mutantStatus": "NO_REPORT",
+      "returnCode": 1,
+      "status": "PASS"
+    },
+    {
+      "name": "sang-non-progressif",
+      "kind": "asset",
+      "expectedFailure": "blood-count-rodeur-front-0-blood-2",
+      "actualFailure": "Traceback (most recent call last):\n  File \"[candidate]/tests/r3/test_assets.py\", line 142, in <module>\n    check(f'blood-count-{key}', len(added) == expected, {'actual': len(added), 'expected': expected})\n  File \"[candidate]/tests/r3/test_assets.py\", line 21, in check\n    raise AssertionError(f'{name}: {detail}')\nAssertionError: blood-count-rodeur-front-0-blood-2: {'actual': 62, 'expected': 143}\n",
+      "mutantStatus": "NO_REPORT",
+      "returnCode": 1,
+      "status": "PASS"
+    },
+    {
+      "name": "yeux-deplaces",
+      "kind": "asset",
+      "expectedFailure": "eye-scope-rodeur-front-0",
+      "actualFailure": "Traceback (most recent call last):\n  File \"[candidate]/tests/r3/test_assets.py\", line 99, in <module>\n    check(f'eye-scope-{key}', coords <= allowed[view], sorted(coords - allowed[view]))\n  File \"[candidate]/tests/r3/test_assets.py\", line 21, in check\n    raise AssertionError(f'{name}: {detail}')\nAssertionError: eye-scope-rodeur-front-0: [(24, 10)]\n",
+      "mutantStatus": "NO_REPORT",
+      "returnCode": 1,
+      "status": "PASS"
+    },
+    {
+      "name": "stage-fige",
+      "kind": "runtime",
+      "expectedFailure": "main-hit-0",
+      "actualFailure": "runtime-rodeurs/main-hit-0: {\"hp\":25,\"stage\":0,\"events\":[{\"type\":\"hit\",\"time\":0,\"id\":\"rodeur-street\",\"damage\":20,\"hp\":25,\"bloodStage\":0}]}",
+      "mutantStatus": "FAIL",
+      "returnCode": 1,
+      "status": "PASS"
+    },
+    {
+      "name": "cibles-pnj-desactivees",
+      "kind": "runtime",
+      "expectedFailure": "mael-hit-0",
+      "actualFailure": "mael-tuable/mael-hit-0: {\"hp\":45,\"state\":\"alive\",\"events\":[]}",
+      "mutantStatus": "FAIL",
+      "returnCode": 1,
+      "status": "PASS"
+    },
+    {
+      "name": "fuite-interieure-figee",
+      "kind": "runtime",
+      "expectedFailure": "flee-moves-away",
+      "actualFailure": "fuite-interieure/flee-moves-away: {\"initialDistance\":4.14004830889689,\"fledDistance\":4.14004830889689,\"x\":-122.5,\"z\":7.2}",
+      "mutantStatus": "FAIL",
+      "returnCode": 1,
+      "status": "PASS"
+    },
+    {
+      "name": "aveugle-interaction-reactivee",
+      "kind": "runtime",
+      "expectedFailure": "mael-interaction-disabled",
+      "actualFailure": "mael-tuable/mael-interaction-disabled: null",
+      "mutantStatus": "FAIL",
+      "returnCode": 1,
+      "status": "PASS"
+    },
+    {
+      "name": "manifeste-desynchronise",
+      "kind": "asset",
+      "expectedFailure": "manifest-embedded-exact",
+      "actualFailure": "Traceback (most recent call last):\n  File \"[candidate]/tests/r3/test_assets.py\", line 198, in <module>\n    check('manifest-embedded-exact', embedded_manifest == expected_embedded)\n  File \"[candidate]/tests/r3/test_assets.py\", line 21, in check\n    raise AssertionError(f'{name}: {detail}')\nAssertionError: manifest-embedded-exact: None\n",
+      "mutantStatus": "NO_REPORT",
+      "returnCode": 1,
+      "status": "PASS"
+    }
+  ]
+}
