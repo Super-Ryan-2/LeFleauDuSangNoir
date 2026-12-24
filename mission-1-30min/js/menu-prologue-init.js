@@ -173,6 +173,9 @@ function init() {
   let devLanternIntensity = DEV_DEFAULTS.lanternPower;
   let devLanternRange = DEV_DEFAULTS.lanternDistance;
   let devRefreshRemaining = 0;
+  // Brouillon distinct de la santé réelle : le rafraîchissement F3 ne doit
+  // jamais réécrire une valeur en cours de saisie ou perdue au changement de focus.
+  let devHealthDraft = null;
   let devLabelEntries = [];
   const devOverlayState = { collisions: false, interactions: true, attacks: false, sword: false, pnjs: false };
   const devLabels = new Map();
@@ -635,25 +638,30 @@ function init() {
     devLanternDistanceValue.textContent = String(Math.round(devLanternRange));
     devHealth.max = String(maximum);
     devHealthValue.textContent = `${Math.round(playerHealth)} / ${maximum}`;
-    if (document.activeElement !== devHealth) devHealth.value = String(Math.round(playerHealth));
+    const healthFieldValue = devHealthDraft === null ? String(Math.round(playerHealth)) : devHealthDraft;
+    if (devHealth.value !== healthFieldValue) devHealth.value = healthFieldValue;
     const livingEnemies = snapshot.enemies.filter((entry) => entry.living).length;
     devStats.textContent = `Zone : ${snapshot.state.zone}\nPosition : ${camera.position.x.toFixed(2)}, ${camera.position.z.toFixed(2)}\nPV : ${Math.round(playerHealth)} / ${maximum} · Ennemis vivants : ${livingEnemies}\nInteraction : ${nearest ? `#${nearest.id}` : "aucune"}\nVitesse : ×${devSpeedMultiplier.toFixed(2)} · Lanterne : ${devLanternIntensity.toFixed(1)} / ${Math.round(devLanternRange)} m`;
   }
 
   function setDevHealth(value) {
-    if (value === null || value === undefined || (typeof value === "string" && value.trim() === "")) return;
+    if (value === null || value === undefined || (typeof value === "string" && value.trim() === "")) return false;
     const numeric = Number(value);
+    if (!Number.isFinite(numeric)) return false;
     const maximum = mission.getMaxHp();
-    playerHealth = clampNumber(Number.isFinite(numeric) ? numeric : playerHealth, 0, maximum);
+    playerHealth = clampNumber(numeric, 0, maximum);
+    devHealthDraft = null;
     updateHealthView();
     syncDevPanel();
     if (playerHealth <= 0 && mode === "playing") {
       clearDevModeState();
       triggerDeath();
     }
+    return true;
   }
 
   function resetDevSettings() {
+    devHealthDraft = null;
     devSpeedMultiplier = DEV_DEFAULTS.speed;
     devLanternIntensity = DEV_DEFAULTS.lanternPower;
     devLanternRange = DEV_DEFAULTS.lanternDistance;
@@ -668,6 +676,7 @@ function init() {
   function clearDevModeState() {
     // Ferme uniquement le panneau et ses verrous de saisie. Les géométries
     // cochées restent en mémoire pour la pause, la mort et le respawn.
+    devHealthDraft = null;
     devOpen = false;
     devReturnStarted = false;
     devResumePending = false;
@@ -691,6 +700,7 @@ function init() {
 
   function openDevMode() {
     if (mode !== "playing" || dialogue || devOpen) return;
+    devHealthDraft = null;
     devReturnStarted = started;
     devOpen = true;
     devOverlaysEngaged = true;
@@ -1561,7 +1571,17 @@ function init() {
     devLanternRange = clampNumber(Number(devLanternDistance.value) || DEV_DEFAULTS.lanternDistance, 1, 30);
     syncDevPanel();
   });
-  devHealthApply.addEventListener("click", () => setDevHealth(devHealth.value));
+  devHealth.addEventListener("input", () => {
+    devHealthDraft = devHealth.value;
+  });
+  devHealth.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.code !== "Enter") return;
+    event.preventDefault();
+    setDevHealth(devHealthDraft === null ? devHealth.value : devHealthDraft);
+  });
+  devHealthApply.addEventListener("click", () => {
+    setDevHealth(devHealthDraft === null ? devHealth.value : devHealthDraft);
+  });
   [["dev-health-minus-25", -25], ["dev-health-minus-5", -5], ["dev-health-plus-5", 5], ["dev-health-plus-25", 25]].forEach(([id, delta]) => {
     byId(id).addEventListener("click", () => setDevHealth(playerHealth + delta));
   });

@@ -782,7 +782,11 @@ function createMission1System(scene, camera, options = {}) {
 
   function buildVillageMillPath(group) {
     addVillageRoadSegment(group, "village-mill-path", 3.6, 7, 2.5, -27, -Math.PI / 2);
-    addVillageRoadSegment(group, "village-mill-path-onward", 3.6, 24, 4.4, -39, 0);
+    // Les deux anciens plans se recouvraient sur 6,12 m² à y=-0,02. Le second
+    // s'arrête maintenant sur l'arête du premier. La jointure récupère la bande
+    // x=[6 ; 6,2] que le premier ne couvre pas : union identique, aucun chevauchement.
+    addVillageRoadSegment(group, "village-mill-path-onward", 3.6, 22.2, 4.4, -39.9, 0);
+    addVillageRoadSegment(group, "village-mill-path-joint", 0.2, 1.8, 6.1, -27.9, 0);
   }
 
   function makeLambert(color, map = null, interior = false) {
