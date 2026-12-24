@@ -10,7 +10,7 @@ type: "text/markdown"
 
 > Version de travail. Le joueur incarne le Porteur du Fléau depuis la première seconde jouable. Sir Lucian est un autre personnage et sera le boss final. Le jeu ne prononce jamais la phrase « vous êtes Sir Lucian » : c’est le joueur qui fait lui-même cette association.
 
-> **Document du jeu en développement continu.** La caméra reste à la première personne pour l’exploration et les combats rapprochés, sans visée ni arme à feu. Les valeurs de dégâts, de vitesse, de durée et de santé sont des bases de travail à ajuster par playtests. **Stack de travail actuelle :** Three.js dans Vibe Work ; Blender et Unreal Engine sont mis de côté pour cette phase. Les outils définitifs seront confirmés par les vertical slices. **Cible actuelle :** PC ; Xbox est mis de côté pour l’instant.
+> **Document du jeu en développement continu.** La caméra reste à la première personne pour l’exploration et les combats rapprochés, sans visée d’arme ni arme à feu. La direction du regard sert seulement à sélectionner les interactions proches. Les valeurs de dégâts, de vitesse, de durée et de santé sont des bases de travail à ajuster par playtests. **Stack de travail actuelle :** Three.js dans Vibe Work ; Blender et Unreal Engine sont mis de côté pour cette phase. Les outils définitifs seront confirmés par les vertical slices. **Cible actuelle :** PC ; Xbox est mis de côté pour l’instant.
 
 > **Version audio actuelle :** aucune voix. Tous les dialogues et textes narratifs sont affichés en sous-titres. La musique est instrumentale, générée pour l’univers de Gallia et déclinée selon la mission et l’état du jeu : exploration, combat ou boss.
 
@@ -193,6 +193,7 @@ Trois vannes portent les symboles de l’œil, de la main et du cœur. Il faut l
 2. La main.
 3. Le cœur.
 
+> **Arbitrage d’implémentation du 23 décembre 2026 :** dans la candidate Pages, l’ordre **œil, main, cœur** et la vanne suivante **1/3, 2/3, 3/3** sont affichés explicitement. Les interactions exigent proximité et regard. `#path-refuge` double de volume, tandis que seules `#mill-door` et `#mill-path-exit` deviennent automatiques. `exit-path` reste manuel après le rite. Ces précisions décrivent l’implémentation demandée par Ryan, pas une réécriture du canon narratif.
 Une erreur libère un flux de sang noir et déclenche une poursuite. Le joueur doit éteindre sa lanterne et se cacher sous le plancher du moulin avant de pouvoir réessayer. S’il reste bloqué, il peut revenir lire le registre de la chapelle ; aucun villageois ne donne la solution à sa place.
 
 Le bon enchaînement coupe l’arrivée de Sang Noir dans le moulin et expose le Cœur de cendre de la Mère des Cendres. Le boss peut alors être blessé. Sans dash ni contre, le joueur doit utiliser ses déplacements lents, le décor et les temps de récupération très annoncés du boss pour attaquer le cœur exposé.
@@ -530,7 +531,7 @@ La durée reste une cible de conception. Les maps ouvertes et les combats devron
 
 ### Caméra et lisibilité
 
-- Caméra à la première personne pour l’exploration et le combat rapproché. Aucune arme à feu, aucune visée et aucun tir du joueur.
+- Caméra à la première personne pour l’exploration et le combat rapproché. Aucune arme à feu, aucune visée d’arme et aucun tir du joueur. La direction du regard peut sélectionner une interaction proche.
 - L’épée et les avant-bras du Porteur sont visibles dans le coin inférieur droit de l’écran. Les animations d’attaque doivent laisser le centre de l’écran libre pour lire les ennemis.
 - Les attaques ennemies sont précédées d’une animation, d’un signal sonore et d’un effet visuel. Un même signal ne doit jamais signifier deux réactions différentes.
 - Options de confort dès la version actuelle : champ de vision réglable, tremblement de caméra réglable ou désactivable, flou de mouvement désactivable, oscillation de la caméra désactivable et sous-titres.
@@ -686,9 +687,10 @@ Pour les boss 4 et 5, les compteurs de contres se réinitialisent après chaque 
 - **Arène :** intérieur circulaire du moulin, avec quatre piliers et une trappe sous le plancher.
 - **Point faible :** le Cœur de cendre, exposé après l’énigme des vannes. Les coups sur le cœur infligent deux fois plus de dégâts.
 
+- **Présentation candidate :** trois frames natives **64 × 80**, `idle`, `windup` et `dead`, numérisées depuis la référence validée avec les 43 couleurs existantes, RLE hors ligne et `daRawFill` sans `px()`. Le billboard mesure **4 × 5 m**. Cette implémentation est inspectée seulement logiciellement et attend le jugement de Ryan dans le jeu.
 **Phase 1, de 100 à 50 % de santé :**
 
-- **Balayage de braise :** 18 dégâts, bras lumineux pendant 0,9 seconde. Le joueur recule ou se place sur le côté.
+- **Balayage de braise :** 18 dégâts, bras lumineux pendant 0,9 seconde. À la demande explicite de Ryan le 23 décembre 2026, le joueur peut reculer, se placer sur le côté ou sauter : une hauteur d’au moins 0,35 m au moment de l’impact évite cette attaque uniquement. Les autres attaques restent dangereuses pendant un saut. Chaque coup du boss remplace une impulsion de tremblement d’écran bornée à **0,32 s**, désactivable dans les réglages de confort.
 - **Pluie de cendre :** trois anneaux de 3 mètres apparaissent pendant 1,2 seconde. Le joueur se déplace entre les zones sûres.
 - **Étreinte du four :** attaque rapprochée de 25 dégâts, annoncée par une inspiration. Le joueur passe derrière un pilier.
 
@@ -1253,7 +1255,7 @@ Les tempos ci-dessous sont des points de départ à ajuster par playtests.
 | Sujet | Design ou frames validés | Autres références et statut | Règle de production |
 | --- | --- | --- | --- |
 | Valmire | `gen-image://504b3a11` | `gen-image://83454cca`, proposition en attente | Nuit bleue, lueurs orange, village récemment attaqué et Sang Noir strictement noir. |
-| Mère des Cendres | `gen-image://76fb23ff` | `gen-image://625b9973`, proposition en attente | Concept validé, puis optimisation 16 bits encore à produire. |
+| Mère des Cendres | `gen-image://76fb23ff` | `gen-image://625b9973`, proposition historique en attente ; candidate Pages numérisée en trois frames 64 × 80 | Concept validé ; rendu 16 bits de la candidate à valider par Ryan. |
 | Villageois | 24 frames du jeu validées par Ryan | Planches originales locales | Ne plus modifier ces frames ; appliquer le pipeline DA commun aux nouveaux assets. |
 | Villageois aveugle | 6 frames retouchées du jeu validées par Ryan le 22 décembre 2026 | `gen-image://a0c882c7`, référence de travail | Vieux villageois anonyme blessé et aveuglé ; bandana sombre, sale et vieux ; sang humain rouge car non infecté ; Sang Noir strictement noir. Ne plus modifier ses frames. Son dialogue reste un chantier séparé. |
 | Porteur | `gen-image://c97dcf26` | `gen-image://2640339d`, proposition en attente | Chevalier médiéval classique entièrement noir. En première personne, seuls les avant-bras et éléments d’armure prévus sont visibles ; aucune vue externe n’est imposée. |

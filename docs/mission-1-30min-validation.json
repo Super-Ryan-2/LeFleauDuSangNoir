@@ -1,310 +1,289 @@
 {
-  "schema": "mission-1-pages-validation-v2",
-  "date": "2026-12-23",
-  "status": "PASS_PARTIAL",
-  "automaticChecksOk": true,
-  "publicationFullyVerified": false,
+  "status": "PASS_PARTIAL_SOFTWARE_AND_REPOSITORY_ONLY",
+  "runtimeCommit": "4268e1e24c865e37b05602fde65a3e7e731f7b79",
+  "previousRuntimeCommit": "9a93ee0826ce6608d84c176a8d70d0b185dabe2f",
+  "runtimeCommitUrl": "https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/4268e1e24c865e37b05602fde65a3e7e731f7b79",
+  "previousRuntimeCommitUrl": "https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/9a93ee0826ce6608d84c176a8d70d0b185dabe2f",
+  "documentaryCommit": null,
+  "documentaryCommitPolicy": "Ne pas auto-référencer le SHA du commit documentaire ; utiliser le HEAD main vérifié après push et le journal post-push séparé",
+  "branch": "main",
+  "repository": "Super-Ryan-2/LeFleauDuSangNoir",
   "countsAdditive": false,
-  "runtimeCommit": "ed031892eb92e8a21225f3895f60592941d36974",
-  "guideCommit": "a80ea079a31180c38ec88671deea53b97fd395f1",
-  "documentaryBaseCommit": "a80ea079a31180c38ec88671deea53b97fd395f1",
-  "page": {
-    "path": "LeFleauDuSangNoir-Mission1-30min.html",
-    "bytes": 13721,
-    "sha256": "1a84822725093b1f50f0477039667edeae883abbbf6086af70a1d1466856a3c5",
-    "blobSha": "09000537bca3f7a79b1653c521297d8a141e72f2"
+  "summary": {
+    "assets": 34,
+    "runtimeSimulated": 91,
+    "runtimeRenderCount": 44,
+    "preservation": 17,
+    "finalInvariantsMetaChecks": 98,
+    "continuity": 123,
+    "paths": 7,
+    "successfulPaths": 4,
+    "millInteractions": 72,
+    "millPaths": 38,
+    "millSuccessfulPaths": 21,
+    "automaticTransitionsPassed": 3,
+    "millSceneSoftware": 23,
+    "bossCountertestsDetected": 14,
+    "millCountertestsDetected": 16,
+    "finalCountertestsDetected": 3
   },
-  "pagesFiles": {
+  "statusByCategory": {
+    "assets": "PASS",
+    "runtimeSimulated": "PASS",
+    "preservation": "PASS",
+    "finalInvariants": "PASS",
+    "continuity": "PASS",
+    "paths": "PASS",
+    "millInteractions": "PASS",
+    "millPaths": "PASS",
+    "millScene": "PASS_PARTIAL_SOFTWARE_ONLY",
+    "mereInspection": "PASS_PARTIAL_SOFTWARE_ONLY",
+    "countertests": "PASS",
+    "pagesServed": "PASS_PARTIAL",
+    "realBrowser": "BLOQUÉ",
+    "realVisualInspection": "BLOQUÉ",
+    "performance": "BLOQUÉ",
+    "humanPlaytest": "BLOQUÉ"
+  },
+  "runtimeFiles": {
     "LeFleauDuSangNoir-Mission1-30min.html": {
       "bytes": 13721,
-      "sha256": "1a84822725093b1f50f0477039667edeae883abbbf6086af70a1d1466856a3c5"
+      "sha256": "1a84822725093b1f50f0477039667edeae883abbbf6086af70a1d1466856a3c5",
+      "blobSha": "09000537bca3f7a79b1653c521297d8a141e72f2"
     },
     "mission-1-30min/README.md": {
-      "bytes": 11098,
-      "sha256": "4fd9d77ee0555451557261fd10d93228e4c8f7ca6c76861ca53233832603b289"
+      "bytes": 13120,
+      "sha256": "37616f7581affe08fe3c0ecf89b140002d607321a4c6e287f223493d6ffc7e03",
+      "blobSha": "7eb01022a0738a80d749953bba19bf07b6937841"
     },
     "mission-1-30min/THREE-LICENSE.txt": {
       "bytes": 1081,
-      "sha256": "7dddf7c5b8fd10ee654db8857d75d104b5557889aa5a91fc4ca545ea7c07062f"
+      "sha256": "7dddf7c5b8fd10ee654db8857d75d104b5557889aa5a91fc4ca545ea7c07062f",
+      "blobSha": "5303437e406ed22d8cb0b4c12398870792a25878"
     },
     "mission-1-30min/css/menu-prologue-style.css": {
       "bytes": 18186,
-      "sha256": "92c8267987051054c80bbbeec3109cc9633f371170753f61c61d9521913e2f70"
+      "sha256": "92c8267987051054c80bbbeec3109cc9633f371170753f61c61d9521913e2f70",
+      "blobSha": "9bdf9035766602146cf3783976556339f6c816b9"
     },
     "mission-1-30min/css/pixel-font.css": {
       "bytes": 73011,
-      "sha256": "a9d3ca4097413f1713de7958af7a2095c16271d9ea82cb1cd5dc24270bac59d8"
+      "sha256": "a9d3ca4097413f1713de7958af7a2095c16271d9ea82cb1cd5dc24270bac59d8",
+      "blobSha": "a18da048c114e8f7a556737fe894eac4a5f28115"
     },
     "mission-1-30min/js/arrival-system.js": {
       "bytes": 14085,
-      "sha256": "87d0508fc04da5fc5f401909b13d0ee33afea862e4a83a7adf19093d20eefe79"
+      "sha256": "87d0508fc04da5fc5f401909b13d0ee33afea862e4a83a7adf19093d20eefe79",
+      "blobSha": "8e636b1b9b7b46db593c7f139ba48ba11b6185fb"
     },
     "mission-1-30min/js/audio-system.js": {
       "bytes": 11632,
-      "sha256": "0dd160b948c35cf6f06b945c31eee95c2451a084ea04e59ee9a035d1ebf2f90a"
+      "sha256": "0dd160b948c35cf6f06b945c31eee95c2451a084ea04e59ee9a035d1ebf2f90a",
+      "blobSha": "adbf7fc9341d37affa99679914894b8403aab124"
     },
     "mission-1-30min/js/menu-prologue-init.js": {
-      "bytes": 61853,
-      "sha256": "4782560010e1d9187cfecc2d799750583dde693712d34705ea7a1c03cfb1d1a2"
+      "bytes": 66462,
+      "sha256": "c484ab9ec5324cd5879a877595a325487eca278a798d97f2bb6ba0f2e61ff4ec",
+      "blobSha": "7680b239c86f906705bc7323aa8ce07adf4adcf5"
     },
     "mission-1-30min/js/mission-1-content.js": {
-      "bytes": 31701,
-      "sha256": "7393529963a4abf89add8c9716fab53d5ee8ab5f0d1376b5bf44b1f6f6168679"
+      "bytes": 38493,
+      "sha256": "ad976edd3d14c774c09be6e7d896fa69ac5ef1a5d601a829db96fd9087619ba6",
+      "blobSha": "3429e773a85971b1bbf4e611e0ec596685a03a4f"
     },
     "mission-1-30min/js/mission-1-system.js": {
-      "bytes": 81435,
-      "sha256": "7e6ccebc3977838cc1add284c917985635d7c245b87d8c85ae796c0d9eae4cac"
+      "bytes": 102673,
+      "sha256": "f3cf4290b7e57c30780c53aa60736ffd68309efc25204e33e86de2cf9eed24ae",
+      "blobSha": "29877ef943b2289134943358b3f6601d7d7ac0ec"
     },
     "mission-1-30min/js/prologue-draw.js": {
       "bytes": 4342,
-      "sha256": "aa3ff3f248c439b88eab8b82c47accd27d1e451085d00df38611526a7dc852db"
+      "sha256": "aa3ff3f248c439b88eab8b82c47accd27d1e451085d00df38611526a7dc852db",
+      "blobSha": "97b9e1a803237846db41a6bfba2e80cb60df3a04"
     },
     "mission-1-30min/js/prologue-frames.js": {
       "bytes": 990552,
-      "sha256": "934d0d5e43a8aa6246a057690f24bb9b799d794f688abc14e0344f4ef5fa0f00"
+      "sha256": "934d0d5e43a8aa6246a057690f24bb9b799d794f688abc14e0344f4ef5fa0f00",
+      "blobSha": "3b4c12af5c3a0f2cafa8e0914a006b7c8b984f0f"
     },
     "mission-1-30min/js/rodeur-system.js": {
       "bytes": 14764,
-      "sha256": "f41f727dcfc81b1b225e6a5bcd93a6596be7a8d53c43f09c04298cfbaed434e0"
+      "sha256": "f41f727dcfc81b1b225e6a5bcd93a6596be7a8d53c43f09c04298cfbaed434e0",
+      "blobSha": "1ac97b1dbf71ff3027de03172cee1c6a77287f64"
     },
     "mission-1-30min/js/standalone-app-prefix.js": {
-      "bytes": 64207,
-      "sha256": "750d8f2e4613c590a64778cbd2e602961eac34b8d1cf09411c4f5d75768e3649"
+      "bytes": 66765,
+      "sha256": "f9d352d82bf6ffca4a9508de559c3f7385774e736d3f2098fa638932d78977da",
+      "blobSha": "ee7223b3cc63ad764d9b4c10aaa7f3fe92611e4e"
     },
     "mission-1-30min/js/standalone-helpers.js": {
-      "bytes": 492884,
-      "sha256": "3fb32bd9c5a0ec0f91e3e5af87a48f67918e6ad908d5538c4bf9c9f517aa5e4a"
+      "bytes": 525357,
+      "sha256": "c7eb2a51ea9f1d2ce7a15bd43d1b3e6fd83885a3b85dda1cc1a7965682ccffea",
+      "blobSha": "17f7432ac81e08ddab646fdad4dd7c3b9e4c3b0e"
     },
     "mission-1-30min/js/three.r128.min.js": {
       "bytes": 603445,
-      "sha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2"
+      "sha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2",
+      "blobSha": "b14f47c0908bab15e890b468d53bb07db0be3a18"
     },
     "mission-1-30min/js/village-interactions.js": {
-      "bytes": 6008,
-      "sha256": "389fa8adc57fc56a42839748cf6ae32e9881df567a3f114bc2336694e4b51671"
+      "bytes": 6524,
+      "sha256": "7389d3ffb200b9a97771d1a72217e75acdc04d98b1eece0dfdf14ce9c02238b8",
+      "blobSha": "b068f85f9f36c080e0cf1ccc03fae7cfeec2cb58"
     }
   },
-  "categories": {
-    "system": {
-      "status": "PASS",
-      "checks": 1020,
-      "zones": 10,
-      "threeWarnings": []
+  "documentaryFilesHashedExcludingSelfAndSums": {
+    "README.md": {
+      "bytes": 21334,
+      "sha256": "c127fffd481f1685ab237b66a4d424cd6936ffd39773b0c4378e6ec131b7009f",
+      "blobSha": "729fada195757973571e0d291fd4f1d8bc4f4394"
     },
-    "runtimeSimulated": {
-      "status": "PASS",
-      "checks": 132,
-      "renderCount": 143,
-      "finalMode": "menu",
-      "threeWarnings": []
+    "AGENTS.md": {
+      "bytes": 11977,
+      "sha256": "a86bd826afe2df49b81480112cabe1c9b26d2fdae067cb07dedaa8dd84d08b8d",
+      "blobSha": "ed017a70c4bee108fe436c9d0f03bab57a54269a"
     },
-    "static": {
-      "status": "PASS",
-      "checks": 262,
-      "files": 17,
-      "scriptsSyntaxChecked": 12,
-      "newColorLiterals": []
+    "mission-1-30min/README.md": {
+      "bytes": 13120,
+      "sha256": "37616f7581affe08fe3c0ecf89b140002d607321a4c6e287f223493d6ffc7e03",
+      "blobSha": "7eb01022a0738a80d749953bba19bf07b6937841"
     },
-    "countertests": {
-      "status": "PASS",
-      "checks": 13,
-      "candidateReplayChecks": 132
+    "docs/projet-gallia.md": {
+      "bytes": 36345,
+      "sha256": "48908ac51e46fe5b65334f3e295a8067d6c78cf6c2d8af749fa800b468292f07",
+      "blobSha": "51dfe657c6941d5654ee06b3e194d0b77005eb1e"
     },
-    "interiorSoftwarePreview": {
-      "status": "PASS",
-      "checks": 33,
-      "sha256": "4e6dfec9da34a5e77cac309b0ae4dd913565b2813720cbffe0a9afddf2033c23",
-      "webgl": false
+    "docs/bible-canonique.md": {
+      "bytes": 101903,
+      "sha256": "698c22e01d4985bb3fca2ca9128eaa559934f253517749c62773bf5477df231e",
+      "blobSha": "ed441971a7930ea6aa9cbc23d4fac12ba73d98cd"
     },
-    "swordBloodSoftwarePreview": {
-      "status": "PASS",
-      "checks": 21,
-      "sha256": "a71f67e585382c3f653e8ebd17afda27c493b2709369e102669d60c294bb5999",
-      "webgl": false
+    "docs/audit-synchronisation.md": {
+      "bytes": 27665,
+      "sha256": "14c3a064a5cbe3e1cf884ca3976b2e410a1873ec09894486f9d1d9b19b77ae75",
+      "blobSha": "e15657435ce7fd11ec46b9ebcf8458d63ddd148c"
     },
-    "githubRepository": {
-      "status": "PASS",
-      "runtimeCommit": "ed031892eb92e8a21225f3895f60592941d36974",
-      "guideCommit": "a80ea079a31180c38ec88671deea53b97fd395f1",
-      "candidateFiles": 17,
-      "runtimeFilesExcludingGuide": 16,
-      "guideFiles": 1
+    "docs/DA-PIPELINE.md": {
+      "bytes": 15122,
+      "sha256": "de1edc3d1270f9cca20d522a040c1bbeb3c520ac492828e0b728e352ca683440",
+      "blobSha": "d7f9036f477e8bd5e826c627b929cea7338e368a"
     },
-    "pagesServed": {
-      "status": "PASS_PARTIAL",
-      "commit": "a80ea079a31180c38ec88671deea53b97fd395f1",
-      "htmlExtracted": true,
-      "cssExact": true,
-      "javascriptFullyCompared": false
+    "docs/da-manifest.json": {
+      "bytes": 70440,
+      "sha256": "9cd97bdc288b968c841d9711a8c3ce169497013b3756967a0fd678e88b86bf5c",
+      "blobSha": "0599f4439687a601cf66d3998aab29321651561a"
+    },
+    "docs/mission-1-30min-audit.md": {
+      "bytes": 8435,
+      "sha256": "91f990a35471f8a153be8edd82d85557d6433361fbd496f55fedfbf4eda7e9f5",
+      "blobSha": "fc75ca53bf641bcfee6e0721d743e5120a678662"
     }
   },
-  "directRoutes": {
-    "villageToMill": {
-      "spawn": {
-        "x": 0,
-        "z": 38,
-        "yaw": 0
-      },
-      "millDoor": {
-        "x": 6.2,
-        "z": -27
-      },
-      "reachable": true,
-      "flagsForced": []
-    },
-    "millPathToExit": {
-      "spawn": {
-        "x": 40,
-        "z": 130,
-        "yaw": 0
-      },
-      "exit": {
-        "x": 40,
-        "z": -350
-      },
-      "reachable": true,
-      "flagsForced": []
-    }
-  },
-  "preservation": {
-    "generatedFramesIdentical": true,
+  "preserved": {
     "validatedFrames": 33,
-    "maelPagesIdentical": true
-  },
-  "invariants": {
-    "validatedFrames": 33,
+    "provisionalRodeurFrames": 15,
     "blackBlood": "#000000",
     "scriptCount": 12,
-    "scriptOrder": [
-      "mission-1-30min/js/three.r128.min.js",
-      "mission-1-30min/js/standalone-helpers.js",
-      "mission-1-30min/js/prologue-frames.js",
-      "mission-1-30min/js/standalone-app-prefix.js",
-      "mission-1-30min/js/audio-system.js",
-      "mission-1-30min/js/rodeur-system.js",
-      "mission-1-30min/js/arrival-system.js",
-      "mission-1-30min/js/village-interactions.js",
-      "mission-1-30min/js/prologue-draw.js",
-      "mission-1-30min/js/mission-1-content.js",
-      "mission-1-30min/js/mission-1-system.js",
-      "mission-1-30min/js/menu-prologue-init.js"
-    ],
-    "rodeurCount": 5,
-    "rodeurHp": 45,
-    "summons": 2,
-    "bossHp": 450,
     "killRequired": false,
+    "fiveRodeursHp": 45,
+    "summonCount": 2,
+    "bossHp": 450,
     "fpsAdded": false,
     "firearmAdded": false,
-    "voiceAdded": false,
-    "legacyRootHtml": {
-      "bytes": 2273754,
-      "blobSha": "04108eda0e7ccf1ba0ff60c20c33aaca65863a19",
-      "unchanged": true
-    }
+    "voiceAdded": false
   },
-  "featureCommits": {
-    "documentation precedente": "385a00f76f783961775f69ee07f7816a76e2e467",
-    "continuite PNJ": "1aa0bc1042eefde6edf35ee2579c84eaaeeb0812",
-    "sang noir": "4369d992b8d68ba296460459fdf40de92fd36a6d",
-    "reparation publication": "261707942371e6c66e681d0f1ecc08c78e7fac1b",
-    "fuite hors ecran": "f509a2ebc49527681d2b093314de82c703edb801",
-    "mode F3": "85def2aa1dc6d308577be6d706142f600f3bcef0",
-    "interactions": "378863e1f61c579c1f506bb6098d896b69954fd7",
-    "guide precedent": "8b283d7930fd080678fa4b8b206b30f9e74da913",
-    "relais PNJ": "ed031892eb92e8a21225f3895f60592941d36974",
-    "guide courant": "a80ea079a31180c38ec88671deea53b97fd395f1"
-  },
-  "audit": {
-    "path": "docs/mission-1-30min-audit.md",
-    "bytes": 9320,
-    "sha256": "20047be9ced0d5411ebf901a7346c85d3f81f8372e1a6d581a0dc0decebe8b3e",
-    "blobSha": "c26dbd70cf61438ff13d39dbe1348f5bb86194f7"
-  },
-  "manifest": {
-    "path": "docs/da-manifest.json",
-    "bytes": 59689,
-    "sha256": "c3cca8837097ec7a211fa76389a7e084ac79c18b7c86c53d8904d237ef41286f",
-    "blobSha": "dc697e12159910602cc34a7a2e3b4e4ef348a25d"
-  },
-  "evidence": {
-    "pages-manifest.json": {
-      "bytes": 3960,
-      "sha256": "8cfb769bd44a0d81cf4a32edcc2657dc6cc5a59fd248396fadb92d4e29e0b787",
-      "blobSha": "4a569530e38cb1b79f537c090e6355aedcc5f6f5"
+  "pagesServed": {
+    "status": "PASS_PARTIAL",
+    "commit": "4268e1e24c865e37b05602fde65a3e7e731f7b79",
+    "scope": "Pages avant le commit documentaire. Comparaisons de texte intégral pour la CSS, l’ancien guide et SHA256SUMS ; extraction seulement pour le HTML.",
+    "exactTextComparisons": [
+      {
+        "path": "mission-1-30min/css/menu-prologue-style.css",
+        "url": "https://super-ryan-2.github.io/LeFleauDuSangNoir/mission-1-30min/css/menu-prologue-style.css?v=4268e1e",
+        "characters": 18182,
+        "expectedSha256": "92c8267987051054c80bbbeec3109cc9633f371170753f61c61d9521913e2f70",
+        "servedSha256": "92c8267987051054c80bbbeec3109cc9633f371170753f61c61d9521913e2f70",
+        "exact": true
+      },
+      {
+        "path": "mission-1-30min/README.md",
+        "url": "https://super-ryan-2.github.io/LeFleauDuSangNoir/mission-1-30min/README.md?v=4268e1e",
+        "characters": 10380,
+        "expectedSha256": "0f6916152e54909b021b9245c45ee116ecaa480137aa8a57b1e8307d51b58a65",
+        "servedSha256": "0f6916152e54909b021b9245c45ee116ecaa480137aa8a57b1e8307d51b58a65",
+        "exact": true,
+        "note": "Il s’agit de l’ancien guide encore publié à ce HEAD, pas du nouveau guide candidat."
+      },
+      {
+        "path": "SHA256SUMS.txt",
+        "url": "https://super-ryan-2.github.io/LeFleauDuSangNoir/SHA256SUMS.txt?v=4268e1e",
+        "characters": 5358,
+        "expectedSha256": "8877babb38b775c38776c87d50cc0834ac4d0def7c22528b0a89ef9a9f8802c6",
+        "servedSha256": "8877babb38b775c38776c87d50cc0834ac4d0def7c22528b0a89ef9a9f8802c6",
+        "exact": true
+      }
+    ],
+    "htmlExtracted": {
+      "url": "https://super-ryan-2.github.io/LeFleauDuSangNoir/LeFleauDuSangNoir-Mission1-30min.html?v=4268e1e",
+      "opened": true,
+      "title": "Le Fléau du Sang Noir : Les Cendres de Valmire",
+      "extractedCharacters": 2098,
+      "f3MarkerPresent": true,
+      "rawHtmlCompared": false,
+      "environmentalSignal": "Le texte extrait contient « Error creating WebGL context ». Ce signal n’a pas été reproduit dans un navigateur et n’établit pas un défaut du jeu."
     },
-    "pages-system-test-results.json": {
-      "bytes": 66904,
-      "sha256": "f7461def39e50419848f4a8baf165e53a7aad134b2d47b08791ead2f2a38a9b1",
-      "blobSha": "748c2e5365fa86d082fd7898c57e270d447b08cb"
-    },
-    "pages-runtime-test-results.json": {
-      "bytes": 8770,
-      "sha256": "6e57850c6fa465265a6073865c26576a576d299ffbe5e9e1504afb218aa2a128",
-      "blobSha": "2a8190703c9668a5a83136e8f5924f4b288a127c"
-    },
-    "pages-audit-results.json": {
-      "bytes": 18948,
-      "sha256": "629fa7b207e1d3a52a52a8a2edc2675613cc2fe35e595fe5756394ab5658cfc1",
-      "blobSha": "acb2e74746b72af5dd518bee7abb8c345c1e13ff"
-    },
-    "pages-runtime-countertests.json": {
-      "bytes": 5291,
-      "sha256": "0a672baccd9da61253d545c57ba4341bf2c9285f6b2b972e931c06cff1775ccc",
-      "blobSha": "fffe84c63f6640daa62a546b2140f6a684543a16"
-    },
-    "github-verification-final-guide.json": {
-      "bytes": 1091,
-      "sha256": "672c1b334beffe8e5ff2a8230a6a49d6226b31e1185f678d28bc81ae5bbc796f",
-      "blobSha": "46e9846dc0bd7c27a99843d093f0e776ed731bd3"
-    },
-    "pages-served-verification-a80ea079.json": {
-      "bytes": 1593,
-      "sha256": "bccb1e3930e85ab842752d00179213d49d496c112f025b38485e97df38251a42",
-      "blobSha": "7b538847f416dab944fb263e9a40a04c1281f368"
-    },
-    "final-guide-system.log": {
-      "bytes": 440,
-      "sha256": "ea62d28f1f8ba7fbe4cf165ba674586dec88709d1038118f84f4526716e77a56",
-      "blobSha": "0b15e1dda151466edcd22c71e376c975d0d7138d"
-    },
-    "final-guide-runtime.log": {
-      "bytes": 278,
-      "sha256": "5084555f21040d8548b69c374539240ecc558383fa85984bff4ed9dcac924065",
-      "blobSha": "ac8b46d693152de6ca60ccdfb6f4b9ece864f0d0"
-    },
-    "final-documentary-static.log": {
-      "bytes": 635,
-      "sha256": "696f7573ef2de3ec279805e4a999546915ac02ea53ffd5cfc48c223ed659cb26",
-      "blobSha": "256107d809258c76428814dd686ed63a7979aeb9"
-    },
-    "final-guide-countertests.log": {
-      "bytes": 5291,
-      "sha256": "0a672baccd9da61253d545c57ba4341bf2c9285f6b2b972e931c06cff1775ccc",
-      "blobSha": "fffe84c63f6640daa62a546b2140f6a684543a16"
-    }
+    "hashMethod": "SHA-256 implémenté dans le harnais de lecture, auto-testé sur les vecteurs vides et abc avant comparaison.",
+    "notCompared": [
+      "HTML brut",
+      "pixel-font.css",
+      "tous les JavaScript servis",
+      "assets et autres documents",
+      "fichiers du futur commit documentaire"
+    ],
+    "limitations": [
+      "Les URL JavaScript déjà refusées par open_url n’ont pas été réessayées.",
+      "Aucun navigateur réel, WebGL interactif, console réelle, capture navigateur ou mesure de performance.",
+      "Les blobs GitHub et ces lectures partielles ne prouvent pas tous les fichiers rechargés par Pages."
+    ]
   },
   "limits": [
-    "Aucun navigateur réel automatisé ni rendu WebGL validé.",
+    "Aucun navigateur réel automatisé ni rendu WebGL interactif validé.",
     "DOM, renderer et Web Audio factices dans les tests runtime.",
-    "Aucune inspection visuelle réelle avant/après dans un navigateur.",
-    "Aucune validation artistique de Ryan sur cette révision.",
-    "Aucun playtest humain complet, mesure de durée humaine ou validation du plaisir de jeu.",
+    "Inspections du boss et du moulin PASS_PARTIAL_SOFTWARE_ONLY, pas validation artistique.",
+    "Détails fins du boss simplifiés et pieds de la frame de mort proches du bord inférieur.",
+    "Aucun playtest humain de cette révision, mesure de durée humaine ou validation du plaisir de jeu.",
     "Aucune écoute réelle, mesure de chargement, FPS, frame time ou mémoire.",
-    "Les planches intérieure et Sang Noir sont des rendus logiciels, pas des captures WebGL.",
-    "La continuité perçue des PNJ reste à juger malgré les tests d’état simulés.",
-    "À a80ea079, HTML extrait et CSS servie vérifiés ; deux JavaScript servis refusés et les autres non comparés.",
-    "Les blobs prouvent le contenu du dépôt GitHub, pas les JavaScript effectivement servis ou rechargés par Pages.",
-    "Les scripts de test ne sont pas publiés dans le dossier Pages.",
-    "Le playtest demandé reste limité au village et au chemin jusqu’au refuge.",
+    "À 4268e1e, CSS, ancien guide et SHA256SUMS.txt servis exacts ; HTML brut et JavaScript servis non tous comparés.",
+    "Les blobs prouvent le dépôt GitHub, pas tous les fichiers servis ou rechargés par Pages.",
+    "Playtest par défaut village et chemin jusqu’au refuge ; exception boss séparée pour sprite, saut et tremblement.",
+    "Le rite, la sortie et la mission entière ne sont pas validés par cette passe.",
     "Les anciennes estimations de durée et planches ne décrivent plus cette révision."
   ],
-  "realBrowserValidated": false,
-  "realWebglValidated": false,
-  "realAudioValidated": false,
-  "performanceMeasured": false,
-  "humanPlaytestPerformed": false,
-  "humanArtisticValidation": false,
-  "playtestScope": "Village et chemin jusqu’au refuge seulement",
-  "documentaryCommitPolicy": "Le journal local des 18 contrôles est lié au HEAD documentaire après push ; ce fichier évite toute auto-référence de hash."
+  "humanTestScope": {
+    "default": "Village et chemin jusqu’au refuge",
+    "separateBossException": "Sprite de la Mère, timing du saut contre le balayage et confort du tremblement",
+    "excluded": [
+      "rite",
+      "sortie",
+      "validation globale de la mission"
+    ]
+  },
+  "documentaryPush": {
+    "fileCount": 11,
+    "files": [
+      "README.md",
+      "AGENTS.md",
+      "SHA256SUMS.txt",
+      "mission-1-30min/README.md",
+      "docs/projet-gallia.md",
+      "docs/bible-canonique.md",
+      "docs/audit-synchronisation.md",
+      "docs/DA-PIPELINE.md",
+      "docs/da-manifest.json",
+      "docs/mission-1-30min-audit.md",
+      "docs/mission-1-30min-validation.json"
+    ],
+    "javascriptOrHtmlIncluded": false,
+    "postPushVerificationRequired": true
+  }
 }
