@@ -581,7 +581,7 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
         lockedMessage: "Le bon enchaînement des vannes doit couper le Sang Noir et exposer le Cœur.",
         pages: [
           m1Page("Mère des Cendres", "[ la créature déplie ses bras calcinés. Son Cœur de cendre brûle dans sa cage thoracique ]"),
-          m1Page("Signaux de combat", "[ bras lumineux : balayage, saute à l’impact ou sors du cône. Anneaux : pluie de cendre. Inspiration : étreinte. Le saut ne neutralise pas les autres attaques ]")
+          m1Page("Signaux de combat", "[ bras lumineux : balayage, saute à l’impact ou sors du cône. Anneaux : pluie de cendre. Deux cercles rapprochés : frappe des deux mains au sol, éloigne-toi. Le saut ne neutralise pas les autres attaques ]")
         ]
       })
     ]),
@@ -590,6 +590,7 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
 
   arena: Object.freeze({
     id: "arena", title: "Arène du moulin", center: Object.freeze([160, 0]), width: 24, depth: 24,
+    interiorHeight: 7,
     spawn: Object.freeze({ x: 160, z: 10, yaw: 0 }), arenaRadius: 11.4,
     rects: Object.freeze([]),
     obstacles: Object.freeze([
@@ -597,8 +598,10 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
       Object.freeze({ x: 155, z: 5, r: 0.62 }), Object.freeze({ x: 165, z: 5, r: 0.62 })
     ]),
     targets: Object.freeze([
-      m1Target("heart-relic", "RÉCUPÉRER LE CŒUR DE CENDRE", 160, -2, "heart", {
-        action: "heart", required: true, visibleIf: ["bossDefeated"], hiddenIf: ["heartCollected"], y: 0.75
+      m1Target("heart-relic", "RÉCUPÉRER LE CŒUR DE CENDRE", 160, 0.85, "heart", {
+        action: "heart", required: true, visibleIf: ["bossDefeated"], hiddenIf: ["heartCollected"],
+        presentation: "digitizedRelic", y: 0.08, size: 0.8,
+        data: { accessX: 160, accessZ: 2.4, interactionRadius: 1.8, aimY: 0.48 }
       }),
       m1Target("arena-return", "RAPPORTER LE CŒUR AU PUITS", 160, 11.55, "exit", {
         action: "transition", to: "village", required: true, requires: ["heartCollected"],

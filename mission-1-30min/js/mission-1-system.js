@@ -93,7 +93,9 @@ function createMission1System(scene, camera, options = {}) {
       attack: null,
       addsSpawned: false,
       flash: 0,
-      deathTimer: 0
+      deathTimer: 0,
+      deathYaw: 0,
+      groundSlamPose: 0
     };
   }
 
@@ -496,6 +498,38 @@ function createMission1System(scene, camera, options = {}) {
     return group;
   }
 
+  function createDigitizedRelicTargetModel(zone, target) {
+    const presentation = "digitizedRelic";
+    const group = createEmptyTargetModel(zone, target, presentation);
+    const baseY = Number.isFinite(target.y) ? target.y : 0.08;
+    const height = Number.isFinite(target.size) ? target.size : 0.8;
+    const width = height * 17 / 27;
+    const centerY = baseY + height / 2;
+    const sprite = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: mission1HeartRelicPixelTexture(), color: "#ffffff", transparent: true,
+      alphaTest: 0.12, depthWrite: false, toneMapped: false
+    }));
+    sprite.name = `mission1-target-${target.id}-sprite`;
+    sprite.scale.set(width, height, 1);
+    sprite.position.set(0, centerY, 0);
+    sprite.renderOrder = 3;
+    const halo = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: getGlowTexture(), color: "#f07d28", transparent: true, opacity: 0.16,
+      blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false
+    }));
+    halo.name = `mission1-target-${target.id}-halo`;
+    halo.scale.set(0.92, 0.92, 1);
+    halo.position.set(0, centerY, -0.02);
+    halo.renderOrder = 2;
+    group.add(halo);
+    group.add(sprite);
+    group.userData.relicSprite = sprite;
+    group.userData.relicHalo = halo;
+    group.userData.relicBaseY = baseY;
+    group.userData.digitizedRelic = true;
+    return group;
+  }
+
   function createLegacyIconTargetModel(zone, target) {
     const presentation = "legacyIcon";
     const material = new THREE.MeshBasicMaterial({
@@ -721,6 +755,9 @@ function createMission1System(scene, camera, options = {}) {
     if (presentation === "existingFacade" || presentation === "existingR2") {
       return { mesh: createEmptyTargetModel(zone, target, presentation), presentation };
     }
+    if (presentation === "digitizedRelic") {
+      return { mesh: createDigitizedRelicTargetModel(zone, target), presentation };
+    }
     if (presentation === "legacyIcon") {
       return { mesh: createLegacyIconTargetModel(zone, target), presentation };
     }
@@ -841,6 +878,7 @@ function createMission1System(scene, camera, options = {}) {
     const [cx, cz] = zone.center;
     const outdoorPath = zone.id === "millPath";
     const furnishedInterior = ["house1", "house2", "house3", "chapel"].includes(zone.id);
+    const interiorHeight = Number.isFinite(zone.interiorHeight) ? zone.interiorHeight : 4.2;
     group.userData.interior = furnishedInterior;
     const floorTexture = getGroundTexture().clone();
     floorTexture.wrapS = THREE.RepeatWrapping;
@@ -848,24 +886,32 @@ function createMission1System(scene, camera, options = {}) {
     floorTexture.repeat.set(Math.max(1, zone.width / 5), Math.max(1, zone.depth / 5));
     floorTexture.needsUpdate = true;
     const floor = new THREE.Mesh(new THREE.PlaneGeometry(zone.width, zone.depth), makeLambert("#777d8c", floorTexture, furnishedInterior));
+    floor.name = `mission1-${zone.id}-floor`;
     floor.rotation.x = -Math.PI / 2;
     floor.position.set(cx, -0.06, cz);
     group.add(floor);
 
     if (!zone.outdoor) {
       const ceiling = new THREE.Mesh(new THREE.PlaneGeometry(zone.width, zone.depth), new THREE.MeshBasicMaterial({ color: furnishedInterior ? proceduralLinearColor("#11141b") : "#11141b", side: THREE.DoubleSide, toneMapped: false }));
+      ceiling.name = `mission1-${zone.id}-ceiling`;
       ceiling.rotation.x = Math.PI / 2;
-      ceiling.position.set(cx, 4.2, cz);
+      ceiling.position.set(cx, interiorHeight, cz);
       group.add(ceiling);
     }
 
     const wallColor = zone.id === "chapel" ? "#4b5848" : "#454c52";
-    const wallHeight = zone.outdoor ? 1.4 : 4.2;
+    const wallHeight = zone.outdoor ? 1.4 : interiorHeight;
     if (!outdoorPath && !(zone.walkableRects || []).length) {
-      addBox(group, { x: cx, z: cz - zone.depth / 2, w: zone.width + 1, d: 0.5 }, wallHeight, wallColor, null, furnishedInterior);
-      addBox(group, { x: cx, z: cz + zone.depth / 2, w: zone.width + 1, d: 0.5 }, wallHeight, wallColor, null, furnishedInterior);
-      addBox(group, { x: cx - zone.width / 2, z: cz, w: 0.5, d: zone.depth }, wallHeight, wallColor, null, furnishedInterior);
-      addBox(group, { x: cx + zone.width / 2, z: cz, w: 0.5, d: zone.depth }, wallHeight, wallColor, null, furnishedInterior);
+      const wallRects = [
+        { x: cx, z: cz - zone.depth / 2, w: zone.width + 1, d: 0.5 },
+        { x: cx, z: cz + zone.depth / 2, w: zone.width + 1, d: 0.5 },
+        { x: cx - zone.width / 2, z: cz, w: 0.5, d: zone.depth },
+        { x: cx + zone.width / 2, z: cz, w: 0.5, d: zone.depth }
+      ];
+      wallRects.forEach((rect, index) => {
+        const wall = addBox(group, rect, wallHeight, wallColor, null, furnishedInterior);
+        wall.name = `mission1-${zone.id}-wall-${index}`;
+      });
     }
     (zone.rects || []).forEach((rect, index) => {
       if (rect.visual === false || rect.targetId) return;
@@ -910,11 +956,12 @@ function createMission1System(scene, camera, options = {}) {
         return;
       }
       const geometry = pillar
-        ? new THREE.CylinderGeometry(obstacle.r * 0.88, obstacle.r, 4.2, 8)
+        ? new THREE.CylinderGeometry(obstacle.r * 0.88, obstacle.r, interiorHeight, 8)
         : new THREE.BoxGeometry(obstacle.r * 1.7, 1.25, obstacle.r * 1.7);
       const mesh = new THREE.Mesh(geometry, makeLambert(pillar ? "#646b6a" : "#58483a", getHouseSideTexture(index % 3), furnishedInterior));
-      mesh.position.set(obstacle.x, pillar ? 2.1 : 0.625, obstacle.z);
+      mesh.position.set(obstacle.x, pillar ? interiorHeight / 2 : 0.625, obstacle.z);
       mesh.name = `mission1-${zone.id}-obstacle-${index}`;
+      mesh.userData.role = pillar ? "pillar" : "obstacle";
       group.add(mesh);
     });
 
@@ -1247,9 +1294,17 @@ function createMission1System(scene, camera, options = {}) {
     width: 4.0,
     height: 5.0,
     heartPixelX: MISSION1_MERE_HEART_PIXEL[0],
-    heartPixelY: MISSION1_MERE_HEART_PIXEL[1]
+    heartPixelY: MISSION1_MERE_HEART_PIXEL[1],
+    // Bounds inclusifs des 895 pixels opaques de la frame dead 64 × 80.
+    deadOpaqueBounds: Object.freeze([2, 38, 61, 77])
   });
   const BOSS_SWEEP_JUMP_MIN_HEIGHT = 0.35;
+  const BOSS_GROUND_SLAM_DAMAGE = 25;
+  const BOSS_GROUND_SLAM_POSE_SECONDS = 0.22;
+  const BOSS_HAND_BASE_Y = 0.08;
+  const BOSS_HAND_HEIGHT = 0.72;
+  const BOSS_HAND_IMPACT_Y = BOSS_HAND_BASE_Y + BOSS_HAND_HEIGHT / 2;
+  const BOSS_HAND_START_Y = 3.2;
   const mereFrames = {
     idle: mission1MerePixelTexture("idle"),
     windup: mission1MerePixelTexture("windup"),
@@ -1275,6 +1330,63 @@ function createMission1System(scene, camera, options = {}) {
   mereHeart.name = "mission1-coeur-de-cendre";
   zoneGroups.arena.add(mereHeart);
 
+  // Mains natives du boss : le raster est un multiplicateur procédural dessiné
+  // avec pixelTexture/px, sans ajouter de couleur hors des palettes DA.
+  const bossHandTexture = pixelTexture("mission1-boss-hand-charred", 16, 16, (context) => {
+    for (let y = 0; y < 16; y += 1) {
+      for (let x = 0; x < 16; x += 1) {
+        let color = "#646b6a";
+        if (x % 5 === 0 || y % 7 === 0) color = "#90827e";
+        if ((x + y * 3) % 11 === 0) color = "#302822";
+        if ((x === 3 && y > 3 && y < 12) || (x === 12 && y > 5 && y < 14)) color = "#ac8368";
+        px(context, color, x, y);
+      }
+    }
+  });
+  bossHandTexture.encoding = THREE.LinearEncoding;
+  bossHandTexture.name = "mission1-boss-hand-charred";
+
+  function bossHandBox(group, name, size, position, rotation = [0, 0, 0], ember = false) {
+    const material = ember
+      ? new THREE.MeshBasicMaterial({ color: "#f07d28", toneMapped: false })
+      : new THREE.MeshLambertMaterial({
+        color: "#ffffff", map: bossHandTexture, emissive: "#11141d", emissiveIntensity: 0.18, toneMapped: false
+      });
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(size[0], size[1], size[2]), material);
+    mesh.name = `${group.name}-${name}`;
+    mesh.position.set(position[0], position[1], position[2]);
+    mesh.rotation.set(rotation[0], rotation[1], rotation[2]);
+    mesh.userData.procedural3D = true;
+    mesh.userData.surface = ember ? "fire" : "charred";
+    group.add(mesh);
+    return mesh;
+  }
+
+  function createBossHand(side) {
+    const hand = new THREE.Group();
+    hand.name = `mission1-boss-hand-${side}`;
+    hand.userData.interior = true;
+    hand.userData.bossHand = true;
+    hand.userData.side = side;
+    // L'origine est au centre de la main : à l'impact, y=0,44 donne une base
+    // à 0,08 m et un sommet à 0,80 m pour une hauteur totale de 0,72 m.
+    bossHandBox(hand, "charred-palm", [0.42, 0.36, 0.22], [0, -0.18, 0]);
+    [-0.15, -0.05, 0.05, 0.15].forEach((x, index) => {
+      bossHandBox(hand, `charred-finger-${index}`, [0.08, 0.36, 0.10], [x, 0.18, 0]);
+    });
+    bossHandBox(hand, "ember-crack-a", [0.035, 0.20, 0.012], [-0.08, -0.18, 0.116], [0, 0, -0.35], true);
+    bossHandBox(hand, "ember-crack-b", [0.035, 0.14, 0.012], [0.09, -0.20, 0.116], [0, 0, 0.45], true);
+    hand.visible = false;
+    zoneGroups.arena.add(hand);
+    return hand;
+  }
+
+  const bossHands = [createBossHand("left"), createBossHand("right")];
+
+  function hideBossHands() {
+    bossHands.forEach((hand) => { hand.visible = false; });
+  }
+
   function ringMesh(inner, outer, color) {
     const mesh = new THREE.Mesh(
       new THREE.RingGeometry(inner, outer, 40),
@@ -1289,7 +1401,7 @@ function createMission1System(scene, camera, options = {}) {
 
   const telegraphs = {
     sweep: ringMesh(0.8, 3.0, "#d2d0d0"),
-    embrace: ringMesh(2.15, 2.35, "#d2d0d0"),
+    groundSlam: [ringMesh(0.68, 0.88, "#f07d28"), ringMesh(0.68, 0.88, "#f07d28")],
     rain: [ringMesh(1.35, 1.52, "#afafb5"), ringMesh(1.35, 1.52, "#afafb5"), ringMesh(1.35, 1.52, "#afafb5")],
     fireline: new THREE.Mesh(
       new THREE.BoxGeometry(0.42, 0.035, 1),
@@ -1301,7 +1413,7 @@ function createMission1System(scene, camera, options = {}) {
 
   function hideTelegraphs() {
     telegraphs.sweep.visible = false;
-    telegraphs.embrace.visible = false;
+    telegraphs.groundSlam.forEach((mesh) => { mesh.visible = false; });
     telegraphs.rain.forEach((mesh) => { mesh.visible = false; });
     telegraphs.fireline.visible = false;
   }
@@ -1309,6 +1421,7 @@ function createMission1System(scene, camera, options = {}) {
   function resetBoss() {
     state.boss = freshBoss();
     hideTelegraphs();
+    hideBossHands();
     enemyViews.forEach((actor) => {
       if (actor.definition.summoned) {
         actor.hp = actor.maxHp;
@@ -1338,7 +1451,9 @@ function createMission1System(scene, camera, options = {}) {
     boss.state = "transition";
     boss.timer = 1.6;
     boss.attack = null;
+    boss.groundSlamPose = 0;
     hideTelegraphs();
+    hideBossHands();
     spawnBossAdds();
     emit("bossPhase", { phase: 2 });
   }
@@ -1348,11 +1463,14 @@ function createMission1System(scene, camera, options = {}) {
     boss.hp = 0;
     boss.state = "dead";
     boss.deathTimer = 0;
+    boss.deathYaw = billboardYaw(camera.position, boss.x, boss.z);
     boss.attack = null;
+    boss.groundSlamPose = 0;
     setFlag("bossDefeated");
     state.bossTime = state.activeTime;
     state.bossFightDuration = state.bossStartedTime === null ? 0 : Math.max(0, state.activeTime - state.bossStartedTime);
     hideTelegraphs();
+    hideBossHands();
     enemyViews.forEach((actor) => {
       if (actor.definition.summoned && living(actor)) {
         actor.hp = 0;
@@ -1374,6 +1492,28 @@ function createMission1System(scene, camera, options = {}) {
     return maximum;
   }
 
+  function groundSlamHandTargets() {
+    const dx = camera.position.x - state.boss.x;
+    const dz = camera.position.z - state.boss.z;
+    const distance = Math.hypot(dx, dz) || 1;
+    const sideX = -dz / distance;
+    const sideZ = dx / distance;
+    const zone = MISSION1_ZONE_DEFINITIONS.arena;
+    return [-1, 1].map((side) => {
+      let x = camera.position.x + sideX * side * 0.72;
+      let z = camera.position.z + sideZ * side * 0.72;
+      const radialX = x - zone.center[0];
+      const radialZ = z - zone.center[1];
+      const radial = Math.hypot(radialX, radialZ);
+      const maximum = zone.arenaRadius - 0.9;
+      if (radial > maximum) {
+        x = zone.center[0] + radialX / radial * maximum;
+        z = zone.center[1] + radialZ / radial * maximum;
+      }
+      return { x, z, r: 0.88 };
+    });
+  }
+
   function chooseBossAttack() {
     const boss = state.boss;
     const dx = camera.position.x - boss.x;
@@ -1382,8 +1522,8 @@ function createMission1System(scene, camera, options = {}) {
     const nx = dx / distance;
     const nz = dz / distance;
     const angle = Math.atan2(dx, dz);
-    const phaseOne = ["sweep", "rain", "embrace"];
-    const phaseTwo = ["sweep", "fireline", "rain", "embrace"];
+    const phaseOne = ["sweep", "rain", "groundSlam"];
+    const phaseTwo = ["sweep", "fireline", "rain", "groundSlam"];
     const sequence = boss.phase === 1 ? phaseOne : phaseTwo;
     const type = sequence[boss.attackIndex % sequence.length];
     boss.attackIndex += 1;
@@ -1401,9 +1541,10 @@ function createMission1System(scene, camera, options = {}) {
           { x: camera.position.x - 3, z: camera.position.z, r: 1.5 }
         ]
       };
-    } else if (type === "embrace") {
+    } else if (type === "groundSlam") {
       boss.timer = 1.1;
-      boss.attack = { type, range: 2.3 };
+      boss.groundSlamPose = 0;
+      boss.attack = { type, range: 0.88, duration: boss.timer, hands: groundSlamHandTargets() };
     } else {
       boss.timer = 1;
       const length = rayDistance(boss.x, boss.z, nx, nz, 12);
@@ -1428,27 +1569,39 @@ function createMission1System(scene, camera, options = {}) {
       if (inSweep && jumpedSweep) emit("bossEvaded", { attack: attack.type, reason: "jump" });
     } else if (attack.type === "rain") {
       hit = attack.circles.some((circle) => Math.hypot(camera.position.x - circle.x, camera.position.z - circle.z) <= circle.r);
-    } else if (attack.type === "embrace") {
-      hit = distance <= attack.range && hasLineOfSight(boss, camera.position);
+    } else if (attack.type === "groundSlam") {
+      // Les deux impacts sont des zones au sol : le saut ne les neutralise pas.
+      hit = attack.hands.some((hand) =>
+        Math.hypot(camera.position.x - hand.x, camera.position.z - hand.z) <= hand.r &&
+        hasLineOfSight(hand, camera.position)
+      );
     } else if (attack.type === "fireline") {
       hit = segmentDistance(camera.position.x, camera.position.z, attack.x1, attack.z1, attack.x2, attack.z2) < 0.65;
     }
-    if (hit) emit("playerHit", { damage: attack.type === "embrace" ? 25 : 18, source: "boss", attack: attack.type });
+    if (hit) emit("playerHit", { damage: attack.type === "groundSlam" ? BOSS_GROUND_SLAM_DAMAGE : 18, source: "boss", attack: attack.type });
     emit("bossStrike", { attack: attack.type });
     boss.state = "recovery";
     boss.timer = boss.phase === 1 ? 1.4 : 1.0;
     boss.cooldown = boss.phase === 1 ? 0.45 : 0.3;
+    boss.groundSlamPose = attack.type === "groundSlam" ? BOSS_GROUND_SLAM_POSE_SECONDS : 0;
     hideTelegraphs();
+    if (attack.type !== "groundSlam") hideBossHands();
   }
 
   function updateBoss(step) {
     const boss = state.boss;
-    if (state.zone !== "arena" || flag("bossDefeated") || boss.state === "dormant" || boss.state === "intro") return;
+    if (state.zone !== "arena" || boss.state === "dormant" || boss.state === "intro") return;
+    if (flag("bossDefeated") || boss.state === "dead") {
+      boss.deathTimer += step;
+      hideTelegraphs();
+      hideBossHands();
+      return;
+    }
     boss.flash = Math.max(0, boss.flash - step);
     boss.cooldown = Math.max(0, boss.cooldown - step);
-    if (boss.state === "dead") {
-      boss.deathTimer += step;
-      return;
+    if (boss.groundSlamPose > 0) {
+      boss.groundSlamPose = Math.max(0, boss.groundSlamPose - step);
+      if (boss.groundSlamPose === 0) hideBossHands();
     }
     if (boss.state === "transition") {
       boss.timer -= step;
@@ -2232,35 +2385,80 @@ function createMission1System(scene, camera, options = {}) {
 
     const boss = state.boss;
     const bossVisible = state.zone === "arena";
-    const deadProgress = flag("bossDefeated") ? clampNumber(boss.deathTimer / 1.2, 0, 1) : 0;
-    mereMesh.visible = bossVisible && (!flag("bossDefeated") || boss.deathTimer < 2.5);
-    mereHeart.visible = bossVisible && (!flag("heartCollected")) && (flag("puzzleSolved") || flag("bossDefeated")) && deadProgress < 1;
+    const dead = flag("bossDefeated") || boss.state === "dead";
+    mereMesh.visible = bossVisible;
+    // Le halo thoracique appartient au boss vivant. Il ne réapparaît jamais
+    // sur le cadavre ni sur la relique désormais séparée.
+    mereHeart.visible = bossVisible && !dead && !flag("heartCollected") && flag("puzzleSolved");
     if (bossVisible) {
-      const mereYaw = billboardYaw(camera.position, boss.x, boss.z);
-      mereMesh.position.x = boss.x;
-      mereMesh.position.z = boss.z;
-      mereMesh.rotation.y = mereYaw;
-      // La frame de mort est déjà affaissée dans son raster 64 × 80.
-      mereMesh.rotation.z = deadProgress * 0.08;
-      mereMesh.position.y = MERE_BILLBOARD.height / 2;
-      const frame = flag("bossDefeated") ? mereFrames.dead : boss.state === "windup" ? mereFrames.windup : mereFrames.idle;
+      const mereYaw = dead ? boss.deathYaw : billboardYaw(camera.position, boss.x, boss.z);
+      const frame = dead ? mereFrames.dead : boss.state === "windup" ? mereFrames.windup : mereFrames.idle;
       if (mereMesh.material.map !== frame) {
         mereMesh.material.map = frame;
         mereMesh.material.needsUpdate = true;
       }
       mereMesh.material.color.set(boss.flash > 0 ? "#d2d0d0" : "#ffffff");
-      const heartLocalX = (MERE_BILLBOARD.heartPixelX + 0.5 - 32) / 64 * MERE_BILLBOARD.width;
-      const heartLocalY = (0.5 - (MERE_BILLBOARD.heartPixelY + 0.5) / 80) * MERE_BILLBOARD.height;
-      mereHeart.position.set(
-        boss.x + Math.cos(mereYaw) * heartLocalX + Math.sin(mereYaw) * 0.08,
-        mereMesh.position.y + heartLocalY - deadProgress * 0.35,
-        boss.z - Math.sin(mereYaw) * heartLocalX + Math.cos(mereYaw) * 0.08
-      );
-      mereHeart.material.opacity = (1 - deadProgress) * (animationEnabled ? 0.72 + Math.sin(time * 5) * 0.16 : 0.82);
-      updateTelegraphVisuals();
+      if (dead) {
+        // La frame dead est déjà affaissée. On la pose sans la dériver ni la
+        // faire disparaître, puis on centre ses pixels opaques sur le boss.
+        mereMesh.rotation.set(-Math.PI / 2, mereYaw, 0);
+        const bounds = MERE_BILLBOARD.deadOpaqueBounds;
+        const centerX = (bounds[0] + bounds[2] + 1) / 2;
+        const centerY = (bounds[1] + bounds[3] + 1) / 2;
+        const offset = new THREE.Vector3(
+          (centerX - 32) / 64 * MERE_BILLBOARD.width,
+          (40 - centerY) / 80 * MERE_BILLBOARD.height,
+          0
+        ).applyEuler(mereMesh.rotation);
+        mereMesh.position.set(boss.x - offset.x, BOSS_HAND_BASE_Y, boss.z - offset.z);
+        hideBossHands();
+        hideTelegraphs();
+      } else {
+        mereMesh.rotation.set(0, mereYaw, 0);
+        mereMesh.position.set(boss.x, MERE_BILLBOARD.height / 2, boss.z);
+        const heartLocalX = (MERE_BILLBOARD.heartPixelX + 0.5 - 32) / 64 * MERE_BILLBOARD.width;
+        const heartLocalY = (0.5 - (MERE_BILLBOARD.heartPixelY + 0.5) / 80) * MERE_BILLBOARD.height;
+        mereHeart.position.set(
+          boss.x + Math.cos(mereYaw) * heartLocalX + Math.sin(mereYaw) * 0.08,
+          mereMesh.position.y + heartLocalY,
+          boss.z - Math.sin(mereYaw) * heartLocalX + Math.cos(mereYaw) * 0.08
+        );
+        mereHeart.material.opacity = animationEnabled ? 0.72 + Math.sin(time * 5) * 0.16 : 0.82;
+        updateTelegraphVisuals();
+        updateBossHandVisuals();
+      }
     } else {
       hideTelegraphs();
+      hideBossHands();
     }
+  }
+
+  function updateBossHandVisuals() {
+    const boss = state.boss;
+    const attack = boss.attack;
+    const windup = boss.state === "windup" && attack && attack.type === "groundSlam";
+    const pose = boss.groundSlamPose > 0 && attack && attack.type === "groundSlam";
+    if (!windup && !pose) {
+      hideBossHands();
+      return;
+    }
+    bossHands.forEach((hand, index) => {
+      const target = attack.hands && attack.hands[index];
+      if (!target) {
+        hand.visible = false;
+        return;
+      }
+      hand.visible = true;
+      hand.position.x = target.x;
+      hand.position.z = target.z;
+      if (pose) {
+        hand.position.y = BOSS_HAND_IMPACT_Y;
+      } else {
+        const duration = attack.duration || 1.1;
+        const progress = clampNumber(1 - boss.timer / duration, 0, 1);
+        hand.position.y = BOSS_HAND_START_Y + (BOSS_HAND_IMPACT_Y - BOSS_HAND_START_Y) * progress;
+      }
+    });
   }
 
   function updateTelegraphVisuals() {
@@ -2273,10 +2471,13 @@ function createMission1System(scene, camera, options = {}) {
       telegraphs.sweep.position.x = boss.x;
       telegraphs.sweep.position.z = boss.z;
       telegraphs.sweep.rotation.z = -attack.angle;
-    } else if (attack.type === "embrace") {
-      telegraphs.embrace.visible = true;
-      telegraphs.embrace.position.x = boss.x;
-      telegraphs.embrace.position.z = boss.z;
+    } else if (attack.type === "groundSlam") {
+      attack.hands.forEach((hand, index) => {
+        const mesh = telegraphs.groundSlam[index];
+        mesh.visible = true;
+        mesh.position.x = hand.x;
+        mesh.position.z = hand.z;
+      });
     } else if (attack.type === "rain") {
       attack.circles.forEach((circle, index) => {
         const mesh = telegraphs.rain[index];
@@ -2408,6 +2609,7 @@ function createMission1System(scene, camera, options = {}) {
     getEnemyViews: () => enemyViews,
     getBossMesh: () => mereMesh,
     getBossHeart: () => mereHeart,
+    getBossHands: () => bossHands,
     getMereFrames: () => mereFrames,
     getMereBillboard: () => MERE_BILLBOARD,
     getTelegraphs: () => telegraphs

@@ -563,8 +563,8 @@ function init() {
           devSector(group, state.boss.x, state.boss.z, { x: attack.nx, z: attack.nz }, attack.range, 0.95, "#c84c1d", 0.14);
         } else if (attack.type === "rain") {
           attack.circles.forEach((circle) => devCircle(group, circle.x, circle.z, circle.r, "#c84c1d", 0.14));
-        } else if (attack.type === "embrace") {
-          devCircle(group, state.boss.x, state.boss.z, attack.range, "#c84c1d", 0.14);
+        } else if (attack.type === "groundSlam") {
+          attack.hands.forEach((hand) => devCircle(group, hand.x, hand.z, hand.r, "#c84c1d", 0.14));
         } else if (attack.type === "fireline") {
           const dx = attack.x2 - attack.x1;
           const dz = attack.z2 - attack.z1;
@@ -1451,7 +1451,7 @@ function init() {
       rodeur: "! · BRAS LEVÉ · RECULE",
       sweep: "! · BALAYAGE · SAUTE OU SORS DU CONE",
       rain: "! · PLUIE DE CENDRE · QUITTE LES ANNEAUX",
-      embrace: "! · ÉTREINTE · ÉLOIGNE-TOI",
+      groundSlam: "! · FRAPPE DES DEUX MAINS · QUITTE LES CERCLES",
       fireline: "! · LIGNE DE FEU · CHANGE D’AXE"
     };
     attackWarning.textContent = telegraph ? labels[telegraph.type] || labels.rodeur : "";
