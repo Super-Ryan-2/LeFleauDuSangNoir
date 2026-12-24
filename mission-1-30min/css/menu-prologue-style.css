@@ -556,6 +556,154 @@ noscript { position: fixed; inset: 20px; z-index: 200; padding: 20px; background
   .panel { padding-top: 18px; padding-bottom: 18px; }
   .panel h2 { margin-bottom: 12px; font-size: 24px; }
 }
+/* Commandes tactiles : visibles uniquement après le bouton Mobile tactile. */
+.touch-controls {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  overflow: hidden;
+  pointer-events: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.touch-camera-zone { position: absolute; inset: 0; pointer-events: auto; touch-action: none; }
+.touch-move-zone {
+  position: absolute;
+  z-index: 2;
+  bottom: max(22px, env(safe-area-inset-bottom));
+  left: max(18px, env(safe-area-inset-left));
+  width: 128px;
+  height: 128px;
+  border: 1px solid #646b6a;
+  border-radius: 50%;
+  background: #11141b;
+  pointer-events: auto;
+  touch-action: none;
+}
+.touch-move-zone::before {
+  content: "DEPLACER";
+  position: absolute;
+  top: 12px;
+  right: 0;
+  left: 0;
+  color: #50564f;
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  text-align: center;
+  pointer-events: none;
+}
+.touch-move-stick {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 54px;
+  height: 54px;
+  margin: -27px 0 0 -27px;
+  border: 1px solid #858c81;
+  border-radius: 50%;
+  background: #3d423c;
+  pointer-events: none;
+}
+.touch-actions {
+  position: absolute;
+  z-index: 3;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(22px, env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: repeat(3, 60px);
+  gap: 8px;
+  pointer-events: none;
+}
+.touch-button {
+  width: 60px;
+  height: 60px;
+  border: 1px solid #646b6a;
+  border-radius: 50%;
+  padding: 0;
+  background: #11141b;
+  color: #d2d0d0;
+  font-size: 10px;
+  line-height: 1.1;
+  text-align: center;
+  text-shadow: 1px 1px #000000;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.touch-button:active { background: #3d423c; color: #d8dcd2; }
+.touch-button[aria-pressed="false"] { color: #50564f; }
+.touch-attack { border-color: #90827e; font-size: 11px; }
+.touch-pause {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  width: 44px;
+  height: 44px;
+  font-size: 12px;
+}
+.mode-mobile .game canvas.webgl-canvas { cursor: default; touch-action: none; }
+.mode-mobile .help {
+  bottom: 170px;
+  left: 50%;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  font-size: 8px;
+  text-align: center;
+  transform: translateX(-50%);
+}
+.mode-mobile .combat-message { bottom: 146px; max-width: calc(100% - 32px); text-align: center; }
+.mode-mobile .lantern-status { top: 64px; right: 12px; bottom: auto; font-size: 8px; }
+
+@media (max-width: 700px) {
+  .menu-content {
+    top: max(18px, env(safe-area-inset-top));
+    left: 20px;
+    width: calc(100% - 40px);
+    max-height: calc(100% - 36px);
+    overflow-y: auto;
+    transform: none;
+  }
+  .game-title { font-size: clamp(30px, 10vw, 52px); }
+  .title-rule { margin: 14px 0 10px; }
+  .menu-subtitle { margin-bottom: 14px; font-size: 9px; }
+  .menu-button { padding-top: 9px; padding-bottom: 9px; }
+  .menu-index, .menu-footer { display: none; }
+  .touch-move-zone {
+    bottom: max(14px, env(safe-area-inset-bottom));
+    left: max(12px, env(safe-area-inset-left));
+    width: 104px;
+    height: 104px;
+  }
+  .touch-move-stick { width: 46px; height: 46px; margin: -23px 0 0 -23px; }
+  .touch-actions {
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(14px, env(safe-area-inset-bottom));
+    grid-template-columns: repeat(3, 48px);
+    gap: 6px;
+  }
+  .touch-button { width: 48px; height: 48px; font-size: 9px; }
+  .touch-attack { width: 54px; height: 54px; }
+  .touch-pause { width: 42px; height: 42px; }
+  .mode-mobile .objective { left: 12px; max-width: calc(100% - 76px); }
+  .mode-mobile .mission-resources { top: 116px; bottom: auto; left: 12px; }
+  .mode-mobile .boss-hud { top: 142px; }
+}
+@media (max-height: 620px) {
+  .menu-content {
+    top: max(12px, env(safe-area-inset-top));
+    max-height: calc(100% - 24px);
+    overflow-y: auto;
+    transform: none;
+  }
+  .game-title { font-size: clamp(28px, 7vh, 44px); }
+  .menu-subtitle, .menu-index, .menu-footer { display: none; }
+  .title-rule { margin: 8px 0; }
+  .menu-button { padding-top: 6px; padding-bottom: 6px; }
+  .mode-mobile .help { bottom: 154px; }
+  .mode-mobile .combat-message { bottom: 132px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .flicker, .grain::after { animation: none !important; }
   .grain::after { display: none; }

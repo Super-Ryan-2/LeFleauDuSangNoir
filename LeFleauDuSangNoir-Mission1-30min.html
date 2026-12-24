@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Le Fléau du Sang Noir : Les Cendres de Valmire</title>
   <!--
@@ -55,6 +55,22 @@ THE SOFTWARE.
         <div id="combat-message" class="combat-message" aria-live="polite"></div>
       </div>
 
+      <div id="touch-controls" class="touch-controls hidden" aria-label="Commandes tactiles">
+        <div id="touch-move-zone" class="touch-move-zone" aria-label="Joystick de déplacement">
+          <div id="touch-move-stick" class="touch-move-stick"></div>
+        </div>
+        <div id="touch-camera-zone" class="touch-camera-zone" aria-label="Glisser pour regarder"></div>
+        <div class="touch-actions" aria-label="Actions">
+          <button id="touch-attack" class="touch-button touch-attack" type="button" aria-label="Épée">Épée</button>
+          <button id="touch-interact" class="touch-button" type="button" aria-label="Interagir">E</button>
+          <button id="touch-jump" class="touch-button" type="button" aria-label="Sauter">Saut</button>
+          <button id="touch-dash" class="touch-button" type="button" aria-label="Pas de cendre">Dash</button>
+          <button id="touch-heal" class="touch-button" type="button" aria-label="Soin">Soin</button>
+          <button id="touch-lantern" class="touch-button" type="button" aria-label="Lanterne">Lampe</button>
+          <button id="touch-pause" class="touch-button touch-pause" type="button" aria-label="Pause">II</button>
+        </div>
+      </div>
+
       <div id="dev-world-labels" class="dev-world-labels hidden" aria-hidden="true"></div>
 
       <aside id="dev-panel" class="dev-panel hidden" aria-label="Mode développement">
@@ -97,9 +113,10 @@ THE SOFTWARE.
           <p class="kicker flicker">Mission 1 · Les Cendres de Valmire</p>
           <h1 id="game-title" class="game-title flicker"><span>Le Fléau</span><span>du Sang Noir</span></h1>
           <div class="title-rule"></div>
-          <p class="menu-subtitle">Prototype PC · Enquête, exploration et combat au corps à corps</p>
+          <p class="menu-subtitle">Prototype PC et mobile · Enquête, exploration et combat au corps à corps</p>
           <nav class="menu-nav" aria-label="Menu principal">
-            <button id="new-game" class="menu-button primary" type="button"><span>Nouvelle partie</span><small>Commencer le prologue</small></button>
+            <button id="mobile-game" class="menu-button mobile-game" type="button"><span>Mobile tactile</span><small>Mission 1 · joystick et boutons à l’écran</small></button>
+            <button id="new-game" class="menu-button primary" type="button"><span>Nouvelle partie</span><small>Commencer le prologue · PC</small></button>
             <button id="continue-game" class="menu-button" type="button" disabled><span>Continuer</span><small>Aucune sauvegarde</small></button>
             <button id="explore-village" class="menu-button" type="button"><span>Jouer la mission 1</span><small>Sans le prologue · checkpoints de session</small></button>
             <button id="menu-options" class="menu-button" type="button"><span>Options</span><small>Son, image et confort</small></button>

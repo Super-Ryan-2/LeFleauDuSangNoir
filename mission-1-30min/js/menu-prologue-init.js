@@ -17,6 +17,18 @@ function init() {
   const menuScreen = byId("menu-screen");
   const newGameButton = byId("new-game");
   const exploreButton = byId("explore-village");
+  const mobileGameButton = byId("mobile-game");
+  const touchControls = byId("touch-controls");
+  const touchMoveZone = byId("touch-move-zone");
+  const touchMoveStick = byId("touch-move-stick");
+  const touchCameraZone = byId("touch-camera-zone");
+  const touchAttackButton = byId("touch-attack");
+  const touchInteractButton = byId("touch-interact");
+  const touchJumpButton = byId("touch-jump");
+  const touchDashButton = byId("touch-dash");
+  const touchHealButton = byId("touch-heal");
+  const touchLanternButton = byId("touch-lantern");
+  const touchPauseButton = byId("touch-pause");
   const menuOptionsButton = byId("menu-options");
   const prologueScreen = byId("prologue-screen");
   const prologueCanvas = byId("prologue-canvas");
@@ -73,6 +85,7 @@ function init() {
     pnjs: byId("dev-toggle-pnjs")
   };
   const defaultHelpText = helpOverlay.textContent;
+  const mobileHelpText = "Joystick déplacer · Glisser regarder · Épée · E interagir · Saut · Dash · Soin · Lampe · II pause";
 
   const renderer = new THREE.WebGLRenderer({
     antialias: false,
@@ -125,6 +138,10 @@ function init() {
   });
 
   const keys = {};
+  let mobileMode = false;
+  const touchMove = { pointerId: null, centerX: 0, centerY: 0, radius: 40, x: 0, y: 0 };
+  const touchCamera = { pointerId: null, x: 0, y: 0 };
+  let touchJumpPulse = 0;
   let mode = "menu";
   let pauseReturnMode = "playing";
   let optionsReturnMode = "menu";
@@ -191,8 +208,57 @@ function init() {
     button.querySelector(".state").textContent = active ? "OUI" : "NON";
   }
 
+  function resetTouchMove() {
+    touchMove.pointerId = null;
+    touchMove.x = 0;
+    touchMove.y = 0;
+    keys.KeyW = false;
+    keys.KeyA = false;
+    keys.KeyS = false;
+    keys.KeyD = false;
+    touchMoveStick.style.transform = "translate(0px, 0px)";
+  }
+
+  function resetTouchInput() {
+    resetTouchMove();
+    touchCamera.pointerId = null;
+    touchJumpPulse += 1;
+  }
+
+  function touchControlActive() {
+    return mobileMode && mode === "playing" && started && !dialogue && !devOpen && !devResumePending;
+  }
+
+  function updateTouchMove(event) {
+    const dx = event.clientX - touchMove.centerX;
+    const dy = event.clientY - touchMove.centerY;
+    const distance = Math.hypot(dx, dy);
+    const scale = distance > touchMove.radius ? touchMove.radius / distance : 1;
+    const x = dx * scale;
+    const y = dy * scale;
+    touchMove.x = x / touchMove.radius;
+    touchMove.y = y / touchMove.radius;
+    touchMoveStick.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+    const deadZone = 0.22;
+    keys.KeyW = touchMove.y < -deadZone;
+    keys.KeyS = touchMove.y > deadZone;
+    keys.KeyA = touchMove.x < -deadZone;
+    keys.KeyD = touchMove.x > deadZone;
+  }
+
+  function captureTouchPointer(element, event) {
+    if (!element.setPointerCapture) return;
+    try { element.setPointerCapture(event.pointerId); } catch (_) {}
+  }
+
+  function releaseTouchPointer(element, pointerId) {
+    if (!element.releasePointerCapture) return;
+    try { element.releasePointerCapture(pointerId); } catch (_) {}
+  }
+
   function clearInput() {
     Object.keys(keys).forEach((key) => { keys[key] = false; });
+    resetTouchInput();
     dragging = false;
     attackRequested = false;
     attackHitPending = false;
@@ -231,14 +297,20 @@ function init() {
     menuScreen.classList.toggle("hidden", mode !== "menu");
     prologueScreen.classList.toggle("hidden", mode !== "prologue" && !prologueBehindPanel);
     pauseScreen.classList.toggle("hidden", mode !== "paused");
+    restartPrologueButton.classList.toggle("hidden", mobileMode);
     optionsScreen.classList.toggle("hidden", mode !== "options");
     blackout.classList.toggle("hidden", mode !== "blackout" && mode !== "rite-fade");
     hud.classList.toggle("hidden", mode !== "playing" && mode !== "rite-fade" && !(mode === "paused" && pauseReturnMode === "playing"));
-    startOverlay.classList.toggle("hidden", !(mode === "playing" && !started && !dialogue && !devOpen && !devResumePending));
+    startOverlay.classList.toggle("hidden", !(mode === "playing" && !mobileMode && !started && !dialogue && !devOpen && !devResumePending));
     const helpVisible = mode === "playing" && !dialogue && !devOpen && (started || devResumePending);
     helpOverlay.classList.toggle("hidden", !helpVisible);
-    helpOverlay.textContent = devResumePending ? `Clique pour reprendre · ${defaultHelpText}` : defaultHelpText;
+    const currentHelpText = mobileMode ? mobileHelpText : defaultHelpText;
+    helpOverlay.textContent = devResumePending ? `Clique pour reprendre · ${currentHelpText}` : currentHelpText;
     dialogueElement.classList.toggle("hidden", !(mode === "playing" && dialogue));
+    const touchVisible = mobileMode && mode === "playing" && started && !dialogue && !devOpen && !devResumePending;
+    touchControls.classList.toggle("hidden", !touchVisible);
+    touchInteractButton.textContent = dialogue ? "Suite" : "E";
+    touchLanternButton.setAttribute("aria-pressed", String(lanternOn));
     if (mode !== "playing" || dialogue || devOpen) attackWarning.classList.add("hidden");
     const reticleVisible = mode === "playing" && started && !dialogue && !devOpen;
     reticle.classList.toggle("hidden", !reticleVisible);
@@ -251,6 +323,7 @@ function init() {
     lanternStatus.textContent = lanternOn ? "LANTERNE · ALLUMÉE" : "LANTERNE · ÉTEINTE";
     devPanel.classList.toggle("hidden", !devOpen);
     syncDevOverlayVisibility();
+    document.body.classList.toggle("mode-mobile", mobileMode);
     document.body.classList.toggle("large-subtitles", subtitleLarge);
     document.body.classList.toggle("reduced-flicker", reducedFlicker);
     document.body.classList.toggle("dev-open", devOpen);
@@ -729,8 +802,8 @@ function init() {
     const resume = allowResume && devReturnStarted;
     devOpen = false;
     devReturnStarted = false;
-    devResumePending = resume;
-    started = false;
+    devResumePending = resume && !mobileMode;
+    started = mobileMode ? resume : false;
     clearInput();
     exitPointerLock();
     syncScreens();
@@ -791,7 +864,7 @@ function init() {
     attackRequested = false;
     bossShakeRemaining = 0;
     mode = "playing";
-    started = false;
+    started = mobileMode;
     blackoutNext = "start";
     handleGameEvents(mission.drainEvents());
     updateHealthView();
@@ -912,7 +985,9 @@ function init() {
     const page = dialoguePages[dialoguePageIndex] || { title: dialogue.title, text: dialogue.text };
     dialogueTitle.textContent = page.title || dialogue.title || "";
     dialogueText.textContent = page.text || "";
-    closeDialogueButton.textContent = dialoguePageIndex < dialoguePages.length - 1 ? "Continuer [E]" : "Fermer [E]";
+    closeDialogueButton.textContent = mobileMode
+      ? (dialoguePageIndex < dialoguePages.length - 1 ? "Suite" : "Fermer")
+      : (dialoguePageIndex < dialoguePages.length - 1 ? "Continuer [E]" : "Fermer [E]");
   }
 
   function setDialogue(value) {
@@ -1081,6 +1156,7 @@ function init() {
   }
 
   function startPrologue() {
+    mobileMode = false;
     clearDevSession();
     ensureAudio();
     playBell();
@@ -1103,6 +1179,16 @@ function init() {
     syncScreens();
   }
 
+  function startMobilePlaying() {
+    mobileMode = true;
+    startPlaying();
+  }
+
+  function startPcPlaying() {
+    mobileMode = false;
+    startPlaying();
+  }
+
   function startPlaying() {
     clearDevSession();
     clearInput();
@@ -1122,6 +1208,7 @@ function init() {
     resetCombatState();
     objective.textContent = "REJOINDRE LE MOULIN · EXPLORATION FACULTATIVE";
     mode = "playing";
+    if (mobileMode) started = true;
     arrival.reset();
     interactions.reset();
     view.weaponRoot.visible = true;
@@ -1168,7 +1255,7 @@ function init() {
   function resumeGame() {
     if (mode !== "paused") return;
     mode = pauseReturnMode;
-    if (mode === "playing") started = false;
+    if (mode === "playing") started = mobileMode;
     syncScreens();
   }
 
@@ -1187,6 +1274,7 @@ function init() {
   }
 
   function returnToMenu() {
+    mobileMode = false;
     clearDevSession();
     clearInput();
     exitPointerLock();
@@ -1309,7 +1397,7 @@ function init() {
   }
 
   function onMouseDown(event) {
-    if (mode !== "playing" || dialogue || event.button !== 0) return;
+    if (mobileMode || mode !== "playing" || dialogue || event.button !== 0) return;
     ensureAudio();
     if (devOpen) closeDevMode(true);
     const resumeOnly = !started || devResumePending;
@@ -1336,7 +1424,7 @@ function init() {
   }
 
   function onMouseMove(event) {
-    if (mode !== "playing" || !started || dialogue || devOpen || devResumePending) return;
+    if (mobileMode || mode !== "playing" || !started || dialogue || devOpen || devResumePending) return;
     let dx = 0;
     let dy = 0;
     if (document.pointerLockElement === renderer.domElement) {
@@ -1353,6 +1441,123 @@ function init() {
     pitch = clampNumber(pitch - dy * 0.002, -1.1, 1.1);
   }
 
+  function onTouchMoveStart(event) {
+    if (!touchControlActive() || touchMove.pointerId !== null) return;
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    event.preventDefault();
+    const rect = touchMoveZone.getBoundingClientRect ? touchMoveZone.getBoundingClientRect() : null;
+    touchMove.pointerId = event.pointerId;
+    if (rect && rect.width > 0 && rect.height > 0) {
+      touchMove.centerX = rect.left + rect.width / 2;
+      touchMove.centerY = rect.top + rect.height / 2;
+      touchMove.radius = Math.max(22, Math.min(rect.width, rect.height) * 0.28);
+    } else {
+      touchMove.centerX = event.clientX;
+      touchMove.centerY = event.clientY;
+      touchMove.radius = 40;
+    }
+    captureTouchPointer(touchMoveZone, event);
+    updateTouchMove(event);
+  }
+
+  function onTouchMoveMove(event) {
+    if (touchMove.pointerId !== event.pointerId) return;
+    event.preventDefault();
+    if (touchControlActive()) updateTouchMove(event);
+  }
+
+  function onTouchMoveEnd(event) {
+    if (touchMove.pointerId !== event.pointerId) return;
+    event.preventDefault();
+    const pointerId = touchMove.pointerId;
+    resetTouchMove();
+    releaseTouchPointer(touchMoveZone, pointerId);
+  }
+
+  function onTouchCameraStart(event) {
+    if (!touchControlActive() || touchCamera.pointerId !== null) return;
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    event.preventDefault();
+    touchCamera.pointerId = event.pointerId;
+    touchCamera.x = event.clientX;
+    touchCamera.y = event.clientY;
+    captureTouchPointer(touchCameraZone, event);
+  }
+
+  function onTouchCameraMove(event) {
+    if (touchCamera.pointerId !== event.pointerId) return;
+    event.preventDefault();
+    if (!touchControlActive()) return;
+    const dx = event.clientX - touchCamera.x;
+    const dy = event.clientY - touchCamera.y;
+    touchCamera.x = event.clientX;
+    touchCamera.y = event.clientY;
+    yaw -= dx * 0.004;
+    pitch = clampNumber(pitch - dy * 0.003, -1.1, 1.1);
+  }
+
+  function onTouchCameraEnd(event) {
+    if (touchCamera.pointerId !== event.pointerId) return;
+    event.preventDefault();
+    const pointerId = touchCamera.pointerId;
+    touchCamera.pointerId = null;
+    releaseTouchPointer(touchCameraZone, pointerId);
+  }
+
+  function onTouchPointerEnd(event) {
+    if (touchMove.pointerId === event.pointerId) onTouchMoveEnd(event);
+    if (touchCamera.pointerId === event.pointerId) onTouchCameraEnd(event);
+  }
+
+  function touchAttack() {
+    if (!touchControlActive()) return;
+    ensureAudio();
+    attackRequested = true;
+  }
+
+  function touchInteract() {
+    if (!mobileMode || mode !== "playing" || !started || devOpen || devResumePending) return;
+    if (dialogue) {
+      advanceDialogue();
+      return;
+    }
+    handleInteract();
+  }
+
+  function touchJump() {
+    if (!touchControlActive()) return;
+    const pulse = ++touchJumpPulse;
+    keys.Space = true;
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        if (pulse === touchJumpPulse) keys.Space = false;
+      });
+    });
+  }
+
+  function touchDash() {
+    if (!touchControlActive()) return;
+    const result = mission.queueDash();
+    if (!result.ok) showCombatMessage(result.message, 1.4);
+  }
+
+  function touchHeal() {
+    if (!touchControlActive()) return;
+    const result = mission.requestHeal(playerHealth);
+    if (!result.ok) showCombatMessage(result.message, 1.4);
+    handleGameEvents(mission.drainEvents());
+  }
+
+  function touchLantern() {
+    if (!touchControlActive()) return;
+    toggleLantern();
+  }
+
+  function touchPause() {
+    if (!mobileMode || mode !== "playing" || dialogue) return;
+    pauseGame();
+  }
+
   function onContextMenu(event) {
     event.preventDefault();
   }
@@ -1363,7 +1568,7 @@ function init() {
   }
 
   function onPointerLockChange() {
-    if (!document.pointerLockElement && mode === "playing" && started && !dialogue && !devOpen && !devResumePending) {
+    if (!mobileMode && !document.pointerLockElement && mode === "playing" && started && !dialogue && !devOpen && !devResumePending) {
       pauseGame();
     }
   }
@@ -1500,10 +1705,12 @@ function init() {
     missionMarker.textContent = state.marker;
     missionTimer.textContent = `ACTIF ${state.activeTimeLabel} · COMBAT ${state.bossFightDurationLabel} · RITE ${state.riteTimeLabel}`;
     missionProgress.textContent = `PROGRESSION ${state.progress.required}/${state.progress.requiredTotal} · SECONDAIRES ${state.progress.optional}/${state.progress.optionalTotal}`;
-    fioleStatus.textContent = `R · FIALES ${state.fioles}/2${state.healTimer > 0 ? ` · SOIN ${state.healTimer.toFixed(1)} S` : ""}`;
+    const healLabel = mobileMode ? "SOIN" : "R";
+    const dashLabel = mobileMode ? "DASH" : "MAJ";
+    fioleStatus.textContent = `${healLabel} · FIALES ${state.fioles}/2${state.healTimer > 0 ? ` · SOIN ${state.healTimer.toFixed(1)} S` : ""}`;
     dashStatus.textContent = state.dashUnlocked
-      ? `MAJ · PAS DE CENDRE${state.dashCooldown > 0 ? ` · ${state.dashCooldown.toFixed(2)} S` : " · PRÊT"}`
-      : "MAJ · CAPACITÉ VERROUILLÉE";
+      ? `${dashLabel} · PAS DE CENDRE${state.dashCooldown > 0 ? ` · ${state.dashCooldown.toFixed(2)} S` : " · PRÊT"}`
+      : `${dashLabel} · CAPACITÉ VERROUILLÉE`;
     bossHud.classList.toggle("hidden", !state.bossVisible);
     if (state.bossVisible) {
       bossPhase.textContent = `MÈRE DES CENDRES · PHASE ${state.bossPhase}`;
@@ -1543,7 +1750,8 @@ function init() {
   }
 
   newGameButton.addEventListener("click", startPrologue);
-  exploreButton.addEventListener("click", startPlaying);
+  exploreButton.addEventListener("click", startPcPlaying);
+  mobileGameButton.addEventListener("click", startMobilePlaying);
   menuOptionsButton.addEventListener("click", () => openOptions("menu"));
   resumeButton.addEventListener("click", resumeGame);
   pauseOptionsButton.addEventListener("click", () => openOptions("paused"));
@@ -1552,6 +1760,32 @@ function init() {
   returnMenuButton.addEventListener("click", returnToMenu);
   closeOptionsButton.addEventListener("click", closeOptions);
   closeDialogueButton.addEventListener("click", advanceDialogue);
+  touchMoveZone.addEventListener("pointerdown", onTouchMoveStart);
+  touchMoveZone.addEventListener("pointermove", onTouchMoveMove);
+  touchMoveZone.addEventListener("pointerup", onTouchMoveEnd);
+  touchMoveZone.addEventListener("pointercancel", onTouchMoveEnd);
+  touchMoveZone.addEventListener("lostpointercapture", onTouchMoveEnd);
+  touchCameraZone.addEventListener("pointerdown", onTouchCameraStart);
+  touchCameraZone.addEventListener("pointermove", onTouchCameraMove);
+  touchCameraZone.addEventListener("pointerup", onTouchCameraEnd);
+  touchCameraZone.addEventListener("pointercancel", onTouchCameraEnd);
+  touchCameraZone.addEventListener("lostpointercapture", onTouchCameraEnd);
+  window.addEventListener("pointerup", onTouchPointerEnd);
+  window.addEventListener("pointercancel", onTouchPointerEnd);
+  [
+    [touchAttackButton, touchAttack],
+    [touchInteractButton, touchInteract],
+    [touchJumpButton, touchJump],
+    [touchDashButton, touchDash],
+    [touchHealButton, touchHeal],
+    [touchLanternButton, touchLantern],
+    [touchPauseButton, touchPause]
+  ].forEach(([button, handler]) => {
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      handler();
+    });
+  });
   lanternButton.addEventListener("click", toggleLantern);
   animationButton.addEventListener("click", () => {
     animationEnabled = !animationEnabled;
