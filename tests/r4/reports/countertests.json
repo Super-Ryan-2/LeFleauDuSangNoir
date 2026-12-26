@@ -8,7 +8,7 @@
       "name": "frame-gelee-altere",
       "kind": "asset",
       "expectedFailure": "preserved-frames-exact",
-      "actualFailure": "Traceback (most recent call last):\n  File \"/home/user/tool-results/lefleau-r4-20261226/work/candidate-r4/tests/r4/test_assets.py\", line 93, in <module>\n    check('preserved-frames-exact', all(frames.get(key) == baseline_frames[key] for key in preserved))\n  File \"/home/user/tool-results/lefleau-r4-20261226/work/candidate-r4/tests/r4/test_assets.py\", line 20, in check\n    raise AssertionError(f'{name}: {detail}')\nAssertionError: preserved-frames-exact: None\n",
+      "actualFailure": "Traceback (most recent call last):\n  File \"tests/r4/test_assets.py\", line 93, in <module>\n    check('preserved-frames-exact', all(frames.get(key) == baseline_frames[key] for key in preserved))\n  File \"tests/r4/test_assets.py\", line 20, in check\n    raise AssertionError(f'{name}: {detail}')\nAssertionError: preserved-frames-exact: None\n",
       "mutantStatus": "NO_REPORT",
       "returnCode": 1,
       "status": "PASS"
@@ -17,7 +17,7 @@
       "name": "variante-sang-supprimee",
       "kind": "asset",
       "expectedFailure": "frame-count-93",
-      "actualFailure": "Traceback (most recent call last):\n  File \"/home/user/tool-results/lefleau-r4-20261226/work/candidate-r4/tests/r4/test_assets.py\", line 94, in <module>\n    check('frame-count-93', len(frames) == 93, len(frames))\n  File \"/home/user/tool-results/lefleau-r4-20261226/work/candidate-r4/tests/r4/test_assets.py\", line 20, in check\n    raise AssertionError(f'{name}: {detail}')\nAssertionError: frame-count-93: 92\n",
+      "actualFailure": "Traceback (most recent call last):\n  File \"tests/r4/test_assets.py\", line 94, in <module>\n    check('frame-count-93', len(frames) == 93, len(frames))\n  File \"tests/r4/test_assets.py\", line 20, in check\n    raise AssertionError(f'{name}: {detail}')\nAssertionError: frame-count-93: 92\n",
       "mutantStatus": "NO_REPORT",
       "returnCode": 1,
       "status": "PASS"
@@ -26,7 +26,7 @@
       "name": "sang-non-progressif",
       "kind": "asset",
       "expectedFailure": "blood-mask-exact-rodeur-front-0-blood-2",
-      "actualFailure": "Traceback (most recent call last):\n  File \"/home/user/tool-results/lefleau-r4-20261226/work/candidate-r4/tests/r4/test_assets.py\", line 181, in <module>\n    check(f'blood-mask-exact-{key}', added == expected_added, {'actual': len(added), 'expected': len(expected_added)})\n  File \"/home/user/tool-results/lefleau-r4-20261226/work/candidate-r4/tests/r4/test_assets.py\", line 20, in check\n    raise AssertionError(f'{name}: {detail}')\nAssertionError: blood-mask-exact-rodeur-front-0-blood-2: {'actual': 62, 'expected': 143}\n",
+      "actualFailure": "Traceback (most recent call last):\n  File \"tests/r4/test_assets.py\", line 181, in <module>\n    check(f'blood-mask-exact-{key}', added == expected_added, {'actual': len(added), 'expected': len(expected_added)})\n  File \"tests/r4/test_assets.py\", line 20, in check\n    raise AssertionError(f'{name}: {detail}')\nAssertionError: blood-mask-exact-rodeur-front-0-blood-2: {'actual': 62, 'expected': 143}\n",
       "mutantStatus": "NO_REPORT",
       "returnCode": 1,
       "status": "PASS"
@@ -35,7 +35,7 @@
       "name": "yeux-deplaces",
       "kind": "asset",
       "expectedFailure": "eye-exact-rodeur-front-0",
-      "actualFailure": "Traceback (most recent call last):\n  File \"/home/user/tool-results/lefleau-r4-20261226/work/candidate-r4/tests/r4/test_assets.py\", line 149, in <module>\n    check(f'eye-exact-{key}', actual_red == expected_red, {'actual': actual_red, 'expected': expected_red})\n  File \"/home/user/tool-results/lefleau-r4-20261226/work/candidate-r4/tests/r4/test_assets.py\", line 20, in check\n    raise AssertionError(f'{name}: {detail}')\nAssertionError: eye-exact-rodeur-front-0: {'actual': {454: 96, 455: 95, 458: 96, 459: 95}, 'expected': {454: 95, 459: 95, 455: 96, 458: 96}}\n",
+      "actualFailure": "Traceback (most recent call last):\n  File \"tests/r4/test_assets.py\", line 149, in <module>\n    check(f'eye-exact-{key}', actual_red == expected_red, {'actual': actual_red, 'expected': expected_red})\n  File \"tests/r4/test_assets.py\", line 20, in check\n    raise AssertionError(f'{name}: {detail}')\nAssertionError: eye-exact-rodeur-front-0: {'actual': {454: 96, 455: 95, 458: 96, 459: 95}, 'expected': {454: 95, 459: 95, 455: 96, 458: 96}}\n",
       "mutantStatus": "NO_REPORT",
       "returnCode": 1,
       "status": "PASS"
@@ -44,7 +44,7 @@
       "name": "ancienne-couleur-verte",
       "kind": "asset",
       "expectedFailure": "base-no-old-green-rodeur-front-0",
-      "actualFailure": "Traceback (most recent call last):\n  File \"/home/user/tool-results/lefleau-r4-20261226/work/candidate-r4/tests/r4/test_assets.py\", line 130, in <module>\n    check(f'base-no-old-green-{key}', not any(value in SKIN for value in after), key)\n  File \"/home/user/tool-results/lefleau-r4-20261226/work/candidate-r4/tests/r4/test_assets.py\", line 20, in check\n    raise AssertionError(f'{name}: {detail}')\nAssertionError: base-no-old-green-rodeur-front-0: rodeur-front-0\n",
+      "actualFailure": "Traceback (most recent call last):\n  File \"tests/r4/test_assets.py\", line 130, in <module>\n    check(f'base-no-old-green-{key}', not any(value in SKIN for value in after), key)\n  File \"tests/r4/test_assets.py\", line 20, in check\n    raise AssertionError(f'{name}: {detail}')\nAssertionError: base-no-old-green-rodeur-front-0: rodeur-front-0\n",
       "mutantStatus": "NO_REPORT",
       "returnCode": 1,
       "status": "PASS"
@@ -53,7 +53,7 @@
       "name": "masque-sang-deplace",
       "kind": "asset",
       "expectedFailure": "blood-mask-exact-rodeur-front-0-blood-1",
-      "actualFailure": "Traceback (most recent call last):\n  File \"/home/user/tool-results/lefleau-r4-20261226/work/candidate-r4/tests/r4/test_assets.py\", line 181, in <module>\n    check(f'blood-mask-exact-{key}', added == expected_added, {'actual': len(added), 'expected': len(expected_added)})\n  File \"/home/user/tool-results/lefleau-r4-20261226/work/candidate-r4/tests/r4/test_assets.py\", line 20, in check\n    raise AssertionError(f'{name}: {detail}')\nAssertionError: blood-mask-exact-rodeur-front-0-blood-1: {'actual': 63, 'expected': 62}\n",
+      "actualFailure": "Traceback (most recent call last):\n  File \"tests/r4/test_assets.py\", line 181, in <module>\n    check(f'blood-mask-exact-{key}', added == expected_added, {'actual': len(added), 'expected': len(expected_added)})\n  File \"tests/r4/test_assets.py\", line 20, in check\n    raise AssertionError(f'{name}: {detail}')\nAssertionError: blood-mask-exact-rodeur-front-0-blood-1: {'actual': 63, 'expected': 62}\n",
       "mutantStatus": "NO_REPORT",
       "returnCode": 1,
       "status": "PASS"
@@ -98,10 +98,11 @@
       "name": "manifeste-desynchronise",
       "kind": "asset",
       "expectedFailure": "manifest-embedded-exact",
-      "actualFailure": "Traceback (most recent call last):\n  File \"/home/user/tool-results/lefleau-r4-20261226/work/candidate-r4/tests/r4/test_assets.py\", line 244, in <module>\n    check('manifest-embedded-exact', embedded_manifest == expected_embedded)\n  File \"/home/user/tool-results/lefleau-r4-20261226/work/candidate-r4/tests/r4/test_assets.py\", line 20, in check\n    raise AssertionError(f'{name}: {detail}')\nAssertionError: manifest-embedded-exact: None\n",
+      "actualFailure": "Traceback (most recent call last):\n  File \"tests/r4/test_assets.py\", line 244, in <module>\n    check('manifest-embedded-exact', embedded_manifest == expected_embedded)\n  File \"tests/r4/test_assets.py\", line 20, in check\n    raise AssertionError(f'{name}: {detail}')\nAssertionError: manifest-embedded-exact: None\n",
       "mutantStatus": "NO_REPORT",
       "returnCode": 1,
       "status": "PASS"
     }
-  ]
+  ],
+  "reportSanitization": "Chemins absolus du dossier de travail retirés ; statuts, compteurs, résultats et empreintes inchangés."
 }

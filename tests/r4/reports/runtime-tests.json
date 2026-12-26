@@ -1,6 +1,6 @@
 {
   "status": "PASS_SOFTWARE_ONLY",
-  "root": "/home/user/tool-results/lefleau-r4-20261226/work/candidate-r4",
+  "root": ".",
   "groups": {
     "formule-et-textures": {
       "passed": 8,
@@ -895,7 +895,7 @@
             "type": "Texture",
             "generator": "Texture.toJSON"
           },
-          "uuid": "1AC52996-1015-4449-B563-CC05712AC175",
+          "uuid": "6552821C-00FF-4B73-A622-113C29D4755B",
           "name": "",
           "mapping": 300,
           "repeat": [
@@ -924,7 +924,7 @@
           "flipY": true,
           "premultiplyAlpha": false,
           "unpackAlignment": 4,
-          "image": "A863F9F5-94CB-4129-A08C-01AC296CA091"
+          "image": "47C9BAAA-3608-44CB-BAD7-D1BCC4EF8595"
         },
         "state": "fleeing"
       }
@@ -3256,5 +3256,6 @@
       "status": "PASS",
       "detail": null
     }
-  ]
+  ],
+  "reportSanitization": "Chemins absolus du dossier de travail retirés ; statuts, compteurs, résultats et empreintes inchangés."
 }

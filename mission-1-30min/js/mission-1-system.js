@@ -2,6 +2,12 @@
 // R2 et ajoutent uniquement des géométries/icônes déclarées dans le manifeste DA.
 let MISSION1_ACTIVE = null;
 
+const MISSION1_HIT_FLASH_SECONDS = 0.16;
+const MISSION1_HIT_RECOIL_TILT = 0.16;
+const MISSION1_HIT_PARTICLE_LIMIT = 40;
+const MISSION1_HIT_PARTICLES_PER_HIT = 5;
+const MISSION1_HIT_PARTICLE_LIFETIMES = Object.freeze([0.16, 0.19, 0.22, 0.16, 0.19]);
+
 function missionClampPlayer(next) {
   return MISSION1_ACTIVE ? MISSION1_ACTIVE.clampPlayer(next) : false;
 }
@@ -28,6 +34,103 @@ function createMission1System(scene, camera, options = {}) {
     "mill-door": "bossDefeated"
   });
   const tempRight = new THREE.Vector3();
+
+  // Effets purement visuels : ce pool ne participe ni aux positions logiques,
+  // ni aux collisions, ni aux dégâts. Le Sang Noir est réservé aux Rôdeurs et
+  // au boss ; les PNJ reçoivent un éclat neutre, sans sang noir ajouté.
+  const hitParticleRoot = new THREE.Group();
+  hitParticleRoot.name = "mission-1-hit-particles";
+  const hitParticleGeometry = new THREE.PlaneGeometry(1, 1);
+  const hitParticleMaterial = new THREE.MeshBasicMaterial({
+    color: "#000000",
+    side: THREE.DoubleSide,
+    transparent: true,
+    opacity: 0.88,
+    depthWrite: false,
+    toneMapped: false
+  });
+  const hitParticleNeutralMaterial = hitParticleMaterial.clone();
+  hitParticleNeutralMaterial.color.set("#d2d0d0");
+  const hitParticles = [];
+  const hitFeedbackSources = new Map();
+  let hitParticleCursor = 0;
+  for (let index = 0; index < MISSION1_HIT_PARTICLE_LIMIT; index += 1) {
+    const mesh = new THREE.Mesh(hitParticleGeometry, hitParticleMaterial);
+    mesh.name = `mission-1-hit-particle-${index}`;
+    mesh.visible = false;
+    hitParticleRoot.add(mesh);
+    hitParticles.push({ mesh, life: 0, maxLife: 1, x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, size: 0.04, zone: "" });
+  }
+  scene.add(hitParticleRoot);
+
+  function purgeHitFeedback() {
+    hitParticles.forEach((particle) => {
+      particle.life = 0;
+      particle.mesh.visible = false;
+    });
+    hitFeedbackSources.forEach((callback) => callback());
+    hitFeedbackSources.clear();
+    hitParticleCursor = 0;
+  }
+
+  function spawnHitFeedback(options = {}) {
+    const { x, y, z } = options;
+    if (![x, y, z].every(Number.isFinite)) return false;
+    const color = options.color === undefined ? "#000000" : options.color;
+    if (color !== "#000000" && color !== "#d2d0d0") return false;
+    let directionX = Number.isFinite(options.directionX) ? options.directionX : 0;
+    let directionZ = Number.isFinite(options.directionZ) ? options.directionZ : 1;
+    const directionLength = Math.hypot(directionX, directionZ);
+    if (directionLength < 0.001) { directionX = 0; directionZ = 1; }
+    else { directionX /= directionLength; directionZ /= directionLength; }
+    const sideX = -directionZ;
+    const sideZ = directionX;
+    const zone = typeof options.zone === "string" ? options.zone : state.zone;
+    const sourceKey = options.source || options.onPurge;
+    if (sourceKey && typeof options.onPurge === "function") hitFeedbackSources.set(sourceKey, options.onPurge);
+
+    for (let index = 0; index < MISSION1_HIT_PARTICLES_PER_HIT; index += 1) {
+      const particle = hitParticles[hitParticleCursor % MISSION1_HIT_PARTICLE_LIMIT];
+      hitParticleCursor += 1;
+      const spread = (index - 2) * 0.42;
+      const speed = 0.72 + (index % 3) * 0.16;
+      particle.zone = zone;
+      particle.maxLife = MISSION1_HIT_PARTICLE_LIFETIMES[index % MISSION1_HIT_PARTICLE_LIFETIMES.length];
+      particle.life = particle.maxLife;
+      particle.x = x - directionX * 0.08 + sideX * (index - 2) * 0.025;
+      particle.y = y + (index - 2) * 0.025;
+      particle.z = z - directionZ * 0.08 + sideZ * (index - 2) * 0.025;
+      particle.vx = directionX * speed + sideX * spread;
+      particle.vy = 0.34 + (index % 3) * 0.10;
+      particle.vz = directionZ * speed + sideZ * spread;
+      particle.size = 0.035 + (index % 2) * 0.012;
+      particle.mesh.material = color === "#d2d0d0" ? hitParticleNeutralMaterial : hitParticleMaterial;
+      particle.mesh.position.set(particle.x, particle.y, particle.z);
+      particle.mesh.scale.set(particle.size, particle.size, 1);
+      particle.mesh.rotation.y = billboardYaw(camera.position, particle.x, particle.z);
+      particle.mesh.visible = zone === state.zone;
+    }
+    return true;
+  }
+
+  function updateHitParticles(step) {
+    const delta = Math.max(0, Number(step) || 0);
+    hitParticles.forEach((particle) => {
+      if (particle.life <= 0) { particle.mesh.visible = false; return; }
+      particle.life = Math.max(0, particle.life - delta);
+      if (particle.life <= 0) { particle.mesh.visible = false; return; }
+      particle.x += particle.vx * delta;
+      particle.y += particle.vy * delta;
+      particle.z += particle.vz * delta;
+      particle.vy -= 1.4 * delta;
+      const ratio = particle.life / particle.maxLife;
+      const scale = particle.size * (0.55 + ratio * 0.45);
+      particle.mesh.position.set(particle.x, particle.y, particle.z);
+      particle.mesh.scale.set(scale, scale, 1);
+      particle.mesh.rotation.y = billboardYaw(camera.position, particle.x, particle.z);
+      particle.mesh.visible = particle.zone === state.zone;
+    });
+  }
 
   function emit(type, data = {}) {
     events.push({ type, time: state.activeTime, ...data });
@@ -1121,6 +1224,7 @@ function createMission1System(scene, camera, options = {}) {
       stateTime: 0,
       cooldown: 0.6,
       flash: 0,
+      recoil: 0,
       deathTime: 0,
       forward: { x: 0, z: 1 },
       lockedForward: { x: 0, z: 1 },
@@ -1417,6 +1521,7 @@ function createMission1System(scene, camera, options = {}) {
   }
 
   function resetBoss() {
+    purgeHitFeedback();
     state.boss = freshBoss();
     hideTelegraphs();
     hideBossHands();
@@ -1593,13 +1698,13 @@ function createMission1System(scene, camera, options = {}) {
   function updateBoss(step) {
     const boss = state.boss;
     if (state.zone !== "arena" || boss.state === "dormant" || boss.state === "intro") return;
+    boss.flash = Math.max(0, boss.flash - step);
     if (flag("bossDefeated") || boss.state === "dead") {
       boss.deathTimer += step;
       hideTelegraphs();
       hideBossHands();
       return;
     }
-    boss.flash = Math.max(0, boss.flash - step);
     boss.cooldown = Math.max(0, boss.cooldown - step);
     if (boss.groundSlamPose > 0) {
       boss.groundSlamPose = Math.max(0, boss.groundSlamPose - step);
@@ -1647,6 +1752,7 @@ function createMission1System(scene, camera, options = {}) {
     actor.stateTime = 0;
     actor.cooldown = 0.6;
     actor.flash = 0;
+    actor.recoil = 0;
     actor.deathTime = 0;
     actor.forward.x = 0;
     actor.forward.z = 1;
@@ -1680,6 +1786,7 @@ function createMission1System(scene, camera, options = {}) {
     const definition = actor.definition;
     if (actor.zone !== state.zone || actor.state === "dormant") return;
     actor.flash = Math.max(0, actor.flash - step);
+    actor.recoil = Math.max(0, actor.recoil - step);
     if (actor.state === "dead") {
       actor.deathTime += step;
       return;
@@ -1745,8 +1852,10 @@ function createMission1System(scene, camera, options = {}) {
     const position = actorPosition(actor);
     actor.mesh.rotation.y = billboardYaw(camera.position, position.x, position.z);
     if (actor.state === "dead") {
+      actor.mesh.rotation.x = 0;
       actor.bloodStage = 3;
       setEnemyFrame(actor, "front", false, 0);
+      actor.mesh.material.color.set(actor.flash > 0 ? "#d2d0d0" : "#afafb5");
       const progress = clampNumber(actor.deathTime / 0.9, 0, 1);
       actor.mesh.rotation.z = (actor.definition.phase % 2 ? 1 : -1) * progress * 1.35;
       actor.mesh.position.y = actor.height / 2 - progress * 0.55;
@@ -1755,6 +1864,7 @@ function createMission1System(scene, camera, options = {}) {
     }
     if (actor.state === "dormant") {
       actor.mesh.visible = false;
+      actor.mesh.rotation.x = 0;
       return;
     }
     const nextBloodStage = getRodeurBloodStage(actor.hp, actor.maxHp);
@@ -1764,6 +1874,7 @@ function createMission1System(scene, camera, options = {}) {
     }
     actor.mesh.visible = true;
     actor.mesh.rotation.z = 0;
+    actor.mesh.rotation.x = -MISSION1_HIT_RECOIL_TILT * (actor.recoil / MISSION1_HIT_FLASH_SECONDS);
     const moving = actor.state === "chase";
     actor.mesh.position.y = actor.height / 2 + (moving && animationEnabled ? Math.abs(Math.sin(time * 9 + actor.definition.phase)) * 0.035 : 0);
     const toCameraX = camera.position.x - position.x;
@@ -1805,7 +1916,18 @@ function createMission1System(scene, camera, options = {}) {
       actor.hp = Math.max(0, actor.hp - PLAYER_SWORD_DAMAGE);
       actor.bloodStage = getRodeurBloodStage(actor.hp, actor.maxHp);
       actor.lastFrameKey = "";
-      actor.flash = 0.12;
+      actor.flash = MISSION1_HIT_FLASH_SECONDS;
+      actor.recoil = MISSION1_HIT_FLASH_SECONDS;
+      spawnHitFeedback({
+        x: actorPos.x,
+        y: actor.mesh.position.y,
+        z: actorPos.z,
+        zone: actor.zone,
+        directionX: dx,
+        directionZ: dz,
+        source: actor,
+        onPurge: () => { actor.flash = 0; actor.recoil = 0; actor.mesh.rotation.x = 0; }
+      });
       hit = true;
       if (actor.id === "rodeur-house") setFlag("house1Hit");
       emit("hit", { id: actor.id, damage: PLAYER_SWORD_DAMAGE, hp: actor.hp, bloodStage: actor.bloodStage });
@@ -1845,7 +1967,17 @@ function createMission1System(scene, camera, options = {}) {
           const heart = boss.state === "recovery" || boss.phase === 2;
           const damage = PLAYER_SWORD_DAMAGE * (heart ? 2 : 1);
           boss.hp = Math.max(0, boss.hp - damage);
-          boss.flash = 0.18;
+          boss.flash = MISSION1_HIT_FLASH_SECONDS;
+          spawnHitFeedback({
+            x: boss.x,
+            y: MERE_BILLBOARD.height / 2,
+            z: boss.z,
+            zone: "arena",
+            directionX: dx,
+            directionZ: dz,
+            source: boss,
+            onPurge: () => { state.boss.flash = 0; }
+          });
           state.stats.bossHits += 1;
           hit = true;
           emit("bossHit", { damage, heart, hp: boss.hp });
@@ -1878,6 +2010,7 @@ function createMission1System(scene, camera, options = {}) {
 
   function transitionTo(zoneId, spawn, yaw = 0, options = {}) {
     if (!MISSION1_ZONE_DEFINITIONS[zoneId]) return false;
+    purgeHitFeedback();
     const spawnYaw = Number.isFinite(spawn.yaw) ? spawn.yaw : (Number.isFinite(yaw) ? yaw : 0);
     state.zone = zoneId;
     state.automaticTransitionLocked = true;
@@ -2129,6 +2262,7 @@ function createMission1System(scene, camera, options = {}) {
   }
 
   function respawn() {
+    purgeHitFeedback();
     const checkpoint = state.checkpoint;
     state.deaths += 1;
     state.zone = checkpoint.zone;
@@ -2160,6 +2294,7 @@ function createMission1System(scene, camera, options = {}) {
   }
 
   function reset() {
+    purgeHitFeedback();
     state.zone = "village";
     state.automaticTransitionLocked = false;
     state.flags = defaultFlags();
@@ -2318,6 +2453,7 @@ function createMission1System(scene, camera, options = {}) {
     const animationEnabled = context.animationEnabled !== false;
     if (context.mode === "playing" && context.timerActive) state.activeTime += Math.max(0, step);
     state.lanternOn = Boolean(context.lanternOn);
+    updateHitParticles(step);
 
     if (active) {
       const player = state.player;
@@ -2562,6 +2698,8 @@ function createMission1System(scene, camera, options = {}) {
     update,
     movePlayer,
     playerAttack,
+    spawnHitFeedback,
+    getHitParticles: () => hitParticles,
     interact,
     completeDialogue,
     notifyVillageInteraction,

@@ -460,12 +460,13 @@
     }
   },
   "svg": {
-    "path": "work/candidate-r4/assets/images/Jeu/planche-rodeurs-r4.svg",
+    "path": "planche/rodeur-r4.svg",
     "bytes": 112691,
     "sha256": "93bd29197865e9163fa8a7b3520259d022f66b501f2cd4839c707e54e15c73ee",
     "xmlParsed": true,
     "imagesWithinBounds": 4
   },
   "inspection": "Génération logicielle réussie. Inspection visuelle consignée séparément après revue des PNG.",
-  "limits": "Aucun navigateur, WebGL interactif, GPU, appareil physique, mesure de performance ou playtest humain."
+  "limits": "Aucun navigateur, WebGL interactif, GPU, appareil physique, mesure de performance ou playtest humain.",
+  "reportSanitization": "Chemins absolus du dossier de travail retirés ; statuts, compteurs, résultats et empreintes inchangés."
 }

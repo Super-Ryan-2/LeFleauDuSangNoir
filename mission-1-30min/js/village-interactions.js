@@ -1,5 +1,8 @@
 // Villageois aveugle et interactions de ce prototype. Témoin optionnel, sans mission ni récompense ;
 // les cinq pages sont un texte de travail non validé, à réécrire par Ryan.
+const MAEL_HIT_FLASH_SECONDS = 0.16;
+const MAEL_HIT_RECOIL_TILT = 0.14;
+
 const MAEL_DIALOGUE_PAGES = Object.freeze([
   Object.freeze({
     title: "Villageois aveugle · prototype",
@@ -54,6 +57,7 @@ function createVillageInteractionSystem(scene, camera, environment) {
     state: "alive",
     deathTime: 0,
     flash: 0,
+    recoil: 0,
     forward: { x: 0, z: 1 },
     currentView: "front",
     mirrored: false,
@@ -70,12 +74,26 @@ function createVillageInteractionSystem(scene, camera, environment) {
     const damage = Math.max(0, Number(amount) || 0);
     if (damage <= 0) return { hit: false, hp: mael.hp, killed: false };
     mael.hp = Math.max(0, mael.hp - damage);
-    mael.flash = 0.12;
+    mael.flash = MAEL_HIT_FLASH_SECONDS;
+    mael.recoil = MAEL_HIT_FLASH_SECONDS;
     const killed = mael.hp <= 0;
     if (killed) {
       mael.state = "dead";
       mael.deathTime = 0;
       current = null;
+    }
+    if (MISSION1_ACTIVE && typeof MISSION1_ACTIVE.spawnHitFeedback === "function") {
+      MISSION1_ACTIVE.spawnHitFeedback({
+        x: mesh.position.x,
+        y: mesh.position.y,
+        z: mesh.position.z,
+        zone: "village",
+        color: "#d2d0d0",
+        directionX: mesh.position.x - camera.position.x,
+        directionZ: mesh.position.z - camera.position.z,
+        source: mael,
+        onPurge: () => { mael.flash = 0; mael.recoil = 0; mesh.rotation.x = 0; }
+      });
     }
     return { hit: true, hp: mael.hp, killed };
   }
@@ -176,7 +194,9 @@ function createVillageInteractionSystem(scene, camera, environment) {
 
   function update(time, animationEnabled = true, step = 0) {
     mael.flash = Math.max(0, mael.flash - step);
+    mael.recoil = Math.max(0, mael.recoil - step);
     if (!living()) {
+      mesh.rotation.x = 0;
       mael.deathTime += Math.max(0, step);
       const progress = clampNumber(mael.deathTime / PNJ_DEATH_SECONDS, 0, 1);
       mesh.visible = progress < 1;
@@ -195,7 +215,7 @@ function createVillageInteractionSystem(scene, camera, environment) {
     const frame = animationEnabled ? Math.floor(time * 2) % views[view].length : 0;
     mesh.visible = true;
     mesh.position.set(MAEL_POSITION[0], height / 2 + (animationEnabled ? Math.sin(time * 2) * 0.012 : 0), MAEL_POSITION[2]);
-    mesh.rotation.x = 0;
+    mesh.rotation.x = -MAEL_HIT_RECOIL_TILT * (mael.recoil / MAEL_HIT_FLASH_SECONDS);
     mesh.rotation.z = 0;
     mesh.rotation.y = billboardYaw(camera.position, MAEL_POSITION[0], MAEL_POSITION[2]);
     mesh.material.color.set(mael.flash > 0 ? "#d2d0d0" : "#aaa79f");
@@ -222,6 +242,7 @@ function createVillageInteractionSystem(scene, camera, environment) {
     mael.state = "alive";
     mael.deathTime = 0;
     mael.flash = 0;
+    mael.recoil = 0;
     mael.currentView = "front";
     mael.mirrored = false;
     mael.lastMirrored = false;

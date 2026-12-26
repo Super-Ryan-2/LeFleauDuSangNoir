@@ -93,7 +93,10 @@
   "uniqueAddedColors": [],
   "uniqueRemovedColors": [],
   "modifiedRuntimeFiles": [
-    "mission-1-30min/js/standalone-helpers.js"
+    "mission-1-30min/js/standalone-helpers.js",
+    "mission-1-30min/js/arrival-system.js",
+    "mission-1-30min/js/village-interactions.js",
+    "mission-1-30min/js/mission-1-system.js"
   ],
   "scripts": [
     [
@@ -3266,7 +3269,10 @@
       "name": "modified-scope",
       "status": "PASS",
       "detail": [
-        "mission-1-30min/js/standalone-helpers.js"
+        "mission-1-30min/js/standalone-helpers.js",
+        "mission-1-30min/js/arrival-system.js",
+        "mission-1-30min/js/village-interactions.js",
+        "mission-1-30min/js/mission-1-system.js"
       ]
     },
     {

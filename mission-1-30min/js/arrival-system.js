@@ -1,5 +1,7 @@
 const INTERIOR_FLEE_SPEED = 2.35;
 const INTERIOR_ACTOR_RADIUS = 0.24;
+const ARRIVAL_HIT_FLASH_SECONDS = 0.16;
+const ARRIVAL_HIT_RECOIL_TILT = 0.14;
 
 const VILLAGER_ARRIVAL = [
   { variant: 0, start: [-1.4, 0, 5.4], houseIndex: 0, delay: 0, speed: 3.2, phase: 0, interiorZone: "house1", interiorEntryPosition: [-80, 0, 10.5], interiorPosition: [-83.2, 0, 6.8] },
@@ -94,6 +96,7 @@ function createArrivalSystem(scene, camera, environment) {
       state: "alive",
       deathTime: 0,
       flash: 0,
+      recoil: 0,
       currentView: "front",
       mirrored: false,
       lastFrameKey: ""
@@ -110,16 +113,30 @@ function createArrivalSystem(scene, camera, environment) {
     return actor.state !== "dead" && actor.hp > 0;
   }
 
-  function damageActor(actor, amount) {
+  function damageActor(actor, amount, hitMesh = actor.mesh, zone = "village") {
     if (!living(actor)) return { hit: false, hp: actor.hp, killed: false };
     const damage = Math.max(0, Number(amount) || 0);
     if (damage <= 0) return { hit: false, hp: actor.hp, killed: false };
     actor.hp = Math.max(0, actor.hp - damage);
-    actor.flash = 0.12;
+    actor.flash = ARRIVAL_HIT_FLASH_SECONDS;
+    actor.recoil = ARRIVAL_HIT_FLASH_SECONDS;
     const killed = actor.hp <= 0;
     if (killed) {
       actor.state = "dead";
       actor.deathTime = 0;
+    }
+    if (MISSION1_ACTIVE && typeof MISSION1_ACTIVE.spawnHitFeedback === "function") {
+      MISSION1_ACTIVE.spawnHitFeedback({
+        x: hitMesh.position.x,
+        y: hitMesh.position.y,
+        z: hitMesh.position.z,
+        zone,
+        color: "#d2d0d0",
+        directionX: hitMesh.position.x - camera.position.x,
+        directionZ: hitMesh.position.z - camera.position.z,
+        source: actor,
+        onPurge: () => { actor.flash = 0; actor.recoil = 0; hitMesh.rotation.x = 0; }
+      });
     }
     return { hit: true, hp: actor.hp, killed };
   }
@@ -177,7 +194,7 @@ function createArrivalSystem(scene, camera, environment) {
       position: mesh.position,
       living: () => living(actor) && mesh.visible,
       damage: (amount) => {
-        const result = damageActor(actor, amount);
+        const result = damageActor(actor, amount, mesh, zone);
         if (result.hit && afterDamage) afterDamage();
         return result;
       }
@@ -260,6 +277,7 @@ function createArrivalSystem(scene, camera, environment) {
       actor.state = "alive";
       actor.deathTime = 0;
       actor.flash = 0;
+      actor.recoil = 0;
       actor.mesh.visible = true;
       actor.mesh.position.set(start[0], actor.height / 2, start[2]);
       actor.mesh.scale.set(actor.width, actor.height, 1);
@@ -428,6 +446,7 @@ function createArrivalSystem(scene, camera, environment) {
     interiorActors.forEach((entry) => {
       const { actor, mesh, item } = entry;
       if (!living(actor)) {
+        mesh.rotation.x = 0;
         if (!actor.hidden) {
           mesh.visible = false;
           return;
@@ -478,7 +497,7 @@ function createArrivalSystem(scene, camera, environment) {
         ? Math.sin(time * 1.7 + actor.config.phase) * 0.012
         : 0;
       mesh.position.set(entry.x, actor.height / 2 + bob, entry.z);
-      mesh.rotation.x = 0;
+      mesh.rotation.x = -ARRIVAL_HIT_RECOIL_TILT * (actor.recoil / ARRIVAL_HIT_FLASH_SECONDS);
       mesh.rotation.z = 0;
       mesh.rotation.y = billboardYaw(camera.position, entry.x, entry.z);
       item.x = entry.x;
@@ -496,6 +515,7 @@ function createArrivalSystem(scene, camera, environment) {
       return;
     }
     actor.deathTime += Math.max(0, step);
+    actor.mesh.rotation.x = 0;
     const progress = clampNumber(actor.deathTime / PNJ_DEATH_SECONDS, 0, 1);
     actor.mesh.visible = exteriorVisible && progress < 1;
     actor.mesh.rotation.y = billboardYaw(camera.position, actor.mesh.position.x, actor.mesh.position.z);
@@ -520,6 +540,7 @@ function createArrivalSystem(scene, camera, environment) {
 
     actors.forEach((actor, index) => {
       actor.flash = Math.max(0, actor.flash - step);
+      actor.recoil = Math.max(0, actor.recoil - step);
       if (!living(actor)) {
         updateExteriorDeath(actor, step, exteriorVisible);
         return;
@@ -562,7 +583,7 @@ function createArrivalSystem(scene, camera, environment) {
       actor.mesh.visible = exteriorVisible;
       actor.item.x = actor.mesh.position.x;
       actor.item.z = actor.mesh.position.z;
-      actor.mesh.rotation.x = 0;
+      actor.mesh.rotation.x = -ARRIVAL_HIT_RECOIL_TILT * (actor.recoil / ARRIVAL_HIT_FLASH_SECONDS);
       actor.mesh.rotation.z = 0;
       actor.mesh.rotation.y = billboardYaw(camera.position, actor.item.x, actor.item.z);
       actor.mesh.position.y = actor.height / 2 + (running ? Math.abs(Math.sin(time * 12 + config.phase)) * 0.045 : 0);
