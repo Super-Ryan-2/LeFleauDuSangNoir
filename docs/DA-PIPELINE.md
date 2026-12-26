@@ -79,6 +79,15 @@ Ce changement d’interface ne modifie ni les familles DA, ni les assets gelés,
 - La [planche native R3](../assets/images/Jeu/planche-rodeurs-r3.svg) est régénérée par `tests/r3/render_rodeur_r3.py` depuis `GENERATED_CHARACTER_FRAMES` du build. Elle incorpore les quatre PNG dans un SVG textuel. C’est une preuve logicielle inspectée, pas une capture WebGL.
 - Publication : runtime `fc11a1f`, parent `26105a3`, 21 blobs de `main` comparés exactement. Pages à `fc11a1f` reste **PASS_PARTIAL** : le nouveau `tests/r3/reports/native-sheet.json` est servi et comparé exactement, **14 624 octets**, SHA-256 `c05cd46bfc8b37e50bd41144be4f66d106dc7d727bf454ea6efd1cf3205aba51`. Le SVG R3 est reconnu mais son contenu n’est pas lisible comme texte par l’outil. HTML seulement extrait, HTML brut et libellés non comparés, zéro JavaScript servi comparé et `runtimeDeploymentProven: false`. Ne pas rouvrir les URL JavaScript précédemment refusées.
 
+## Candidate Pages : peau et yeux des Rôdeurs R4
+
+- La demande de Ryan refuse la peau verdâtre et signale des yeux mal cadrés. Le correctif R4 est limité à ces deux points dans la candidate de la mission 1. Le feedback des coups est traité dans une modification logique séparée.
+- La peau utilise seulement six couleurs déjà présentes : `85 #1d2424` vers `73 #26201c`, `86 #293330` vers `75 #3a3028`, `87 #38453d` vers `77 #4e4034`, `88 #4b5848` vers `78 #58483a`, `89 #626b55` vers `56 #72635a`, puis `90 #7b8063` vers `64 #90827e`. La palette reste à 100 couleurs, sans ajout ni retrait.
+- Les orbites front sont `[22,9]` et `[27,9]`, avec les iris `[23,9]` et `[26,9]`. De profil, l’orbite est `[29,8]` et l’iris `[30,8]`. Les couleurs restent `#6f1518` et `#b52a2d`, sans highlight `#f05a44` et sans œil de dos.
+- Les 33 frames gelées, les transparences, les vêtements, les 45 masques de Sang Noir R3, les PV, les dégâts et les 12 scripts sont préservés. Les 1 806 pixels modifiés comprennent 1 781 pixels classés peau et 40 classés yeux ; ces catégories se chevauchent et ne s’additionnent pas.
+- Le manifeste passe en **1.3.0**, révision **2026-12-26-R4**. Les preuves fraîches sont syntaxe **12/12**, assets **621/621** en `PASS_LOGICIEL_SEULEMENT`, runtime simulé **338/338** en `PASS_SOFTWARE_ONLY` et contre-tests **11/11**. Ces compteurs sont distincts et non additifs.
+- La [planche native R4](../assets/images/Jeu/planche-rodeurs-r4.svg) est régénérée par `tests/r4/render_rodeur_r4.py` depuis les frames du build. Ses quatre PNG ont été ouverts et inspectés comme rendus logiciels : peau gris-brun, yeux recentrés sur la planche, aucun œil de dos et progression du sang visible. Le stage 3 reste très massif, provisoire et non validé artistiquement. Aucun rendu WebGL ou navigateur n’est validé.
+
 ## Familles et exceptions
 
 - `surface` : décors, props, épée et textures procédurales générales ; 32 couleurs fixes.
@@ -86,9 +95,9 @@ Ce changement d’interface ne modifie ni les familles DA, ni les assets gelés,
 - Personnages numérisés : palette de personnages versionnée séparément, actuellement 100 couleurs après l’ajout provisoire des Rôdeurs.
 - Prologue : union des palettes `surface` et `fire`, quantification hors ligne en RLE.
 
-Les **24 frames de villageois**, les **6 frames du villageois aveugle validé** et les **3 rasters de cadavres** sont exclus du post-traitement et doivent rester identiques. Les 15 frames de base R3 et les 45 variantes de sang des Rôdeurs sont également exclues du filtre global car déjà quantifiées hors ligne. Seule la correction ciblée demandée par Ryan est appliquée, leur design global reste **en attente de validation par Ryan**.
+Les **24 frames de villageois**, les **6 frames du villageois aveugle validé** et les **3 rasters de cadavres** sont exclus du post-traitement et doivent rester identiques. Les 15 frames de base R4 dérivées de R3 et les 45 variantes de sang des Rôdeurs sont également exclues du filtre global car déjà quantifiées hors ligne. Seules les corrections ciblées demandées par Ryan sont appliquées, leur design global reste **en attente de validation par Ryan**.
 
-Le Sang Noir est strictement `#000000`. Les clés `blood` et `puddle` ne sont jamais requantifiées. Le sang humain rouge est réservé au villageois aveugle non infecté. La proposition R2 utilisait seulement `#6f1518` et `#b52a2d` pour les yeux, sans highlight `#f05a44`. R3 conserve ces couleurs et déplace seulement les pixels selon la correction ciblée ci-dessus. Ils ne doivent apparaître ni de dos ni sur Sir Lucian dans le prologue.
+Le Sang Noir est strictement `#000000`. Les clés `blood` et `puddle` ne sont jamais requantifiées. Le sang humain rouge est réservé au villageois aveugle non infecté. La proposition R2 utilisait seulement `#6f1518` et `#b52a2d` pour les yeux, sans highlight `#f05a44`. R3 puis R4 conservent ces couleurs et déplacent seulement les pixels selon les corrections ciblées ci-dessus. Ils ne doivent apparaître ni de dos ni sur Sir Lucian dans le prologue.
 
 ## Pour tout nouvel asset
 

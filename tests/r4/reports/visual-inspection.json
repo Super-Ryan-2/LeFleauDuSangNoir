@@ -1,0 +1,21 @@
+{
+  "status": "PASS_LOGICIEL_SEULEMENT",
+  "inspectionPerformed": true,
+  "method": "Ouverture et inspection visuelle des quatre PNG régénérés depuis les frames RLE exactes du candidate. Les empreintes sont identiques avant et après la régénération finale. Ce n'est pas une capture de navigateur.",
+  "observations": {
+    "skin": "Les frames R4 apparaissent gris-brun. L'ancien vert visible dans les colonnes R3 de comparaison a disparu des frames R4 inspectées.",
+    "eyesFront": "Les deux groupes orbite/iris sont lisibles dans le visage sur les cinq poses front inspectées, sans débordement manifeste sur la planche agrandie.",
+    "eyesSide": "Le groupe orbite/iris reste dans le visage sur les cinq poses de profil inspectées.",
+    "eyesBack": "Aucun œil rouge n'est visible sur les vingt frames de dos inspectées, stages de sang compris.",
+    "blood": "La progression noire est visible entre les stages 0, 1, 2 et 3 sur les planches front, side et back."
+  },
+  "artisticWarning": "Le stage 3 reste très massif et recouvre une grande partie du torse. Il demeure provisoire et non validé artistiquement. Il n'a pas été modifié pendant cette inspection.",
+  "limits": "Cette inspection logicielle ne valide ni le cadrage dans la scène 3D, ni l'éclairage, ni le rendu WebGL, ni le ressenti en jeu. Les contrôles navigateur 7, 8, 9 et 12 restent à exécuter avec un outil compatible.",
+  "pngSha256": {
+    "rodeur-r4-eyes-before-after.png": "792800700c3a56e021e0f35779e8aab844c7c48c558c9d4d513ecfd1ed1195de",
+    "rodeur-r4-blood-front.png": "03529e10d21886dcbf2a1f1b6452998a55a88a09cd73be5482cd242c22002cd5",
+    "rodeur-r4-blood-side.png": "08fe9205ab1e7bb7ce9891f2f981958e73f27d9e2b4fa3db668932f5992d03c0",
+    "rodeur-r4-blood-back.png": "8b15cf72b6773bc6d1fad393b29cb9b4db8520a5ba5416f0bf30a70a4c73f93b"
+  },
+  "svgSha256": "93bd29197865e9163fa8a7b3520259d022f66b501f2cd4839c707e54e15c73ee"
+}
