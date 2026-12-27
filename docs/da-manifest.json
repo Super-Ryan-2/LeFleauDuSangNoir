@@ -1,5 +1,5 @@
 {
-  "version": "1.4.0",
+  "version": "1.5.0",
   "status": "Règle de production du jeu en développement, application aux assets actuels et futurs obligatoire",
   "pipeline": [
     "Source originale conservée et empreinte SHA-256 enregistrée",
@@ -193,7 +193,7 @@
     "animation": "Recadrage lent et braises seulement ; aucun grain, tracking ou réseau de lignes noires ajouté."
   },
   "futureAssetRule": "Tout nouvel asset doit déclarer sa source, sa résolution, sa famille de palette et son statut de validation ici avant intégration. Toute nouvelle couleur impose une révision explicite du manifeste et des tests ; les clés préservées ne peuvent pas être modifiées par le post-traitement global.",
-  "visualRevision": "2026-12-27-R5",
+  "visualRevision": "2026-12-27-R6-MERE",
   "assets": {
     "first-person-sword": {
       "source": "Dessin procédural original dans patch_visual_corrections.py",
@@ -338,8 +338,8 @@
       "status": "IMPLÉMENTÉ, PUBLICATION ET VALIDATION ARTISTIQUE PAR RYAN REQUISES"
     },
     "mission1-mere-des-cendres": {
-      "source": "assets/images/References/01 - Mère des Cendres - design validé.jpg",
-      "sourceSha256": "6d29142660a84be86906c296d9e9e06817ca1503befb330e748298db1687f6cf",
+      "source": "assets/images/References/mere-poses-ciblees-validees-20261227.svg · PNG source exact incorporé",
+      "sourceSha256": "226e501fc52f5eed6be42cd9aa16d09a863f81b8e4cd8a8d087b97ae7d0be77e",
       "raster": [
         64,
         80
@@ -427,27 +427,182 @@
       "frames": {
         "idle": {
           "key": "mission1-mere-idle",
-          "runs": 1786,
-          "opaquePixels": 1768,
-          "pixelSha256": "55e2e3ae892666cba1b8a643a60917b819310efd17658cf343c892bb33538a58"
+          "raster": [
+            64,
+            80
+          ],
+          "runs": 1257,
+          "opaquePixels": 1130,
+          "pixelSha256": "0f9349c78216290c404c40cfe1261523ad6f48047f42c3d9e230d76b9f3e594a",
+          "componentCount": 1,
+          "largestComponents": [
+            {
+              "pixels": 1130,
+              "bounds": [
+                12,
+                2,
+                49,
+                76
+              ]
+            }
+          ],
+          "borderOpaquePixels": 0,
+          "heartPixel": [
+            31,
+            23
+          ]
         },
-        "windup": {
-          "key": "mission1-mere-windup",
-          "runs": 1619,
-          "opaquePixels": 1628,
-          "pixelSha256": "bfdd43fa074a7fd38a5a41cb49e99fd657404650087812d75e69c2df1a1642c7"
+        "walk": {
+          "key": "mission1-mere-walk",
+          "raster": [
+            64,
+            80
+          ],
+          "runs": 1125,
+          "opaquePixels": 1048,
+          "pixelSha256": "a9321d2056d2bc337d2b8ece3cfddce39a753ab93a9eb9e3bf6aa0ac796af70b",
+          "componentCount": 1,
+          "largestComponents": [
+            {
+              "pixels": 1048,
+              "bounds": [
+                14,
+                3,
+                49,
+                77
+              ]
+            }
+          ],
+          "borderOpaquePixels": 0,
+          "heartPixel": [
+            33,
+            24
+          ]
+        },
+        "ashRain": {
+          "key": "mission1-mere-ashRain",
+          "raster": [
+            64,
+            80
+          ],
+          "runs": 1125,
+          "opaquePixels": 1029,
+          "pixelSha256": "9916b58e1c55f3256d49ae62a5c30828a14b300491d4595e346af4b38c96025c",
+          "componentCount": 4,
+          "largestComponents": [
+            {
+              "pixels": 1025,
+              "bounds": [
+                6,
+                2,
+                58,
+                77
+              ]
+            },
+            {
+              "pixels": 2,
+              "bounds": [
+                47,
+                33,
+                47,
+                34
+              ]
+            },
+            {
+              "pixels": 1,
+              "bounds": [
+                29,
+                55,
+                29,
+                55
+              ]
+            },
+            {
+              "pixels": 1,
+              "bounds": [
+                20,
+                24,
+                20,
+                24
+              ]
+            }
+          ],
+          "borderOpaquePixels": 0,
+          "heartPixel": [
+            31,
+            35
+          ]
+        },
+        "groundSlam": {
+          "key": "mission1-mere-groundSlam",
+          "raster": [
+            64,
+            80
+          ],
+          "runs": 1010,
+          "opaquePixels": 946,
+          "pixelSha256": "27909061ec88012bc793aa47e011151ba714e25b74075e182a829d8a2cc77bad",
+          "componentCount": 1,
+          "largestComponents": [
+            {
+              "pixels": 946,
+              "bounds": [
+                2,
+                32,
+                61,
+                77
+              ]
+            }
+          ],
+          "borderOpaquePixels": 0,
+          "heartPixel": [
+            31,
+            47
+          ]
         },
         "dead": {
           "key": "mission1-mere-dead",
+          "raster": [
+            64,
+            80
+          ],
           "runs": 863,
           "opaquePixels": 895,
-          "pixelSha256": "a31a85431f3c9a94a9a7cac2ebb352a987237871ab9e7bd141d80d052d5f8ab8"
+          "pixelSha256": "a31a85431f3c9a94a9a7cac2ebb352a987237871ab9e7bd141d80d052d5f8ab8",
+          "componentCount": 3,
+          "largestComponents": [
+            {
+              "pixels": 815,
+              "bounds": [
+                2,
+                38,
+                59,
+                77
+              ]
+            },
+            {
+              "pixels": 76,
+              "bounds": [
+                39,
+                58,
+                61,
+                67
+              ]
+            },
+            {
+              "pixels": 4,
+              "bounds": [
+                28,
+                61,
+                29,
+                63
+              ]
+            }
+          ],
+          "borderOpaquePixels": 0,
+          "preservation": "RLE dead R5 exact, cadavre horizontal à y=0.08 et ordre Euler YXZ preserved."
         }
       },
-      "heartPixel": [
-        34,
-        31
-      ],
       "billboard": {
         "width": 4.0,
         "height": 5.0
@@ -460,7 +615,74 @@
         "bossStrikeShakeDurationSeconds": 0.32,
         "shakeCanBeDisabled": true
       },
-      "status": "IMPLÉMENTÉ · PLANCHE LOGICIELLE INSPECTEE, RENDU NAVIGATEUR ET VALIDATION ARTISTIQUE PAR RYAN REQUIS"
+      "status": "INTÉGRÉ R6 APRÈS VALIDATION DE LA PLANCHE PAR RYAN · RENDU NAVIGATEUR, TRANSITIONS ET LIMITES DE BORD RESTENT À ARBITRER",
+      "originalDesign": {
+        "uri": "gen-image://76fb23ff",
+        "sourceSha256": "6d29142660a84be86906c296d9e9e06817ca1503befb330e748298db1687f6cf",
+        "status": "Design global validé par Ryan ; la planche dérivée a été validée séparément avant cette intégration R6."
+      },
+      "derivedSources": [
+        {
+          "uri": "gen-image://ed2f9800",
+          "role": "idle, walk et ashRain",
+          "sha256": "88346ca50849996f9a04717fcdf19ef8b846efc8cb31b4f05dd950d047a1dfeb"
+        },
+        {
+          "uri": "gen-image://629e859f",
+          "role": "groundSlam uniquement",
+          "sha256": "cec97e37b0efd5d3ff0bf75769c08333a2b4fe94e4b42182c9c18cb715979a43"
+        }
+      ],
+      "heartPixels": {
+        "idle": [
+          31,
+          23
+        ],
+        "walk": [
+          33,
+          24
+        ],
+        "ashRain": [
+          31,
+          35
+        ],
+        "groundSlam": [
+          31,
+          47
+        ]
+      },
+      "mapping": {
+        "dead": "dead des que le boss est mort",
+        "groundSlam": "groundSlamPose > 0 ou windup de type groundSlam",
+        "ashRain": "windup de type rain, sweep ou fireline",
+        "walk": "state chase et moving mesure par un deplacement reel superieur a 0.000001 m",
+        "idle": "tous les autres cas vivants, y compris un deplacement bloque par collision"
+      },
+      "arms": {
+        "integratedIntoSprites": true,
+        "logical3dHandsPreserved": true,
+        "separate3dHandsVisible": false,
+        "policy": "Bras intégrés aux cinq frames ; les deux groups 3D restent disponibles pour la logique mais sont toujours masqués visuellement."
+      },
+      "r6MechanicsChanged": false,
+      "mechanicsPreservedFromR5": {
+        "sweepDamage": 18,
+        "sweepJumpMinHeight": 0.35,
+        "jumpProtectsOtherAttacks": false,
+        "bossStrikeShakeDurationSeconds": 0.32,
+        "shakeCanBeDisabled": true
+      },
+      "sourceEdgeLimitations": [
+        "ashRain : les pointes de certains doigts touchent le bord haut du quadrant source validé ; aucun pixel absent n’est inventé.",
+        "groundSlam : les griffes du pied gauche touchent le bord gauche du quadrant source validé ; aucun pixel absent n’est inventé.",
+        "ashRain : trois petites composantes isolées de un à deux pixels subsistent dans le raster natif ; elles sont divulguées et ne sont pas supprimées silencieusement.",
+        "Les cinq frames ont été ouvertes et inspectées comme rendus logiciels extraits du RLE réel, pas comme captures navigateur ou WebGL."
+      ],
+      "visualInspection": {
+        "status": "INSPECTION LOGICIELLE DES CINQ PNG EXTRAITS DU HELPER",
+        "observations": "idle, walk, ashRain et groundSlam : bras rattaches, coeur visible et pieds presents dans le raster ; dead : cadavre horizontal.",
+        "limits": "Pas une capture navigateur, pas une validation WebGL et pas une validation des transitions en jeu."
+      }
     },
     "mission1-heart-relic": {
       "source": "assets/images/References/01 - Mère des Cendres - design validé.jpg · composante chaude de mission1-mere-idle",
@@ -4884,6 +5106,199 @@
         "humanArtisticValidation": "NON EFFECTUÉE"
       },
       "dialogues": "AUCUN DIALOGUE MODIFIÉ DANS CE CHANTIER VISUEL · INVENTAIRE ET ARBITRAGE SÉPARÉS"
+    },
+    "mereAnimation": {
+      "request": "Ryan a validé la planche et demandé son inclusion dans le jeu pour la Mère des Cendres.",
+      "baselineCommit": "0704541a7fc50f9199f11fc82832681a328e1ebe",
+      "status": "CANDIDAT R6 INTÉGRÉ · PREUVES LOGICIELLES ET PUBLICATION DISTINCTES",
+      "supersededR5Entry": {
+        "source": "assets/images/References/01 - Mère des Cendres - design validé.jpg",
+        "sourceSha256": "6d29142660a84be86906c296d9e9e06817ca1503befb330e748298db1687f6cf",
+        "raster": [
+          64,
+          80
+        ],
+        "family": "surface+fire",
+        "paletteFamilies": [
+          "surface",
+          "fire"
+        ],
+        "paletteSize": 43,
+        "palette": [
+          "#000000",
+          "#050811",
+          "#090d12",
+          "#11141b",
+          "#171922",
+          "#1c1d25",
+          "#23232a",
+          "#293039",
+          "#303741",
+          "#383d46",
+          "#3d4148",
+          "#454c52",
+          "#565c60",
+          "#646b6a",
+          "#747875",
+          "#90827e",
+          "#afafb5",
+          "#d2d0d0",
+          "#1c1816",
+          "#302822",
+          "#44382e",
+          "#58483a",
+          "#6f5040",
+          "#886a58",
+          "#ac8368",
+          "#d3bdae",
+          "#1d2424",
+          "#293330",
+          "#38453d",
+          "#4b5848",
+          "#626b55",
+          "#7b8063",
+          "#1b1d24",
+          "#2b1c15",
+          "#4a2b1a",
+          "#7e2d18",
+          "#c84c1d",
+          "#f07d28",
+          "#ffb34d",
+          "#ffe0a0",
+          "#fff0b0",
+          "#6b4a2c",
+          "#d66a28"
+        ],
+        "bayer4x4": [
+          [
+            0,
+            8,
+            2,
+            10
+          ],
+          [
+            12,
+            4,
+            14,
+            6
+          ],
+          [
+            3,
+            11,
+            1,
+            9
+          ],
+          [
+            15,
+            7,
+            13,
+            5
+          ]
+        ],
+        "ditherStrength": 14,
+        "encoding": "RLE continu numérisé hors ligne, index -1 pour la transparence",
+        "decoder": "mission1MerePixelTexture avec daRawFill, jamais px",
+        "frames": {
+          "idle": {
+            "key": "mission1-mere-idle",
+            "runs": 1786,
+            "opaquePixels": 1768,
+            "pixelSha256": "55e2e3ae892666cba1b8a643a60917b819310efd17658cf343c892bb33538a58"
+          },
+          "windup": {
+            "key": "mission1-mere-windup",
+            "runs": 1619,
+            "opaquePixels": 1628,
+            "pixelSha256": "bfdd43fa074a7fd38a5a41cb49e99fd657404650087812d75e69c2df1a1642c7"
+          },
+          "dead": {
+            "key": "mission1-mere-dead",
+            "runs": 863,
+            "opaquePixels": 895,
+            "pixelSha256": "a31a85431f3c9a94a9a7cac2ebb352a987237871ab9e7bd141d80d052d5f8ab8"
+          }
+        },
+        "heartPixel": [
+          34,
+          31
+        ],
+        "billboard": {
+          "width": 4.0,
+          "height": 5.0
+        },
+        "mechanicsChanged": true,
+        "mechanics": {
+          "sweepDamage": 18,
+          "sweepJumpMinHeight": 0.35,
+          "jumpProtectsOtherAttacks": false,
+          "bossStrikeShakeDurationSeconds": 0.32,
+          "shakeCanBeDisabled": true
+        },
+        "status": "IMPLÉMENTÉ · PLANCHE LOGICIELLE INSPECTEE, RENDU NAVIGATEUR ET VALIDATION ARTISTIQUE PAR RYAN REQUIS"
+      },
+      "files": {
+        "helperSha256": "96cbe45deb7fb7e0202e7f3cb80e9b4a77caaa30856364e79eb8758d934fa714",
+        "systemSha256": "21c374a9f9a7f7d204e546711033878ab09cce82f753bf6c2a8a095c2a06f5d9",
+        "sourceSvgSha256": "61d2546d7edc0356117fbba7e3abdd9310e7352020b65d7f4b58a3caec5eea73",
+        "nativeSvgSha256": "1cd271a0977e59db799e59bb5b1d68d2c52fc44a1117a1badb2c8107f344d7f4"
+      },
+      "frameMapping": {
+        "dead": "dead des que le boss est mort",
+        "groundSlam": "groundSlamPose > 0 ou windup de type groundSlam",
+        "ashRain": "windup de type rain, sweep ou fireline",
+        "walk": "state chase et moving mesure par un deplacement reel superieur a 0.000001 m",
+        "idle": "tous les autres cas vivants, y compris un deplacement bloque par collision"
+      },
+      "heartPixels": {
+        "idle": [
+          31,
+          23
+        ],
+        "walk": [
+          33,
+          24
+        ],
+        "ashRain": [
+          31,
+          35
+        ],
+        "groundSlam": [
+          31,
+          47
+        ]
+      },
+      "armsIntegrated": true,
+      "mechanicsChanged": false,
+      "validation": {
+        "software": {
+          "status": "PASS_LOGICIEL_SEULEMENT",
+          "targeted": "69/69",
+          "syntax": "12/12",
+          "runtimeR5": "341/341",
+          "deadRotation": "65/65",
+          "feedbackWithoutObsoleteBaseline": "84/84",
+          "assetsAndCountertests": "Rapports dédiés dans tests/mere-animation-20261227/reports/ ; compteurs distincts et non additifs."
+        },
+        "realBrowser": {
+          "status": "BLOQUÉ",
+          "reason": "Aucun vrai navigateur automatisé avec WebGL, console, captures GPU ou mesure de performance disponible dans cet environnement."
+        },
+        "humanPlaytest": {
+          "status": "NON DEMANDÉ",
+          "reason": "Le harnais historique tests/test-mere-assets.js et ses assertions R3/R4/R5 ne sont pas arbitrés ; ne pas les réécrire silencieusement."
+        }
+      },
+      "sourceEdgeLimitations": [
+        "ashRain : les pointes de certains doigts touchent le bord haut du quadrant source validé ; aucun pixel absent n’est inventé.",
+        "groundSlam : les griffes du pied gauche touchent le bord gauche du quadrant source validé ; aucun pixel absent n’est inventé.",
+        "ashRain : trois petites composantes isolées de un à deux pixels subsistent dans le raster natif ; elles sont divulguées et ne sont pas supprimées silencieusement.",
+        "Les cinq frames ont été ouvertes et inspectées comme rendus logiciels extraits du RLE réel, pas comme captures navigateur ou WebGL."
+      ],
+      "historicalHarness": {
+        "status": "NON ARBITRÉ",
+        "reason": "Les anciens tests statiques imposent helper-only, système inchangé, manifeste 1.4.0/R5 et ancien hash ; ils sont non applicables à cette modification intentionnelle."
+      },
+      "documentaryContradiction": "AGENTS.md et plusieurs guides mentionnent encore 18 contrôles alors que la checklist validée en compte 19 ; contradiction signalée sans correction silencieuse."
     }
   }
 }

@@ -196,7 +196,8 @@ function createMission1System(scene, camera, options = {}) {
       flash: 0,
       deathTimer: 0,
       deathYaw: 0,
-      groundSlamPose: 0
+      groundSlamPose: 0,
+      moving: false
     };
   }
 
@@ -1395,8 +1396,6 @@ function createMission1System(scene, camera, options = {}) {
   const MERE_BILLBOARD = Object.freeze({
     width: 4.0,
     height: 5.0,
-    heartPixelX: MISSION1_MERE_HEART_PIXEL[0],
-    heartPixelY: MISSION1_MERE_HEART_PIXEL[1],
     // Bounds inclusifs des 895 pixels opaques de la frame dead 64 × 80.
     deadOpaqueBounds: Object.freeze([2, 38, 61, 77])
   });
@@ -1404,14 +1403,23 @@ function createMission1System(scene, camera, options = {}) {
   const BOSS_GROUND_SLAM_DAMAGE = 25;
   const BOSS_GROUND_SLAM_POSE_SECONDS = 0.22;
   const BOSS_HAND_BASE_Y = 0.08;
-  const BOSS_HAND_HEIGHT = 0.72;
-  const BOSS_HAND_IMPACT_Y = BOSS_HAND_BASE_Y + BOSS_HAND_HEIGHT / 2;
-  const BOSS_HAND_START_Y = 3.2;
   const mereFrames = {
     idle: mission1MerePixelTexture("idle"),
-    windup: mission1MerePixelTexture("windup"),
+    walk: mission1MerePixelTexture("walk"),
+    ashRain: mission1MerePixelTexture("ashRain"),
+    groundSlam: mission1MerePixelTexture("groundSlam"),
     dead: mission1MerePixelTexture("dead")
   };
+
+  function mereFrameVariant(boss, dead) {
+    if (dead) return "dead";
+    if (boss.groundSlamPose > 0) return "groundSlam";
+    if (boss.state === "windup" && boss.attack) {
+      if (boss.attack.type === "groundSlam") return "groundSlam";
+      if (["rain", "sweep", "fireline"].includes(boss.attack.type)) return "ashRain";
+    }
+    return boss.state === "chase" && boss.moving ? "walk" : "idle";
+  }
   const mereRegistry = [];
   const mereMesh = createBillboard(scene, mereRegistry, {
     frames: [mereFrames.idle],
@@ -1432,8 +1440,9 @@ function createMission1System(scene, camera, options = {}) {
   mereHeart.name = "mission1-coeur-de-cendre";
   zoneGroups.arena.add(mereHeart);
 
-  // Mains natives du boss : le raster est un multiplicateur procédural dessiné
-  // avec pixelTexture/px, sans ajouter de couleur hors des palettes DA.
+  // Les anciennes mains 3D restent instanciées pour préserver getBossHands(),
+  // mais les poses digitisées les remplacent visuellement. Leur texture procédurale
+  // et les cibles logiques d’attaque ne sont pas supprimées.
   const bossHandTexture = pixelTexture("mission1-boss-hand-charred", 16, 16, (context) => {
     for (let y = 0; y < 16; y += 1) {
       for (let x = 0; x < 16; x += 1) {
@@ -1697,6 +1706,7 @@ function createMission1System(scene, camera, options = {}) {
 
   function updateBoss(step) {
     const boss = state.boss;
+    boss.moving = false;
     if (state.zone !== "arena" || boss.state === "dormant" || boss.state === "intro") return;
     boss.flash = Math.max(0, boss.flash - step);
     if (flag("bossDefeated") || boss.state === "dead") {
@@ -1725,10 +1735,13 @@ function createMission1System(scene, camera, options = {}) {
       if (state.bossStartedTime === null) state.bossStartedTime = state.activeTime;
       if (distance > 1.9) {
         const speed = boss.phase === 1 ? 0.65 : 0.85;
+        const previousX = boss.x;
+        const previousZ = boss.z;
         const position = { x: boss.x, z: boss.z };
         moveWithCollisions(position, (dx / distance) * speed * step, (dz / distance) * speed * step, 0.62, false);
         boss.x = position.x;
         boss.z = position.z;
+        boss.moving = Math.hypot(boss.x - previousX, boss.z - previousZ) > 0.000001;
       }
       if (boss.cooldown <= 0 && distance < 10) chooseBossAttack();
     } else if (boss.state === "windup") {
@@ -2519,7 +2532,8 @@ function createMission1System(scene, camera, options = {}) {
     mereHeart.visible = bossVisible && !dead && !flag("heartCollected") && flag("puzzleSolved");
     if (bossVisible) {
       const mereYaw = dead ? boss.deathYaw : billboardYaw(camera.position, boss.x, boss.z);
-      const frame = dead ? mereFrames.dead : boss.state === "windup" ? mereFrames.windup : mereFrames.idle;
+      const variant = mereFrameVariant(boss, dead);
+      const frame = mereFrames[variant];
       if (mereMesh.material.map !== frame) {
         mereMesh.material.map = frame;
         mereMesh.material.needsUpdate = true;
@@ -2543,8 +2557,10 @@ function createMission1System(scene, camera, options = {}) {
       } else {
         mereMesh.rotation.set(0, mereYaw, 0);
         mereMesh.position.set(boss.x, MERE_BILLBOARD.height / 2, boss.z);
-        const heartLocalX = (MERE_BILLBOARD.heartPixelX + 0.5 - 32) / 64 * MERE_BILLBOARD.width;
-        const heartLocalY = (0.5 - (MERE_BILLBOARD.heartPixelY + 0.5) / 80) * MERE_BILLBOARD.height;
+        const heartPixel = MISSION1_MERE_HEART_PIXELS[variant];
+        if (!heartPixel) throw new Error("Ancrage cœur absent pour la frame de Mère : " + variant);
+        const heartLocalX = (heartPixel[0] + 0.5 - 32) / 64 * MERE_BILLBOARD.width;
+        const heartLocalY = (0.5 - (heartPixel[1] + 0.5) / 80) * MERE_BILLBOARD.height;
         mereHeart.position.set(
           boss.x + Math.cos(mereYaw) * heartLocalX + Math.sin(mereYaw) * 0.08,
           mereMesh.position.y + heartLocalY,
@@ -2561,31 +2577,9 @@ function createMission1System(scene, camera, options = {}) {
   }
 
   function updateBossHandVisuals() {
-    const boss = state.boss;
-    const attack = boss.attack;
-    const windup = boss.state === "windup" && attack && attack.type === "groundSlam";
-    const pose = boss.groundSlamPose > 0 && attack && attack.type === "groundSlam";
-    if (!windup && !pose) {
-      hideBossHands();
-      return;
-    }
-    bossHands.forEach((hand, index) => {
-      const target = attack.hands && attack.hands[index];
-      if (!target) {
-        hand.visible = false;
-        return;
-      }
-      hand.visible = true;
-      hand.position.x = target.x;
-      hand.position.z = target.z;
-      if (pose) {
-        hand.position.y = BOSS_HAND_IMPACT_Y;
-      } else {
-        const duration = attack.duration || 1.1;
-        const progress = clampNumber(1 - boss.timer / duration, 0, 1);
-        hand.position.y = BOSS_HAND_START_Y + (BOSS_HAND_IMPACT_Y - BOSS_HAND_START_Y) * progress;
-      }
-    });
+    // Les bras sont maintenant dans les frames 64 × 80. Les groups 3D restent
+    // disponibles via getBossHands(), sans jamais se superposer aux sprites.
+    hideBossHands();
   }
 
   function updateTelegraphVisuals() {
