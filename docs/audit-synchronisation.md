@@ -187,6 +187,17 @@ Les commits `9a93ee0` et `4268e1e` constituent le socle de la passe précédente
 - **Limites :** simulations Node/Python avec DOM, canvas et renderer factices. Ces contrôles ne prouvent ni WebGL, ni rendu GPU, ni JavaScript effectivement servi par Pages, ni performances, ni acceptation artistique. Le harnais historique `tests/test-mere-assets.js` et son échec de schéma connu restent inchangés.
 - **Statut :** correctif technique logiciel validé sur la géométrie et les états simulés, rendu réel et continuité perçue non validés.
 
+
+### 19. P1 : intégration R6 de la planche validée de la Mère des Cendres
+
+- **Source :** après le diagnostic du bras détaché dans les anciennes frames natives, Ryan a choisi une planche 2D sans intégration, puis a explicitement validé la planche et demandé : « Je valide la planche, inclus là dans le jeu pour le boss ».
+- **Constat et cause :** les anciennes frames `idle` et `windup` contenaient chacune un membre isolé à droite, de 140 et 144 pixels. Les mains 3D séparées n’expliquaient pas ce membre pendant la pluie, car elles étaient déjà masquées hors `groundSlam`.
+- **Action :** intégration R6-MERE de cinq frames 64 × 80 avec `idle`, `walk`, `ashRain`, `groundSlam` et `dead`, **bras intégrés**, ancres de cœur par frame et déplacement réel mesuré pour `walk`. Les groupes de mains 3D sont conservés pour la logique mais masqués. La palette de 43 couleurs, le cadavre, la relique, les mécaniques, les dialogues, les 33 frames et les Rôdeurs R5 sont préservés. Le manifeste 1.5.0 conserve l’entrée R5 et l’historique `mission1Candidate.r5`.
+- **Validation :** test ciblé **69/69**, syntaxe **12/12**, runtime R5 simulé **341/341**, rotation du cadavre **65/65**, feedback applicable **84/84** sans baseline R5 obsolète, puis contrôles d’assets et **contre-tests** jetables documentés dans `tests/mere-animation-20261227/reports/`. Les compteurs sont distincts et non additifs. Les cinq frames ont été inspectées comme PNG logiciels extraits du helper.
+- **Limites :** doigts d’`ashRain` au bord haut source, griffes du pied gauche de `groundSlam` au bord gauche source et trois composantes isolées de un à deux pixels dans `ashRain`, sans pixel inventé. Aucun vrai navigateur, WebGL, GPU, performance ou playtest humain. Les anciens harnais R3/R4/R5 et `tests/test-mere-assets.js` restent non arbitrés et ne sont pas réécrits.
+- **Contradiction documentaire :** `AGENTS.md` et plusieurs guides mentionnent encore **18 contrôles**, alors que le skill et la checklist validée en imposent **19**. Les 19 sont exécutés et consignés sans modifier silencieusement les anciens documents.
+- **Statut :** intégration logicielle sur la planche validée ; publication et rendu réel à vérifier séparément, aucun playtest demandé tant que le harnais historique n’est pas arbitré.
+
 ## Vérifications structurelles et chiffrées
 
 - Les **21 sections** du canvas sont présentes, avec le prologue, les **six missions**, les crédits, les dialogues, les plans, le bestiaire, les six boss, les contrôles, les statistiques, les cinq vertical slices, les assets et les critères de production.

@@ -80,6 +80,13 @@ Le correctif ciblé du cadavre, ses commandes, ses contre-tests et ses limites s
 
 Ne pas recompresser les assets gelés. Ne pas modifier les **33 frames**, les **15 frames de base R3 et leurs 45 variantes provisoires**, le Sang Noir `#000000`, les dialogues non concernés, les **cinq Rôdeurs de 45 PV**, les **deux invocations** ou le **boss de 450 PV**. Aucun kill requis pour les objectifs ou récompenses, FPS, arme à feu ou voix. Ne pas ajouter de décor 3D extérieur sans arbitrage.
 
+
+## Animation R6 de la Mère des Cendres
+
+Ryan a validé la planche puis demandé son intégration. Le boss utilise maintenant `idle`, `walk`, `ashRain`, `groundSlam` et `dead` en **64 × 80**, avec **bras intégrés** aux sprites et palette de 43 couleurs. `walk` est choisi uniquement après un déplacement réel mesuré ; une collision qui bloque le boss laisse `idle`. Les attaques `rain`, `sweep` et `fireline` utilisent `ashRain`, tandis que `groundSlam` conserve sa pose de windup et d’impact. Les mains 3D restent disponibles pour la logique mais sont masquées, et le cœur suit une ancre propre à chaque frame.
+
+Les 450 PV, dégâts, timings, cibles logiques, télégraphes, cadavre horizontal, relique, dialogues et assets gelés ne changent pas. Les limites sources sont conservées : doigts d’`ashRain` au bord haut, griffes du pied gauche de `groundSlam` au bord gauche et trois petites composantes isolées dans `ashRain`. Les preuves et contre-tests logiciels sont dans [le guide R6](../tests/mere-animation-20261227/README.md). Aucun rendu navigateur ou WebGL n’est déclaré validé, et aucun playtest n’est demandé tant que le harnais historique n’est pas arbitré.
+
 ## Validation et limites
 
 Preuves R3 historiques, non toutes rejouées dans ce chantier : syntaxe **12/12**, assets/RLE/préservation/manifestes **431/431** en `PASS_LOGICIEL_SEULEMENT`, runtime Node simulé **338/338** en `PASS_SOFTWARE_ONLY` et contre-tests jetables **9/9**. Le runtime R3 a été rejoué séparément sur la candidate corrigée : **341/341**. La planche native historique contient 60 frames. Ces compteurs sont distincts des compteurs mobiles précédents et non additifs.

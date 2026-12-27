@@ -17,6 +17,7 @@ ce8644408723559adde3b96d1bb5aaac0c1d486cfa3cfc35334a8a1997f59e14  ./assets/image
 dfb3107739ed9e37a1df8c671a6721ea46c901191a64b35c3e1afcb96b2f372d  ./assets/images/Jeu/apercu-villageois-aveugle.png
 337a0f8645f0d23fe1d62593d96bb2700a4fabd398bdfc1b572a9fd82ded538a  ./assets/images/Jeu/assets-natifs-build-r2.png
 9d12c1cc19249b09896b87539a1be37b0eac8030bfdc34a99bf36cdacbd7fb63  ./assets/images/Jeu/corrections-natives-r2.png
+1cd271a0977e59db799e59bb5b1d68d2c52fc44a1117a1badb2c8107f344d7f4  ./assets/images/Jeu/mere-animation-native-r6.svg
 9967893a9b591ceb05881ff572d92c86b1b743a573776c62c6265524c9a30f3c  ./assets/images/Jeu/mission-1-chemin-cendres-planche.svg
 f7a5c18e8305b2a649c3e1b4b340ee8bd74c5ec9b61095a2f0c7879a1a014268  ./assets/images/Jeu/planche-rodeurs-r3.svg
 93bd29197865e9163fa8a7b3520259d022f66b501f2cd4839c707e54e15c73ee  ./assets/images/Jeu/planche-rodeurs-r4.svg
@@ -25,16 +26,17 @@ f7a5c18e8305b2a649c3e1b4b340ee8bd74c5ec9b61095a2f0c7879a1a014268  ./assets/image
 7dcc56412aad06085e98437975293cd646bfe4182aa6755e0244ca02af3e6070  ./assets/images/References/02 - Valmire nocturne - design validé.jpg
 9c55458f26e2af496604bc9946aca43abc86f07ca6cc1c7befcebcd86662bc97  ./assets/images/References/03 - Porteur du Fléau - design validé.jpg
 61002fc09038f370a3c2f0fcc8b88a5fa3107df3a980f8b4da80bfc3969889fa  ./assets/images/References/04 - Sir Lucian - design validé.jpg
-0d2553f89fa81d620118a36352e6b4df366509c0f653989bce13b318281ceaf7  ./docs/DA-PIPELINE.md
-f8b6fdc834cf6da5093f9320d5408b46d4224edc164e3443e783ee8559c55c5c  ./docs/audit-synchronisation.md
-f6f4108d64a69041e94425a641bcb8ac9ab4313c3808bef4d066af192c90eab9  ./docs/bible-canonique.md
-ba50408da7fa6b9c094663651e6775832bd16ff8c7b552454d54f0488606b44f  ./docs/da-manifest.json
-5f345de85922faed6c1caad218259c2aa207256ddd07155071e46034be7a6613  ./docs/index-references-DA.md
+61d2546d7edc0356117fbba7e3abdd9310e7352020b65d7f4b58a3caec5eea73  ./assets/images/References/mere-poses-ciblees-validees-20261227.svg
+73cd6f1b68284cb0158f1a5b01cf7cf6268eb9b8927cdf8ff1a48b0ad9265fc7  ./docs/DA-PIPELINE.md
+ce352ba485c3db6af8e2e733a86de25c43d84f44bd7086c6a9dad9eacd910984  ./docs/audit-synchronisation.md
+44994d8679ea0c42da120e477b8b961d8b6329010ac58b11e13120ed7dcb4a02  ./docs/bible-canonique.md
+bfdf4c77331c33f801ebe242fc7090ff2720bf19c808d1879ffc10090752519f  ./docs/da-manifest.json
+4c2ca584f9f266059c9a0a282e18d06f68003021225ed2700764014547c6c98a  ./docs/index-references-DA.md
 0152515ae10750bace0841ff0d4e39565135fd50f6d411f0d621cdd4800cddcc  ./docs/mission-1-30min-audit.md
 deebff2f72e57c76287c9d82a07007224bf82a44f6f26ac30c06df981fa4efc6  ./docs/mission-1-30min-validation.json
 bd1819d7e9860e94613cc3c1c0cd16f398675d9ef9a30b7620b4bb7a6f7cf147  ./docs/projet-gallia.md
 a0071e959736be4094e0bbfbed05fb03c390cad01280f351e5a8369aa41c66ca  ./docs/sources-images.md
-72ae3463c0b604a336924618dec90b297fb9d7de07b9f4f32633588bc3a5c094  ./mission-1-30min/README.md
+ce95b39361fb55a0db3248bd5cb75b65080de0cef3369e01c86e7e74a0d93b66  ./mission-1-30min/README.md
 7dddf7c5b8fd10ee654db8857d75d104b5557889aa5a91fc4ca545ea7c07062f  ./mission-1-30min/THREE-LICENSE.txt
 9d238f72d0ca6cc50112119a0c117a006360d39726674ed926bbaa8b456a19ad  ./mission-1-30min/css/menu-prologue-style.css
 a9d3ca4097413f1713de7958af7a2095c16271d9ea82cb1cd5dc24270bac59d8  ./mission-1-30min/css/pixel-font.css
@@ -42,12 +44,12 @@ c09e197bebe17b64c50baee9cb9829fc0ab7146ba72322f54d31bb8e8c5174fb  ./mission-1-30
 0dd160b948c35cf6f06b945c31eee95c2451a084ea04e59ee9a035d1ebf2f90a  ./mission-1-30min/js/audio-system.js
 8a162a11c60ba1e91793e7e94873a0ead0182f77666268f5e69dc7c6c69911fc  ./mission-1-30min/js/menu-prologue-init.js
 f7199dfd5e242390e09f1261014c4118a4501af3ae65d2fb4ca1eda8a1819ccf  ./mission-1-30min/js/mission-1-content.js
-0b826f3710e1b1295ae2eac1d14dc5a5175fe890793928f5220543d292e8fa46  ./mission-1-30min/js/mission-1-system.js
+21c374a9f9a7f7d204e546711033878ab09cce82f753bf6c2a8a095c2a06f5d9  ./mission-1-30min/js/mission-1-system.js
 aa3ff3f248c439b88eab8b82c47accd27d1e451085d00df38611526a7dc852db  ./mission-1-30min/js/prologue-draw.js
 934d0d5e43a8aa6246a057690f24bb9b799d794f688abc14e0344f4ef5fa0f00  ./mission-1-30min/js/prologue-frames.js
 f41f727dcfc81b1b225e6a5bcd93a6596be7a8d53c43f09c04298cfbaed434e0  ./mission-1-30min/js/rodeur-system.js
 36c351d3a3e99c40d3a861acb8cc503bcc3fd510f9e8c60c61944e788796c0d9  ./mission-1-30min/js/standalone-app-prefix.js
-ec5faa09501e9e15cb60b1291854110d7954fa0d0fc4dd15dbca5ef7f165211e  ./mission-1-30min/js/standalone-helpers.js
+96cbe45deb7fb7e0202e7f3cb80e9b4a77caaa30856364e79eb8758d934fa714  ./mission-1-30min/js/standalone-helpers.js
 9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2  ./mission-1-30min/js/three.r128.min.js
 25a16610a9e8ac76553fc5f5b7f8be74bbf6e169748c8cda1d482c847a5c5c00  ./mission-1-30min/js/village-interactions.js
 995a176034e9a7c75a4288316dbfa14cef29dbde38bce577981acc7c10c1b9bc  ./tests/boss-carcasse-20261227/README.md
@@ -67,6 +69,17 @@ eb2a4617d5d4cfaf3d47169558c6556d7024a0ff98d6f0084c23820d97953447  ./tests/editor
 bf3620944f81bddfecbbd958db47b17febda82202d658251106e4f707e672744  ./tests/editorial-20261227/reports/syntax.json
 d649dd2a0c763860655bd05b1fc8e84bcf152db060c302fc9761b311d3595c1c  ./tests/editorial-20261227/run_countertests.py
 416beae11c7a54cdfbee14bcb753225f2058c80caa16130657d73b339054cb50  ./tests/editorial-20261227/test_editorial.py
+241bd7b7a8ec21587a013cbc8a1fbdaa00c8cfa0e2e1687bdd67d5e796de9c45  ./tests/mere-animation-20261227/README.md
+95ba7022e977515fedb1d2871c6a98037376116b0e66d81c2bd2f85a5f3e4ae9  ./tests/mere-animation-20261227/reports/animation-tests.json
+5967401204ca3973f52c81594d590c043e50841c16f8676ef6bd46b2b8149770  ./tests/mere-animation-20261227/reports/assets-and-render.json
+9e1f78cb756ca984727835dde07a234e13cd116166b240d85a53be958c528c1b  ./tests/mere-animation-20261227/reports/countertests.json
+2ab5347e4acbb788ddabe6d0648ee6d5a4ac14099cee3d5ddbaea70d9bd97f28  ./tests/mere-animation-20261227/reports/dead-rotation.json
+42b3d0730ee1e8a7898e69e31b6b6928b530aa8efcecf90ded12b31554311aad  ./tests/mere-animation-20261227/reports/feedback-tests.json
+d33730b2d35fd5b1e7b74bae717c90c8054734acacafb7816b1c6de444787688  ./tests/mere-animation-20261227/reports/runtime-r5.json
+63345a8cf99fdc35473a7394de4351fc00a1b904fb2dd3af1001ff52be9d1886  ./tests/mere-animation-20261227/reports/syntax.json
+d0d4c5fb6b8a46bcaa5d4c789a80d99bceb61e6468d3a996a1557637cca72dbb  ./tests/mere-animation-20261227/run_countertests.py
+92c942b427a7fe7583eb3a0d7f43abaff4bcbb4d3b9ba36d11f1808080f966d0  ./tests/mere-animation-20261227/test_assets_and_render.py
+c699358aac133939cf2b39e4dd08c9b8cf8a50d01e5b0cd6271fa501644f3ce8  ./tests/mere-animation-20261227/test_mere_animation.js
 d5355e074000121fa92a0082dbce5b0421a46c549affcfe3fd706276a4965b6c  ./tests/pnj-fuyard-20261227/README.md
 466fa58ca997f6f66a70d29722a7043bdb7c1705d5ad51fe791baf736d204fe8  ./tests/pnj-fuyard-20261227/reports/countertests.json
 3a63aab84cf1d3cb3a7c0c3ddb32688e32da832cf3448b32592ac11a919f35d6  ./tests/pnj-fuyard-20261227/reports/dead-rotation.json

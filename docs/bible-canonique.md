@@ -691,6 +691,7 @@ Pour les boss 4 et 5, les compteurs de contres se réinitialisent après chaque 
 
 - **Présentation candidate `37511de4` :** trois frames natives **64 × 80** et palettes existantes conservées. Billboard vivant inchangé à **4 × 5 m** dans une arène `interiorHeight: 7`. À la mort, la frame `dead` est horizontale et persistante à `y=0.08`, sans double rotation, avec l’ordre Euler `YXZ` explicite pour que le yaw ne l’incline pas ; `deadOpaqueBounds [2,38,61,77]` et halo thoracique masqué. `#heart-relic` utilise la cible séparée `digitizedRelic`, 17 × 27 pixels, 222 pixels opaques et sept couleurs existantes. Inspection logicielle seulement, jugement de Ryan requis.
 - **Frappe candidate `groundSlam` :** remplace `embrace` dans cette candidate. Deux mains et deux télégraphes au sol, 25 dégâts même pendant un saut, pose de 0,22 s et rayon de 0,88 m. Les autres mécanismes et les 450 PV sont préservés.
+- **Présentation R6 validée par Ryan :** cinq frames 64 × 80 (`idle`, `walk`, `ashRain`, `groundSlam`, `dead`) issues de la planche validée, palette `surface+fire` de 43 couleurs et **bras intégrés** aux sprites. Les mains 3D séparées restent logiques mais masquées ; le cœur suit une ancre par frame et `walk` exige un déplacement réel. Les mécanismes, le cadavre, la relique, les dialogues et les assets gelés sont inchangés. Inspection logicielle seulement ; transitions, rendu navigateur et contacts des bords sources restent à arbitrer.
 
 **Phase 1, de 100 à 50 % de santé :**
 
@@ -1259,7 +1260,7 @@ Les tempos ci-dessous sont des points de départ à ajuster par playtests.
 | Sujet | Design ou frames validés | Autres références et statut | Règle de production |
 | --- | --- | --- | --- |
 | Valmire | `gen-image://504b3a11` | `gen-image://83454cca`, proposition en attente | Nuit bleue, lueurs orange, village récemment attaqué et Sang Noir strictement noir. |
-| Mère des Cendres | `gen-image://76fb23ff` | `gen-image://625b9973`, proposition historique en attente ; candidate Pages numérisée en trois frames 64 × 80 | Concept validé ; rendu 16 bits de la candidate à valider par Ryan. |
+| Mère des Cendres | `gen-image://76fb23ff` | `gen-image://625b9973`, proposition historique en attente ; candidate Pages R6 numérisée en cinq frames 64 × 80 | Concept validé ; rendu 16 bits de la candidate à valider par Ryan. |
 | Villageois | 24 frames du jeu validées par Ryan | Planches originales locales | Ne plus modifier ces frames ; appliquer le pipeline DA commun aux nouveaux assets. |
 | Villageois aveugle | 6 frames retouchées du jeu validées par Ryan le 22 décembre 2026 | `gen-image://a0c882c7`, référence de travail | Vieux villageois anonyme blessé et aveuglé ; bandana sombre, sale et vieux ; sang humain rouge car non infecté ; Sang Noir strictement noir. Ne plus modifier ses frames. Son dialogue reste un chantier séparé. |
 | Porteur | `gen-image://c97dcf26` | `gen-image://2640339d`, proposition en attente | Chevalier médiéval classique entièrement noir. En première personne, seuls les avant-bras et éléments d’armure prévus sont visibles ; aucune vue externe n’est imposée. |

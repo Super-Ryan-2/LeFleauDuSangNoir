@@ -1,0 +1,707 @@
+{
+  "status": "PASS_LOGICIEL_SEULEMENT",
+  "checksPassed": 72,
+  "checksTotal": 72,
+  "candidate": ".",
+  "baseline": "snapshot 0704541a7fc50f9199f11fc82832681a328e1ebe (chemin local omis)",
+  "sourceBoardSha256": "226e501fc52f5eed6be42cd9aa16d09a863f81b8e4cd8a8d087b97ae7d0be77e",
+  "nativeStripPngSha256": "e505539397e2d077fea2ad69222064f9d0dba3e1595b1e39c7d1b44e2f68f190",
+  "frames": {
+    "idle": {
+      "runs": 1257,
+      "opaquePixels": 1130,
+      "pixelSha256": "0f9349c78216290c404c40cfe1261523ad6f48047f42c3d9e230d76b9f3e594a"
+    },
+    "walk": {
+      "runs": 1125,
+      "opaquePixels": 1048,
+      "pixelSha256": "a9321d2056d2bc337d2b8ece3cfddce39a753ab93a9eb9e3bf6aa0ac796af70b"
+    },
+    "ashRain": {
+      "runs": 1125,
+      "opaquePixels": 1029,
+      "pixelSha256": "9916b58e1c55f3256d49ae62a5c30828a14b300491d4595e346af4b38c96025c"
+    },
+    "groundSlam": {
+      "runs": 1010,
+      "opaquePixels": 946,
+      "pixelSha256": "27909061ec88012bc793aa47e011151ba714e25b74075e182a829d8a2cc77bad"
+    },
+    "dead": {
+      "runs": 863,
+      "opaquePixels": 895,
+      "pixelSha256": "a31a85431f3c9a94a9a7cac2ebb352a987237871ab9e7bd141d80d052d5f8ab8"
+    }
+  },
+  "limits": "Décodage Python et comparaisons statiques seulement. Aucun vrai navigateur, WebGL, GPU, déploiement Pages ou playtest humain. Les limites de bords sources restent divulgées dans le manifeste.",
+  "checks": [
+    {
+      "name": "palette-43-preserved",
+      "status": "PASS",
+      "detail": 43
+    },
+    {
+      "name": "frame-keys-r6",
+      "status": "PASS",
+      "detail": [
+        "idle",
+        "walk",
+        "ashRain",
+        "groundSlam",
+        "dead"
+      ]
+    },
+    {
+      "name": "heart-anchors-r6",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "raster-idle",
+      "status": "PASS",
+      "detail": [
+        64,
+        80
+      ]
+    },
+    {
+      "name": "frame-measures-idle",
+      "status": "PASS",
+      "detail": {
+        "actual": {
+          "runs": 1257,
+          "opaquePixels": 1130,
+          "pixelSha256": "0f9349c78216290c404c40cfe1261523ad6f48047f42c3d9e230d76b9f3e594a"
+        },
+        "expected": {
+          "runs": 1257,
+          "opaquePixels": 1130,
+          "pixelSha256": "0f9349c78216290c404c40cfe1261523ad6f48047f42c3d9e230d76b9f3e594a"
+        }
+      }
+    },
+    {
+      "name": "raster-walk",
+      "status": "PASS",
+      "detail": [
+        64,
+        80
+      ]
+    },
+    {
+      "name": "frame-measures-walk",
+      "status": "PASS",
+      "detail": {
+        "actual": {
+          "runs": 1125,
+          "opaquePixels": 1048,
+          "pixelSha256": "a9321d2056d2bc337d2b8ece3cfddce39a753ab93a9eb9e3bf6aa0ac796af70b"
+        },
+        "expected": {
+          "runs": 1125,
+          "opaquePixels": 1048,
+          "pixelSha256": "a9321d2056d2bc337d2b8ece3cfddce39a753ab93a9eb9e3bf6aa0ac796af70b"
+        }
+      }
+    },
+    {
+      "name": "raster-ashRain",
+      "status": "PASS",
+      "detail": [
+        64,
+        80
+      ]
+    },
+    {
+      "name": "frame-measures-ashRain",
+      "status": "PASS",
+      "detail": {
+        "actual": {
+          "runs": 1125,
+          "opaquePixels": 1029,
+          "pixelSha256": "9916b58e1c55f3256d49ae62a5c30828a14b300491d4595e346af4b38c96025c"
+        },
+        "expected": {
+          "runs": 1125,
+          "opaquePixels": 1029,
+          "pixelSha256": "9916b58e1c55f3256d49ae62a5c30828a14b300491d4595e346af4b38c96025c"
+        }
+      }
+    },
+    {
+      "name": "raster-groundSlam",
+      "status": "PASS",
+      "detail": [
+        64,
+        80
+      ]
+    },
+    {
+      "name": "frame-measures-groundSlam",
+      "status": "PASS",
+      "detail": {
+        "actual": {
+          "runs": 1010,
+          "opaquePixels": 946,
+          "pixelSha256": "27909061ec88012bc793aa47e011151ba714e25b74075e182a829d8a2cc77bad"
+        },
+        "expected": {
+          "runs": 1010,
+          "opaquePixels": 946,
+          "pixelSha256": "27909061ec88012bc793aa47e011151ba714e25b74075e182a829d8a2cc77bad"
+        }
+      }
+    },
+    {
+      "name": "raster-dead",
+      "status": "PASS",
+      "detail": [
+        64,
+        80
+      ]
+    },
+    {
+      "name": "frame-measures-dead",
+      "status": "PASS",
+      "detail": {
+        "actual": {
+          "runs": 863,
+          "opaquePixels": 895,
+          "pixelSha256": "a31a85431f3c9a94a9a7cac2ebb352a987237871ab9e7bd141d80d052d5f8ab8"
+        },
+        "expected": {
+          "runs": 863,
+          "opaquePixels": 895,
+          "pixelSha256": "a31a85431f3c9a94a9a7cac2ebb352a987237871ab9e7bd141d80d052d5f8ab8"
+        }
+      }
+    },
+    {
+      "name": "dead-rle-exact-preserved",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "old-living-frames-replaced",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "preserved-GENERATED_CHARACTER_PALETTE",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "preserved-GENERATED_CHARACTER_FRAMES",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "preserved-GENERATED_CHARACTER_META",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "preserved-MISSION1_HEART_RELIC_FRAME",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "relic-17x27-222-pixels",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "relic-sha-preserved",
+      "status": "PASS",
+      "detail": "d9433702e52704a2431fd8e9ae4d083b6fb46e5b9fb69e8b2284ff1f3d6826af"
+    },
+    {
+      "name": "validated-source-sha",
+      "status": "PASS",
+      "detail": "226e501fc52f5eed6be42cd9aa16d09a863f81b8e4cd8a8d087b97ae7d0be77e"
+    },
+    {
+      "name": "source-proof-exact-png",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "native-proof-source-frames",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "native-proof-dimensions",
+      "status": "PASS",
+      "detail": [
+        320,
+        80
+      ]
+    },
+    {
+      "name": "native-proof-rle-exact",
+      "status": "PASS",
+      "detail": {
+        "actualSha": "f62bf865f5b9f657a1b6a05b9a68814a3425773552e103313cf3a9aa7c325a5e",
+        "expectedSha": "f62bf865f5b9f657a1b6a05b9a68814a3425773552e103313cf3a9aa7c325a5e"
+      }
+    },
+    {
+      "name": "native-proof-frame-idle",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "native-proof-frame-walk",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "native-proof-frame-ashRain",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "native-proof-frame-groundSlam",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "native-proof-frame-dead",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-version-r6",
+      "status": "PASS",
+      "detail": [
+        "1.5.0",
+        "2026-12-27-R6-MERE"
+      ]
+    },
+    {
+      "name": "manifest-embedded-exact",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-candidate-excluded",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-mere-source",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-mere-palette",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-mere-heart-pixels",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-frame-idle",
+      "status": "PASS",
+      "detail": {
+        "declared": {
+          "key": "mission1-mere-idle",
+          "raster": [
+            64,
+            80
+          ],
+          "runs": 1257,
+          "opaquePixels": 1130,
+          "pixelSha256": "0f9349c78216290c404c40cfe1261523ad6f48047f42c3d9e230d76b9f3e594a",
+          "componentCount": 1,
+          "largestComponents": [
+            {
+              "pixels": 1130,
+              "bounds": [
+                12,
+                2,
+                49,
+                76
+              ]
+            }
+          ],
+          "borderOpaquePixels": 0,
+          "heartPixel": [
+            31,
+            23
+          ]
+        },
+        "actual": {
+          "runs": 1257,
+          "opaquePixels": 1130,
+          "pixelSha256": "0f9349c78216290c404c40cfe1261523ad6f48047f42c3d9e230d76b9f3e594a"
+        }
+      }
+    },
+    {
+      "name": "manifest-frame-walk",
+      "status": "PASS",
+      "detail": {
+        "declared": {
+          "key": "mission1-mere-walk",
+          "raster": [
+            64,
+            80
+          ],
+          "runs": 1125,
+          "opaquePixels": 1048,
+          "pixelSha256": "a9321d2056d2bc337d2b8ece3cfddce39a753ab93a9eb9e3bf6aa0ac796af70b",
+          "componentCount": 1,
+          "largestComponents": [
+            {
+              "pixels": 1048,
+              "bounds": [
+                14,
+                3,
+                49,
+                77
+              ]
+            }
+          ],
+          "borderOpaquePixels": 0,
+          "heartPixel": [
+            33,
+            24
+          ]
+        },
+        "actual": {
+          "runs": 1125,
+          "opaquePixels": 1048,
+          "pixelSha256": "a9321d2056d2bc337d2b8ece3cfddce39a753ab93a9eb9e3bf6aa0ac796af70b"
+        }
+      }
+    },
+    {
+      "name": "manifest-frame-ashRain",
+      "status": "PASS",
+      "detail": {
+        "declared": {
+          "key": "mission1-mere-ashRain",
+          "raster": [
+            64,
+            80
+          ],
+          "runs": 1125,
+          "opaquePixels": 1029,
+          "pixelSha256": "9916b58e1c55f3256d49ae62a5c30828a14b300491d4595e346af4b38c96025c",
+          "componentCount": 4,
+          "largestComponents": [
+            {
+              "pixels": 1025,
+              "bounds": [
+                6,
+                2,
+                58,
+                77
+              ]
+            },
+            {
+              "pixels": 2,
+              "bounds": [
+                47,
+                33,
+                47,
+                34
+              ]
+            },
+            {
+              "pixels": 1,
+              "bounds": [
+                29,
+                55,
+                29,
+                55
+              ]
+            },
+            {
+              "pixels": 1,
+              "bounds": [
+                20,
+                24,
+                20,
+                24
+              ]
+            }
+          ],
+          "borderOpaquePixels": 0,
+          "heartPixel": [
+            31,
+            35
+          ]
+        },
+        "actual": {
+          "runs": 1125,
+          "opaquePixels": 1029,
+          "pixelSha256": "9916b58e1c55f3256d49ae62a5c30828a14b300491d4595e346af4b38c96025c"
+        }
+      }
+    },
+    {
+      "name": "manifest-frame-groundSlam",
+      "status": "PASS",
+      "detail": {
+        "declared": {
+          "key": "mission1-mere-groundSlam",
+          "raster": [
+            64,
+            80
+          ],
+          "runs": 1010,
+          "opaquePixels": 946,
+          "pixelSha256": "27909061ec88012bc793aa47e011151ba714e25b74075e182a829d8a2cc77bad",
+          "componentCount": 1,
+          "largestComponents": [
+            {
+              "pixels": 946,
+              "bounds": [
+                2,
+                32,
+                61,
+                77
+              ]
+            }
+          ],
+          "borderOpaquePixels": 0,
+          "heartPixel": [
+            31,
+            47
+          ]
+        },
+        "actual": {
+          "runs": 1010,
+          "opaquePixels": 946,
+          "pixelSha256": "27909061ec88012bc793aa47e011151ba714e25b74075e182a829d8a2cc77bad"
+        }
+      }
+    },
+    {
+      "name": "manifest-frame-dead",
+      "status": "PASS",
+      "detail": {
+        "declared": {
+          "key": "mission1-mere-dead",
+          "raster": [
+            64,
+            80
+          ],
+          "runs": 863,
+          "opaquePixels": 895,
+          "pixelSha256": "a31a85431f3c9a94a9a7cac2ebb352a987237871ab9e7bd141d80d052d5f8ab8",
+          "componentCount": 3,
+          "largestComponents": [
+            {
+              "pixels": 815,
+              "bounds": [
+                2,
+                38,
+                59,
+                77
+              ]
+            },
+            {
+              "pixels": 76,
+              "bounds": [
+                39,
+                58,
+                61,
+                67
+              ]
+            },
+            {
+              "pixels": 4,
+              "bounds": [
+                28,
+                61,
+                29,
+                63
+              ]
+            }
+          ],
+          "borderOpaquePixels": 0,
+          "preservation": "RLE dead R5 exact, cadavre horizontal à y=0.08 et ordre Euler YXZ preserved."
+        },
+        "actual": {
+          "runs": 863,
+          "opaquePixels": 895,
+          "pixelSha256": "a31a85431f3c9a94a9a7cac2ebb352a987237871ab9e7bd141d80d052d5f8ab8"
+        }
+      }
+    },
+    {
+      "name": "manifest-r5-entry-preserved",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-r5-history-preserved",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-file-hash-helperSha256",
+      "status": "PASS",
+      "detail": {
+        "declared": "96cbe45deb7fb7e0202e7f3cb80e9b4a77caaa30856364e79eb8758d934fa714",
+        "actual": "96cbe45deb7fb7e0202e7f3cb80e9b4a77caaa30856364e79eb8758d934fa714"
+      }
+    },
+    {
+      "name": "manifest-file-hash-systemSha256",
+      "status": "PASS",
+      "detail": {
+        "declared": "21c374a9f9a7f7d204e546711033878ab09cce82f753bf6c2a8a095c2a06f5d9",
+        "actual": "21c374a9f9a7f7d204e546711033878ab09cce82f753bf6c2a8a095c2a06f5d9"
+      }
+    },
+    {
+      "name": "manifest-file-hash-sourceSvgSha256",
+      "status": "PASS",
+      "detail": {
+        "declared": "61d2546d7edc0356117fbba7e3abdd9310e7352020b65d7f4b58a3caec5eea73",
+        "actual": "61d2546d7edc0356117fbba7e3abdd9310e7352020b65d7f4b58a3caec5eea73"
+      }
+    },
+    {
+      "name": "manifest-file-hash-nativeSvgSha256",
+      "status": "PASS",
+      "detail": {
+        "declared": "1cd271a0977e59db799e59bb5b1d68d2c52fc44a1117a1badb2c8107f344d7f4",
+        "actual": "1cd271a0977e59db799e59bb5b1d68d2c52fc44a1117a1badb2c8107f344d7f4"
+      }
+    },
+    {
+      "name": "manifest-browser-limit",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest-source-limits",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "mechanics-source-preserved-groundSlamHandTargets",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "mechanics-source-preserved-chooseBossAttack",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "mechanics-source-preserved-executeBossAttack",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "mapping-source-r6",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "hands-logically-preserved-visually-hidden",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "html-exact-preserved",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "twelve-scripts-order",
+      "status": "PASS",
+      "detail": 12
+    },
+    {
+      "name": "runtime-color-set-preserved",
+      "status": "PASS",
+      "detail": {
+        "added": [],
+        "removed": []
+      }
+    },
+    {
+      "name": "documentation-docs/DA-PIPELINE.md-2026-12-27-R6-MERE",
+      "status": "PASS",
+      "detail": "2026-12-27-R6-MERE"
+    },
+    {
+      "name": "documentation-docs/DA-PIPELINE.md-ashRain",
+      "status": "PASS",
+      "detail": "ashRain"
+    },
+    {
+      "name": "documentation-docs/DA-PIPELINE.md-bras intégrés",
+      "status": "PASS",
+      "detail": "bras intégrés"
+    },
+    {
+      "name": "documentation-docs/bible-canonique.md-cinq frames 64 × 80",
+      "status": "PASS",
+      "detail": "cinq frames 64 × 80"
+    },
+    {
+      "name": "documentation-docs/bible-canonique.md-ashRain",
+      "status": "PASS",
+      "detail": "ashRain"
+    },
+    {
+      "name": "documentation-docs/bible-canonique.md-bras intégrés",
+      "status": "PASS",
+      "detail": "bras intégrés"
+    },
+    {
+      "name": "documentation-docs/audit-synchronisation.md-R6-MERE",
+      "status": "PASS",
+      "detail": "R6-MERE"
+    },
+    {
+      "name": "documentation-docs/audit-synchronisation.md-69/69",
+      "status": "PASS",
+      "detail": "69/69"
+    },
+    {
+      "name": "documentation-docs/audit-synchronisation.md-contre-tests",
+      "status": "PASS",
+      "detail": "contre-tests"
+    },
+    {
+      "name": "documentation-docs/index-references-DA.md-mere-animation-native-r6.svg",
+      "status": "PASS",
+      "detail": "mere-animation-native-r6.svg"
+    },
+    {
+      "name": "documentation-docs/index-references-DA.md-mere-poses-ciblees-validees-20261227.svg",
+      "status": "PASS",
+      "detail": "mere-poses-ciblees-validees-20261227.svg"
+    },
+    {
+      "name": "documentation-mission-1-30min/README.md-ashRain",
+      "status": "PASS",
+      "detail": "ashRain"
+    },
+    {
+      "name": "documentation-mission-1-30min/README.md-bras intégrés",
+      "status": "PASS",
+      "detail": "bras intégrés"
+    },
+    {
+      "name": "documentation-mission-1-30min/README.md-walk",
+      "status": "PASS",
+      "detail": "walk"
+    }
+  ],
+  "reportSanitization": "Copie portable après exécution : seuls les chemins locaux sont remplacés par des repères relatifs ; résultats et compteurs inchangés."
+}

@@ -105,6 +105,15 @@ Ce changement d’interface ne modifie ni les familles DA, ni les assets gelés,
 - La porte reste ouverte pendant la traversée puis se referme une fois. Aucun intérieur jouable, asset, dialogue, couleur ou mécanique n’est ajouté. Pause, reset, hors écran, persistance et retour de zone sont couverts. Une mort pendant la traversée annule la cachette ; si le seuil est déjà franchi, la résolution de collision replace le corps à **0,22 m devant la façade** et synchronise sa position logique.
 - Preuves logicielles : test ciblé **28/28**, runtimes R3, R4 et R5 **341/341 chacun**, syntaxe **12/12**, feedback **90/90**, rotation du cadavre **65/65** et contre-tests **9/9**, dont **7/7 mutations détectées**. Les compteurs sont distincts et non additifs. Ces simulations ne valident ni WebGL, ni le rendu réel, ni les performances, ni le JavaScript servi par Pages.
 
+
+## Candidate Pages : animation R6 de la Mère des Cendres
+
+- Ryan a validé la planche dérivée puis demandé son intégration. La source conserve le PNG exact de SHA-256 `226e501fc52f5eed6be42cd9aa16d09a863f81b8e4cd8a8d087b97ae7d0be77e`, avec `gen-image://ed2f9800` pour `idle`, `walk` et `ashRain`, `gen-image://629e859f` pour `groundSlam`, et le design original `gen-image://76fb23ff`. L’ancienne entrée R5 est conservée dans `mission1Candidate.mereAnimation.supersededR5Entry`.
+- Le manifeste passe en **1.5.0**, révision **2026-12-27-R6-MERE**. La Mère utilise cinq frames natives **64 × 80** : `idle`, `walk`, `ashRain`, `groundSlam` et `dead`, avec la palette `surface+fire` de **43 couleurs**, Bayer 4×4, RLE hors ligne et `daRawFill`, sans `px()` ni requantification runtime. La frame `dead` et la relique sont préservées exactement.
+- Les **bras intégrés** aux sprites remplacent visuellement les mains 3D séparées, dont les groups logiques sont conservés mais masqués. Le mapping utilise `walk` seulement après un déplacement réel mesuré, `ashRain` pendant `rain`, `sweep` et `fireline`, `groundSlam` pendant le windup et la pose d’impact, puis `idle` sinon. L’ancre du cœur suit chaque frame. Les dégâts, timings, cibles logiques, 450 PV, deux invocations et télégraphes ne changent pas.
+- Les cinq PNG extraits du RLE réel ont été ouverts et inspectés logiciellement. Limites sources conservées : les doigts d’`ashRain` touchent le bord haut du quadrant, les griffes du pied gauche de `groundSlam` touchent le bord gauche, et trois petites composantes isolées de un à deux pixels subsistent dans `ashRain`. Aucun pixel manquant n’a été inventé.
+- Preuves logicielles distinctes et non additives : test ciblé **69/69**, syntaxe **12/12**, runtime R5 simulé **341/341**, rotation du cadavre **65/65** et feedback applicable sans baseline obsolète **84/84**. Les rapports d’assets et de contre-tests sont dans `tests/mere-animation-20261227/reports/`. Aucun vrai navigateur, WebGL, GPU ou playtest humain n’est validé. Les anciens harnais R3/R4/R5 qui imposent l’ancien helper, le système inchangé et le manifeste R5 sont non applicables sans arbitrage.
+
 ## Familles et exceptions
 
 - `surface` : décors, props, épée et textures procédurales générales ; 32 couleurs fixes.

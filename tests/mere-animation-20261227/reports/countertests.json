@@ -1,0 +1,188 @@
+{
+  "status": "PASS_SOFTWARE_ONLY",
+  "candidate": ".",
+  "baseline": "snapshot 0704541a7fc50f9199f11fc82832681a328e1ebe (chemin local omis)",
+  "sourceBoardSha256": "226e501fc52f5eed6be42cd9aa16d09a863f81b8e4cd8a8d087b97ae7d0be77e",
+  "witness": {
+    "status": "PASS",
+    "targeted": {
+      "returnCode": 0,
+      "checksPassed": 69,
+      "checksTotal": 69,
+      "status": "PASS_SOFTWARE_ONLY"
+    },
+    "assets": {
+      "returnCode": 0,
+      "checksPassed": 72,
+      "checksTotal": 72,
+      "status": "PASS_LOGICIEL_SEULEMENT"
+    }
+  },
+  "mutationsDetected": 10,
+  "mutationsTotal": 10,
+  "candidateProtectedFilesUnchanged": true,
+  "countertests": [
+    {
+      "name": "walk-sans-deplacement",
+      "kind": "node",
+      "expectedFailure": "mapping-idle",
+      "status": "DETECTED",
+      "returnCode": 1,
+      "detail": {
+        "checksPassed": 55,
+        "checksTotal": 59,
+        "failedNames": [
+          "mapping-idle",
+          "heart-anchor-idle",
+          "idle-without-displacement",
+          "idle-when-collision-blocks-movement"
+        ]
+      },
+      "output": "{\n  \"status\": \"FAIL\",\n  \"checksPassed\": 55,\n  \"checksTotal\": 59,\n  \"failed\": [\n    \"mapping-idle\",\n    \"heart-anchor-idle\",\n    \"idle-without-displacement\",\n    \"idle-when-collision-blocks-movement\"\n  ],\n  \"executionError\": null,\n  \"reportPath\": \"<répertoire-temporaire>/walk-sans-deplacement.json\"\n}\n\n(node:10213) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+    },
+    {
+      "name": "ancre-coeur-fixe",
+      "kind": "node",
+      "expectedFailure": "heart-anchor-walk",
+      "status": "DETECTED",
+      "returnCode": 1,
+      "detail": {
+        "checksPassed": 53,
+        "checksTotal": 59,
+        "failedNames": [
+          "heart-anchor-walk",
+          "heart-anchor-ashRain-rain",
+          "heart-anchor-ashRain-sweep",
+          "heart-anchor-ashRain-fireline",
+          "heart-anchor-groundSlam-groundSlam",
+          "heart-anchor-groundSlam-impact"
+        ]
+      },
+      "output": "{\n  \"status\": \"FAIL\",\n  \"checksPassed\": 53,\n  \"checksTotal\": 59,\n  \"failed\": [\n    \"heart-anchor-walk\",\n    \"heart-anchor-ashRain-rain\",\n    \"heart-anchor-ashRain-sweep\",\n    \"heart-anchor-ashRain-fireline\",\n    \"heart-anchor-groundSlam-groundSlam\",\n    \"heart-anchor-groundSlam-impact\"\n  ],\n  \"executionError\": null,\n  \"reportPath\": \"<répertoire-temporaire>/ancre-coeur-fixe.json\"\n}\n\n(node:10221) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+    },
+    {
+      "name": "mapping-pluie-supprime",
+      "kind": "node",
+      "expectedFailure": "mapping-rain",
+      "status": "DETECTED",
+      "returnCode": 1,
+      "detail": {
+        "checksPassed": 53,
+        "checksTotal": 59,
+        "failedNames": [
+          "mapping-rain",
+          "heart-anchor-ashRain-rain",
+          "mapping-sweep",
+          "heart-anchor-ashRain-sweep",
+          "mapping-fireline",
+          "heart-anchor-ashRain-fireline"
+        ]
+      },
+      "output": "{\n  \"status\": \"FAIL\",\n  \"checksPassed\": 53,\n  \"checksTotal\": 59,\n  \"failed\": [\n    \"mapping-rain\",\n    \"heart-anchor-ashRain-rain\",\n    \"mapping-sweep\",\n    \"heart-anchor-ashRain-sweep\",\n    \"mapping-fireline\",\n    \"heart-anchor-ashRain-fireline\"\n  ],\n  \"executionError\": null,\n  \"reportPath\": \"<répertoire-temporaire>/mapping-pluie-supprime.json\"\n}\n\n(node:10229) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+    },
+    {
+      "name": "pose-impact-groundslam-supprimee",
+      "kind": "node",
+      "expectedFailure": "mapping-groundSlam-impact",
+      "status": "DETECTED",
+      "returnCode": 1,
+      "detail": {
+        "checksPassed": 55,
+        "checksTotal": 59,
+        "failedNames": [
+          "mapping-groundSlam-impact",
+          "heart-anchor-groundSlam-impact",
+          "groundSlam-pose-022",
+          "groundSlam-pose-remaining-012"
+        ]
+      },
+      "output": "{\n  \"status\": \"FAIL\",\n  \"checksPassed\": 55,\n  \"checksTotal\": 59,\n  \"failed\": [\n    \"mapping-groundSlam-impact\",\n    \"heart-anchor-groundSlam-impact\",\n    \"groundSlam-pose-022\",\n    \"groundSlam-pose-remaining-012\"\n  ],\n  \"executionError\": null,\n  \"reportPath\": \"<répertoire-temporaire>/pose-impact-groundslam-supprimee.json\"\n}\n\n(node:10237) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+    },
+    {
+      "name": "mains-3d-visibles",
+      "kind": "node",
+      "expectedFailure": "hands-hidden-rain",
+      "status": "DETECTED",
+      "returnCode": 1,
+      "detail": {
+        "checksPassed": 52,
+        "checksTotal": 59,
+        "failedNames": [
+          "hands-hidden-rain",
+          "hands-hidden-sweep",
+          "hands-hidden-fireline",
+          "hands-hidden-groundSlam",
+          "hands-hidden-groundSlam-impact",
+          "groundSlam-hands-hidden-at-impact",
+          "groundSlam-pose-expires"
+        ]
+      },
+      "output": "{\n  \"status\": \"FAIL\",\n  \"checksPassed\": 52,\n  \"checksTotal\": 59,\n  \"failed\": [\n    \"hands-hidden-rain\",\n    \"hands-hidden-sweep\",\n    \"hands-hidden-fireline\",\n    \"hands-hidden-groundSlam\",\n    \"hands-hidden-groundSlam-impact\",\n    \"groundSlam-hands-hidden-at-impact\",\n    \"groundSlam-pose-expires\"\n  ],\n  \"executionError\": null,\n  \"reportPath\": \"<répertoire-temporaire>/mains-3d-visibles.json\"\n}\n\n(node:10245) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+    },
+    {
+      "name": "frame-dead-mutee",
+      "kind": "assets",
+      "expectedFailure": "frame-measures-dead",
+      "status": "DETECTED",
+      "returnCode": 1,
+      "detail": {
+        "assertionDetected": true
+      },
+      "output": "\nASSERTION: frame-measures-dead: {'actual': {'runs': 863, 'opaquePixels': 895, 'pixelSha256': '4093da97df2f0e0974eff95c2ae63086c6cb6352c1b0c2a1c1753dc8ae93b4b9'}, 'expected': {'runs': 863, 'opaquePixels': 895, 'pixelSha256': 'a31a85431f3c9a94a9a7cac2ebb352a987237871ab9e7bd141d80d052d5f8ab8'}}\n"
+    },
+    {
+      "name": "relique-mutee",
+      "kind": "assets",
+      "expectedFailure": "preserved-MISSION1_HEART_RELIC_FRAME",
+      "status": "DETECTED",
+      "returnCode": 1,
+      "detail": {
+        "assertionDetected": true
+      },
+      "output": "\nASSERTION: preserved-MISSION1_HEART_RELIC_FRAME: None\n"
+    },
+    {
+      "name": "manifeste-desynchronise",
+      "kind": "assets",
+      "expectedFailure": "manifest-embedded-exact",
+      "status": "DETECTED",
+      "returnCode": 1,
+      "detail": {
+        "assertionDetected": true
+      },
+      "output": "\nASSERTION: manifest-embedded-exact: None\n"
+    },
+    {
+      "name": "preuve-native-mutee",
+      "kind": "assets",
+      "expectedFailure": "native-proof-rle-exact",
+      "status": "DETECTED",
+      "returnCode": 1,
+      "detail": {
+        "assertionDetected": true
+      },
+      "output": "\nASSERTION: native-proof-rle-exact: {'actualSha': 'f6512838723ddcf026d608e88b70a6939facc20a04e9e49228e61bc12f85826a', 'expectedSha': 'f62bf865f5b9f657a1b6a05b9a68814a3425773552e103313cf3a9aa7c325a5e'}\n"
+    },
+    {
+      "name": "nearest-desactive",
+      "kind": "node",
+      "expectedFailure": "mere-nearest-idle",
+      "status": "DETECTED",
+      "returnCode": 1,
+      "detail": {
+        "checksPassed": 54,
+        "checksTotal": 59,
+        "failedNames": [
+          "mere-nearest-idle",
+          "mere-nearest-walk",
+          "mere-nearest-ashRain",
+          "mere-nearest-groundSlam",
+          "mere-nearest-dead"
+        ]
+      },
+      "output": "{\n  \"status\": \"FAIL\",\n  \"checksPassed\": 54,\n  \"checksTotal\": 59,\n  \"failed\": [\n    \"mere-nearest-idle\",\n    \"mere-nearest-walk\",\n    \"mere-nearest-ashRain\",\n    \"mere-nearest-groundSlam\",\n    \"mere-nearest-dead\"\n  ],\n  \"executionError\": null,\n  \"reportPath\": \"<répertoire-temporaire>/nearest-desactive.json\"\n}\n\n(node:10257) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+    }
+  ],
+  "limits": "Mutations dans des copies temporaires et simulations Node/Python seulement. Aucun vrai navigateur, WebGL, GPU, déploiement Pages ou playtest humain. Les témoins et mutations sont comptés séparément, sans addition des méta-contrôles.",
+  "reportSanitization": "Copie portable après exécution : seuls les chemins locaux sont remplacés par des repères relatifs ; résultats et compteurs inchangés."
+}
