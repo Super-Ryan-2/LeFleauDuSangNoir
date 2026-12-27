@@ -1,5 +1,5 @@
 965b3b0e189b3e4ab7a4ab23bba1a82f943e2cc89150202a69dbbde169330e2b  ./AGENTS.md
-3ee1dd3f4846033bea5d71e8b629aa3063d12a8ca4c4e6085f8f4b7744625a41  ./LeFleauDuSangNoir-Mission1-30min.html
+b3f2fbde0548687109a13f33190a025e7ada71827000eee1312a38681553df53  ./LeFleauDuSangNoir-Mission1-30min.html
 77b61510496ee0e326ea46e6a16cdeb4507a1a17f6dc377b8e430ad5fb359247  ./LeFléauDuSangNoir.html
 1a042e1a271e3f16f2b82cb8add50264fddf49c9e95c68a605913f03bf6f5c4c  ./Mission 1/dialogue-villageois-aveugle.md
 be33b96d05167d2f2728737b2002c077efcea0dded20478bab13d04810ded15c  ./README.md
@@ -25,9 +25,9 @@ f7a5c18e8305b2a649c3e1b4b340ee8bd74c5ec9b61095a2f0c7879a1a014268  ./assets/image
 7dcc56412aad06085e98437975293cd646bfe4182aa6755e0244ca02af3e6070  ./assets/images/References/02 - Valmire nocturne - design validé.jpg
 9c55458f26e2af496604bc9946aca43abc86f07ca6cc1c7befcebcd86662bc97  ./assets/images/References/03 - Porteur du Fléau - design validé.jpg
 61002fc09038f370a3c2f0fcc8b88a5fa3107df3a980f8b4da80bfc3969889fa  ./assets/images/References/04 - Sir Lucian - design validé.jpg
-b7298193e32edad555771d9bfc70f2c9167a605ead1ccad54ce606f9adaed62a  ./docs/DA-PIPELINE.md
-6f2c736ca5b983e8017b391fec0e5bbfd3573a1fd54abc74d974046f5ec48d5b  ./docs/audit-synchronisation.md
-f0a0ab40a6b671b5c2fb1d145085da87975d18adc6fa93ada355c11fc43223f4  ./docs/bible-canonique.md
+1615cbf11861a7cad80df9760bf9b0f96806b0de6effcb4967d51602f233cf5f  ./docs/DA-PIPELINE.md
+30fbdea45540d77da0e35f984bb2ae364b9aea91dbb29f8a8a5efbbb9293e3b2  ./docs/audit-synchronisation.md
+b7e82f84032097942dc8d25880ab3b2f898e2f11f056f16b4ac6dc53bf5b2e49  ./docs/bible-canonique.md
 ba50408da7fa6b9c094663651e6775832bd16ff8c7b552454d54f0488606b44f  ./docs/da-manifest.json
 5f345de85922faed6c1caad218259c2aa207256ddd07155071e46034be7a6613  ./docs/index-references-DA.md
 0152515ae10750bace0841ff0d4e39565135fd50f6d411f0d621cdd4800cddcc  ./docs/mission-1-30min-audit.md
@@ -40,8 +40,8 @@ a0071e959736be4094e0bbfbed05fb03c390cad01280f351e5a8369aa41c66ca  ./docs/sources
 a9d3ca4097413f1713de7958af7a2095c16271d9ea82cb1cd5dc24270bac59d8  ./mission-1-30min/css/pixel-font.css
 ba91d41991715db2635e3aa30635f6651df2d3d63bbe8d4994d50ea857373a78  ./mission-1-30min/js/arrival-system.js
 0dd160b948c35cf6f06b945c31eee95c2451a084ea04e59ee9a035d1ebf2f90a  ./mission-1-30min/js/audio-system.js
-bc7fdb2a92007e4ae7c53f109eee05172e48c84165cdeb7279d6999476532bb0  ./mission-1-30min/js/menu-prologue-init.js
-65bb86ab9c95cd6280670b795eb1a52b3dd63e1c0874b1cec2bf41919f243759  ./mission-1-30min/js/mission-1-content.js
+8a162a11c60ba1e91793e7e94873a0ead0182f77666268f5e69dc7c6c69911fc  ./mission-1-30min/js/menu-prologue-init.js
+f7199dfd5e242390e09f1261014c4118a4501af3ae65d2fb4ca1eda8a1819ccf  ./mission-1-30min/js/mission-1-content.js
 3186fbfdefdf747adae03f6a4422c2571c23e27023603ae2a5bfb7f001878815  ./mission-1-30min/js/mission-1-system.js
 aa3ff3f248c439b88eab8b82c47accd27d1e451085d00df38611526a7dc852db  ./mission-1-30min/js/prologue-draw.js
 934d0d5e43a8aa6246a057690f24bb9b799d794f688abc14e0344f4ef5fa0f00  ./mission-1-30min/js/prologue-frames.js
@@ -50,6 +50,14 @@ f41f727dcfc81b1b225e6a5bcd93a6596be7a8d53c43f09c04298cfbaed434e0  ./mission-1-30
 ec5faa09501e9e15cb60b1291854110d7954fa0d0fc4dd15dbca5ef7f165211e  ./mission-1-30min/js/standalone-helpers.js
 9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2  ./mission-1-30min/js/three.r128.min.js
 25a16610a9e8ac76553fc5f5b7f8be74bbf6e169748c8cda1d482c847a5c5c00  ./mission-1-30min/js/village-interactions.js
+b3eb6a5e574864969f9bd3b6271319b7249db5cfa7f275c6deba7318ac745753  ./tests/editorial-20261227/README.md
+eb2a4617d5d4cfaf3d47169558c6556d7024a0ff98d6f0084c23820d97953447  ./tests/editorial-20261227/reports/countertests.json
+05fe7d5b78787e2c6610dede5adcb8b99f9134f86025d623cbc1b47436475afb  ./tests/editorial-20261227/reports/editorial-tests.json
+555cd33283b623c3e2b881c1a380103ae58bf7b2b9fe06bcbb7187415f2b0991  ./tests/editorial-20261227/reports/feedback-tests.json
+6172be948fc8d6402169a20b43f17f5a67aebd8df2948134e94c5a1a2fad6488  ./tests/editorial-20261227/reports/runtime-tests.json
+bf3620944f81bddfecbbd958db47b17febda82202d658251106e4f707e672744  ./tests/editorial-20261227/reports/syntax.json
+d649dd2a0c763860655bd05b1fc8e84bcf152db060c302fc9761b311d3595c1c  ./tests/editorial-20261227/run_countertests.py
+416beae11c7a54cdfbee14bcb753225f2058c80caa16130657d73b339054cb50  ./tests/editorial-20261227/test_editorial.py
 ebd0557022f8dfa2a04e523710e0b89c5053c5c65ee3bddea4d76dfa811a72f8  ./tests/r3/README.md
 61c3333dc577f075f4e6babc398c716c61f08f4a929f0e5b677c9dfd157d4f97  ./tests/r3/render_rodeur_r3.py
 9f4436e345a1072b742383d35deb1ef35231c5ef627944c6fd60c14056a6a32b  ./tests/r3/reports/asset-tests.json

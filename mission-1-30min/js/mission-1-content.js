@@ -111,7 +111,7 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
       }),
       m1Target("door-man", "ÉCOUTER L’HOMME DERRIÈRE LA PORTE", 3.0, -6.2, "door", {
         flag: "doorMan", required: true, visibleIf: ["house3Complete"], hideIcon: true,
-        pages: [m1Page("Homme derrière la porte", "Nous attendions le chevalier du roi. Pas toi.")]
+        pages: [m1Page("Homme derrière la porte", "Nous attendions le chevalier du roi.")]
       }),
       m1Target("door-shadow", "ÉCOUTER LA PORTE SANS LUMIÈRE", -3.0, -11.0, "door", {
         flag: "doorShadow", required: true, visibleIf: ["house3Complete"], hideIcon: true,
@@ -164,7 +164,7 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
         flag: "house1Hearth", required: true, radius: 2.5,
         pages: [
           m1Page("Foyer froid", "[ la soupe a brûlé bien après le départ des habitants. Une cuillère est encore plantée dans la croûte ]"),
-          m1Page("Trace sur le mur", "[ une trainée noire monte contre la pente du mur, puis s’arrête net au niveau d’une botte ]")
+          m1Page("Trace sur le mur", "[ une traînée noire monte contre la pente du mur, puis s’arrête net au niveau d’une botte ]")
         ]
       }),
       m1Target("house1-lamp", "EXAMINER LA LAMPE GRÉSILLANTE", -70.715, -6.5, "lamp", {
@@ -238,7 +238,7 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
       }),
       m1Target("house2-doll", "RAMASSER LE JOUET OPTIONNEL", -130.85, -5.85, "clue", {
         flag: "dollPicked", optional: true, y: 0.35, radius: 2.8, yaw: Math.PI / 2,
-        pages: [m1Page("Jouet de chiffon", "[ un petit chevalier sans visage git sous la table. Le ramasser ne donne aucun pouvoir ]")]
+        pages: [m1Page("Jouet de chiffon", "[ un petit chevalier sans visage gît sous la table. Le ramasser ne donne aucun pouvoir ]")]
       }),
       m1Target("house2-doll-return", "POSER LE JOUET SUR LA TABLE", -131.085, -7.25, "clue", {
         flag: "dollReturned", optional: true, visibleIf: ["dollPicked"], hiddenIf: ["dollReturned"], y: 0.89, radius: 2.8, yaw: Math.PI / 2,

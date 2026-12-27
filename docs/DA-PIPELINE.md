@@ -97,7 +97,7 @@ Ce changement d’interface ne modifie ni les familles DA, ni les assets gelés,
 - Trois nouveaux iris gauches reposent sur le brun de visage R4 existant `#493833` : `rodeur-front-0`, `rodeur-front-2` et `rodeur-front-attack`, coordonnée `[22,8]`. Ces trois supports sont des avertissements explicitement documentés et autorisés sans nouvelle couleur, pas un PASS artistique masqué.
 - Le manifeste passe en **1.4.0**, révision **2026-12-27-R5**. Les entrées R4 restent comme historique. Preuves fraîches sur le snapshot R5 : syntaxe **12/12**, assets **752/752** en `PASS_LOGICIEL_SEULEMENT_AVEC_3_AVERTISSEMENTS`, runtime simulé **338/338**, contre-tests R5 **12/12**, feedback **90/90** et contre-tests feedback **21/21**. Ces compteurs sont distincts et non additifs.
 - La [planche native R5](../assets/images/Jeu/planche-rodeurs-r5.svg) est régénérée par `tests/r5/render_rodeur_r5.py` depuis les frames du build. Sa régénération est identique et ses quatre PNG ont été ouverts et inspectés comme rendus logiciels. Le décalage y est visible, sans œil de dos. Cela ne prouve ni le rendu WebGL, ni le cadrage dans le navigateur, ni l’acceptation artistique.
-- Aucun dialogue n’est modifié dans ce chantier visuel. L’inventaire des textes implémentés et l’arbitrage de « Nous attendions le chevalier du roi. Pas toi. » sont traités séparément.
+- Aucun dialogue n’est modifié dans ce chantier visuel R5. L’arbitrage éditorial du 27 décembre 2026 est appliqué séparément dans `door-man`, avec synchronisation de la bible et de l’audit ; l’indice `house2-table` reste inchangé.
 
 ## Familles et exceptions
 

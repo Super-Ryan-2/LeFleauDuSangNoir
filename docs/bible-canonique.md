@@ -144,9 +144,9 @@ Le joueur traverse trois maisons. Les villageois se terrent et fuient lorsqu’i
 
 Derrière une porte, un homme lui parle :
 
-> Nous attendions le chevalier du roi. Pas toi.
+> Nous attendions le chevalier du roi.
 
-Le joueur peut interpréter cette hostilité comme la peur, la colère ou la corruption du villageois. Dans la réalité, l’homme vient de distinguer le Porteur de Lucian.
+Le joueur peut y voir de l’espoir, de la peur ou une simple inquiétude. La phrase ne confirme ni l’identité du chevalier attendu ni celle du joueur. Après le twist, elle peut évoquer rétrospectivement des villageois qui attendaient Lucian alors que le Porteur était déjà présent, sans lever l’ambiguïté pendant la mission 1.
 
 Dans une autre maison, une flaque de sang noir suit une pente ascendante pour toucher la botte du joueur. Lorsque celui-ci recule, le sang se retire. Une lampe grésille au même moment, offrant une explication immédiate et rassurante.
 

@@ -155,6 +155,17 @@ Les commits `9a93ee0` et `4268e1e` constituent le socle de la passe précédente
 - **Limites :** simulations Node/Python, DOM, THREE, canvas et renderer factices. Aucun vrai navigateur, WebGL interactif, GPU, appareil physique, mesure de performance, écoute réelle ou validation artistique. Le design global des Rôdeurs reste en attente.
 - **Statut :** `PUBLISHED_PASS_PARTIAL_SOFTWARE_ONLY_AVEC_ECHEC_DU_HARNAIS_LOCAL`. Le harnais `tests/test-mere-assets.js` et son échec connu après 34 contrôles sont inchangés. Aucun playtest humain n’est demandé. Le périmètre de validation humaine R3 reste à arbitrer sans élargir silencieusement les six points PC et le point tactile déjà définis.
 
+### 16. P1 : arbitrage éditorial de `door-man` et coquilles de la candidate
+
+- **Source :** capture et demande directe de Ryan du 27 décembre 2026, inventaire des textes implémentés du prologue et de la mission 1, puis arbitrage explicite de Ryan.
+- **Constat :** dans « Nous attendions le chevalier du roi. Pas toi. », le rejet « Pas toi » révélait trop tôt que le joueur n’était pas le chevalier attendu et affaiblissait le twist. Sept coquilles de la candidate ont également été relevées.
+- **Action :** `door-man` devient exactement « Nous attendions le chevalier du roi. ». La bible ne confirme plus à ce stade ni l’identité du chevalier attendu ni celle du joueur ; elle conserve seulement une résonance rétrospective possible après le twist. Le Porteur et Lucian restent deux personnages distincts.
+- **Corrections approuvées :** `FIALES` vers `FIOLES` à trois endroits, `CONSULTES` vers `CONSULTE`, `CONE` vers `CÔNE`, `trainée` vers `traînée` et `git` vers `gît` dans le jouet de chiffon. La référence R5 dans `DA-PIPELINE.md` est synchronisée.
+- **Périmètre conservé :** l’indice `house2-table`, les deux textes de la cachette `house1-hide`, le prototype Mael, les cinq pages de l’Aveugle, le prologue et l’affichage initial `PROGRESSION 0/11` ne changent pas. Aucun kill, FPS, arme à feu, voix, asset, palette ou mécanique n’est ajouté.
+- **Validation :** syntaxe **12/12**, contrôles éditoriaux réversibles **47/47**, mutations jetables **8/8 détectées** avec témoin candidate PASS, runtime Node simulé **338/338** et feedback logiciel **84/84** sans comparaison à une baseline. La préservation exacte des fichiers est couverte séparément par les 47 contrôles éditoriaux. Les rapports sont dans `tests/editorial-20261227/reports/` ; ces compteurs sont distincts et non additifs.
+- **Limites :** ces contrôles ne prouvent ni le rendu dans un vrai navigateur, ni la lisibilité humaine, ni le déploiement Pages. Le harnais historique `tests/test-mere-assets.js` et son échec de schéma connu restent inchangés.
+- **Statut :** arbitrage appliqué et canon synchronisé, sans validation artistique ou navigateur déclarée.
+
 ## Vérifications structurelles et chiffrées
 
 - Les **21 sections** du canvas sont présentes, avec le prologue, les **six missions**, les crédits, les dialogues, les plans, le bestiaire, les six boss, les contrôles, les statistiques, les cinq vertical slices, les assets et les critères de production.

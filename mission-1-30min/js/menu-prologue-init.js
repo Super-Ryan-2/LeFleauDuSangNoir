@@ -916,7 +916,7 @@ function init() {
         updateHealthView();
       } else if (event.type === "checkpoint") {
         playerHealth = event.maxHp;
-        showCombatMessage(`CHECKPOINT · ${event.id.toUpperCase()} · FIALES RECHARGÉES`, 1.5);
+        showCombatMessage(`CHECKPOINT · ${event.id.toUpperCase()} · FIOLES RECHARGÉES`, 1.5);
         updateHealthView();
       } else if (event.type === "respawn") {
         camera.position.set(event.x, 1.6, event.z);
@@ -971,7 +971,7 @@ function init() {
         audio.playHeartbeat();
       } else if (event.type === "complete") {
         missionComplete = true;
-        showCombatMessage("VERTICAL SLICE TERMINÉE · CONSULTES LES STATISTIQUES EN PAUSE", 3);
+        showCombatMessage("VERTICAL SLICE TERMINÉE · CONSULTE LES STATISTIQUES EN PAUSE", 3);
       }
     });
     if (confirmedHits > 0) {
@@ -1689,7 +1689,7 @@ function init() {
     const telegraph = mission.getNearestTelegraph();
     const labels = {
       rodeur: "! · BRAS LEVÉ · RECULE",
-      sweep: "! · BALAYAGE · SAUTE OU SORS DU CONE",
+      sweep: "! · BALAYAGE · SAUTE OU SORS DU CÔNE",
       rain: "! · PLUIE DE CENDRE · QUITTE LES ANNEAUX",
       groundSlam: "! · FRAPPE DES DEUX MAINS · QUITTE LES CERCLES",
       fireline: "! · LIGNE DE FEU · CHANGE D’AXE"
@@ -1715,7 +1715,7 @@ function init() {
     missionProgress.textContent = `PROGRESSION ${state.progress.required}/${state.progress.requiredTotal} · SECONDAIRES ${state.progress.optional}/${state.progress.optionalTotal}`;
     const healLabel = mobileMode ? "SOIN" : "R";
     const dashLabel = mobileMode ? "DASH" : "MAJ";
-    fioleStatus.textContent = `${healLabel} · FIALES ${state.fioles}/2${state.healTimer > 0 ? ` · SOIN ${state.healTimer.toFixed(1)} S` : ""}`;
+    fioleStatus.textContent = `${healLabel} · FIOLES ${state.fioles}/2${state.healTimer > 0 ? ` · SOIN ${state.healTimer.toFixed(1)} S` : ""}`;
     dashStatus.textContent = state.dashUnlocked
       ? `${dashLabel} · PAS DE CENDRE${state.dashCooldown > 0 ? ` · ${state.dashCooldown.toFixed(2)} S` : " · PRÊT"}`
       : `${dashLabel} · CAPACITÉ VERROUILLÉE`;
