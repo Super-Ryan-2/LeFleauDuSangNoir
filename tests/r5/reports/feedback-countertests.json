@@ -1,0 +1,176 @@
+{
+  "status": "PASS",
+  "passed": 21,
+  "total": 21,
+  "method": "Copies jetables du candidate. Chaque mutation doit faire échouer le contrôle précis attendu. Aucun fichier du candidate ou du baseline est modifié.",
+  "results": [
+    {
+      "name": "particules-quatre",
+      "expectedFailure": "rodeur-five-particles",
+      "actualFailure": "feedback-rodeur/rodeur-five-particles: 4",
+      "mutantStatus": "FAIL",
+      "returnCode": 1,
+      "status": "PASS"
+    },
+    {
+      "name": "particules-blanches",
+      "expectedFailure": "rodeur-black-particles",
+      "actualFailure": "feedback-rodeur/rodeur-black-particles: [\"ffffff\",\"ffffff\",\"ffffff\",\"ffffff\",\"ffffff\"]",
+      "mutantStatus": "FAIL",
+      "returnCode": 1,
+      "status": "PASS"
+    },
+    {
+      "name": "pnj-eclats-noirs",
+      "expectedFailure": "exterior-pnj-neutral-particles",
+      "actualFailure": "feedback-pnj-exterieur/exterior-pnj-neutral-particles: [\"000000\",\"000000\",\"000000\",\"000000\",\"000000\"]",
+      "mutantStatus": "FAIL",
+      "returnCode": 1,
+      "status": "PASS"
+    },
+    {
+      "name": "mael-eclats-noirs",
+      "expectedFailure": "mael-neutral-particles",
+      "actualFailure": "feedback-mael/mael-neutral-particles: [\"000000\",\"000000\",\"000000\",\"000000\",\"000000\"]",
+      "mutantStatus": "FAIL",
+      "returnCode": 1,
+      "status": "PASS"
+    },
+    {
+      "name": "couleur-interdite-acceptee",
+      "expectedFailure": "invalid-color-rejected",
+      "actualFailure": "feedback-rodeur/invalid-color-rejected: 40",
+      "mutantStatus": "FAIL",
+      "returnCode": 1,
+      "status": "PASS"
+    },
+    {
+      "name": "materiau-neutre-partage",
+      "expectedFailure": "mixed-particle-colors-preserved",
+      "actualFailure": "feedback-couleurs/mixed-particle-colors-preserved: [\"000000\",\"000000\",\"000000\",\"000000\",\"000000\",\"000000\",\"000000\",\"000000\",\"000000\",\"000000\"]",
+      "mutantStatus": "FAIL",
+      "returnCode": 1,
+      "status": "PASS"
+    },
+    {
+      "name": "flash-trop-court",
+      "expectedFailure": "rodeur-hit-flash-recoil",
+      "actualFailure": "feedback-rodeur/rodeur-hit-flash-recoil: {\"flash\":0.12,\"recoil\":0.12}",
+      "mutantStatus": "FAIL",
+      "returnCode": 1,
+      "status": "PASS"
+    },
+    {
+      "name": "durees-particules-modifiees",
+      "expectedFailure": "rodeur-particle-lifetimes",
+      "actualFailure": "feedback-rodeur/rodeur-particle-lifetimes: [0.3,0.3,0.3,0.3,0.3]",
+      "mutantStatus": "FAIL",
+      "returnCode": 1,
+      "status": "PASS"
+    },
+    {
+      "name": "pool-trop-petit",
+      "expectedFailure": "pool-size-40",
+      "actualFailure": "feedback-rodeur/pool-size-40: 10",
+      "mutantStatus": "FAIL",
+      "returnCode": 1,
+      "status": "PASS"
+    },
+    {
+      "name": "recul-logique",
+      "expectedFailure": "rodeur-logical-position-on-hit",
+      "actualFailure": "feedback-rodeur/rodeur-logical-position-on-hit: {\"before\":{\"x\":0,\"z\":30},\"after\":[0.25,0.9,30]}",
+      "mutantStatus": "FAIL",
+      "returnCode": 1,
+      "status": "PASS"
+    },
+    {
+      "name": "recul-boss",
+      "expectedFailure": "boss-no-visual-recoil",
+      "actualFailure": "feedback-boss/boss-no-visual-recoil: -0.16",
+      "mutantStatus": "FAIL",
+      "returnCode": 1,
+      "status": "PASS"
+    },
+    {
+      "name": "purge-reset-supprime",
+      "expectedFailure": "purge-reset",
+      "actualFailure": "feedback-rodeur/purge-reset: [{\"life\":0.16,\"visible\":true},{\"life\":0.19,\"visible\":true},{\"life\":0.22,\"visible\":true},{\"life\":0.16,\"visible\":true},{\"life\":0.19,\"visible\":true},{\"life\":0.16,\"visible\":true},{\"life\":0.19,\"visible\":true},{\"life\":0.22,\"visible\":true},{\"life\":0.16,\"visible\":true},{\"life\":0.19,\"visible\":true},{\"life\":0.16,\"visible\":true},{\"life\":0.19,\"visible\":true},{\"life\":0.22,\"visible\":true},{\"life\":0.16,\"visible\":true},{\"life\":0.19,\"visible\":true},{\"life\":0.16,\"visible\":true},{\"life\":0.19,\"visible\":true},{\"life\":0.22,\"visible\":true},{\"life\":0.16,\"visible\":true},{\"life\":0.19,\"visible\":true},{\"life\":0.16,\"visible\":true},{\"life\":0.19,\"visible\":true},{\"life\":0.22,\"visible\":true},{\"life\":0.16,\"visible\":true},{\"life\":0.19,\"visible\":true},{\"life\":0.16,\"visible\":true},{\"life\":0.19,\"visible\":true},{\"life\":0.22,\"visible\":true},{\"life\":0.16,\"visible\":true},{\"life\":0.19,\"visible\":true},{\"life\":0.16,\"visible\":true},{\"life\":0.19,\"visible\":true},{\"life\":0.22,\"visible\":true},{\"life\":0.16,\"visible\":true},{\"life\":0.19,\"visible\":true},{\"life\":0.16,\"visible\":true},{\"life\":0.19,\"visible\":true},{\"life\":0.22,\"visible\":true},{\"life\":0.16,\"visible\":true},{\"life\":0.19,\"visible\":true}]",
+      "mutantStatus": "FAIL",
+      "returnCode": 1,
+      "status": "PASS"
+    },
+    {
+      "name": "purge-respawn-supprime",
+      "expectedFailure": "purge-respawn",
+      "actualFailure": "feedback-purge/purge-respawn: {\"hidden\":false,\"flash\":0,\"recoil\":0}",
+      "mutantStatus": "FAIL",
+      "returnCode": 1,
+      "status": "PASS"
+    },
+    {
+      "name": "purge-transition-supprime",
+      "expectedFailure": "purge-transition",
+      "actualFailure": "feedback-purge/purge-transition: {\"transitioned\":{\"id\":\"house1-door\",\"pages\":[],\"teleport\":true,\"x\":-80,\"z\":9.5,\"yaw\":0,\"pitch\":0,\"zone\":\"house1\"},\"zone\":\"house1\",\"hidden\":false,\"flash\":0.16,\"recoil\":0.16}",
+      "mutantStatus": "FAIL",
+      "returnCode": 1,
+      "status": "PASS"
+    },
+    {
+      "name": "miss-ignore-range",
+      "expectedFailure": "miss-no-hit",
+      "actualFailure": "feedback-rodeur/miss-no-hit: {\"result\":{\"hit\":true},\"hp\":25}",
+      "mutantStatus": "FAIL",
+      "returnCode": 1,
+      "status": "PASS"
+    },
+    {
+      "name": "pnj-mauvaise-mesh",
+      "expectedFailure": "interior-pnj-uses-hit-mesh",
+      "actualFailure": "feedback-pnj-interieur/interior-pnj-uses-hit-mesh: [{\"x\":998.9735533465883,\"z\":998.9094429763998,\"zone\":\"village\"},{\"x\":998.9569178712585,\"z\":998.9281047276721,\"zone\":\"village\"},{\"x\":998.9402823959286,\"z\":998.9467664789444,\"zone\":\"village\"},{\"x\":998.9236469205988,\"z\":998.9654282302166,\"zone\":\"village\"},{\"x\":998.907011445269,\"z\":998.984089981489,\"zone\":\"village\"}]",
+      "mutantStatus": "FAIL",
+      "returnCode": 1,
+      "status": "PASS"
+    },
+    {
+      "name": "mael-sans-recul",
+      "expectedFailure": "mael-hit-state",
+      "actualFailure": "feedback-mael/mael-hit-state: {\"flash\":0.16,\"recoil\":0}",
+      "mutantStatus": "FAIL",
+      "returnCode": 1,
+      "status": "PASS"
+    },
+    {
+      "name": "rodeur-flash-mort-fige",
+      "expectedFailure": "rodeur-dead-flash-recovers",
+      "actualFailure": "feedback-mort-rodeur/rodeur-dead-flash-recovers: {\"flash\":0,\"color\":\"d2d0d0\"}",
+      "mutantStatus": "FAIL",
+      "returnCode": 1,
+      "status": "PASS"
+    },
+    {
+      "name": "boss-flash-mort-fige",
+      "expectedFailure": "boss-death-flash-visible",
+      "actualFailure": "feedback-boss/boss-death-flash-visible: {\"flash\":0.16,\"color\":\"d2d0d0\"}",
+      "mutantStatus": "FAIL",
+      "returnCode": 1,
+      "status": "PASS"
+    },
+    {
+      "name": "menu-modifie",
+      "expectedFailure": "preservation-menu",
+      "actualFailure": "preservation-fichiers/preservation-menu: {\"candidateHash\":\"30fa52a87dc529785d83f15402215f9ff54bc2b9cd8a797c269fb29d205208bf\",\"baselineHash\":\"bc7fdb2a92007e4ae7c53f109eee05172e48c84165cdeb7279d6999476532bb0\"}",
+      "mutantStatus": "FAIL",
+      "returnCode": 1,
+      "status": "PASS"
+    },
+    {
+      "name": "helpers-modifies",
+      "expectedFailure": "helpers-r5-declared-hash",
+      "actualFailure": "preservation-fichiers/helpers-r5-declared-hash: {\"candidateHash\":\"b18fef6dc52ff6c15dca7116a0f530992fd4eb96c34e3c7a46616c08bcf498fd\",\"declaredHash\":\"ec5faa09501e9e15cb60b1291854110d7954fa0d0fc4dd15dbca5ef7f165211e\",\"syncHash\":\"ec5faa09501e9e15cb60b1291854110d7954fa0d0fc4dd15dbca5ef7f165211e\"}",
+      "mutantStatus": "FAIL",
+      "returnCode": 1,
+      "status": "PASS"
+    }
+  ]
+}

@@ -89,6 +89,16 @@ Ce changement d’interface ne modifie ni les familles DA, ni les assets gelés,
 - Le manifeste passe en **1.3.0**, révision **2026-12-26-R4**. Les preuves fraîches sont syntaxe **12/12**, assets **621/621** en `PASS_LOGICIEL_SEULEMENT`, runtime simulé **338/338** en `PASS_SOFTWARE_ONLY` et contre-tests **11/11**. Ces compteurs sont distincts et non additifs.
 - La [planche native R4](../assets/images/Jeu/planche-rodeurs-r4.svg) est régénérée par `tests/r4/render_rodeur_r4.py` depuis les frames du build. Ses quatre PNG ont été ouverts et inspectés comme rendus logiciels : peau gris-brun, yeux recentrés sur la planche, aucun œil de dos et progression du sang visible. Le stage 3 reste très massif, provisoire et non validé artistiquement. Aucun rendu WebGL ou navigateur n’est validé.
 
+## Candidate Pages : décalage des yeux R5
+
+- Ryan signale encore des yeux mal centrés sur sa capture et demande de les déplacer légèrement en haut à gauche. R5 interprète cette demande comme un décalage d’**un pixel natif vers la gauche et un vers le haut** (`x-1`, `y-1`) sur les frames front/side et leurs variantes de sang. Cette interprétation technique n’est pas une validation artistique humaine.
+- Les orbites front passent à `[21,8]` et `[26,8]`, avec les iris `[22,8]` et `[25,8]`. De profil, l’orbite passe à `[28,7]` et l’iris à `[29,7]`. Les rouges `#6f1518` et `#b52a2d` sont conservés, sans highlight `#f05a44` et sans œil de dos.
+- Soixante pixels changent sur les 15 frames de base et 180 sur les 45 variantes, uniquement dans l’union des anciennes et nouvelles coordonnées d’yeux. Le dos, la peau gris-brun R4, les 33 frames gelées, les transparences, les vêtements, les 45 masques de Sang Noir R3, les dialogues, les PV, les dégâts et les 12 scripts sont préservés. La palette reste à 100 couleurs.
+- Trois nouveaux iris gauches reposent sur le brun de visage R4 existant `#493833` : `rodeur-front-0`, `rodeur-front-2` et `rodeur-front-attack`, coordonnée `[22,8]`. Ces trois supports sont des avertissements explicitement documentés et autorisés sans nouvelle couleur, pas un PASS artistique masqué.
+- Le manifeste passe en **1.4.0**, révision **2026-12-27-R5**. Les entrées R4 restent comme historique. Preuves fraîches sur le snapshot R5 : syntaxe **12/12**, assets **752/752** en `PASS_LOGICIEL_SEULEMENT_AVEC_3_AVERTISSEMENTS`, runtime simulé **338/338**, contre-tests R5 **12/12**, feedback **90/90** et contre-tests feedback **21/21**. Ces compteurs sont distincts et non additifs.
+- La [planche native R5](../assets/images/Jeu/planche-rodeurs-r5.svg) est régénérée par `tests/r5/render_rodeur_r5.py` depuis les frames du build. Sa régénération est identique et ses quatre PNG ont été ouverts et inspectés comme rendus logiciels. Le décalage y est visible, sans œil de dos. Cela ne prouve ni le rendu WebGL, ni le cadrage dans le navigateur, ni l’acceptation artistique.
+- Aucun dialogue n’est modifié dans ce chantier visuel. L’inventaire des textes implémentés et l’arbitrage de « Nous attendions le chevalier du roi. Pas toi. » sont traités séparément.
+
 ## Familles et exceptions
 
 - `surface` : décors, props, épée et textures procédurales générales ; 32 couleurs fixes.
@@ -96,9 +106,9 @@ Ce changement d’interface ne modifie ni les familles DA, ni les assets gelés,
 - Personnages numérisés : palette de personnages versionnée séparément, actuellement 100 couleurs après l’ajout provisoire des Rôdeurs.
 - Prologue : union des palettes `surface` et `fire`, quantification hors ligne en RLE.
 
-Les **24 frames de villageois**, les **6 frames du villageois aveugle validé** et les **3 rasters de cadavres** sont exclus du post-traitement et doivent rester identiques. Les 15 frames de base R4 dérivées de R3 et les 45 variantes de sang des Rôdeurs sont également exclues du filtre global car déjà quantifiées hors ligne. Seules les corrections ciblées demandées par Ryan sont appliquées, leur design global reste **en attente de validation par Ryan**.
+Les **24 frames de villageois**, les **6 frames du villageois aveugle validé** et les **3 rasters de cadavres** sont exclus du post-traitement et doivent rester identiques. Les 15 frames de base R5 dérivées de R4 et les 45 variantes de sang des Rôdeurs sont également exclues du filtre global car déjà quantifiées hors ligne. Seules les corrections ciblées demandées par Ryan sont appliquées, leur design global reste **en attente de validation par Ryan**.
 
-Le Sang Noir est strictement `#000000`. Les clés `blood` et `puddle` ne sont jamais requantifiées. Le sang humain rouge est réservé au villageois aveugle non infecté. La proposition R2 utilisait seulement `#6f1518` et `#b52a2d` pour les yeux, sans highlight `#f05a44`. R3 puis R4 conservent ces couleurs et déplacent seulement les pixels selon les corrections ciblées ci-dessus. Ils ne doivent apparaître ni de dos ni sur Sir Lucian dans le prologue.
+Le Sang Noir est strictement `#000000`. Les clés `blood` et `puddle` ne sont jamais requantifiées. Le sang humain rouge est réservé au villageois aveugle non infecté. La proposition R2 utilisait seulement `#6f1518` et `#b52a2d` pour les yeux, sans highlight `#f05a44`. R3, R4 puis R5 conservent ces couleurs et déplacent seulement les pixels selon les corrections ciblées ci-dessus. Ils ne doivent apparaître ni de dos ni sur Sir Lucian dans le prologue.
 
 ## Pour tout nouvel asset
 

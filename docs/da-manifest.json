@@ -1,5 +1,5 @@
 {
-  "version": "1.3.0",
+  "version": "1.4.0",
   "status": "Règle de production du jeu en développement, application aux assets actuels et futurs obligatoire",
   "pipeline": [
     "Source originale conservée et empreinte SHA-256 enregistrée",
@@ -116,11 +116,12 @@
       "base": 15,
       "bloodVariants": 45,
       "total": 60,
-      "policy": "R4 : les 15 frames de base gris-brun et leurs 45 variantes sont exclues du post-traitement global. Les masques de sang R3 sont réappliqués à positions identiques ; le design global reste en attente."
+      "policy": "R5 : les 15 frames de base et leurs 45 variantes sont exclues du post-traitement global. Seuls les yeux front/side sont décalés d’un pixel natif en haut à gauche ; les masques de sang R3 restent à positions identiques et le design global reste en attente."
     },
-    "rodeurEyeCorrection": "R4 arbitré par Ryan : recentrage horizontal des yeux rouges existants, sans validation du design global ni du rendu navigateur.",
-    "rodeurBlood": "Sang Noir strictement #000000. Les 45 masques R3 sont préservés à positions identiques sur les bases R4, sans changement des PV ni des dégâts.",
-    "rodeurSkinEyesR4": "Peau gris-brun et yeux recentrés demandés par Ryan ; six teintes de peau déjà présentes, palette de 100 couleurs inchangée."
+    "rodeurEyeCorrection": "R5 demandé par Ryan : iris et orbites front/side décalés de x-1, y-1 par rapport à R4, sans validation du design global ni du rendu navigateur.",
+    "rodeurBlood": "Sang Noir strictement #000000. Les 45 masques R3 sont préservés à positions identiques sur les bases R5, sans changement des PV ni des dégâts.",
+    "rodeurSkinEyesR4": "Peau gris-brun et yeux recentrés demandés par Ryan ; six teintes de peau déjà présentes, palette de 100 couleurs inchangée.",
+    "rodeurSkinEyesR5": "Yeux décalés en haut à gauche ; peau gris-brun R4 et palette de 100 couleurs inchangées. Trois supports #493833 existants sont explicitement documentés."
   },
   "prologue": {
     "raster": [
@@ -192,7 +193,7 @@
     "animation": "Recadrage lent et braises seulement ; aucun grain, tracking ou réseau de lignes noires ajouté."
   },
   "futureAssetRule": "Tout nouvel asset doit déclarer sa source, sa résolution, sa famille de palette et son statut de validation ici avant intégration. Toute nouvelle couleur impose une révision explicite du manifeste et des tests ; les clés préservées ne peuvent pas être modifiées par le post-traitement global.",
-  "visualRevision": "2026-12-26-R4",
+  "visualRevision": "2026-12-27-R5",
   "assets": {
     "first-person-sword": {
       "source": "Dessin procédural original dans patch_visual_corrections.py",
@@ -1904,7 +1905,8 @@
       "pixelSetSha256": "16b8406c86d6d677e4fd5ac39c1953582290568183f86263771c861448697ed4",
       "pixelHashAlgorithm": "SHA-256 du JSON compact trié par clé, contenant width, height et pixelSha256 ; pixelSha256 porte sur les octets RGBA décodés, transparence (0,0,0,0).",
       "verification": "tests/r4/test_assets.py",
-      "status": "ARBITRAGE RYAN R4 · VÉRIFIÉ LOGICIELLEMENT · DESIGN GLOBAL ET RENDU NAVIGATEUR EN ATTENTE"
+      "status": "HISTORIQUE R4 · REMPLACÉ PAR rodeur-eyes-r5 · DESIGN GLOBAL TOUJOURS EN ATTENTE",
+      "supersededBy": "rodeur-eyes-r5"
     },
     "rodeur-blood-stages-r4": {
       "source": "15 frames rodeur-skin-eyes-r4 dérivées du helper R3 a9ed9279ddcd733e8a281cf8cb03615cb5405e97853df43e9e52ffa7d72ce9c2, masques R3 réappliqués à l’identique",
@@ -2442,12 +2444,1232 @@
       "pixelSetSha256": "48be77f27c844df3be2332a9053366de7e031a1b49754bacc15a375da80064c9",
       "pixelHashAlgorithm": "SHA-256 du JSON compact trié par clé, contenant width, height et pixelSha256 ; pixelSha256 porte sur les octets RGBA décodés, transparence (0,0,0,0).",
       "verification": "tests/r4/test_assets.py et tests/r4/test_runtime.js",
-      "status": "MASQUES R3 PRÉSERVÉS · VÉRIFIÉ LOGICIELLEMENT · STAGE 3 ET RENDU NAVIGATEUR EN ATTENTE DE VALIDATION ARTISTIQUE"
+      "status": "HISTORIQUE R4 · MASQUES PRÉSERVÉS DANS rodeur-blood-stages-r5",
+      "supersededBy": "rodeur-blood-stages-r5"
+    },
+    "rodeur-eyes-r5": {
+      "source": "mission-1-30min/js/standalone-helpers.js R4 à 626d9b9194ecbf7323754c0a955641cb54b30a38767cd56bed814e0a9daf5781, décalage des yeux R5 demandé par Ryan ; anciens pixels rouges restaurés depuis la reconstruction R4 sans yeux dérivée de R3",
+      "sourceSha256": "626d9b9194ecbf7323754c0a955641cb54b30a38767cd56bed814e0a9daf5781",
+      "restorationSourceSha256": "a9ed9279ddcd733e8a281cf8cb03615cb5405e97853df43e9e52ffa7d72ce9c2",
+      "originalSourceSha256": "84ba73689b3f22b2b5b659addcea78d657eb3e656b40e8e87daa2e6593832577",
+      "supersedes": "rodeur-skin-eyes-r4",
+      "raster": [
+        48,
+        80
+      ],
+      "family": "preserved-derived-rodeur",
+      "palette": {
+        "name": "GENERATED_CHARACTER_PALETTE",
+        "size": 100,
+        "sha256": "ec15429daa05e49506bcc74b32e5f35381eccfdbebe4b1f44be30ed9aa6643fc",
+        "newColors": [],
+        "removedColors": []
+      },
+      "skinColorMap": [
+        {
+          "fromIndex": 85,
+          "from": "#1d2424",
+          "toIndex": 73,
+          "to": "#26201c"
+        },
+        {
+          "fromIndex": 86,
+          "from": "#293330",
+          "toIndex": 75,
+          "to": "#3a3028"
+        },
+        {
+          "fromIndex": 87,
+          "from": "#38453d",
+          "toIndex": 77,
+          "to": "#4e4034"
+        },
+        {
+          "fromIndex": 88,
+          "from": "#4b5848",
+          "toIndex": 78,
+          "to": "#58483a"
+        },
+        {
+          "fromIndex": 89,
+          "from": "#626b55",
+          "toIndex": 56,
+          "to": "#72635a"
+        },
+        {
+          "fromIndex": 90,
+          "from": "#7b8063",
+          "toIndex": 64,
+          "to": "#90827e"
+        }
+      ],
+      "skinPixelsChanged": 0,
+      "encoding": "RLE hors ligne, indices déjà quantifiés ; generatedRawPixelTexture avec daRawFill, sans px ni requantification runtime",
+      "nearestNeighbor": true,
+      "finalPixels": {
+        "front": [
+          [
+            22,
+            8
+          ],
+          [
+            25,
+            8
+          ]
+        ],
+        "side": [
+          [
+            29,
+            7
+          ]
+        ]
+      },
+      "orbitFinalPixels": {
+        "front": [
+          [
+            21,
+            8
+          ],
+          [
+            26,
+            8
+          ]
+        ],
+        "side": [
+          [
+            28,
+            7
+          ]
+        ]
+      },
+      "previousFinalPixels": {
+        "front": [
+          [
+            23,
+            9
+          ],
+          [
+            26,
+            9
+          ]
+        ],
+        "side": [
+          [
+            30,
+            8
+          ]
+        ]
+      },
+      "previousOrbitFinalPixels": {
+        "front": [
+          [
+            22,
+            9
+          ],
+          [
+            27,
+            9
+          ]
+        ],
+        "side": [
+          [
+            29,
+            8
+          ]
+        ]
+      },
+      "shift": {
+        "x": -1,
+        "y": -1,
+        "views": [
+          "front",
+          "side"
+        ],
+        "backUnchanged": true
+      },
+      "changedPixels": 60,
+      "eyePixelsChanged": 60,
+      "brightHighlightsUsed": false,
+      "backHasEyes": false,
+      "mechanicsChanged": false,
+      "supportWarnings": [
+        {
+          "key": "rodeur-front-0",
+          "pixel": [
+            22,
+            8
+          ],
+          "index": 32,
+          "color": "#493833",
+          "decision": "Brun de visage R4 déjà présent, autorisé explicitement sous le nouvel iris gauche ; aucune couleur ajoutée."
+        },
+        {
+          "key": "rodeur-front-2",
+          "pixel": [
+            22,
+            8
+          ],
+          "index": 32,
+          "color": "#493833",
+          "decision": "Brun de visage R4 déjà présent, autorisé explicitement sous le nouvel iris gauche ; aucune couleur ajoutée."
+        },
+        {
+          "key": "rodeur-front-attack",
+          "pixel": [
+            22,
+            8
+          ],
+          "index": 32,
+          "color": "#493833",
+          "decision": "Brun de visage R4 déjà présent, autorisé explicitement sous le nouvel iris gauche ; aucune couleur ajoutée."
+        }
+      ],
+      "supportWarningCount": 3,
+      "frames": {
+        "rodeur-front-0": {
+          "key": "rodeur-front-0",
+          "runs": 1075,
+          "opaquePixels": 1406,
+          "pixelSha256": "1f80613a898c175149c530d411e5cd31c36bc1cbdc5837b491a318e0241d5e46"
+        },
+        "rodeur-front-1": {
+          "key": "rodeur-front-1",
+          "runs": 1082,
+          "opaquePixels": 1400,
+          "pixelSha256": "e7d3d7f3cf82069b64d34876301c66d51aa540261e0df2d7b79db3753f4fe0e4"
+        },
+        "rodeur-front-2": {
+          "key": "rodeur-front-2",
+          "runs": 1090,
+          "opaquePixels": 1423,
+          "pixelSha256": "67875b7b422110fdf7a72f360e09d776f4cccd01dbb83fbae062fe1244b9c0c2"
+        },
+        "rodeur-front-3": {
+          "key": "rodeur-front-3",
+          "runs": 1118,
+          "opaquePixels": 1418,
+          "pixelSha256": "3cd319bf4050562d3c5db6962a47c55d3c3b3bc6060f5e644879066fb4f26165"
+        },
+        "rodeur-front-attack": {
+          "key": "rodeur-front-attack",
+          "runs": 1038,
+          "opaquePixels": 1336,
+          "pixelSha256": "5f0e61aaf3d283bf518062f8f488e7ac53367b1eb84bc993d051f62d5acab714"
+        },
+        "rodeur-side-0": {
+          "key": "rodeur-side-0",
+          "runs": 718,
+          "opaquePixels": 879,
+          "pixelSha256": "5f127ce7ab8c3cc962245330ae62434de4ed66fb5972fb2e2d7acf2f7d45b4ab"
+        },
+        "rodeur-side-1": {
+          "key": "rodeur-side-1",
+          "runs": 780,
+          "opaquePixels": 918,
+          "pixelSha256": "be17778b241b4a763717dbb0e99ee94bb967194ee305a28aeb5b7a480d9d0227"
+        },
+        "rodeur-side-2": {
+          "key": "rodeur-side-2",
+          "runs": 695,
+          "opaquePixels": 844,
+          "pixelSha256": "6999d796a7507b23dd71506603e7b3151a53db82e07eebeace347836b5a19e68"
+        },
+        "rodeur-side-3": {
+          "key": "rodeur-side-3",
+          "runs": 718,
+          "opaquePixels": 882,
+          "pixelSha256": "a79ed5811481b7ba7d2610ab1b8e540b184864338032ac4229bb6aa53e65ad36"
+        },
+        "rodeur-side-attack": {
+          "key": "rodeur-side-attack",
+          "runs": 699,
+          "opaquePixels": 823,
+          "pixelSha256": "56baaaa0dd00c32842fb9e5172e2a07ca7d0139a5b0af529ec3cdc5113464e86"
+        },
+        "rodeur-back-0": {
+          "key": "rodeur-back-0",
+          "runs": 1052,
+          "opaquePixels": 1315,
+          "pixelSha256": "75a2c6b8dcc4f19e690b903cb85f5dab90b0ef3b87f22d4937db42c9e29c2154"
+        },
+        "rodeur-back-1": {
+          "key": "rodeur-back-1",
+          "runs": 1063,
+          "opaquePixels": 1310,
+          "pixelSha256": "8c2f978c83682da4f1b5a044dc96979a2c7cb183189ad4ec7626854cee638eb4"
+        },
+        "rodeur-back-2": {
+          "key": "rodeur-back-2",
+          "runs": 1070,
+          "opaquePixels": 1332,
+          "pixelSha256": "ec185cffe6f5df998f3e185e19739858b075dbb65a1c5628687818aa931a8397"
+        },
+        "rodeur-back-3": {
+          "key": "rodeur-back-3",
+          "runs": 1103,
+          "opaquePixels": 1323,
+          "pixelSha256": "411131e73c471105bc74ecc728b6ad7ebc9cf29fdb917e252bb0acf1ed2c7451"
+        },
+        "rodeur-back-attack": {
+          "key": "rodeur-back-attack",
+          "runs": 982,
+          "opaquePixels": 1223,
+          "pixelSha256": "05143b264c201285cf18cd4f1e76e7a7cda4c4a6eecac0859ae12b44cfe74527"
+        }
+      },
+      "frameDetails": {
+        "rodeur-front-0": {
+          "changedPixels": 8,
+          "changedCoordinates": [
+            [
+              21,
+              8
+            ],
+            [
+              22,
+              8
+            ],
+            [
+              25,
+              8
+            ],
+            [
+              26,
+              8
+            ],
+            [
+              22,
+              9
+            ],
+            [
+              23,
+              9
+            ],
+            [
+              26,
+              9
+            ],
+            [
+              27,
+              9
+            ]
+          ],
+          "skinPixelsChanged": 0,
+          "eyePixelsChanged": 8,
+          "supportWarnings": [
+            {
+              "key": "rodeur-front-0",
+              "pixel": [
+                22,
+                8
+              ],
+              "index": 32,
+              "color": "#493833",
+              "decision": "Brun de visage R4 déjà présent, autorisé explicitement sous le nouvel iris gauche ; aucune couleur ajoutée."
+            }
+          ],
+          "backUnchanged": true
+        },
+        "rodeur-front-1": {
+          "changedPixels": 8,
+          "changedCoordinates": [
+            [
+              21,
+              8
+            ],
+            [
+              22,
+              8
+            ],
+            [
+              25,
+              8
+            ],
+            [
+              26,
+              8
+            ],
+            [
+              22,
+              9
+            ],
+            [
+              23,
+              9
+            ],
+            [
+              26,
+              9
+            ],
+            [
+              27,
+              9
+            ]
+          ],
+          "skinPixelsChanged": 0,
+          "eyePixelsChanged": 8,
+          "supportWarnings": [],
+          "backUnchanged": true
+        },
+        "rodeur-front-2": {
+          "changedPixels": 8,
+          "changedCoordinates": [
+            [
+              21,
+              8
+            ],
+            [
+              22,
+              8
+            ],
+            [
+              25,
+              8
+            ],
+            [
+              26,
+              8
+            ],
+            [
+              22,
+              9
+            ],
+            [
+              23,
+              9
+            ],
+            [
+              26,
+              9
+            ],
+            [
+              27,
+              9
+            ]
+          ],
+          "skinPixelsChanged": 0,
+          "eyePixelsChanged": 8,
+          "supportWarnings": [
+            {
+              "key": "rodeur-front-2",
+              "pixel": [
+                22,
+                8
+              ],
+              "index": 32,
+              "color": "#493833",
+              "decision": "Brun de visage R4 déjà présent, autorisé explicitement sous le nouvel iris gauche ; aucune couleur ajoutée."
+            }
+          ],
+          "backUnchanged": true
+        },
+        "rodeur-front-3": {
+          "changedPixels": 8,
+          "changedCoordinates": [
+            [
+              21,
+              8
+            ],
+            [
+              22,
+              8
+            ],
+            [
+              25,
+              8
+            ],
+            [
+              26,
+              8
+            ],
+            [
+              22,
+              9
+            ],
+            [
+              23,
+              9
+            ],
+            [
+              26,
+              9
+            ],
+            [
+              27,
+              9
+            ]
+          ],
+          "skinPixelsChanged": 0,
+          "eyePixelsChanged": 8,
+          "supportWarnings": [],
+          "backUnchanged": true
+        },
+        "rodeur-front-attack": {
+          "changedPixels": 8,
+          "changedCoordinates": [
+            [
+              21,
+              8
+            ],
+            [
+              22,
+              8
+            ],
+            [
+              25,
+              8
+            ],
+            [
+              26,
+              8
+            ],
+            [
+              22,
+              9
+            ],
+            [
+              23,
+              9
+            ],
+            [
+              26,
+              9
+            ],
+            [
+              27,
+              9
+            ]
+          ],
+          "skinPixelsChanged": 0,
+          "eyePixelsChanged": 8,
+          "supportWarnings": [
+            {
+              "key": "rodeur-front-attack",
+              "pixel": [
+                22,
+                8
+              ],
+              "index": 32,
+              "color": "#493833",
+              "decision": "Brun de visage R4 déjà présent, autorisé explicitement sous le nouvel iris gauche ; aucune couleur ajoutée."
+            }
+          ],
+          "backUnchanged": true
+        },
+        "rodeur-side-0": {
+          "changedPixels": 4,
+          "changedCoordinates": [
+            [
+              28,
+              7
+            ],
+            [
+              29,
+              7
+            ],
+            [
+              29,
+              8
+            ],
+            [
+              30,
+              8
+            ]
+          ],
+          "skinPixelsChanged": 0,
+          "eyePixelsChanged": 4,
+          "supportWarnings": [],
+          "backUnchanged": true
+        },
+        "rodeur-side-1": {
+          "changedPixels": 4,
+          "changedCoordinates": [
+            [
+              28,
+              7
+            ],
+            [
+              29,
+              7
+            ],
+            [
+              29,
+              8
+            ],
+            [
+              30,
+              8
+            ]
+          ],
+          "skinPixelsChanged": 0,
+          "eyePixelsChanged": 4,
+          "supportWarnings": [],
+          "backUnchanged": true
+        },
+        "rodeur-side-2": {
+          "changedPixels": 4,
+          "changedCoordinates": [
+            [
+              28,
+              7
+            ],
+            [
+              29,
+              7
+            ],
+            [
+              29,
+              8
+            ],
+            [
+              30,
+              8
+            ]
+          ],
+          "skinPixelsChanged": 0,
+          "eyePixelsChanged": 4,
+          "supportWarnings": [],
+          "backUnchanged": true
+        },
+        "rodeur-side-3": {
+          "changedPixels": 4,
+          "changedCoordinates": [
+            [
+              28,
+              7
+            ],
+            [
+              29,
+              7
+            ],
+            [
+              29,
+              8
+            ],
+            [
+              30,
+              8
+            ]
+          ],
+          "skinPixelsChanged": 0,
+          "eyePixelsChanged": 4,
+          "supportWarnings": [],
+          "backUnchanged": true
+        },
+        "rodeur-side-attack": {
+          "changedPixels": 4,
+          "changedCoordinates": [
+            [
+              28,
+              7
+            ],
+            [
+              29,
+              7
+            ],
+            [
+              29,
+              8
+            ],
+            [
+              30,
+              8
+            ]
+          ],
+          "skinPixelsChanged": 0,
+          "eyePixelsChanged": 4,
+          "supportWarnings": [],
+          "backUnchanged": true
+        },
+        "rodeur-back-0": {
+          "changedPixels": 0,
+          "changedCoordinates": [],
+          "skinPixelsChanged": 0,
+          "eyePixelsChanged": 0,
+          "supportWarnings": [],
+          "backUnchanged": true
+        },
+        "rodeur-back-1": {
+          "changedPixels": 0,
+          "changedCoordinates": [],
+          "skinPixelsChanged": 0,
+          "eyePixelsChanged": 0,
+          "supportWarnings": [],
+          "backUnchanged": true
+        },
+        "rodeur-back-2": {
+          "changedPixels": 0,
+          "changedCoordinates": [],
+          "skinPixelsChanged": 0,
+          "eyePixelsChanged": 0,
+          "supportWarnings": [],
+          "backUnchanged": true
+        },
+        "rodeur-back-3": {
+          "changedPixels": 0,
+          "changedCoordinates": [],
+          "skinPixelsChanged": 0,
+          "eyePixelsChanged": 0,
+          "supportWarnings": [],
+          "backUnchanged": true
+        },
+        "rodeur-back-attack": {
+          "changedPixels": 0,
+          "changedCoordinates": [],
+          "skinPixelsChanged": 0,
+          "eyePixelsChanged": 0,
+          "supportWarnings": [],
+          "backUnchanged": true
+        }
+      },
+      "pixelSetSha256": "2152e1e80a8ab272ca66ae28a8b1b66f585c5239e2840de27aed18d6dce44d19",
+      "pixelHashAlgorithm": "SHA-256 du JSON compact trié par clé, contenant width, height et pixelSha256 ; pixelSha256 porte sur les octets RGBA décodés, transparence (0,0,0,0).",
+      "verification": "tests/r5/test_assets.py",
+      "status": "ARBITRAGE RYAN R5 · DESIGN GLOBAL, supports bruns signalés ET RENDU NAVIGATEUR EN ATTENTE"
+    },
+    "rodeur-blood-stages-r5": {
+      "source": "15 frames rodeur-eyes-r5 dérivées du helper R4 626d9b9194ecbf7323754c0a955641cb54b30a38767cd56bed814e0a9daf5781, masques R3 réappliqués à l’identique",
+      "sourceSha256": "626d9b9194ecbf7323754c0a955641cb54b30a38767cd56bed814e0a9daf5781",
+      "baseAsset": "rodeur-eyes-r5",
+      "masksFrom": "rodeur-blood-stages-r4",
+      "originalMasksFrom": "rodeur-blood-stages-r3",
+      "masksExact": true,
+      "raster": [
+        48,
+        80
+      ],
+      "family": "preserved-derived-rodeur",
+      "palette": {
+        "name": "GENERATED_CHARACTER_PALETTE",
+        "size": 100,
+        "sha256": "ec15429daa05e49506bcc74b32e5f35381eccfdbebe4b1f44be30ed9aa6643fc",
+        "newColors": [],
+        "removedColors": []
+      },
+      "bloodColor": "#000000",
+      "strictBlack": true,
+      "humanBloodUsed": false,
+      "encoding": "45 variantes RLE hors ligne ; generatedRawPixelTexture avec daRawFill, sans px ni requantification runtime",
+      "nearestNeighbor": true,
+      "variantCount": 45,
+      "totalRodeurFramesWithBase": 60,
+      "regionY": [
+        16,
+        58
+      ],
+      "additionalOpaqueRatios": [
+        0.06,
+        0.14,
+        0.24
+      ],
+      "stageRule": {
+        "formula": "hp <= 0 : stage 3 ; sinon min(2, floor((1 - hp / maxHp) * 3))",
+        "mainHpSequence": [
+          45,
+          25,
+          5,
+          0
+        ],
+        "mainStages": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "summonHpSequence": [
+          25,
+          5,
+          0
+        ],
+        "summonStages": [
+          0,
+          2,
+          3
+        ],
+        "regionY": [
+          16,
+          58
+        ],
+        "additionalOpaqueRatios": [
+          0.06,
+          0.14,
+          0.24
+        ],
+        "monotonic": true,
+        "transparentPixelsChanged": 0,
+        "newColors": []
+      },
+      "monotonic": true,
+      "transparentPixelsChanged": 0,
+      "eyeMaskPixelsChanged": 0,
+      "visualHealthIndicator": true,
+      "mechanicsChanged": false,
+      "hpPreserved": {
+        "main": 45,
+        "summon": 25
+      },
+      "playerSwordDamagePreserved": 20,
+      "frames": {
+        "rodeur-front-0-blood-1": {
+          "key": "rodeur-front-0-blood-1",
+          "runs": 1043,
+          "opaquePixels": 1406,
+          "pixelSha256": "86b7ccfe60baeb549e2efef8eed206e5ea632e27d39932637437a1ff70a3ae86",
+          "baseKey": "rodeur-front-0",
+          "stage": 1,
+          "addedBlackPixels": 62,
+          "maskSha256": "b8df4e52f2f722131c5cfcc68ff9d2c4461c03560c27f8b0e84126df70c3ac70"
+        },
+        "rodeur-front-0-blood-2": {
+          "key": "rodeur-front-0-blood-2",
+          "runs": 992,
+          "opaquePixels": 1406,
+          "pixelSha256": "4cb40bafce95e791a4c57bd0bb4d728dc9506149b34ee173432816f774ff3fa0",
+          "baseKey": "rodeur-front-0",
+          "stage": 2,
+          "addedBlackPixels": 143,
+          "maskSha256": "16ad106bb301f3f4ebd331ba50ad6be7aaf465f8d06f89083e0d6bcc6814e5c1"
+        },
+        "rodeur-front-0-blood-3": {
+          "key": "rodeur-front-0-blood-3",
+          "runs": 925,
+          "opaquePixels": 1406,
+          "pixelSha256": "85c10c266e12c7b54116063b7ad718b6f06de649ff4de2e0ee1538971119e028",
+          "baseKey": "rodeur-front-0",
+          "stage": 3,
+          "addedBlackPixels": 245,
+          "maskSha256": "19eb9dd252248dcebc68db43f4cbdebffd15da9fed46832a31f0597c92dfea96"
+        },
+        "rodeur-front-1-blood-1": {
+          "key": "rodeur-front-1-blood-1",
+          "runs": 1045,
+          "opaquePixels": 1400,
+          "pixelSha256": "d798dafc28f4fb345be4fd8f5847438b0f3f010889d2cdf7ef679e1b4358e063",
+          "baseKey": "rodeur-front-1",
+          "stage": 1,
+          "addedBlackPixels": 61,
+          "maskSha256": "c171a6d72c6d02e5db6fcef28ac97f56128e8fa57c0b44e43bed2f6e4dce0741"
+        },
+        "rodeur-front-1-blood-2": {
+          "key": "rodeur-front-1-blood-2",
+          "runs": 990,
+          "opaquePixels": 1400,
+          "pixelSha256": "98ca520c83aafcdc662b79472f02bbe5968b2280b28d5df97399e8b2111e36a8",
+          "baseKey": "rodeur-front-1",
+          "stage": 2,
+          "addedBlackPixels": 142,
+          "maskSha256": "4c0a0bbf5fb68919b85d1db2894c6b9ae380738d2bd77529ed1bcb398e2987af"
+        },
+        "rodeur-front-1-blood-3": {
+          "key": "rodeur-front-1-blood-3",
+          "runs": 917,
+          "opaquePixels": 1400,
+          "pixelSha256": "6b16c7902870fecf688da51a33526915d59f6efa5d6fc13aeae31b8c2aa37725",
+          "baseKey": "rodeur-front-1",
+          "stage": 3,
+          "addedBlackPixels": 243,
+          "maskSha256": "1ff76b44d0541cffc4b1f0b459f4f0bbc0cace9962882b5d3b776557e050da0f"
+        },
+        "rodeur-front-2-blood-1": {
+          "key": "rodeur-front-2-blood-1",
+          "runs": 1061,
+          "opaquePixels": 1423,
+          "pixelSha256": "7e8ff7a31e8ba88e09beae8d7271dbaf6adec15e5fee777f9f3831325e9b75d8",
+          "baseKey": "rodeur-front-2",
+          "stage": 1,
+          "addedBlackPixels": 63,
+          "maskSha256": "674101c18db6f7dc9f945bbc2c1bc5ed9f7aab66c6389a0e09cd363110980a82"
+        },
+        "rodeur-front-2-blood-2": {
+          "key": "rodeur-front-2-blood-2",
+          "runs": 1002,
+          "opaquePixels": 1423,
+          "pixelSha256": "4c24e274d18d91ff0c591816e1fe719cd0ba3073569049b2927f970bc0953132",
+          "baseKey": "rodeur-front-2",
+          "stage": 2,
+          "addedBlackPixels": 146,
+          "maskSha256": "b3982495de38777ac01bd35afb86df675500c678b93dae997d8200fb7b2dc036"
+        },
+        "rodeur-front-2-blood-3": {
+          "key": "rodeur-front-2-blood-3",
+          "runs": 929,
+          "opaquePixels": 1423,
+          "pixelSha256": "553a72b8dc58f2c4bec725f454c7346ab201e8723a5cdc3b9da0d2b4d36b71fd",
+          "baseKey": "rodeur-front-2",
+          "stage": 3,
+          "addedBlackPixels": 250,
+          "maskSha256": "c7d17fa1bc04177491b5d77ce68e8e72250907f7e33cb2020898761c59ec6d13"
+        },
+        "rodeur-front-3-blood-1": {
+          "key": "rodeur-front-3-blood-1",
+          "runs": 1073,
+          "opaquePixels": 1418,
+          "pixelSha256": "2eee6ebb68b62a7422c55aa6236b1fc23f2504bcaabc0d72ceef335e97c57bf2",
+          "baseKey": "rodeur-front-3",
+          "stage": 1,
+          "addedBlackPixels": 62,
+          "maskSha256": "cdac1ba7cde59300ecc405990710308c4fe227cc60cdf0607fefd86945bf8e72"
+        },
+        "rodeur-front-3-blood-2": {
+          "key": "rodeur-front-3-blood-2",
+          "runs": 1015,
+          "opaquePixels": 1418,
+          "pixelSha256": "c543ffab558d9c372b616ba018cbecfed5dae0400ae6c744a4eb8355fdbeffe4",
+          "baseKey": "rodeur-front-3",
+          "stage": 2,
+          "addedBlackPixels": 145,
+          "maskSha256": "99575834507dc11da5372eaca3eabe694f1492b838f7247d188067e6217e763f"
+        },
+        "rodeur-front-3-blood-3": {
+          "key": "rodeur-front-3-blood-3",
+          "runs": 944,
+          "opaquePixels": 1418,
+          "pixelSha256": "76ef306a3f43df6d2aa2477f886e299682cc066a3bdbf1eb0a3f8c16ccb670ef",
+          "baseKey": "rodeur-front-3",
+          "stage": 3,
+          "addedBlackPixels": 248,
+          "maskSha256": "6ec84f6544efb6898f568e1b4c49961364ab89318541dea10c7fead3489f5f82"
+        },
+        "rodeur-front-attack-blood-1": {
+          "key": "rodeur-front-attack-blood-1",
+          "runs": 1012,
+          "opaquePixels": 1336,
+          "pixelSha256": "35b3d8b1f3393d39e207e2df106d136e13152b5248921856b54f47a4200e0285",
+          "baseKey": "rodeur-front-attack",
+          "stage": 1,
+          "addedBlackPixels": 57,
+          "maskSha256": "a18ac6d78116cdcfae7b4a1b7729cf8071a718e3ac9ce68bb82d718520c01948"
+        },
+        "rodeur-front-attack-blood-2": {
+          "key": "rodeur-front-attack-blood-2",
+          "runs": 964,
+          "opaquePixels": 1336,
+          "pixelSha256": "1117aa222dcdc2f130a6c1e0ea407e7bd43f3aa0a5c9ba7977231a19b8db1741",
+          "baseKey": "rodeur-front-attack",
+          "stage": 2,
+          "addedBlackPixels": 132,
+          "maskSha256": "cb05503e45a594d7571491dc4cca4f310feb839802ed9b99160f04eb41eba066"
+        },
+        "rodeur-front-attack-blood-3": {
+          "key": "rodeur-front-attack-blood-3",
+          "runs": 902,
+          "opaquePixels": 1336,
+          "pixelSha256": "71bb5e9d19f1a99adca1ad8d58dfa5917535c1770916e956d654729fc24364d6",
+          "baseKey": "rodeur-front-attack",
+          "stage": 3,
+          "addedBlackPixels": 225,
+          "maskSha256": "da9438cc66ec61039c10d9bcd6bd365cea7d5d525614b04f71c5f5fe260d8fe3"
+        },
+        "rodeur-side-0-blood-1": {
+          "key": "rodeur-side-0-blood-1",
+          "runs": 694,
+          "opaquePixels": 879,
+          "pixelSha256": "349ddd24c62e0cfe816354631ba55fbce98d40d81a99109cbb3b04d047377cde",
+          "baseKey": "rodeur-side-0",
+          "stage": 1,
+          "addedBlackPixels": 33,
+          "maskSha256": "cb0386d678d5df03fed991d5c6ca40a3fdb19f7b90bdf1fed8e9fed2420bc236"
+        },
+        "rodeur-side-0-blood-2": {
+          "key": "rodeur-side-0-blood-2",
+          "runs": 667,
+          "opaquePixels": 879,
+          "pixelSha256": "83f306fab4c0fb70da968e6857bb8b012193d1e8045a1919909190ccd12aae26",
+          "baseKey": "rodeur-side-0",
+          "stage": 2,
+          "addedBlackPixels": 77,
+          "maskSha256": "f73602f0c00ebe4dd15816f5415a3d9faf42447a36db199bc24519aa31e9a48b"
+        },
+        "rodeur-side-0-blood-3": {
+          "key": "rodeur-side-0-blood-3",
+          "runs": 630,
+          "opaquePixels": 879,
+          "pixelSha256": "2838086918baa2125911e6e8ebc33c045410da1422bc5a8babbc4aacf11d1ce6",
+          "baseKey": "rodeur-side-0",
+          "stage": 3,
+          "addedBlackPixels": 131,
+          "maskSha256": "0ae7997b5435dc2ff22d84d3a481139b5ac4caf866192aa2a8c89c05c467a2c1"
+        },
+        "rodeur-side-1-blood-1": {
+          "key": "rodeur-side-1-blood-1",
+          "runs": 752,
+          "opaquePixels": 918,
+          "pixelSha256": "27e897dca1b0d36edcbe4c4734bc38e53a7c195b6d800f75e77d59dd0c3ae96b",
+          "baseKey": "rodeur-side-1",
+          "stage": 1,
+          "addedBlackPixels": 33,
+          "maskSha256": "d6fe269feacda57c7652b0325750de4d3b6abbf658c202907359d20d2a494663"
+        },
+        "rodeur-side-1-blood-2": {
+          "key": "rodeur-side-1-blood-2",
+          "runs": 722,
+          "opaquePixels": 918,
+          "pixelSha256": "28376bc389712179b84f7c0d99cb285dbe52f9f7bc34fcc40b02c9a4492df6a3",
+          "baseKey": "rodeur-side-1",
+          "stage": 2,
+          "addedBlackPixels": 77,
+          "maskSha256": "f2e3eda0406622f522ff7b88d6a03f9a68f0bcc71ab25e4556b6a26e114267fc"
+        },
+        "rodeur-side-1-blood-3": {
+          "key": "rodeur-side-1-blood-3",
+          "runs": 689,
+          "opaquePixels": 918,
+          "pixelSha256": "195dd78cd808e0d3c65640b2da798db1e733bd2331e123296938c515e333f99c",
+          "baseKey": "rodeur-side-1",
+          "stage": 3,
+          "addedBlackPixels": 132,
+          "maskSha256": "d81dff97211ef6dac0c4900ac2d72ca6886e0acbf637524cd66a470b4f762278"
+        },
+        "rodeur-side-2-blood-1": {
+          "key": "rodeur-side-2-blood-1",
+          "runs": 667,
+          "opaquePixels": 844,
+          "pixelSha256": "17dbfc0d462360aa9368bbfa96d0f9333862329946797f8380904df0e5dda2af",
+          "baseKey": "rodeur-side-2",
+          "stage": 1,
+          "addedBlackPixels": 34,
+          "maskSha256": "dde4b4a083b09f36668f6288cadf3bdaa608881f099120c7a4b6c85c8c8792bc"
+        },
+        "rodeur-side-2-blood-2": {
+          "key": "rodeur-side-2-blood-2",
+          "runs": 633,
+          "opaquePixels": 844,
+          "pixelSha256": "ef413047452cc7182319430c09fcde9a2c76f99ba00dbb83bbabb241dbbd6420",
+          "baseKey": "rodeur-side-2",
+          "stage": 2,
+          "addedBlackPixels": 78,
+          "maskSha256": "323321f0984140a795a9924fa3b347fe3ddb0315fbb5aa615d975c1e11f8bd19"
+        },
+        "rodeur-side-2-blood-3": {
+          "key": "rodeur-side-2-blood-3",
+          "runs": 595,
+          "opaquePixels": 844,
+          "pixelSha256": "b139baf3c9ae11dcb15424e77f9ae65216ce5cfa2d981cdce61bc5ddc26a8701",
+          "baseKey": "rodeur-side-2",
+          "stage": 3,
+          "addedBlackPixels": 133,
+          "maskSha256": "fac7c15b633a5b443904ab31ef143dcf7fb56b5d68a27754a8677db2d7717f80"
+        },
+        "rodeur-side-3-blood-1": {
+          "key": "rodeur-side-3-blood-1",
+          "runs": 686,
+          "opaquePixels": 882,
+          "pixelSha256": "72624c947b1e6745b2652fd135efd39b21810677d14ad7c0e0e80eed44cdde5a",
+          "baseKey": "rodeur-side-3",
+          "stage": 1,
+          "addedBlackPixels": 33,
+          "maskSha256": "a240d79a2add54075f78e9979f622e74067ef183e53eceb485a39fa5e8ed6d84"
+        },
+        "rodeur-side-3-blood-2": {
+          "key": "rodeur-side-3-blood-2",
+          "runs": 653,
+          "opaquePixels": 882,
+          "pixelSha256": "b597f9097b0aecf50fc0e5a0d6b618195b114f2bae53f15d519585cf01df2190",
+          "baseKey": "rodeur-side-3",
+          "stage": 2,
+          "addedBlackPixels": 77,
+          "maskSha256": "4a16fc8258fe19def8aade878f7420b7bb4dc4c1fb79dffcbb393f766a5e0804"
+        },
+        "rodeur-side-3-blood-3": {
+          "key": "rodeur-side-3-blood-3",
+          "runs": 622,
+          "opaquePixels": 882,
+          "pixelSha256": "c76c44dda8d074cc864b64d4137dd5ef08fa69eccbf882dafc2375a5b81e840c",
+          "baseKey": "rodeur-side-3",
+          "stage": 3,
+          "addedBlackPixels": 132,
+          "maskSha256": "e45ae7cc50db1dadfba10f553a91721189c1ec8207fbfae674c877ff14c01dcf"
+        },
+        "rodeur-side-attack-blood-1": {
+          "key": "rodeur-side-attack-blood-1",
+          "runs": 684,
+          "opaquePixels": 823,
+          "pixelSha256": "0d630352bdd878354f37e0fd56a262a6f17c3ac4bcd350bdbb8bfb13e2ee3637",
+          "baseKey": "rodeur-side-attack",
+          "stage": 1,
+          "addedBlackPixels": 29,
+          "maskSha256": "95f70445801a2400e447a71a974b12c8175d896c85444372f93fc12c3da6e240"
+        },
+        "rodeur-side-attack-blood-2": {
+          "key": "rodeur-side-attack-blood-2",
+          "runs": 666,
+          "opaquePixels": 823,
+          "pixelSha256": "4741906373d5b7546744d6e99e2321ea479f69b125b7e2e2f44bf2bddef6071b",
+          "baseKey": "rodeur-side-attack",
+          "stage": 2,
+          "addedBlackPixels": 67,
+          "maskSha256": "3f33d8ffd5f9bc13203326e352b221aab9c04b63d4070f4080548459c1d32143"
+        },
+        "rodeur-side-attack-blood-3": {
+          "key": "rodeur-side-attack-blood-3",
+          "runs": 637,
+          "opaquePixels": 823,
+          "pixelSha256": "c9f3304eb162c9df3d2653332b37cd85d84fa6657b55967c5ed8d5d339ae1df8",
+          "baseKey": "rodeur-side-attack",
+          "stage": 3,
+          "addedBlackPixels": 115,
+          "maskSha256": "33612c70226ec10a9d5d5cb1dfc2ff38615df24970e00246bdd558b1ebc6dda8"
+        },
+        "rodeur-back-0-blood-1": {
+          "key": "rodeur-back-0-blood-1",
+          "runs": 1006,
+          "opaquePixels": 1315,
+          "pixelSha256": "6b86f1780946d158e159cef90f63b057f225821ef785bb6dbdc02ef436b5db17",
+          "baseKey": "rodeur-back-0",
+          "stage": 1,
+          "addedBlackPixels": 57,
+          "maskSha256": "a3e315d19185384e46ab1e7cc75be6e2a82320d79644bbf5459ff4e829de1289"
+        },
+        "rodeur-back-0-blood-2": {
+          "key": "rodeur-back-0-blood-2",
+          "runs": 969,
+          "opaquePixels": 1315,
+          "pixelSha256": "3dd003f64ed176d9f095adc36d2aaaa09146ee6b6b772dbbcc2ddbe9b54b7fe9",
+          "baseKey": "rodeur-back-0",
+          "stage": 2,
+          "addedBlackPixels": 131,
+          "maskSha256": "e8393797303139966d9718f4b1b9fca553bd6406b49c5a51c3219b3b153f7319"
+        },
+        "rodeur-back-0-blood-3": {
+          "key": "rodeur-back-0-blood-3",
+          "runs": 906,
+          "opaquePixels": 1315,
+          "pixelSha256": "577c4743aa4e45256f7fd94e9cdf4e712ef26f57b11da6fb9f70e645e0c071ef",
+          "baseKey": "rodeur-back-0",
+          "stage": 3,
+          "addedBlackPixels": 225,
+          "maskSha256": "74033c1097b533586d150fc1718f596670ac5d8960b169c1cb0c9fe4c981e8ca"
+        },
+        "rodeur-back-1-blood-1": {
+          "key": "rodeur-back-1-blood-1",
+          "runs": 1015,
+          "opaquePixels": 1310,
+          "pixelSha256": "5793237501cb7294ddb2ab224399181242003337ed079c61ed97d5fec28f3bc4",
+          "baseKey": "rodeur-back-1",
+          "stage": 1,
+          "addedBlackPixels": 56,
+          "maskSha256": "58fbebbe051938f7e98e3a765fdbb6290d02baf5d6b6bedf07a16152d9bd8620"
+        },
+        "rodeur-back-1-blood-2": {
+          "key": "rodeur-back-1-blood-2",
+          "runs": 970,
+          "opaquePixels": 1310,
+          "pixelSha256": "2040174efd61d0f3b1f9c87081864dfec537547784cd5bda895cf53eb0c3fc5f",
+          "baseKey": "rodeur-back-1",
+          "stage": 2,
+          "addedBlackPixels": 130,
+          "maskSha256": "2e8e9ee4143e92a4a4ad13310ee123e3deb0ebdd456ee29dbc28b602431a5bd5"
+        },
+        "rodeur-back-1-blood-3": {
+          "key": "rodeur-back-1-blood-3",
+          "runs": 903,
+          "opaquePixels": 1310,
+          "pixelSha256": "ddf61413adfc26aa1d1957d0c698888f034ada61242bb55459d9d1f21d01e4dc",
+          "baseKey": "rodeur-back-1",
+          "stage": 3,
+          "addedBlackPixels": 223,
+          "maskSha256": "8f2c9716adf1ddc1f1a6d5fb71070fc9c9a6f6707ab341ec73aa0937fb3482df"
+        },
+        "rodeur-back-2-blood-1": {
+          "key": "rodeur-back-2-blood-1",
+          "runs": 1029,
+          "opaquePixels": 1332,
+          "pixelSha256": "db777499d5950a03ffd6434746607ca1d37a661956448bdc5c5940798d27ea8c",
+          "baseKey": "rodeur-back-2",
+          "stage": 1,
+          "addedBlackPixels": 58,
+          "maskSha256": "b391b4066bf455c1d754c21fb08932314f79858f64d0471cd9a31099a061563c"
+        },
+        "rodeur-back-2-blood-2": {
+          "key": "rodeur-back-2-blood-2",
+          "runs": 983,
+          "opaquePixels": 1332,
+          "pixelSha256": "971d4401010eff7a8bc70018f36ece385b4c9495514c5b960535535d255b598b",
+          "baseKey": "rodeur-back-2",
+          "stage": 2,
+          "addedBlackPixels": 134,
+          "maskSha256": "f0714f88e626c2573d03a03d550f5c2a7657b413679c0fb2ed4739cf4610ea83"
+        },
+        "rodeur-back-2-blood-3": {
+          "key": "rodeur-back-2-blood-3",
+          "runs": 925,
+          "opaquePixels": 1332,
+          "pixelSha256": "e63f0b22a24e4aad586ab8df485cf0397363d6b4bdc96079a8c9ebad7fb2e2eb",
+          "baseKey": "rodeur-back-2",
+          "stage": 3,
+          "addedBlackPixels": 229,
+          "maskSha256": "04acda1d0b94d2807474a1abbe6def8a9ad24c87c7e0c39409d581d902f1ee25"
+        },
+        "rodeur-back-3-blood-1": {
+          "key": "rodeur-back-3-blood-1",
+          "runs": 1053,
+          "opaquePixels": 1323,
+          "pixelSha256": "4a41f4912d863aa6817ac7e141aa843b353bf6e7a4d78063057a14efd833d102",
+          "baseKey": "rodeur-back-3",
+          "stage": 1,
+          "addedBlackPixels": 57,
+          "maskSha256": "0b8fde3154b13bbb36e4e6c04a2dfe28f1aec78981f6b6851865c3ce569f57fe"
+        },
+        "rodeur-back-3-blood-2": {
+          "key": "rodeur-back-3-blood-2",
+          "runs": 1010,
+          "opaquePixels": 1323,
+          "pixelSha256": "0ce04a357f1634fcda1b89b337cf1d35476e3011375922b912fd8f0aae007702",
+          "baseKey": "rodeur-back-3",
+          "stage": 2,
+          "addedBlackPixels": 132,
+          "maskSha256": "0160c2a7a1dce893b35a9108795225dc0e55eaa0f8513e0a721f9290ef4a4727"
+        },
+        "rodeur-back-3-blood-3": {
+          "key": "rodeur-back-3-blood-3",
+          "runs": 948,
+          "opaquePixels": 1323,
+          "pixelSha256": "84d07cf32065a1a09c1fef49816a77d8f2482b19400177ca65e68751efe3dfdd",
+          "baseKey": "rodeur-back-3",
+          "stage": 3,
+          "addedBlackPixels": 226,
+          "maskSha256": "25b575f5d514f516efcdab0b32030b5896a28a2dc6d4503853f3129c77ad793f"
+        },
+        "rodeur-back-attack-blood-1": {
+          "key": "rodeur-back-attack-blood-1",
+          "runs": 940,
+          "opaquePixels": 1223,
+          "pixelSha256": "efebbbe10ec2314adecd86f48918f91475ea5cb5202fabd09e346f0f4ac26305",
+          "baseKey": "rodeur-back-attack",
+          "stage": 1,
+          "addedBlackPixels": 50,
+          "maskSha256": "a8a0857495ceacbca0e596c28834d287e007fe1138f11db76ca513d84981e695"
+        },
+        "rodeur-back-attack-blood-2": {
+          "key": "rodeur-back-attack-blood-2",
+          "runs": 903,
+          "opaquePixels": 1223,
+          "pixelSha256": "73c0e66a53bf19244aad227fcf2ede6935cbc46ee0c021efd58097eda4cea019",
+          "baseKey": "rodeur-back-attack",
+          "stage": 2,
+          "addedBlackPixels": 116,
+          "maskSha256": "70f743336e8001c672f3a2101f9b5b83c1faf2055cc3301ffc7918d4e1cc067c"
+        },
+        "rodeur-back-attack-blood-3": {
+          "key": "rodeur-back-attack-blood-3",
+          "runs": 854,
+          "opaquePixels": 1223,
+          "pixelSha256": "8ad8bf17417db52e2854ef71f12a9597f17aa5e544117a79e6ea2e7290550dfb",
+          "baseKey": "rodeur-back-attack",
+          "stage": 3,
+          "addedBlackPixels": 199,
+          "maskSha256": "e82edda62ef9b8bcb851878f65a30703dc74215278d3d74078990a5b163aedc5"
+        }
+      },
+      "pixelSetSha256": "6798cb51eb2a95b00b4ccf3a080a00ce5c81ebfd95e8d337bd7ac41652dba3c0",
+      "pixelHashAlgorithm": "SHA-256 du JSON compact trié par clé, contenant width, height et pixelSha256 ; pixelSha256 porte sur les octets RGBA décodés, transparence (0,0,0,0).",
+      "verification": "tests/r5/test_assets.py et tests/r5/test_runtime.js",
+      "status": "MASQUES R3 PRÉSERVÉS · STAGE 3 ET RENDU NAVIGATEUR EN ATTENTE DE VALIDATION ARTISTIQUE"
     }
   },
   "mission1Candidate": {
     "schema": "mission1-candidate-v6-r3",
-    "status": "R4 VISUEL ET FEEDBACK · TESTS LOGICIELS PASS · PUBLICATION ET NAVIGATEUR À VÉRIFIER SUR LE HEAD DISTANT",
+    "status": "R5 YEUX DÉCALÉS · PREUVES LOGICIELLES PASS · DESIGN GLOBAL ET RENDU NAVIGATEUR EN ATTENTE",
     "baselineDocumentaryCommit": "26105a3ccf0057c9bc31b7a5e09d30bfdca8e7e3",
     "runtimeCommit": "fc11a1f387230eb6752f3e458c1537063dc73e04",
     "currentRuntimeCommit": "fc11a1f387230eb6752f3e458c1537063dc73e04",
@@ -2986,15 +4208,21 @@
       "topLevelKeysMatchEmbedded": true,
       "candidateBlockExcluded": true,
       "newEmbeddedAssets": [
+        "rodeur-eyes-r5",
+        "rodeur-blood-stages-r5"
+      ],
+      "supersededEmbeddedAssets": [
         "rodeur-skin-eyes-r4",
         "rodeur-blood-stages-r4"
       ],
-      "supersededEmbeddedAssets": [
+      "historicalEmbeddedAssets": [
         "rodeur-eyes-r3",
-        "rodeur-blood-stages-r3"
+        "rodeur-blood-stages-r3",
+        "rodeur-skin-eyes-r4",
+        "rodeur-blood-stages-r4"
       ],
-      "helpersSha256": "626d9b9194ecbf7323754c0a955641cb54b30a38767cd56bed814e0a9daf5781",
-      "comparisonScope": "Toutes les clés hors mission1Candidate ; les assets R3 restent documentés comme historiques."
+      "helpersSha256": "ec5faa09501e9e15cb60b1291854110d7954fa0d0fc4dd15dbca5ef7f165211e",
+      "comparisonScope": "Toutes les clés hors mission1Candidate ; les assets R3 et R4 restent documentés comme historiques."
     },
     "runtimePublication": {
       "schema": "r3-runtime-publication-v1",
@@ -3522,6 +4750,140 @@
         "visualInspection": "PASS_LOGICIEL_SEULEMENT, quatre PNG inspectés",
         "stage3": "TRÈS MASSIF, PROVISOIRE ET NON VALIDÉ ARTISTIQUEMENT"
       }
+    },
+    "r5": {
+      "request": "Les yeux des Rôdeurs ne sont toujours pas bien centrés ; les déplacer légèrement en haut à gauche.",
+      "visualScope": "Décalage interprété à un pixel natif x-1, y-1 sur front/side et leurs variantes de sang. Aucun dialogue modifié dans ce chantier visuel.",
+      "eyeFinalPixels": {
+        "front": [
+          [
+            22,
+            8
+          ],
+          [
+            25,
+            8
+          ]
+        ],
+        "side": [
+          [
+            29,
+            7
+          ]
+        ]
+      },
+      "eyeOrbitFinalPixels": {
+        "front": [
+          [
+            21,
+            8
+          ],
+          [
+            26,
+            8
+          ]
+        ],
+        "side": [
+          [
+            28,
+            7
+          ]
+        ]
+      },
+      "previousEyeFinalPixels": {
+        "front": [
+          [
+            23,
+            9
+          ],
+          [
+            26,
+            9
+          ]
+        ],
+        "side": [
+          [
+            30,
+            8
+          ]
+        ]
+      },
+      "previousEyeOrbitFinalPixels": {
+        "front": [
+          [
+            22,
+            9
+          ],
+          [
+            27,
+            9
+          ]
+        ],
+        "side": [
+          [
+            29,
+            8
+          ]
+        ]
+      },
+      "paletteSize": 100,
+      "newColors": [],
+      "removedColors": [],
+      "preservedNonRodeurFrames": 33,
+      "rodeurBaseFrames": 15,
+      "rodeurBloodVariants": 45,
+      "bloodMasksExact": true,
+      "baseChangedPixels": 60,
+      "bloodChangedPixels": 180,
+      "supportWarnings": [
+        {
+          "key": "rodeur-front-0",
+          "pixel": [
+            22,
+            8
+          ],
+          "index": 32,
+          "color": "#493833",
+          "decision": "Brun de visage R4 déjà présent, autorisé explicitement sous le nouvel iris gauche ; aucune couleur ajoutée."
+        },
+        {
+          "key": "rodeur-front-2",
+          "pixel": [
+            22,
+            8
+          ],
+          "index": 32,
+          "color": "#493833",
+          "decision": "Brun de visage R4 déjà présent, autorisé explicitement sous le nouvel iris gauche ; aucune couleur ajoutée."
+        },
+        {
+          "key": "rodeur-front-attack",
+          "pixel": [
+            22,
+            8
+          ],
+          "index": 32,
+          "color": "#493833",
+          "decision": "Brun de visage R4 déjà présent, autorisé explicitement sous le nouvel iris gauche ; aucune couleur ajoutée."
+        }
+      ],
+      "stage3ArtisticValidation": "EN ATTENTE, MASSE INCHANGÉE",
+      "browserValidation": "NON EFFECTUÉE",
+      "humanPlaytest": "NON EFFECTUÉ",
+      "helperSha256": "ec5faa09501e9e15cb60b1291854110d7954fa0d0fc4dd15dbca5ef7f165211e",
+      "validation": {
+        "syntax": "12/12 PASS",
+        "assets": "752/752 PASS_LOGICIEL_SEULEMENT_AVEC_3_AVERTISSEMENTS",
+        "runtime": "338/338 PASS_SOFTWARE_ONLY",
+        "countertests": "12/12 PASS",
+        "feedback": "90/90 PASS_SOFTWARE_ONLY",
+        "feedbackCountertests": "21/21 PASS",
+        "nativeSheet": "60 frames · régénération et comparaison exactes · inspection logicielle avec 3 avertissements",
+        "realBrowser": "BLOQUÉ · OUTIL DE VRAI NAVIGATEUR AUTOMATISÉ NON DISPONIBLE",
+        "pagesDeployment": "À VÉRIFIER APRÈS PUSH",
+        "humanArtisticValidation": "NON EFFECTUÉE"
+      },
+      "dialogues": "AUCUN DIALOGUE MODIFIÉ DANS CE CHANTIER VISUEL · INVENTAIRE ET ARBITRAGE SÉPARÉS"
     }
   }
 }
