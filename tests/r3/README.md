@@ -22,7 +22,7 @@ Le dossier `--work` est obligatoirement hors du candidate. Il est supprimé puis
 ## Preuves et limites
 
 - `test_assets.py` vérifie les 33 frames gelées, les 100 couleurs, les 12 scripts, les 15 frames R3, les 45 variantes, le RLE, les yeux, la monotonie du sang et les empreintes du manifeste documenté et embarqué.
-- `test_runtime.js` utilise Node `vm`, THREE et des canvas factices. Il simule les coups, les stages, les morts, les cibles PNJ, la fuite dans les trois maisons avec contact mobilier, les collisions, les pauses, les relais et les réentrées.
+- `test_runtime.js` utilise Node `vm`, THREE et des canvas factices. Il simule les coups, les stages, les morts, les cibles PNJ, la fuite dans les trois maisons avec contact mobilier, les collisions, les pauses, les relais et les réentrées. Sur la candidate avec le quatrième fuyard corrigé, il passe **341/341** en `PASS_SOFTWARE_ONLY`. L’ancienne assertion `fourth-stays-visible` est remplacée par les contrôles de traversée et de masquage documentés dans [le guide PNJ](../pnj-fuyard-20261227/README.md).
 - `run_countertests.py` vérifie que neuf mutations précises sont bien détectées, y compris une désynchronisation du manifeste embarqué. Les compteurs assets, runtime et contre-tests sont distincts et non additifs.
 - `render_rodeur_r3.py` décode directement `GENERATED_CHARACTER_FRAMES` du candidate. Le SVG incorpore les quatre PNG et valide leur XML et leurs limites. Les PNG restent des planches logicielles inspectées, pas des captures navigateur.
 

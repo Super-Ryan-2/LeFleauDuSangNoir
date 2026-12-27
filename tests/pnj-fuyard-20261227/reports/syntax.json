@@ -11,7 +11,7 @@
       "returnCode": 0,
       "status": "PASS",
       "stdout": "",
-      "stderr": "(node:7347) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+      "stderr": "(node:<pid>) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
     },
     {
       "id": "gallia-helpers",
@@ -20,7 +20,7 @@
       "returnCode": 0,
       "status": "PASS",
       "stdout": "",
-      "stderr": "(node:7355) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+      "stderr": "(node:<pid>) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
     },
     {
       "id": "gallia-script-3",
@@ -29,7 +29,7 @@
       "returnCode": 0,
       "status": "PASS",
       "stdout": "",
-      "stderr": "(node:7363) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+      "stderr": "(node:<pid>) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
     },
     {
       "id": "gallia-script-4",
@@ -38,7 +38,7 @@
       "returnCode": 0,
       "status": "PASS",
       "stdout": "",
-      "stderr": "(node:7371) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+      "stderr": "(node:<pid>) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
     },
     {
       "id": "gallia-script-5",
@@ -47,7 +47,7 @@
       "returnCode": 0,
       "status": "PASS",
       "stdout": "",
-      "stderr": "(node:7379) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+      "stderr": "(node:<pid>) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
     },
     {
       "id": "gallia-script-6",
@@ -56,16 +56,16 @@
       "returnCode": 0,
       "status": "PASS",
       "stdout": "",
-      "stderr": "(node:7387) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+      "stderr": "(node:<pid>) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
     },
     {
       "id": "gallia-script-7",
       "src": "mission-1-30min/js/arrival-system.js",
-      "sha256": "10ff54c5bfd1207a5088c825fcc1453b58a8ab708f208a89b21657ae3f9ca611",
+      "sha256": "c09e197bebe17b64c50baee9cb9829fc0ab7146ba72322f54d31bb8e8c5174fb",
       "returnCode": 0,
       "status": "PASS",
       "stdout": "",
-      "stderr": "(node:7395) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+      "stderr": "(node:<pid>) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
     },
     {
       "id": "gallia-script-8",
@@ -74,7 +74,7 @@
       "returnCode": 0,
       "status": "PASS",
       "stdout": "",
-      "stderr": "(node:7403) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+      "stderr": "(node:<pid>) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
     },
     {
       "id": "gallia-script-9",
@@ -83,7 +83,7 @@
       "returnCode": 0,
       "status": "PASS",
       "stdout": "",
-      "stderr": "(node:7411) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+      "stderr": "(node:<pid>) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
     },
     {
       "id": "gallia-script-10",
@@ -92,7 +92,7 @@
       "returnCode": 0,
       "status": "PASS",
       "stdout": "",
-      "stderr": "(node:7419) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+      "stderr": "(node:<pid>) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
     },
     {
       "id": "gallia-script-11",
@@ -101,7 +101,7 @@
       "returnCode": 0,
       "status": "PASS",
       "stdout": "",
-      "stderr": "(node:7427) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+      "stderr": "(node:<pid>) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
     },
     {
       "id": "gallia-script-12",
@@ -110,8 +110,9 @@
       "returnCode": 0,
       "status": "PASS",
       "stdout": "",
-      "stderr": "(node:7435) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+      "stderr": "(node:<pid>) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
     }
   ],
-  "limits": "Syntaxe Node seulement, pas exécution navigateur."
+  "limits": "Syntaxe Node seulement, pas exécution navigateur.",
+  "reportSanitization": "Chemins absolus, PID Node et UUID THREE aléatoires remplacés par des marqueurs stables ; statuts, compteurs, mesures et résultats inchangés."
 }

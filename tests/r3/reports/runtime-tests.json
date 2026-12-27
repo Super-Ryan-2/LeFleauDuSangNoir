@@ -23,8 +23,8 @@
       "total": 189
     },
     "continuite-et-quatrieme": {
-      "passed": 79,
-      "total": 79
+      "passed": 82,
+      "total": 82
     },
     "fuite-trois-maisons": {
       "passed": 15,
@@ -35,8 +35,8 @@
       "total": 5
     }
   },
-  "checksPassed": 338,
-  "checksTotal": 338,
+  "checksPassed": 341,
+  "checksTotal": 341,
   "error": null,
   "limits": "Exécution Node avec THREE et canvas factices. Cela ne prouve ni WebGL, ni le rendu GPU, ni les entrées physiques, ni le déploiement Pages.",
   "checks": [
@@ -895,7 +895,7 @@
             "type": "Texture",
             "generator": "Texture.toJSON"
           },
-          "uuid": "BA49C13A-C25F-4E29-B658-F00847A41602",
+          "uuid": "<uuid-1>",
           "name": "",
           "mapping": 300,
           "repeat": [
@@ -924,7 +924,7 @@
           "flipY": true,
           "premultiplyAlpha": false,
           "unpackAlignment": 4,
-          "image": "CC159C47-5DCB-4951-9C41-5CD8543CECA3"
+          "image": "<uuid-2>"
         },
         "state": "fleeing"
       }
@@ -2460,13 +2460,17 @@
     },
     {
       "group": "continuite-et-quatrieme",
-      "name": "fourth-stays-visible",
+      "name": "fourth-starts-door-entry",
       "status": "PASS",
       "detail": {
-        "closed": 1,
+        "closed": 0,
         "arrived": true,
         "hidden": false,
-        "visible": true
+        "visible": true,
+        "entry": {
+          "x": 0,
+          "z": 30
+        }
       }
     },
     {
@@ -2477,16 +2481,44 @@
     },
     {
       "group": "continuite-et-quatrieme",
-      "name": "fourth-no-repeat-or-teleport",
+      "name": "fourth-entry-advances",
       "status": "PASS",
       "detail": {
         "closedAgain": 0,
+        "entryDistance": 0.08921256258534527,
         "position": [
-          21.78,
+          0,
           0.9,
-          3.0300000000000002
+          29.910787437414655
         ]
       }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "fourth-hides-after-threshold",
+      "status": "PASS",
+      "detail": {
+        "fourthDoorCloseCount": 1,
+        "hidden": true,
+        "visible": false,
+        "entry": null
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "fourth-door-closes-once",
+      "status": "PASS",
+      "detail": {
+        "finalClosedTotal": 1,
+        "hidden": true,
+        "visible": false
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "fourth-no-teleport-or-duplicate",
+      "status": "PASS",
+      "detail": null
     },
     {
       "group": "continuite-et-quatrieme",
@@ -3257,5 +3289,6 @@
       "detail": null
     }
   ],
-  "reportPath": "tests/r3/reports/runtime-tests.json"
+  "reportPath": "tests/r3/reports/runtime-tests.json",
+  "reportSanitization": "Chemins absolus, PID Node et UUID THREE aléatoires remplacés par des marqueurs stables ; statuts, compteurs, mesures et résultats inchangés."
 }

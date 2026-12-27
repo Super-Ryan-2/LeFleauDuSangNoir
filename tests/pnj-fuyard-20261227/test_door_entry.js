@@ -30,6 +30,11 @@ function flatDistance(actor, point) {
   return Math.hypot(actor.mesh.position.x - point[0], actor.mesh.position.z - point[2]);
 }
 
+function signedFacadeDepth(world, point) {
+  const local = world.house.group.worldToLocal(new world.harness.THREE.Vector3(point[0], 0, point[2]));
+  return world.house.depth / 2 - local.z;
+}
+
 function createWorld() {
   const harness = createHarness(root);
   harness.loadCore();
@@ -50,11 +55,20 @@ function createWorld() {
   camera.position.set(3, 1.6, -3.5);
   camera.rotation.order = 'YXZ';
   camera.rotation.y = 0;
+  scene.updateMatrixWorld(true);
+  const house = environment.houses[3];
+  const facade = house.front.getWorldPosition(new harness.THREE.Vector3());
+  const doorMesh = arrival.doors[3].getWorldPosition(new harness.THREE.Vector3());
+  const expectedEntry = house.group.localToWorld(new harness.THREE.Vector3(0, 0, house.depth / 2 - 0.45));
   return {
     harness,
     scene,
     camera,
     arrival,
+    house,
+    facadePosition: [facade.x, 0, facade.z],
+    doorMeshPosition: [doorMesh.x, 0, doorMesh.z],
+    expectedEntryPosition: [expectedEntry.x, 0, expectedEntry.z],
     fourth: arrival.actors[3],
     openDoorMaps: arrival.doors.map((door) => door.material.map),
     fourthDoorCloseCount: 0,
@@ -99,7 +113,7 @@ function completeEntry(world, step = 1 / 60, exteriorVisible = true, activeZone 
   const openMap = world.openDoorMaps[3];
   const closeCountBefore = world.fourthDoorCloseCount;
   let previous = position(fourth);
-  let previousRemaining = flatDistance(fourth, fourth.doorPosition);
+  let previousRemaining = flatDistance(fourth, fourth.doorEntryPosition);
   let frames = 0;
   let closedTotal = 0;
   let fourthDoorClosed = 0;
@@ -108,7 +122,9 @@ function completeEntry(world, step = 1 / 60, exteriorVisible = true, activeZone 
   let finite = true;
   let itemSynchronized = true;
   let doorOpenUntilCompletion = true;
-  let visibleWhileOutside = true;
+  let visibleUntilHidden = true;
+  let crossedFacadeWhileVisible = false;
+  let maximumInsideDepthWhileVisible = -Infinity;
   while (fourth.doorEntryStart && frames < 200) {
     const result = update(world, step, exteriorVisible, activeZone);
     closedTotal += result.closedTotal;
@@ -116,13 +132,18 @@ function completeEntry(world, step = 1 / 60, exteriorVisible = true, activeZone 
     frames += 1;
     const current = position(fourth);
     const stepDistance = Math.hypot(current[0] - previous[0], current[2] - previous[2]);
-    const remaining = flatDistance(fourth, fourth.doorPosition);
+    const remaining = flatDistance(fourth, fourth.doorEntryPosition);
+    const insideDepth = signedFacadeDepth(world, current);
     maximumStep = Math.max(maximumStep, stepDistance);
     if (remaining > previousRemaining + 0.000001) monotonic = false;
-    if (![...current, fourth.item.x, fourth.item.z].every(Number.isFinite)) finite = false;
+    if (![...current, fourth.item.x, fourth.item.z, insideDepth].every(Number.isFinite)) finite = false;
     if (!near(fourth.item.x, current[0]) || !near(fourth.item.z, current[2])) itemSynchronized = false;
     if (!fourth.hidden && door.material.map !== openMap) doorOpenUntilCompletion = false;
-    if (exteriorVisible && !fourth.hidden && !fourth.mesh.visible) visibleWhileOutside = false;
+    if (exteriorVisible && !fourth.hidden && !fourth.mesh.visible) visibleUntilHidden = false;
+    if (!fourth.hidden && fourth.mesh.visible && insideDepth > 0) {
+      crossedFacadeWhileVisible = true;
+      maximumInsideDepthWhileVisible = Math.max(maximumInsideDepthWhileVisible, insideDepth);
+    }
     previous = current;
     previousRemaining = remaining;
   }
@@ -136,8 +157,11 @@ function completeEntry(world, step = 1 / 60, exteriorVisible = true, activeZone 
     finite,
     itemSynchronized,
     doorOpenUntilCompletion,
-    visibleWhileOutside,
+    visibleUntilHidden,
+    crossedFacadeWhileVisible,
+    maximumInsideDepthWhileVisible,
     finalPosition: position(fourth),
+    finalInsideDepth: signedFacadeDepth(world, position(fourth)),
     hidden: fourth.hidden,
     visible: fourth.mesh.visible,
     entryActive: Boolean(fourth.doorEntryStart)
@@ -154,6 +178,11 @@ function run() {
     entryStart,
     target: fourth.target,
     doorPosition: fourth.doorPosition,
+    doorMeshPosition: main.doorMeshPosition,
+    facadePosition: main.facadePosition,
+    doorEntryPosition: fourth.doorEntryPosition,
+    expectedEntryPosition: main.expectedEntryPosition,
+    entryStartInsideDepth: signedFacadeDepth(main, entryStart),
     distanceToDoorMan: Math.hypot(entryStart[0] - 3, entryStart[2] + 6.2)
   };
   check('real-arrival-target', near(fourth.target[0], 3.678) && near(fourth.target[2], -6.2), fourth.target);
@@ -161,6 +190,10 @@ function run() {
   check('fourth-entry-starts-at-arrival', !arrivalResult.arrivedWithoutEntry && Boolean(fourth.doorEntryStart)
     && fourth.arrived && fourth.progress === 1 && !fourth.hidden && fourth.mesh.visible && arrivalResult.fourthDoorCloseCount === 0,
   { arrivalResult, arrived: fourth.arrived, progress: fourth.progress, hidden: fourth.hidden, visible: fourth.mesh.visible });
+  check('real-door-and-facade-measured', near(main.doorMeshPosition[0], 4.673) && near(main.facadePosition[0], 4.708)
+    && near(fourth.doorPosition[0], main.doorMeshPosition[0]) && near(fourth.doorPosition[2], main.doorMeshPosition[2])
+    && near(fourth.doorEntryPosition[0], 5.158) && near(fourth.doorEntryPosition[2], -6.2), metrics.arrival);
+  check('entry-starts-outside-facade', signedFacadeDepth(main, entryStart) < 0, metrics.arrival.entryStartInsideDepth);
   check('door-open-at-entry-start', main.arrival.doors[3].material.map === main.openDoorMaps[3]);
   check('fourth-has-no-interior', fourth.config.interiorZone === null && fourth.config.enterAndHide === true
     && !main.arrival.getInteriorActors().some((entry) => entry.actor === fourth));
@@ -168,12 +201,17 @@ function run() {
   const entry = completeEntry(main);
   metrics.mainEntry = entry;
   check('entry-advances-monotonically', entry.frames > 0 && entry.maximumStep > 0 && entry.monotonic && entry.finite, entry);
-  check('entry-no-pop-60-fps', entry.frames >= 20 && entry.frames <= 40 && entry.maximumStep < 0.06, entry);
-  check('entry-logical-position-synchronized', entry.itemSynchronized && entry.visibleWhileOutside, entry);
+  check('entry-no-pop-60-fps', entry.frames >= 35 && entry.frames <= 42 && entry.maximumStep < 0.06, entry);
+  check('entry-logical-position-synchronized', entry.itemSynchronized && entry.visibleUntilHidden, entry);
   check('fourth-hides-at-threshold', entry.hidden && !entry.visible && !entry.entryActive, entry);
   check('door-open-until-completion', entry.doorOpenUntilCompletion, entry);
-  check('entry-ends-at-real-door', near(entry.finalPosition[0], 4.628) && near(entry.finalPosition[2], -6.2)
-    && flatDistance(fourth, fourth.doorPosition) < 0.000001, { finalPosition: entry.finalPosition, doorPosition: fourth.doorPosition });
+  check('entry-crosses-facade-before-hiding', entry.crossedFacadeWhileVisible
+    && entry.maximumInsideDepthWhileVisible > 0 && entry.maximumInsideDepthWhileVisible <= 0.450001, entry);
+  check('entry-ends-inside-real-threshold', near(entry.finalPosition[0], main.expectedEntryPosition[0])
+    && near(entry.finalPosition[2], main.expectedEntryPosition[2])
+    && flatDistance(fourth, fourth.doorEntryPosition) < 0.000001
+    && near(entry.finalInsideDepth, 0.45), { finalPosition: entry.finalPosition, finalInsideDepth: entry.finalInsideDepth,
+      doorPosition: fourth.doorPosition, doorEntryPosition: fourth.doorEntryPosition, facadePosition: main.facadePosition });
   check('no-interior-teleport-or-duplicate', !main.arrival.getInteriorActors().some((item) => item.actor === fourth)
     && !main.arrival.getAttackTargets().some((target) => target.id === 'arrival-villager-3'));
   check('door-closes-once', main.arrival.doors[3].material.map !== main.openDoorMaps[3] && entry.fourthDoorCloseCount === 1, entry);
@@ -236,6 +274,38 @@ function run() {
     && deathWorld.arrival.doors[3].material.map === deathWorld.openDoorMaps[3]
     && !deathWorld.arrival.getAttackTargets().some((target) => target.id === 'arrival-villager-3'));
 
+  const lateDeathWorld = createWorld();
+  advanceToEntry(lateDeathWorld);
+  let lateDeathSetup = null;
+  for (let index = 0; index < 100 && !lateDeathSetup; index += 1) {
+    update(lateDeathWorld, 1 / 60);
+    const insideDepth = signedFacadeDepth(lateDeathWorld, position(lateDeathWorld.fourth));
+    if (insideDepth > 0.1 && lateDeathWorld.fourth.mesh.visible && lateDeathWorld.fourth.doorEntryStart) {
+      lateDeathSetup = { position: position(lateDeathWorld.fourth), insideDepth };
+    }
+  }
+  check('late-death-setup-inside-before-hiding', Boolean(lateDeathSetup), lateDeathSetup);
+  const lateAttackTarget = lateDeathWorld.arrival.getAttackTargets().find((target) => target.id === 'arrival-villager-3');
+  const lateDamage = lateAttackTarget ? lateAttackTarget.damage(45) : null;
+  const lateDeathCloseCount = lateDeathWorld.fourthDoorCloseCount;
+  update(lateDeathWorld, 1 / 60);
+  const lateDeathPosition = position(lateDeathWorld.fourth);
+  const lateDeathDepth = signedFacadeDepth(lateDeathWorld, lateDeathPosition);
+  metrics.lateDeathDuringEntry = {
+    setup: lateDeathSetup,
+    damage: lateDamage,
+    position: lateDeathPosition,
+    insideDepth: lateDeathDepth,
+    hidden: lateDeathWorld.fourth.hidden,
+    item: [lateDeathWorld.fourth.item.x, lateDeathWorld.fourth.item.z]
+  };
+  check('late-death-body-stays-outside', lateDamage && lateDamage.killed && lateDeathWorld.fourth.state === 'dead'
+    && lateDeathWorld.fourth.doorEntryStart === null && !lateDeathWorld.fourth.hidden
+    && lateDeathDepth <= -0.219999
+    && near(lateDeathWorld.fourth.item.x, lateDeathPosition[0]) && near(lateDeathWorld.fourth.item.z, lateDeathPosition[2])
+    && lateDeathWorld.fourthDoorCloseCount === lateDeathCloseCount
+    && lateDeathWorld.arrival.doors[3].material.map === lateDeathWorld.openDoorMaps[3], metrics.lateDeathDuringEntry);
+
   const offscreen = createWorld();
   advanceToEntry(offscreen);
   const offscreenEntry = completeEntry(offscreen, 1 / 60, false, 'house1');
@@ -249,9 +319,10 @@ function run() {
   advanceToEntry(lowFps, 0.05);
   const lowFpsEntry = completeEntry(lowFps, 0.05);
   metrics.lowFps = lowFpsEntry;
-  check('entry-no-pop-20-fps', lowFpsEntry.frames >= 9 && lowFpsEntry.frames <= 12
-    && lowFpsEntry.maximumStep < 0.17 && lowFpsEntry.monotonic && lowFpsEntry.hidden && lowFpsEntry.fourthDoorClosed === 1
-    && flatDistance(lowFps.fourth, lowFps.fourth.doorPosition) < 0.000001, lowFpsEntry);
+  check('entry-no-pop-20-fps', lowFpsEntry.frames >= 12 && lowFpsEntry.frames <= 14
+    && lowFpsEntry.maximumStep < 0.18 && lowFpsEntry.monotonic && lowFpsEntry.hidden && lowFpsEntry.fourthDoorClosed === 1
+    && lowFpsEntry.crossedFacadeWhileVisible && near(lowFpsEntry.finalInsideDepth, 0.45)
+    && flatDistance(lowFps.fourth, lowFps.fourth.doorEntryPosition) < 0.000001, lowFpsEntry);
 }
 
 try {

@@ -277,15 +277,39 @@ function testFourthAndHandoff() {
   group('continuite-et-quatrieme');
   const { camera, arrival, mission } = createIntegrated();
   const fourth = arrival.actors[3];
+  // Le harnais R5 place ses fausses maisons hors des limites du village.
+  // Ramener ce cas unitaire près du spawn isole la traversée de ces colliders factices.
+  fourth.config.start = [0, 0, 31];
+  fourth.target = [0, 0, 30];
+  fourth.doorPosition = [0, 0, 29.05];
+  fourth.doorEntryPosition = [0, 0, 28.6];
+  fourth.distance = 1;
   fourth.config.delay = 0;
   fourth.progress = 0.999;
   arrival.trigger();
   const closed = arrival.update(0.1, 1, false, true, 'village');
-  check('fourth-stays-visible', closed === 1 && fourth.arrived && !fourth.hidden && fourth.mesh.visible && fourth.progress === 1, { closed, arrived: fourth.arrived, hidden: fourth.hidden, visible: fourth.mesh.visible });
+  check('fourth-starts-door-entry', closed === 0 && fourth.arrived && !fourth.hidden && fourth.mesh.visible && fourth.progress === 1 && Boolean(fourth.doorEntryStart), { closed, arrived: fourth.arrived, hidden: fourth.hidden, visible: fourth.mesh.visible, entry: fourth.doorEntryStart });
   check('fourth-no-interior', !arrival.getInteriorActors().some((entry) => entry.actor === fourth) && arrival.getAttackTargets().some((target) => target.id === 'arrival-villager-3'));
   const position = fourth.mesh.position.clone();
   const closedAgain = arrival.update(0.1, 1.1, false, true, 'village');
-  check('fourth-no-repeat-or-teleport', closedAgain === 0 && fourth.mesh.position.distanceTo(position) === 0, { closedAgain, position: fourth.mesh.position.toArray() });
+  const entryDistance = fourth.mesh.position.distanceTo(position);
+  check('fourth-entry-advances', closedAgain === 0 && entryDistance > 0 && entryDistance < 0.95 && !fourth.hidden, { closedAgain, entryDistance, position: fourth.mesh.position.toArray() });
+  const fourthDoor = arrival.doors[3];
+  let previousFourthDoorMap = fourthDoor.material.map;
+  let fourthDoorCloseCount = 0;
+  for (let index = 2; index <= 7; index += 1) {
+    arrival.update(0.1, 1 + index * 0.1, false, true, 'village');
+    if (fourthDoor.material.map !== previousFourthDoorMap) fourthDoorCloseCount += 1;
+    previousFourthDoorMap = fourthDoor.material.map;
+  }
+  check('fourth-hides-after-threshold', fourthDoorCloseCount === 1 && fourth.hidden && !fourth.mesh.visible && fourth.doorEntryStart === null, { fourthDoorCloseCount, hidden: fourth.hidden, visible: fourth.mesh.visible, entry: fourth.doorEntryStart });
+  const settledFourthDoorMap = fourthDoor.material.map;
+  const finalClosedTotal = arrival.update(0.1, 1.6, false, true, 'village');
+  check('fourth-door-closes-once', fourthDoor.material.map === settledFourthDoorMap && fourth.hidden && !fourth.mesh.visible, { finalClosedTotal, hidden: fourth.hidden, visible: fourth.mesh.visible });
+  check('fourth-no-teleport-or-duplicate', !arrival.getInteriorActors().some((entry) => entry.actor === fourth)
+    && Math.hypot(fourth.mesh.position.x - fourth.doorEntryPosition[0], fourth.mesh.position.z - fourth.doorEntryPosition[2]) < 0.000001
+    && !arrival.getAttackTargets().some((target) => target.id === 'arrival-villager-3'));
+  arrival.reset();
   fourth.mesh.position.set(0, 0.9, 30);
   camera.position.set(0, 1.6, 31.5);
   for (let index = 0; index < 3; index += 1) attack(mission, camera);

@@ -51,6 +51,22 @@ def mutate_pause_advances(root):
     )
 
 
+def mutate_mask_outside_facade(root):
+    replace_exact(
+        root,
+        'const [entryX, , entryZ] = actor.doorEntryPosition;',
+        'const [entryX, , entryZ] = actor.doorPosition;'
+    )
+
+
+def mutate_late_death_inside_wall(root):
+    replace_exact(
+        root,
+        '          actor.doorEntryStart = null;\n          constrainActorPosition(actor);\n          actor.item.x = actor.mesh.position.x;',
+        '          actor.doorEntryStart = null;\n          actor.item.x = actor.mesh.position.x;'
+    )
+
+
 CASES = [
     {'name': 'temoin-candidate', 'kind': 'witness', 'expectedStatus': 'PASS_SOFTWARE_ONLY'},
     {'name': 'baseline-sans-entree', 'kind': 'baseline', 'expectedFailure': 'fourth-entry-starts-at-arrival'},
@@ -59,6 +75,8 @@ CASES = [
     {'name': 'masquage-supprime', 'kind': 'mutation', 'mutation': mutate_no_hiding, 'expectedFailure': 'fourth-hides-at-threshold'},
     {'name': 'porte-laissee-ouverte', 'kind': 'mutation', 'mutation': mutate_door_left_open, 'expectedFailure': 'door-closes-once'},
     {'name': 'avance-pendant-pause', 'kind': 'mutation', 'mutation': mutate_pause_advances, 'expectedFailure': 'pause-freezes-position-and-time'},
+    {'name': 'masquage-devant-facade', 'kind': 'mutation', 'mutation': mutate_mask_outside_facade, 'expectedFailure': 'entry-crosses-facade-before-hiding'},
+    {'name': 'mort-tardive-dans-mur', 'kind': 'mutation', 'mutation': mutate_late_death_inside_wall, 'expectedFailure': 'late-death-body-stays-outside'},
 ]
 
 
@@ -148,7 +166,7 @@ def main():
         'total': len(results),
         'mutationsPassed': sum(result['status'] == 'PASS' for result in mutations),
         'mutationsTotal': len(mutations),
-        'method': 'Témoin candidate PASS, baseline sans correctif détectée, puis cinq mutations injectées dans des copies jetables hors du candidate. Chaque mutation doit déclencher le contrôle précis attendu.',
+        'method': 'Témoin candidate PASS, baseline sans correctif détectée, puis sept mutations injectées dans des copies jetables hors du candidate. Chaque mutation doit déclencher le contrôle précis attendu.',
         'limits': 'Contre-tests Node avec THREE r128 et canvas factices. Ils ne prouvent ni WebGL, ni rendu GPU, ni performances, ni déploiement Pages.',
         'results': results,
     }

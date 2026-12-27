@@ -1,6 +1,6 @@
 {
   "status": "PASS_SOFTWARE_ONLY",
-  "root": "/home/user/tool-results/lefleau-pnj-20261227/work/candidate",
+  "root": ".",
   "groups": {
     "formule-et-textures": {
       "passed": 8,
@@ -895,7 +895,7 @@
             "type": "Texture",
             "generator": "Texture.toJSON"
           },
-          "uuid": "0977EBC2-64CD-4C26-867C-F9C77C0FB55F",
+          "uuid": "<uuid-1>",
           "name": "",
           "mapping": 300,
           "repeat": [
@@ -924,7 +924,7 @@
           "flipY": true,
           "premultiplyAlpha": false,
           "unpackAlignment": 4,
-          "image": "FD6017E9-68F5-4EBE-94CC-141D69802496"
+          "image": "<uuid-2>"
         },
         "state": "fleeing"
       }
@@ -2485,11 +2485,11 @@
       "status": "PASS",
       "detail": {
         "closedAgain": 0,
-        "entryDistance": 0.11989026063100283,
+        "entryDistance": 0.08921256258534527,
         "position": [
           0,
           0.9,
-          29.880109739368997
+          29.910787437414655
         ]
       }
     },
@@ -2498,7 +2498,7 @@
       "name": "fourth-hides-after-threshold",
       "status": "PASS",
       "detail": {
-        "closedDuringEntry": 1,
+        "fourthDoorCloseCount": 1,
         "hidden": true,
         "visible": false,
         "entry": null
@@ -2508,7 +2508,11 @@
       "group": "continuite-et-quatrieme",
       "name": "fourth-door-closes-once",
       "status": "PASS",
-      "detail": null
+      "detail": {
+        "finalClosedTotal": 1,
+        "hidden": true,
+        "visible": false
+      }
     },
     {
       "group": "continuite-et-quatrieme",
@@ -3284,5 +3288,7 @@
       "status": "PASS",
       "detail": null
     }
-  ]
+  ],
+  "reportPath": "tests/r5/reports/runtime-tests.json",
+  "reportSanitization": "Chemins absolus, PID Node et UUID THREE aléatoires remplacés par des marqueurs stables ; statuts, compteurs, mesures et résultats inchangés."
 }

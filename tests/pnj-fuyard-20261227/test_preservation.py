@@ -55,6 +55,13 @@ allowed_changed = {
     'mission-1-30min/js/arrival-system.js',
     'mission-1-30min/README.md',
     'docs/audit-synchronisation.md',
+    'docs/DA-PIPELINE.md',
+    'tests/r3/README.md',
+    'tests/r3/test_runtime.js',
+    'tests/r3/reports/runtime-tests.json',
+    'tests/r4/README.md',
+    'tests/r4/test_runtime.js',
+    'tests/r4/reports/runtime-tests.json',
     'tests/r5/README.md',
     'tests/r5/test_runtime.js',
     'tests/r5/reports/runtime-tests.json',
@@ -98,9 +105,11 @@ baseline_arrival = baseline_files[arrival_relative].read_text()
 candidate_arrival = candidate_files[arrival_relative].read_text()
 check('arrival-baseline-has-no-entry', 'function updateExteriorDoorEntry' not in baseline_arrival)
 for token in (
-    'const EXTERIOR_DOOR_ENTRY_DURATION = 0.45;',
+    'const EXTERIOR_DOOR_ENTRY_DURATION = 0.65;',
+    'const EXTERIOR_DOOR_ENTRY_INSIDE_DISTANCE = 0.45;',
     'enterAndHide: true',
     'function updateExteriorDoorEntry(actor, door, step, time, exteriorVisible)',
+    'const [entryX, , entryZ] = actor.doorEntryPosition;',
     'actor.doorEntryStart = { x: actor.mesh.position.x, z: actor.mesh.position.z };',
     'actor.hidden = true;',
     'door.material.map = closedDoor;',
@@ -152,10 +161,13 @@ check('mission-system-unchanged', baseline_files['mission-1-30min/js/mission-1-s
 check('dialogue-content-unchanged', baseline_files['mission-1-30min/js/mission-1-content.js'].read_bytes() == candidate_files['mission-1-30min/js/mission-1-content.js'].read_bytes())
 
 for relative, tokens in {
-    'mission-1-30min/README.md': ('quatrième fuyard', '0,45 s', 'sans intérieur jouable'),
-    'docs/audit-synchronisation.md': ('### 18.', 'quatrième fuyard', 'sans intérieur jouable'),
-    'tests/r5/README.md': ('341/341', 'pnj-fuyard-20261227'),
-    'tests/pnj-fuyard-20261227/README.md': ('23/23', '5/5', 'PASS_SOFTWARE_ONLY'),
+    'mission-1-30min/README.md': ('quatrième fuyard', '0,65 s', '0,45 m derrière', 'sans intérieur jouable'),
+    'docs/audit-synchronisation.md': ('### 18.', 'quatrième fuyard', '0,45 m derrière', 'aucun intérieur jouable'),
+    'docs/DA-PIPELINE.md': ('Franchissement du seuil', '28/28', '7/7'),
+    'tests/r3/README.md': ('341/341', 'fourth-stays-visible'),
+    'tests/r4/README.md': ('341/341', 'quatrième fuyard'),
+    'tests/r5/README.md': ('341/341', 'pnj-fuyard-20261227', '28/28'),
+    'tests/pnj-fuyard-20261227/README.md': ('28/28', '7/7', 'PASS_SOFTWARE_ONLY', '341/341'),
 }.items():
     text = candidate_files[relative].read_text()
     for token in tokens:

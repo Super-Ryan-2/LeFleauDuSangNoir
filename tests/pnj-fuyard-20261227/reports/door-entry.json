@@ -1,9 +1,9 @@
 {
   "status": "PASS_SOFTWARE_ONLY",
   "source": "mission-1-30min/js/arrival-system.js",
-  "arrivalSha256": "10ff54c5bfd1207a5088c825fcc1453b58a8ab708f208a89b21657ae3f9ca611",
-  "checksPassed": 23,
-  "checksTotal": 23,
+  "arrivalSha256": "c09e197bebe17b64c50baee9cb9829fc0ab7146ba72322f54d31bb8e8c5174fb",
+  "checksPassed": 28,
+  "checksTotal": 28,
   "error": null,
   "metrics": {
     "arrival": {
@@ -22,35 +22,59 @@
         -6.2
       ],
       "doorPosition": [
-        4.628,
+        4.673,
         0,
         -6.2
       ],
+      "doorMeshPosition": [
+        4.673,
+        0,
+        -6.2
+      ],
+      "facadePosition": [
+        4.708,
+        0,
+        -6.2
+      ],
+      "doorEntryPosition": [
+        5.1579999999999995,
+        0,
+        -6.2
+      ],
+      "expectedEntryPosition": [
+        5.1579999999999995,
+        0,
+        -6.2
+      ],
+      "entryStartInsideDepth": -1.0300000000000002,
       "distanceToDoorMan": 0.6779999999999999
     },
     "mainEntry": {
-      "frames": 28,
+      "frames": 39,
       "closedTotal": 1,
       "fourthDoorClosed": 1,
       "fourthDoorCloseCount": 1,
-      "maximumStep": 0.05275364527765092,
+      "maximumStep": 0.056910601999359045,
       "monotonic": true,
       "finite": true,
       "itemSynchronized": true,
       "doorOpenUntilCompletion": true,
-      "visibleWhileOutside": true,
+      "visibleUntilHidden": true,
+      "crossedFacadeWhileVisible": true,
+      "maximumInsideDepthWhileVisible": 0.44713076754496806,
       "finalPosition": [
-        4.628,
+        5.1579999999999995,
         0.9,
         -6.2
       ],
+      "finalInsideDepth": 0.44999999999999973,
       "hidden": true,
       "visible": false,
       "entryActive": false
     },
     "pause": {
       "position": [
-        3.681812935020068,
+        3.680869232455031,
         0.9,
         -6.2
       ],
@@ -78,48 +102,80 @@
         "killed": true
       },
       "position": [
-        3.7105788751714677,
+        3.7029248975876192,
         0.8898148148148148,
         -6.2
       ],
       "hidden": false
     },
+    "lateDeathDuringEntry": {
+      "setup": {
+        "position": [
+          4.823871643149749,
+          0.9,
+          -6.2
+        ],
+        "insideDepth": 0.11587164314974929
+      },
+      "damage": {
+        "hit": true,
+        "hp": 0,
+        "killed": true
+      },
+      "position": [
+        4.4879999999999995,
+        0.8898148148148148,
+        -6.2
+      ],
+      "insideDepth": -0.2200000000000002,
+      "hidden": false,
+      "item": [
+        4.4879999999999995,
+        -6.2
+      ]
+    },
     "offscreen": {
-      "frames": 28,
+      "frames": 39,
       "closedTotal": 1,
       "fourthDoorClosed": 1,
       "fourthDoorCloseCount": 1,
-      "maximumStep": 0.05275364527765092,
+      "maximumStep": 0.056910601999359045,
       "monotonic": true,
       "finite": true,
       "itemSynchronized": true,
       "doorOpenUntilCompletion": true,
-      "visibleWhileOutside": true,
+      "visibleUntilHidden": true,
+      "crossedFacadeWhileVisible": false,
+      "maximumInsideDepthWhileVisible": null,
       "finalPosition": [
-        4.628,
+        5.1579999999999995,
         0.9,
         -6.2
       ],
+      "finalInsideDepth": 0.44999999999999973,
       "hidden": true,
       "visible": false,
       "entryActive": false
     },
     "lowFps": {
-      "frames": 10,
+      "frames": 13,
       "closedTotal": 1,
       "fourthDoorClosed": 1,
       "fourthDoorCloseCount": 1,
-      "maximumStep": 0.15768175582990462,
+      "maximumStep": 0.1704324078288577,
       "monotonic": true,
       "finite": true,
       "itemSynchronized": true,
       "doorOpenUntilCompletion": true,
-      "visibleWhileOutside": true,
+      "visibleUntilHidden": true,
+      "crossedFacadeWhileVisible": true,
+      "maximumInsideDepthWhileVisible": 0.42507510241238,
       "finalPosition": [
-        4.628,
+        5.1579999999999995,
         0.9,
         -6.2
       ],
+      "finalInsideDepth": 0.44999999999999973,
       "hidden": true,
       "visible": false,
       "entryActive": false
@@ -158,6 +214,58 @@
       }
     },
     {
+      "name": "real-door-and-facade-measured",
+      "status": "PASS",
+      "detail": {
+        "frames": 93,
+        "closedTotal": 3,
+        "fourthDoorCloseCount": 0,
+        "arrivedWithoutEntry": false,
+        "entryStart": [
+          3.678,
+          0.9,
+          -6.2
+        ],
+        "target": [
+          3.678,
+          0,
+          -6.2
+        ],
+        "doorPosition": [
+          4.673,
+          0,
+          -6.2
+        ],
+        "doorMeshPosition": [
+          4.673,
+          0,
+          -6.2
+        ],
+        "facadePosition": [
+          4.708,
+          0,
+          -6.2
+        ],
+        "doorEntryPosition": [
+          5.1579999999999995,
+          0,
+          -6.2
+        ],
+        "expectedEntryPosition": [
+          5.1579999999999995,
+          0,
+          -6.2
+        ],
+        "entryStartInsideDepth": -1.0300000000000002,
+        "distanceToDoorMan": 0.6779999999999999
+      }
+    },
+    {
+      "name": "entry-starts-outside-facade",
+      "status": "PASS",
+      "detail": -1.0300000000000002
+    },
+    {
       "name": "door-open-at-entry-start",
       "status": "PASS",
       "detail": null
@@ -171,21 +279,24 @@
       "name": "entry-advances-monotonically",
       "status": "PASS",
       "detail": {
-        "frames": 28,
+        "frames": 39,
         "closedTotal": 1,
         "fourthDoorClosed": 1,
         "fourthDoorCloseCount": 1,
-        "maximumStep": 0.05275364527765092,
+        "maximumStep": 0.056910601999359045,
         "monotonic": true,
         "finite": true,
         "itemSynchronized": true,
         "doorOpenUntilCompletion": true,
-        "visibleWhileOutside": true,
+        "visibleUntilHidden": true,
+        "crossedFacadeWhileVisible": true,
+        "maximumInsideDepthWhileVisible": 0.44713076754496806,
         "finalPosition": [
-          4.628,
+          5.1579999999999995,
           0.9,
           -6.2
         ],
+        "finalInsideDepth": 0.44999999999999973,
         "hidden": true,
         "visible": false,
         "entryActive": false
@@ -195,21 +306,24 @@
       "name": "entry-no-pop-60-fps",
       "status": "PASS",
       "detail": {
-        "frames": 28,
+        "frames": 39,
         "closedTotal": 1,
         "fourthDoorClosed": 1,
         "fourthDoorCloseCount": 1,
-        "maximumStep": 0.05275364527765092,
+        "maximumStep": 0.056910601999359045,
         "monotonic": true,
         "finite": true,
         "itemSynchronized": true,
         "doorOpenUntilCompletion": true,
-        "visibleWhileOutside": true,
+        "visibleUntilHidden": true,
+        "crossedFacadeWhileVisible": true,
+        "maximumInsideDepthWhileVisible": 0.44713076754496806,
         "finalPosition": [
-          4.628,
+          5.1579999999999995,
           0.9,
           -6.2
         ],
+        "finalInsideDepth": 0.44999999999999973,
         "hidden": true,
         "visible": false,
         "entryActive": false
@@ -219,21 +333,24 @@
       "name": "entry-logical-position-synchronized",
       "status": "PASS",
       "detail": {
-        "frames": 28,
+        "frames": 39,
         "closedTotal": 1,
         "fourthDoorClosed": 1,
         "fourthDoorCloseCount": 1,
-        "maximumStep": 0.05275364527765092,
+        "maximumStep": 0.056910601999359045,
         "monotonic": true,
         "finite": true,
         "itemSynchronized": true,
         "doorOpenUntilCompletion": true,
-        "visibleWhileOutside": true,
+        "visibleUntilHidden": true,
+        "crossedFacadeWhileVisible": true,
+        "maximumInsideDepthWhileVisible": 0.44713076754496806,
         "finalPosition": [
-          4.628,
+          5.1579999999999995,
           0.9,
           -6.2
         ],
+        "finalInsideDepth": 0.44999999999999973,
         "hidden": true,
         "visible": false,
         "entryActive": false
@@ -243,21 +360,24 @@
       "name": "fourth-hides-at-threshold",
       "status": "PASS",
       "detail": {
-        "frames": 28,
+        "frames": 39,
         "closedTotal": 1,
         "fourthDoorClosed": 1,
         "fourthDoorCloseCount": 1,
-        "maximumStep": 0.05275364527765092,
+        "maximumStep": 0.056910601999359045,
         "monotonic": true,
         "finite": true,
         "itemSynchronized": true,
         "doorOpenUntilCompletion": true,
-        "visibleWhileOutside": true,
+        "visibleUntilHidden": true,
+        "crossedFacadeWhileVisible": true,
+        "maximumInsideDepthWhileVisible": 0.44713076754496806,
         "finalPosition": [
-          4.628,
+          5.1579999999999995,
           0.9,
           -6.2
         ],
+        "finalInsideDepth": 0.44999999999999973,
         "hidden": true,
         "visible": false,
         "entryActive": false
@@ -267,37 +387,78 @@
       "name": "door-open-until-completion",
       "status": "PASS",
       "detail": {
-        "frames": 28,
+        "frames": 39,
         "closedTotal": 1,
         "fourthDoorClosed": 1,
         "fourthDoorCloseCount": 1,
-        "maximumStep": 0.05275364527765092,
+        "maximumStep": 0.056910601999359045,
         "monotonic": true,
         "finite": true,
         "itemSynchronized": true,
         "doorOpenUntilCompletion": true,
-        "visibleWhileOutside": true,
+        "visibleUntilHidden": true,
+        "crossedFacadeWhileVisible": true,
+        "maximumInsideDepthWhileVisible": 0.44713076754496806,
         "finalPosition": [
-          4.628,
+          5.1579999999999995,
           0.9,
           -6.2
         ],
+        "finalInsideDepth": 0.44999999999999973,
         "hidden": true,
         "visible": false,
         "entryActive": false
       }
     },
     {
-      "name": "entry-ends-at-real-door",
+      "name": "entry-crosses-facade-before-hiding",
       "status": "PASS",
       "detail": {
+        "frames": 39,
+        "closedTotal": 1,
+        "fourthDoorClosed": 1,
+        "fourthDoorCloseCount": 1,
+        "maximumStep": 0.056910601999359045,
+        "monotonic": true,
+        "finite": true,
+        "itemSynchronized": true,
+        "doorOpenUntilCompletion": true,
+        "visibleUntilHidden": true,
+        "crossedFacadeWhileVisible": true,
+        "maximumInsideDepthWhileVisible": 0.44713076754496806,
         "finalPosition": [
-          4.628,
+          5.1579999999999995,
           0.9,
           -6.2
         ],
+        "finalInsideDepth": 0.44999999999999973,
+        "hidden": true,
+        "visible": false,
+        "entryActive": false
+      }
+    },
+    {
+      "name": "entry-ends-inside-real-threshold",
+      "status": "PASS",
+      "detail": {
+        "finalPosition": [
+          5.1579999999999995,
+          0.9,
+          -6.2
+        ],
+        "finalInsideDepth": 0.44999999999999973,
         "doorPosition": [
-          4.628,
+          4.673,
+          0,
+          -6.2
+        ],
+        "doorEntryPosition": [
+          5.1579999999999995,
+          0,
+          -6.2
+        ],
+        "facadePosition": [
+          4.708,
           0,
           -6.2
         ]
@@ -312,21 +473,24 @@
       "name": "door-closes-once",
       "status": "PASS",
       "detail": {
-        "frames": 28,
+        "frames": 39,
         "closedTotal": 1,
         "fourthDoorClosed": 1,
         "fourthDoorCloseCount": 1,
-        "maximumStep": 0.05275364527765092,
+        "maximumStep": 0.056910601999359045,
         "monotonic": true,
         "finite": true,
         "itemSynchronized": true,
         "doorOpenUntilCompletion": true,
-        "visibleWhileOutside": true,
+        "visibleUntilHidden": true,
+        "crossedFacadeWhileVisible": true,
+        "maximumInsideDepthWhileVisible": 0.44713076754496806,
         "finalPosition": [
-          4.628,
+          5.1579999999999995,
           0.9,
           -6.2
         ],
+        "finalInsideDepth": 0.44999999999999973,
         "hidden": true,
         "visible": false,
         "entryActive": false
@@ -338,7 +502,7 @@
       "detail": {
         "fourthDoorCloseCount": 1,
         "position": [
-          4.628,
+          5.1579999999999995,
           0.9,
           -6.2
         ]
@@ -375,7 +539,7 @@
       "status": "PASS",
       "detail": {
         "position": [
-          3.681812935020068,
+          3.680869232455031,
           0.9,
           -6.2
         ],
@@ -392,21 +556,24 @@
       "name": "resume-completes-entry",
       "status": "PASS",
       "detail": {
-        "frames": 27,
+        "frames": 38,
         "closedTotal": 1,
         "fourthDoorClosed": 1,
         "fourthDoorCloseCount": 1,
-        "maximumStep": 0.05275364527765092,
+        "maximumStep": 0.056910601999359045,
         "monotonic": true,
         "finite": true,
         "itemSynchronized": true,
         "doorOpenUntilCompletion": true,
-        "visibleWhileOutside": true,
+        "visibleUntilHidden": true,
+        "crossedFacadeWhileVisible": true,
+        "maximumInsideDepthWhileVisible": 0.44713076754496806,
         "finalPosition": [
-          4.628,
+          5.1579999999999995,
           0.9,
           -6.2
         ],
+        "finalInsideDepth": 0.44999999999999973,
         "hidden": true,
         "visible": false,
         "entryActive": false
@@ -435,7 +602,7 @@
           "killed": true
         },
         "position": [
-          3.7105788751714677,
+          3.7029248975876192,
           0.8898148148148148,
           -6.2
         ],
@@ -448,24 +615,69 @@
       "detail": null
     },
     {
+      "name": "late-death-setup-inside-before-hiding",
+      "status": "PASS",
+      "detail": {
+        "position": [
+          4.823871643149749,
+          0.9,
+          -6.2
+        ],
+        "insideDepth": 0.11587164314974929
+      }
+    },
+    {
+      "name": "late-death-body-stays-outside",
+      "status": "PASS",
+      "detail": {
+        "setup": {
+          "position": [
+            4.823871643149749,
+            0.9,
+            -6.2
+          ],
+          "insideDepth": 0.11587164314974929
+        },
+        "damage": {
+          "hit": true,
+          "hp": 0,
+          "killed": true
+        },
+        "position": [
+          4.4879999999999995,
+          0.8898148148148148,
+          -6.2
+        ],
+        "insideDepth": -0.2200000000000002,
+        "hidden": false,
+        "item": [
+          4.4879999999999995,
+          -6.2
+        ]
+      }
+    },
+    {
       "name": "offscreen-entry-finishes-without-reappearance",
       "status": "PASS",
       "detail": {
-        "frames": 28,
+        "frames": 39,
         "closedTotal": 1,
         "fourthDoorClosed": 1,
         "fourthDoorCloseCount": 1,
-        "maximumStep": 0.05275364527765092,
+        "maximumStep": 0.056910601999359045,
         "monotonic": true,
         "finite": true,
         "itemSynchronized": true,
         "doorOpenUntilCompletion": true,
-        "visibleWhileOutside": true,
+        "visibleUntilHidden": true,
+        "crossedFacadeWhileVisible": false,
+        "maximumInsideDepthWhileVisible": null,
         "finalPosition": [
-          4.628,
+          5.1579999999999995,
           0.9,
           -6.2
         ],
+        "finalInsideDepth": 0.44999999999999973,
         "hidden": true,
         "visible": false,
         "entryActive": false
@@ -475,21 +687,24 @@
       "name": "entry-no-pop-20-fps",
       "status": "PASS",
       "detail": {
-        "frames": 10,
+        "frames": 13,
         "closedTotal": 1,
         "fourthDoorClosed": 1,
         "fourthDoorCloseCount": 1,
-        "maximumStep": 0.15768175582990462,
+        "maximumStep": 0.1704324078288577,
         "monotonic": true,
         "finite": true,
         "itemSynchronized": true,
         "doorOpenUntilCompletion": true,
-        "visibleWhileOutside": true,
+        "visibleUntilHidden": true,
+        "crossedFacadeWhileVisible": true,
+        "maximumInsideDepthWhileVisible": 0.42507510241238,
         "finalPosition": [
-          4.628,
+          5.1579999999999995,
           0.9,
           -6.2
         ],
+        "finalInsideDepth": 0.44999999999999973,
         "hidden": true,
         "visible": false,
         "entryActive": false

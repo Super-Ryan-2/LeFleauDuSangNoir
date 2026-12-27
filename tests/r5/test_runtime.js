@@ -282,6 +282,7 @@ function testFourthAndHandoff() {
   fourth.config.start = [0, 0, 31];
   fourth.target = [0, 0, 30];
   fourth.doorPosition = [0, 0, 29.05];
+  fourth.doorEntryPosition = [0, 0, 28.6];
   fourth.distance = 1;
   fourth.config.delay = 0;
   fourth.progress = 0.999;
@@ -293,14 +294,20 @@ function testFourthAndHandoff() {
   const closedAgain = arrival.update(0.1, 1.1, false, true, 'village');
   const entryDistance = fourth.mesh.position.distanceTo(position);
   check('fourth-entry-advances', closedAgain === 0 && entryDistance > 0 && entryDistance < 0.95 && !fourth.hidden, { closedAgain, entryDistance, position: fourth.mesh.position.toArray() });
-  let closedDuringEntry = 0;
-  for (let index = 2; index <= 5; index += 1) {
-    closedDuringEntry += arrival.update(0.1, 1 + index * 0.1, false, true, 'village');
+  const fourthDoor = arrival.doors[3];
+  let previousFourthDoorMap = fourthDoor.material.map;
+  let fourthDoorCloseCount = 0;
+  for (let index = 2; index <= 7; index += 1) {
+    arrival.update(0.1, 1 + index * 0.1, false, true, 'village');
+    if (fourthDoor.material.map !== previousFourthDoorMap) fourthDoorCloseCount += 1;
+    previousFourthDoorMap = fourthDoor.material.map;
   }
-  check('fourth-hides-after-threshold', closedDuringEntry === 1 && fourth.hidden && !fourth.mesh.visible && fourth.doorEntryStart === null, { closedDuringEntry, hidden: fourth.hidden, visible: fourth.mesh.visible, entry: fourth.doorEntryStart });
-  check('fourth-door-closes-once', arrival.update(0.1, 1.6, false, true, 'village') === 0 && fourth.hidden && !fourth.mesh.visible);
+  check('fourth-hides-after-threshold', fourthDoorCloseCount === 1 && fourth.hidden && !fourth.mesh.visible && fourth.doorEntryStart === null, { fourthDoorCloseCount, hidden: fourth.hidden, visible: fourth.mesh.visible, entry: fourth.doorEntryStart });
+  const settledFourthDoorMap = fourthDoor.material.map;
+  const finalClosedTotal = arrival.update(0.1, 1.6, false, true, 'village');
+  check('fourth-door-closes-once', fourthDoor.material.map === settledFourthDoorMap && fourth.hidden && !fourth.mesh.visible, { finalClosedTotal, hidden: fourth.hidden, visible: fourth.mesh.visible });
   check('fourth-no-teleport-or-duplicate', !arrival.getInteriorActors().some((entry) => entry.actor === fourth)
-    && Math.hypot(fourth.mesh.position.x - fourth.doorPosition[0], fourth.mesh.position.z - fourth.doorPosition[2]) < 0.000001
+    && Math.hypot(fourth.mesh.position.x - fourth.doorEntryPosition[0], fourth.mesh.position.z - fourth.doorEntryPosition[2]) < 0.000001
     && !arrival.getAttackTargets().some((target) => target.id === 'arrival-villager-3'));
   arrival.reset();
   fourth.mesh.position.set(0, 0.9, 30);
