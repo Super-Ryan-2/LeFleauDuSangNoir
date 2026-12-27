@@ -25,16 +25,16 @@ f7a5c18e8305b2a649c3e1b4b340ee8bd74c5ec9b61095a2f0c7879a1a014268  ./assets/image
 7dcc56412aad06085e98437975293cd646bfe4182aa6755e0244ca02af3e6070  ./assets/images/References/02 - Valmire nocturne - design validé.jpg
 9c55458f26e2af496604bc9946aca43abc86f07ca6cc1c7befcebcd86662bc97  ./assets/images/References/03 - Porteur du Fléau - design validé.jpg
 61002fc09038f370a3c2f0fcc8b88a5fa3107df3a980f8b4da80bfc3969889fa  ./assets/images/References/04 - Sir Lucian - design validé.jpg
-1615cbf11861a7cad80df9760bf9b0f96806b0de6effcb4967d51602f233cf5f  ./docs/DA-PIPELINE.md
-30fbdea45540d77da0e35f984bb2ae364b9aea91dbb29f8a8a5efbbb9293e3b2  ./docs/audit-synchronisation.md
-b7e82f84032097942dc8d25880ab3b2f898e2f11f056f16b4ac6dc53bf5b2e49  ./docs/bible-canonique.md
+930cfca4ad1e076aad11d887705f44d29623739d0f8b8c6e6c87133eebb4ff97  ./docs/DA-PIPELINE.md
+ee7390b3efa611fa5a63fbc393ee173786ce86634812d27b5d57446bf5d20258  ./docs/audit-synchronisation.md
+f6f4108d64a69041e94425a641bcb8ac9ab4313c3808bef4d066af192c90eab9  ./docs/bible-canonique.md
 ba50408da7fa6b9c094663651e6775832bd16ff8c7b552454d54f0488606b44f  ./docs/da-manifest.json
 5f345de85922faed6c1caad218259c2aa207256ddd07155071e46034be7a6613  ./docs/index-references-DA.md
 0152515ae10750bace0841ff0d4e39565135fd50f6d411f0d621cdd4800cddcc  ./docs/mission-1-30min-audit.md
 deebff2f72e57c76287c9d82a07007224bf82a44f6f26ac30c06df981fa4efc6  ./docs/mission-1-30min-validation.json
 bd1819d7e9860e94613cc3c1c0cd16f398675d9ef9a30b7620b4bb7a6f7cf147  ./docs/projet-gallia.md
 a0071e959736be4094e0bbfbed05fb03c390cad01280f351e5a8369aa41c66ca  ./docs/sources-images.md
-8c8884ae25500bce5d6b30af8e541da11991259396f9fd533f215c7b93f7157b  ./mission-1-30min/README.md
+de72c08e751240a320eee0c0c6b4cdff9274e1a6f982473280678fcb7386bbe8  ./mission-1-30min/README.md
 7dddf7c5b8fd10ee654db8857d75d104b5557889aa5a91fc4ca545ea7c07062f  ./mission-1-30min/THREE-LICENSE.txt
 9d238f72d0ca6cc50112119a0c117a006360d39726674ed926bbaa8b456a19ad  ./mission-1-30min/css/menu-prologue-style.css
 a9d3ca4097413f1713de7958af7a2095c16271d9ea82cb1cd5dc24270bac59d8  ./mission-1-30min/css/pixel-font.css
@@ -42,7 +42,7 @@ ba91d41991715db2635e3aa30635f6651df2d3d63bbe8d4994d50ea857373a78  ./mission-1-30
 0dd160b948c35cf6f06b945c31eee95c2451a084ea04e59ee9a035d1ebf2f90a  ./mission-1-30min/js/audio-system.js
 8a162a11c60ba1e91793e7e94873a0ead0182f77666268f5e69dc7c6c69911fc  ./mission-1-30min/js/menu-prologue-init.js
 f7199dfd5e242390e09f1261014c4118a4501af3ae65d2fb4ca1eda8a1819ccf  ./mission-1-30min/js/mission-1-content.js
-3186fbfdefdf747adae03f6a4422c2571c23e27023603ae2a5bfb7f001878815  ./mission-1-30min/js/mission-1-system.js
+0b826f3710e1b1295ae2eac1d14dc5a5175fe890793928f5220543d292e8fa46  ./mission-1-30min/js/mission-1-system.js
 aa3ff3f248c439b88eab8b82c47accd27d1e451085d00df38611526a7dc852db  ./mission-1-30min/js/prologue-draw.js
 934d0d5e43a8aa6246a057690f24bb9b799d794f688abc14e0344f4ef5fa0f00  ./mission-1-30min/js/prologue-frames.js
 f41f727dcfc81b1b225e6a5bcd93a6596be7a8d53c43f09c04298cfbaed434e0  ./mission-1-30min/js/rodeur-system.js
@@ -50,6 +50,15 @@ f41f727dcfc81b1b225e6a5bcd93a6596be7a8d53c43f09c04298cfbaed434e0  ./mission-1-30
 ec5faa09501e9e15cb60b1291854110d7954fa0d0fc4dd15dbca5ef7f165211e  ./mission-1-30min/js/standalone-helpers.js
 9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2  ./mission-1-30min/js/three.r128.min.js
 25a16610a9e8ac76553fc5f5b7f8be74bbf6e169748c8cda1d482c847a5c5c00  ./mission-1-30min/js/village-interactions.js
+995a176034e9a7c75a4288316dbfa14cef29dbde38bce577981acc7c10c1b9bc  ./tests/boss-carcasse-20261227/README.md
+4f54d2f7d106b6b42e5083299e88a07fc3115235ab3907c56ae97388563376af  ./tests/boss-carcasse-20261227/reports/countertests.json
+4c0beb790f9e37afafcfa118a7df21ff23dd77d83c718379afc29af51b518afd  ./tests/boss-carcasse-20261227/reports/dead-rotation.json
+9b21ff0707419f1b3139e512b8aecf63167a16e9780a317203146242a317805d  ./tests/boss-carcasse-20261227/reports/feedback-tests.json
+bd83a65f79ed630d522e9576e3ad457661787bf2863487ee2e308d3ecbc0c071  ./tests/boss-carcasse-20261227/reports/runtime-tests.json
+aa52bd8653d142e68b1a0f5d4ee1634f4b0dce6e75a8345db46ea56659988f1f  ./tests/boss-carcasse-20261227/reports/syntax.json
+8e549f68641a0b46dea7157d6b62476ad38c9ec996b119545eed50eb38db34fa  ./tests/boss-carcasse-20261227/run_countertests.py
+33632e508a414c164e1eb5657185dbf7e14dfa8b16b394747c189fd65b0511e1  ./tests/boss-carcasse-20261227/test_dead_rotation.js
+c9ff68b301ab3288740663880e3aafc2df2667f8a812210c1a31ab39ae08059e  ./tests/boss-carcasse-20261227/test_preservation.py
 b3eb6a5e574864969f9bd3b6271319b7249db5cfa7f275c6deba7318ac745753  ./tests/editorial-20261227/README.md
 eb2a4617d5d4cfaf3d47169558c6556d7024a0ff98d6f0084c23820d97953447  ./tests/editorial-20261227/reports/countertests.json
 05fe7d5b78787e2c6610dede5adcb8b99f9134f86025d623cbc1b47436475afb  ./tests/editorial-20261227/reports/editorial-tests.json

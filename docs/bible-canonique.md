@@ -689,7 +689,7 @@ Pour les boss 4 et 5, les compteurs de contres se réinitialisent après chaque 
 - **Arène :** intérieur circulaire du moulin, avec quatre piliers et une trappe sous le plancher.
 - **Point faible :** le Cœur de cendre, exposé après l’énigme des vannes. Les coups sur le cœur infligent deux fois plus de dégâts.
 
-- **Présentation candidate `37511de4` :** trois frames natives **64 × 80** et palettes existantes conservées. Billboard vivant inchangé à **4 × 5 m** dans une arène `interiorHeight: 7`. À la mort, la frame `dead` est horizontale et persistante à `y=0.08`, sans double rotation ; `deadOpaqueBounds [2,38,61,77]` et halo thoracique masqué. `#heart-relic` utilise la cible séparée `digitizedRelic`, 17 × 27 pixels, 222 pixels opaques et sept couleurs existantes. Inspection logicielle seulement, jugement de Ryan requis.
+- **Présentation candidate `37511de4` :** trois frames natives **64 × 80** et palettes existantes conservées. Billboard vivant inchangé à **4 × 5 m** dans une arène `interiorHeight: 7`. À la mort, la frame `dead` est horizontale et persistante à `y=0.08`, sans double rotation, avec l’ordre Euler `YXZ` explicite pour que le yaw ne l’incline pas ; `deadOpaqueBounds [2,38,61,77]` et halo thoracique masqué. `#heart-relic` utilise la cible séparée `digitizedRelic`, 17 × 27 pixels, 222 pixels opaques et sept couleurs existantes. Inspection logicielle seulement, jugement de Ryan requis.
 - **Frappe candidate `groundSlam` :** remplace `embrace` dans cette candidate. Deux mains et deux télégraphes au sol, 25 dégâts même pendant un saut, pose de 0,22 s et rayon de 0,88 m. Les autres mécanismes et les 450 PV sont préservés.
 
 **Phase 1, de 100 à 50 % de santé :**

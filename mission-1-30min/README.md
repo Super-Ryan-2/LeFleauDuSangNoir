@@ -55,7 +55,7 @@ Vérifier le bouton **Mobile tactile**, le démarrage direct, le joystick, la ca
 - **Sol :** les deux anciens plans se chevauchaient sur 6,12 m² à `y=-0,02`. Le second segment mesure maintenant 22,2 m et une bande de jointure couvre `x=[6 ; 6,2]`.
 - **Moulin :** `#mill-puzzle-note` remplace seulement `#mill-hide` et reste facultative. Les vannes réutilisent les matières et palettes existantes.
 - **Mère :** l’ancienne hauteur de 4,2 m plaçait la tête dans le plafond. `groundSlam` remplace `embrace` dans cette candidate. Les 450 PV et les deux invocations sont préservés.
-- **Mort :** l’ancien billboard vertical centré à `height/2` disparaissait après 2,5 s et conservait temporairement le halo. La frame `dead` est maintenant horizontale et persistante à `y=0.08`, avec `deadOpaqueBounds [2,38,61,77]`.
+- **Mort :** l’ancien billboard vertical centré à `height/2` disparaissait après 2,5 s et conservait temporairement le halo. La frame `dead` est maintenant horizontale et persistante à `y=0.08`, avec `deadOpaqueBounds [2,38,61,77]`. L’ordre Euler `YXZ` est explicite dans `mereMesh.rotation.set(-Math.PI / 2, mereYaw, 0, "YXZ")` : le yaw ne peut plus incliner le plan selon l’ancien ordre `XYZ`. Le test world-space vérifie la normale verticale, les quatre coins à `y=0.08` et l’alignement du centre opaque sur huit yaw.
 - **Relique :** cible séparée `digitizedRelic`, RLE/`daRawFill` sans `px()`, ancrage absolu `[34,31]`, ancrage crop `[8,10]`, SHA pixels `d9433702e52704a2431fd8e9ae4d083b6fb46e5b9fb69e8b2284ff1f3d6826af`.
 - **F3 :** l’ancien rafraîchissement réécrivait le champ depuis `playerHealth` dès la perte de focus. `devHealthDraft` conserve désormais la saisie jusqu’à Appliquer ou Entrée.
 - **Rite :** neuf objectifs requis au lieu de onze ; dash et 125 PV conservés. Le retour au menu est un choix d’implémentation, pas une validation narrative.
@@ -74,6 +74,8 @@ Vérifier le bouton **Mobile tactile**, le démarrage direct, le joystick, la ca
 3. **Faire un commit sur `main` après chaque modification logique**, revérifier le HEAD avant chaque push, puis le diff, les blobs et les contenus.
 4. Attendre GitHub Pages, recharger sans cache, vérifier la console et tester sur PC et sur un appareil mobile réel. Les blobs prouvent le dépôt, pas les fichiers rechargés.
 5. Recharger le skill `amelioration-lefleau` et exécuter ses 18 contrôles avant tout playtest humain. Ne pas modifier sa checklist validée sans accord.
+
+Le correctif ciblé du cadavre, ses commandes, ses contre-tests et ses limites sont documentés dans [le guide de test](../tests/boss-carcasse-20261227/README.md). La contradiction entre ce renvoi historique à 18 contrôles et la checklist actuelle de 19 contrôles est signalée dans l’audit, sans correction silencieuse.
 
 Ne pas recompresser les assets gelés. Ne pas modifier les **33 frames**, les **15 frames de base R3 et leurs 45 variantes provisoires**, le Sang Noir `#000000`, les dialogues non concernés, les **cinq Rôdeurs de 45 PV**, les **deux invocations** ou le **boss de 450 PV**. Aucun kill requis pour les objectifs ou récompenses, FPS, arme à feu ou voix. Ne pas ajouter de décor 3D extérieur sans arbitrage.
 

@@ -2528,7 +2528,7 @@ function createMission1System(scene, camera, options = {}) {
       if (dead) {
         // La frame dead est déjà affaissée. On la pose sans la dériver ni la
         // faire disparaître, puis on centre ses pixels opaques sur le boss.
-        mereMesh.rotation.set(-Math.PI / 2, mereYaw, 0);
+        mereMesh.rotation.set(-Math.PI / 2, mereYaw, 0, "YXZ");
         const bounds = MERE_BILLBOARD.deadOpaqueBounds;
         const centerX = (bounds[0] + bounds[2] + 1) / 2;
         const centerY = (bounds[1] + bounds[3] + 1) / 2;

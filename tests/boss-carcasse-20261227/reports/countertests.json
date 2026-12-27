@@ -1,0 +1,171 @@
+{
+  "status": "PASS",
+  "method": "Témoin candidate, baseline XYZ optionnelle et mutations jetables hors du build. Aucun original n’est modifié.",
+  "witness": {
+    "detected": true,
+    "returnCode": 0,
+    "status": "PASS_SOFTWARE_ONLY",
+    "checksPassed": 65,
+    "checksTotal": 65
+  },
+  "legacyBaseline": {
+    "detected": true,
+    "returnCode": 1,
+    "status": "FAIL",
+    "checksPassed": 45,
+    "checksTotal": 65,
+    "failureCount": 20,
+    "failures": [
+      "yaw-0-order-yxz",
+      "yaw-1-order-yxz",
+      "yaw-1-normal-vertical",
+      "yaw-1-corners-at-ground",
+      "yaw-2-order-yxz",
+      "yaw-2-normal-vertical",
+      "yaw-2-corners-at-ground",
+      "yaw-3-order-yxz",
+      "yaw-4-order-yxz",
+      "yaw-4-normal-vertical",
+      "yaw-4-corners-at-ground",
+      "yaw-5-order-yxz",
+      "yaw-5-normal-vertical",
+      "yaw-5-corners-at-ground",
+      "yaw-6-order-yxz",
+      "yaw-6-normal-vertical",
+      "yaw-6-corners-at-ground",
+      "yaw-7-order-yxz",
+      "yaw-7-normal-vertical",
+      "yaw-7-corners-at-ground"
+    ]
+  },
+  "passed": 4,
+  "total": 4,
+  "results": [
+    {
+      "name": "legacy-xyz",
+      "expectedFailures": [
+        "order-yxz",
+        "normal-vertical",
+        "corners-at-ground"
+      ],
+      "detected": true,
+      "returnCode": 1,
+      "status": "FAIL",
+      "checksPassed": 45,
+      "checksTotal": 65,
+      "failures": [
+        "yaw-0-order-yxz",
+        "yaw-1-order-yxz",
+        "yaw-1-normal-vertical",
+        "yaw-1-corners-at-ground",
+        "yaw-2-order-yxz",
+        "yaw-2-normal-vertical",
+        "yaw-2-corners-at-ground",
+        "yaw-3-order-yxz",
+        "yaw-4-order-yxz",
+        "yaw-4-normal-vertical",
+        "yaw-4-corners-at-ground",
+        "yaw-5-order-yxz",
+        "yaw-5-normal-vertical",
+        "yaw-5-corners-at-ground",
+        "yaw-6-order-yxz",
+        "yaw-6-normal-vertical",
+        "yaw-6-corners-at-ground",
+        "yaw-7-order-yxz",
+        "yaw-7-normal-vertical",
+        "yaw-7-corners-at-ground"
+      ]
+    },
+    {
+      "name": "vertical-corpse",
+      "expectedFailures": [
+        "normal-vertical",
+        "corners-at-ground"
+      ],
+      "detected": true,
+      "returnCode": 1,
+      "status": "FAIL",
+      "checksPassed": 40,
+      "checksTotal": 65,
+      "failures": [
+        "source-dead-rotation-found",
+        "yaw-0-normal-vertical",
+        "yaw-0-corners-at-ground",
+        "yaw-0-opaque-center",
+        "yaw-1-normal-vertical",
+        "yaw-1-corners-at-ground",
+        "yaw-1-opaque-center",
+        "yaw-2-normal-vertical",
+        "yaw-2-corners-at-ground",
+        "yaw-2-opaque-center",
+        "yaw-3-normal-vertical",
+        "yaw-3-corners-at-ground",
+        "yaw-3-opaque-center",
+        "yaw-4-normal-vertical",
+        "yaw-4-corners-at-ground",
+        "yaw-4-opaque-center",
+        "yaw-5-normal-vertical",
+        "yaw-5-corners-at-ground",
+        "yaw-5-opaque-center",
+        "yaw-6-normal-vertical",
+        "yaw-6-corners-at-ground",
+        "yaw-6-opaque-center",
+        "yaw-7-normal-vertical",
+        "yaw-7-corners-at-ground",
+        "yaw-7-opaque-center"
+      ]
+    },
+    {
+      "name": "raised-corpse",
+      "expectedFailures": [
+        "corners-at-ground",
+        "opaque-center"
+      ],
+      "detected": true,
+      "returnCode": 1,
+      "status": "FAIL",
+      "checksPassed": 49,
+      "checksTotal": 65,
+      "failures": [
+        "yaw-0-corners-at-ground",
+        "yaw-0-opaque-center",
+        "yaw-1-corners-at-ground",
+        "yaw-1-opaque-center",
+        "yaw-2-corners-at-ground",
+        "yaw-2-opaque-center",
+        "yaw-3-corners-at-ground",
+        "yaw-3-opaque-center",
+        "yaw-4-corners-at-ground",
+        "yaw-4-opaque-center",
+        "yaw-5-corners-at-ground",
+        "yaw-5-opaque-center",
+        "yaw-6-corners-at-ground",
+        "yaw-6-opaque-center",
+        "yaw-7-corners-at-ground",
+        "yaw-7-opaque-center"
+      ]
+    },
+    {
+      "name": "missing-opaque-offset",
+      "expectedFailures": [
+        "opaque-center"
+      ],
+      "detected": true,
+      "returnCode": 1,
+      "status": "FAIL",
+      "checksPassed": 57,
+      "checksTotal": 65,
+      "failures": [
+        "yaw-0-opaque-center",
+        "yaw-1-opaque-center",
+        "yaw-2-opaque-center",
+        "yaw-3-opaque-center",
+        "yaw-4-opaque-center",
+        "yaw-5-opaque-center",
+        "yaw-6-opaque-center",
+        "yaw-7-opaque-center"
+      ]
+    }
+  ],
+  "limits": "Les mutations prouvent que le test détecte les régressions ciblées. Elles ne constituent ni un rendu navigateur ni une validation artistique."
+}

@@ -166,6 +166,15 @@ Les commits `9a93ee0` et `4268e1e` constituent le socle de la passe précédente
 - **Limites :** ces contrôles ne prouvent ni le rendu dans un vrai navigateur, ni la lisibilité humaine, ni le déploiement Pages. Le harnais historique `tests/test-mere-assets.js` et son échec de schéma connu restent inchangés.
 - **Statut :** arbitrage appliqué et canon synchronisé, sans validation artistique ou navigateur déclarée.
 
+### 17. P1 : rotation world-space du cadavre de la Mère des Cendres
+
+- **Source :** deux captures et demande directe de Ryan du 27 décembre 2026. Il signale les pieds dans le sol, un cadavre partiellement visible et des animations de déplacement et d’attaque à refaire, avec un idle dédié, tout en validant le design global.
+- **Constat et cause :** les frames vivantes `idle` et `windup` ont chacune 17 pixels opaques sur leur dernière ligne native `y=79`, donc les pieds coupés sont un problème de sprite, pas une correction par offset. À la mort, `mereMesh.rotation.set(-Math.PI / 2, mereYaw, 0)` utilisait l’ordre Euler `XYZ` par défaut, qui inclinait le plan selon `deathYaw`. Sur la baseline, les coins atteignent `y=-1.92` et `y=2.08` au lieu de `0.08`.
+- **Action :** une seule ligne runtime change, avec `mereMesh.rotation.set(-Math.PI / 2, mereYaw, 0, "YXZ")`. L’offset des pixels opaques utilise déjà cette rotation et le matériau reste `DoubleSide`. Aucun sprite, asset, palette, timing, dégât ou mécanique n’est modifié. Les pieds, l’idle et la refonte des animations restent hors de ce correctif et soumis à arbitrage DA.
+- **Validation :** test world-space ciblé **65/65** en `PASS_SOFTWARE_ONLY` avec le vrai `createMission1System`, `updateVisuals` et THREE r128 sur huit yaw. La baseline obtient **45/65**, donc **20 échecs détectés**. Témoin candidate PASS, baseline détectée et **4/4 mutations détectées** : ancien `XYZ`, cadavre vertical, cadavre surélevé et offset opaque supprimé. Syntaxe **12/12**, runtime simulé **338/338**, feedback logiciel **84/84** sans baseline et préservation/SHA **26/26**. Les compteurs sont distincts et non additifs.
+- **Limites :** simulations Node/Python avec DOM, canvas et renderer factices. Ces contrôles ne prouvent ni WebGL, ni le rendu GPU, ni le JavaScript effectivement servi par Pages, ni les performances, le feedback perceptible ou l’acceptation artistique. Le harnais historique `tests/test-mere-assets.js` et son échec de schéma connu restent inchangés.
+- **Statut :** correctif technique logiciel validé, rendu réel et refonte artistique non validés.
+
 ## Vérifications structurelles et chiffrées
 
 - Les **21 sections** du canvas sont présentes, avec le prologue, les **six missions**, les crédits, les dialogues, les plans, le bestiaire, les six boss, les contrôles, les statistiques, les cinq vertical slices, les assets et les critères de production.
