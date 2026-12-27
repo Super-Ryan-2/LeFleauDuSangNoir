@@ -2,14 +2,15 @@ const INTERIOR_FLEE_SPEED = 2.35;
 const INTERIOR_ACTOR_RADIUS = 0.24;
 const ARRIVAL_HIT_FLASH_SECONDS = 0.16;
 const ARRIVAL_HIT_RECOIL_TILT = 0.14;
+const EXTERIOR_DOOR_ENTRY_DURATION = 0.45;
 
 const VILLAGER_ARRIVAL = [
   { variant: 0, start: [-1.4, 0, 5.4], houseIndex: 0, delay: 0, speed: 3.2, phase: 0, interiorZone: "house1", interiorEntryPosition: [-80, 0, 10.5], interiorPosition: [-83.2, 0, 6.8] },
   { variant: 1, start: [0.8, 0, 2.8], houseIndex: 1, delay: 0.3, speed: 3.0, phase: 1, interiorZone: "house2", interiorEntryPosition: [-120, 0, 11.5], interiorPosition: [-122.5, 0, 7.2] },
   { variant: 1, start: [-1.8, 0, -1.8], houseIndex: 2, delay: 0.65, speed: 3.3, phase: 2, interiorZone: "house3", interiorEntryPosition: [-160, 0, 10.5], interiorPosition: [-161.5, 0, 6.8] },
-  // Ce quatrième fuyard rejoint une façade sans intérieur accessible : il ne
-  // doit pas être téléporté dans une autre maison pour remplir artificiellement.
-  { variant: 0, start: [2.0, 0, -4.4], houseIndex: 3, delay: 1.0, speed: 3.1, phase: 3, interiorZone: null, interiorEntryPosition: null, interiorPosition: null }
+  // Ce quatrième fuyard rejoint une façade sans intérieur accessible : il
+  // franchit le seuil puis se masque, sans être téléporté dans une autre maison.
+  { variant: 0, start: [2.0, 0, -4.4], houseIndex: 3, delay: 1.0, speed: 3.1, phase: 3, interiorZone: null, interiorEntryPosition: null, interiorPosition: null, enterAndHide: true }
 ];
 
 const INTERIOR_HANDOFF_DISTANCE = 2.4;
@@ -56,6 +57,10 @@ function createArrivalSystem(scene, camera, environment) {
     const deltaZ = target[2] - config.start[2];
     const distance = Math.max(0.001, Math.hypot(deltaX, deltaZ));
     const forward = { x: deltaX / distance, z: deltaZ / distance };
+    const doorDeltaX = doorPosition.x - target[0];
+    const doorDeltaZ = doorPosition.z - target[2];
+    const doorDistance = Math.max(0.001, Math.hypot(doorDeltaX, doorDeltaZ));
+    const doorForward = { x: doorDeltaX / doorDistance, z: doorDeltaZ / doorDistance };
     const views = {
       front: getVillagerTextures(config.variant, "front"),
       back: getVillagerTextures(config.variant, "back"),
@@ -79,8 +84,12 @@ function createArrivalSystem(scene, camera, environment) {
     return {
       config,
       target,
+      doorPosition: [doorPosition.x, 0, doorPosition.z],
       distance,
       forward,
+      doorForward,
+      doorEntryElapsed: 0,
+      doorEntryStart: null,
       views,
       frames: views.front,
       width,
@@ -229,10 +238,10 @@ function createArrivalSystem(scene, camera, environment) {
     return "side";
   }
 
-  function setFrame(actor, view, frame) {
+  function setFrame(actor, view, frame, forward = actor.forward) {
     const frameKey = view + ":" + frame;
     cameraRight.set(1, 0, 0).applyQuaternion(camera.quaternion);
-    const screenDirection = actor.forward.x * cameraRight.x + actor.forward.z * cameraRight.z;
+    const screenDirection = forward.x * cameraRight.x + forward.z * cameraRight.z;
     const mirrored = view === "side" && screenDirection > 0;
     actor.mesh.scale.x = actor.width * (mirrored ? -1 : 1);
     actor.mirrored = mirrored;
@@ -272,6 +281,8 @@ function createArrivalSystem(scene, camera, environment) {
       actor.hidden = false;
       actor.progress = 0;
       actor.arrived = false;
+      actor.doorEntryElapsed = 0;
+      actor.doorEntryStart = null;
       actor.fear = 0;
       actor.hp = actor.maxHp;
       actor.state = "alive";
@@ -509,6 +520,37 @@ function createArrivalSystem(scene, camera, environment) {
     });
   }
 
+  function updateExteriorDoorEntry(actor, door, step, time, exteriorVisible) {
+    const start = actor.doorEntryStart;
+    if (!start) return 0;
+    actor.doorEntryElapsed += Math.max(0, step);
+    const progress = clampNumber(actor.doorEntryElapsed / EXTERIOR_DOOR_ENTRY_DURATION, 0, 1);
+    const doorEased = progress * progress * (3 - 2 * progress);
+    const [doorX, , doorZ] = actor.doorPosition;
+    // Seule cette courte traversée ignore le collider : le point d’arrivée
+    // extérieur reste soumis aux collisions et aucun intérieur n’est téléporté.
+    actor.mesh.position.x = start.x + (doorX - start.x) * doorEased;
+    actor.mesh.position.z = start.z + (doorZ - start.z) * doorEased;
+    actor.mesh.position.y = actor.height / 2;
+    actor.mesh.visible = exteriorVisible;
+    actor.item.x = actor.mesh.position.x;
+    actor.item.z = actor.mesh.position.z;
+    actor.mesh.rotation.x = -ARRIVAL_HIT_RECOIL_TILT * (actor.recoil / ARRIVAL_HIT_FLASH_SECONDS);
+    actor.mesh.rotation.z = 0;
+    actor.mesh.rotation.y = billboardYaw(camera.position, actor.item.x, actor.item.z);
+    const view = selectView(actor, actor.mesh.position, actor.doorForward);
+    const frame = Math.floor(time * 10 + actor.config.phase) % actor.views[view].length;
+    setFrame(actor, view, frame, actor.doorForward);
+    actor.mesh.material.color.set(actor.flash > 0 ? "#d2d0d0" : villagerTint(actor));
+    if (progress < 1) return 0;
+    actor.hidden = true;
+    actor.mesh.visible = false;
+    actor.doorEntryStart = null;
+    door.material.map = closedDoor;
+    door.material.needsUpdate = true;
+    return 1;
+  }
+
   function updateExteriorDeath(actor, step, exteriorVisible) {
     if (actor.hidden) {
       actor.mesh.visible = false;
@@ -542,11 +584,18 @@ function createArrivalSystem(scene, camera, environment) {
       actor.flash = Math.max(0, actor.flash - step);
       actor.recoil = Math.max(0, actor.recoil - step);
       if (!living(actor)) {
+        // Une mort pendant la traversée annule l’entrée : le corps reste dehors
+        // et la porte ouverte, au lieu de terminer une cachette impossible.
+        actor.doorEntryStart = null;
         updateExteriorDeath(actor, step, exteriorVisible);
         return;
       }
       if (actor.hidden) {
         actor.mesh.visible = false;
+        return;
+      }
+      if (actor.doorEntryStart) {
+        closedDoors += updateExteriorDoorEntry(actor, doors[index], step, time, exteriorVisible);
         return;
       }
       const config = actor.config;
@@ -595,6 +644,12 @@ function createArrivalSystem(scene, camera, environment) {
       if (running && actor.progress >= 1) {
         actor.arrived = true;
         const door = doors[index];
+        if (!interiorEntry && config.enterAndHide) {
+          actor.doorEntryElapsed = 0;
+          actor.doorEntryStart = { x: actor.mesh.position.x, z: actor.mesh.position.z };
+          actor.mesh.position.y = actor.height / 2;
+          return;
+        }
         door.material.map = closedDoor;
         door.material.needsUpdate = true;
         closedDoors += 1;
@@ -602,8 +657,7 @@ function createArrivalSystem(scene, camera, environment) {
           actor.hidden = true;
           actor.mesh.visible = false;
         } else {
-          // Sans intérieur accessible, le quatrième reste visible et tuable devant
-          // la façade. Aucun relais, doublon ou téléportation n'est créé.
+          // Une façade sans relais ni cachette explicite conserve le PNJ visible et tuable.
           actor.mesh.position.y = actor.height / 2;
           setFrame(actor, "front", 0);
         }

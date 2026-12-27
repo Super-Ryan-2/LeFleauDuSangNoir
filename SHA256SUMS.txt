@@ -26,7 +26,7 @@ f7a5c18e8305b2a649c3e1b4b340ee8bd74c5ec9b61095a2f0c7879a1a014268  ./assets/image
 9c55458f26e2af496604bc9946aca43abc86f07ca6cc1c7befcebcd86662bc97  ./assets/images/References/03 - Porteur du Fléau - design validé.jpg
 61002fc09038f370a3c2f0fcc8b88a5fa3107df3a980f8b4da80bfc3969889fa  ./assets/images/References/04 - Sir Lucian - design validé.jpg
 930cfca4ad1e076aad11d887705f44d29623739d0f8b8c6e6c87133eebb4ff97  ./docs/DA-PIPELINE.md
-ee7390b3efa611fa5a63fbc393ee173786ce86634812d27b5d57446bf5d20258  ./docs/audit-synchronisation.md
+7d9129c4f9c857d82e5d88ba891bf41db07c12f7920c9e6680e86ee395a54631  ./docs/audit-synchronisation.md
 f6f4108d64a69041e94425a641bcb8ac9ab4313c3808bef4d066af192c90eab9  ./docs/bible-canonique.md
 ba50408da7fa6b9c094663651e6775832bd16ff8c7b552454d54f0488606b44f  ./docs/da-manifest.json
 5f345de85922faed6c1caad218259c2aa207256ddd07155071e46034be7a6613  ./docs/index-references-DA.md
@@ -34,11 +34,11 @@ ba50408da7fa6b9c094663651e6775832bd16ff8c7b552454d54f0488606b44f  ./docs/da-mani
 deebff2f72e57c76287c9d82a07007224bf82a44f6f26ac30c06df981fa4efc6  ./docs/mission-1-30min-validation.json
 bd1819d7e9860e94613cc3c1c0cd16f398675d9ef9a30b7620b4bb7a6f7cf147  ./docs/projet-gallia.md
 a0071e959736be4094e0bbfbed05fb03c390cad01280f351e5a8369aa41c66ca  ./docs/sources-images.md
-de72c08e751240a320eee0c0c6b4cdff9274e1a6f982473280678fcb7386bbe8  ./mission-1-30min/README.md
+0654acf21543435fac4c8d3f7ff2905b0030b7b8473127d2d69b56c5eb86cda2  ./mission-1-30min/README.md
 7dddf7c5b8fd10ee654db8857d75d104b5557889aa5a91fc4ca545ea7c07062f  ./mission-1-30min/THREE-LICENSE.txt
 9d238f72d0ca6cc50112119a0c117a006360d39726674ed926bbaa8b456a19ad  ./mission-1-30min/css/menu-prologue-style.css
 a9d3ca4097413f1713de7958af7a2095c16271d9ea82cb1cd5dc24270bac59d8  ./mission-1-30min/css/pixel-font.css
-ba91d41991715db2635e3aa30635f6651df2d3d63bbe8d4994d50ea857373a78  ./mission-1-30min/js/arrival-system.js
+10ff54c5bfd1207a5088c825fcc1453b58a8ab708f208a89b21657ae3f9ca611  ./mission-1-30min/js/arrival-system.js
 0dd160b948c35cf6f06b945c31eee95c2451a084ea04e59ee9a035d1ebf2f90a  ./mission-1-30min/js/audio-system.js
 8a162a11c60ba1e91793e7e94873a0ead0182f77666268f5e69dc7c6c69911fc  ./mission-1-30min/js/menu-prologue-init.js
 f7199dfd5e242390e09f1261014c4118a4501af3ae65d2fb4ca1eda8a1819ccf  ./mission-1-30min/js/mission-1-content.js
@@ -67,6 +67,15 @@ eb2a4617d5d4cfaf3d47169558c6556d7024a0ff98d6f0084c23820d97953447  ./tests/editor
 bf3620944f81bddfecbbd958db47b17febda82202d658251106e4f707e672744  ./tests/editorial-20261227/reports/syntax.json
 d649dd2a0c763860655bd05b1fc8e84bcf152db060c302fc9761b311d3595c1c  ./tests/editorial-20261227/run_countertests.py
 416beae11c7a54cdfbee14bcb753225f2058c80caa16130657d73b339054cb50  ./tests/editorial-20261227/test_editorial.py
+12a711633743414a401189f75d8b7b33a0981998a64ec466b4b196b9c00dddc9  ./tests/pnj-fuyard-20261227/README.md
+873c55ec9751becb3d3cc564c264419e96b8e244b65321b6e3067a3af68f910f  ./tests/pnj-fuyard-20261227/reports/countertests.json
+3a63aab84cf1d3cb3a7c0c3ddb32688e32da832cf3448b32592ac11a919f35d6  ./tests/pnj-fuyard-20261227/reports/dead-rotation.json
+0fffe5fa498f1c0a5ae8dd7c303ecc0f7387c4a26bcf3131080478a7d58a40ca  ./tests/pnj-fuyard-20261227/reports/door-entry.json
+1b69ee0b1d80c7d927ec2dc0466896ef03487ceea5c0fe006d40dbc3f24a028b  ./tests/pnj-fuyard-20261227/reports/feedback-tests.json
+3666bd5ed13b4f7490f729c1464a387accdba200fda6b815c9bc331418366229  ./tests/pnj-fuyard-20261227/reports/syntax.json
+78f98a6ef8784a00e271c8fc678252ed698b33b929f7043caf4fb8e962a1a692  ./tests/pnj-fuyard-20261227/run_countertests.py
+4985321da426c72df1c988ca941a4019bd511db291de43b0267981798ae072e3  ./tests/pnj-fuyard-20261227/test_door_entry.js
+36696aa9f5f8bed0b8a1b87cbdff87e1328db749aa2a72de165be567cb394577  ./tests/pnj-fuyard-20261227/test_preservation.py
 ebd0557022f8dfa2a04e523710e0b89c5053c5c65ee3bddea4d76dfa811a72f8  ./tests/r3/README.md
 61c3333dc577f075f4e6babc398c716c61f08f4a929f0e5b677c9dfd157d4f97  ./tests/r3/render_rodeur_r3.py
 9f4436e345a1072b742383d35deb1ef35231c5ef627944c6fd60c14056a6a32b  ./tests/r3/reports/asset-tests.json
@@ -97,7 +106,7 @@ c3140065c58343a1806e9819dde80fd610a7f6d115ba81c86cfc0af0a3058093  ./tests/r4/run
 fdb10322a4c595350817e1d594e2c3da7ac5fa33bc690b74c0b680058f722083  ./tests/r4/test_assets.py
 fde62008b602652cd9862aa7a6548089ee59ffa081ff8966f06e75840bd27cf5  ./tests/r4/test_hit_feedback.js
 73437d8ef29469cc39543e2155a5e3f86b79250a7cd37839989efd82e22fc222  ./tests/r4/test_runtime.js
-1bb093d4a951f5dca4ebf22d6726ab0328501acd808e7000e0ba198e2cfde6ed  ./tests/r5/README.md
+97edb4a0f393ecc5c2d25639fefd07fabcb3594369dddf368072db82ea968e15  ./tests/r5/README.md
 477eddc7f7b32f53c9134498c2f217565c3bb1d9d3b5d4d73fd55e9209505374  ./tests/r5/render_rodeur_r5.py
 8b78013708f96ef5924e833cfb1fd961417156ca0cf89b1af4d750716e10ae74  ./tests/r5/reports/asset-tests.json
 21fbea87144d6b87a04f51678eea00a299cf5615bb3ef107a4085014f159823d  ./tests/r5/reports/countertests.json
@@ -105,7 +114,7 @@ fde62008b602652cd9862aa7a6548089ee59ffa081ff8966f06e75840bd27cf5  ./tests/r4/tes
 87203d235ced7dedbed14115f1fed6af96797dfdb4d5e606e5e2272c05989f1d  ./tests/r5/reports/feedback-tests.json
 75ea04ced1a2f54a896eb97194214f07c04c819fbfbcd0b739caca1466549f28  ./tests/r5/reports/native-sheet-comparison.json
 a46f630ca10c57c7ac311162b8b24a3bfc9a7bc180044dee03511429933fa95e  ./tests/r5/reports/native-sheet.json
-8563a32ecd3278269a8e8c86e6ac949c6c61c3c95a63acefe9afab6cafa68c42  ./tests/r5/reports/runtime-tests.json
+4682699f90acba38b54097f3542751ce47ab24e5ea04cc83eda3bfc9d1cca50e  ./tests/r5/reports/runtime-tests.json
 5c0039ccdf782c0de95f740def4d89b25a222568c309570166d157da806b93b9  ./tests/r5/reports/syntax.json
 151ba5525e77aead4fbafedd0d6968ec7e19c70d023b0a1127ae816d52dbef3e  ./tests/r5/reports/visual-inspection.json
 7ef936431d336edee50a993958798add5cc27d6fdf986c883d84409e172720ee  ./tests/r5/run_countertests.py
@@ -114,4 +123,4 @@ a46f630ca10c57c7ac311162b8b24a3bfc9a7bc180044dee03511429933fa95e  ./tests/r5/rep
 04b83a0c62ffbcc23bd26f3b947ea878d369888974c3e3d119bd247818dd5648  ./tests/r5/runtime-harness.js
 995eb0e446ccfb447030f5ac711721a0b7a12603d53649b4311f231e9da77700  ./tests/r5/test_assets.py
 a9aa41d785ef647b3d0ba76557f50f65fe94e8440f2e423bc8ad20ea5aa65f4d  ./tests/r5/test_hit_feedback.js
-73437d8ef29469cc39543e2155a5e3f86b79250a7cd37839989efd82e22fc222  ./tests/r5/test_runtime.js
+5481788612d35749ad85d61e8b93e55b56ee14874d52bd3ce2dd2031a7385ffb  ./tests/r5/test_runtime.js

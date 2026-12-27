@@ -1,6 +1,6 @@
 {
   "status": "PASS_SOFTWARE_ONLY",
-  "root": "/home/user/tool-results/lefleau-r5-20261227/work/candidate-r5",
+  "root": "/home/user/tool-results/lefleau-pnj-20261227/work/candidate",
   "groups": {
     "formule-et-textures": {
       "passed": 8,
@@ -23,8 +23,8 @@
       "total": 189
     },
     "continuite-et-quatrieme": {
-      "passed": 79,
-      "total": 79
+      "passed": 82,
+      "total": 82
     },
     "fuite-trois-maisons": {
       "passed": 15,
@@ -35,8 +35,8 @@
       "total": 5
     }
   },
-  "checksPassed": 338,
-  "checksTotal": 338,
+  "checksPassed": 341,
+  "checksTotal": 341,
   "error": null,
   "limits": "Exécution Node avec THREE et canvas factices. Cela ne prouve ni WebGL, ni le rendu GPU, ni les entrées physiques, ni le déploiement Pages.",
   "checks": [
@@ -895,7 +895,7 @@
             "type": "Texture",
             "generator": "Texture.toJSON"
           },
-          "uuid": "08E3A70A-A05F-40CD-8CBB-CF6199F068E0",
+          "uuid": "0977EBC2-64CD-4C26-867C-F9C77C0FB55F",
           "name": "",
           "mapping": 300,
           "repeat": [
@@ -924,7 +924,7 @@
           "flipY": true,
           "premultiplyAlpha": false,
           "unpackAlignment": 4,
-          "image": "D19F3B9A-6027-4AB9-9D26-D22D003FC414"
+          "image": "FD6017E9-68F5-4EBE-94CC-141D69802496"
         },
         "state": "fleeing"
       }
@@ -2460,13 +2460,17 @@
     },
     {
       "group": "continuite-et-quatrieme",
-      "name": "fourth-stays-visible",
+      "name": "fourth-starts-door-entry",
       "status": "PASS",
       "detail": {
-        "closed": 1,
+        "closed": 0,
         "arrived": true,
         "hidden": false,
-        "visible": true
+        "visible": true,
+        "entry": {
+          "x": 0,
+          "z": 30
+        }
       }
     },
     {
@@ -2477,16 +2481,40 @@
     },
     {
       "group": "continuite-et-quatrieme",
-      "name": "fourth-no-repeat-or-teleport",
+      "name": "fourth-entry-advances",
       "status": "PASS",
       "detail": {
         "closedAgain": 0,
+        "entryDistance": 0.11989026063100283,
         "position": [
-          21.78,
+          0,
           0.9,
-          3.0300000000000002
+          29.880109739368997
         ]
       }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "fourth-hides-after-threshold",
+      "status": "PASS",
+      "detail": {
+        "closedDuringEntry": 1,
+        "hidden": true,
+        "visible": false,
+        "entry": null
+      }
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "fourth-door-closes-once",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "group": "continuite-et-quatrieme",
+      "name": "fourth-no-teleport-or-duplicate",
+      "status": "PASS",
+      "detail": null
     },
     {
       "group": "continuite-et-quatrieme",
