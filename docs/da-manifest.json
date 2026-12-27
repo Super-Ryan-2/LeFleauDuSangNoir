@@ -2447,7 +2447,7 @@
   },
   "mission1Candidate": {
     "schema": "mission1-candidate-v6-r3",
-    "status": "R4 VISUEL · TESTS LOGICIELS PASS · PUBLICATION ET NAVIGATEUR À VÉRIFIER SUR LE HEAD DISTANT",
+    "status": "R4 VISUEL ET FEEDBACK · TESTS LOGICIELS PASS · PUBLICATION ET NAVIGATEUR À VÉRIFIER SUR LE HEAD DISTANT",
     "baselineDocumentaryCommit": "26105a3ccf0057c9bc31b7a5e09d30bfdca8e7e3",
     "runtimeCommit": "fc11a1f387230eb6752f3e458c1537063dc73e04",
     "currentRuntimeCommit": "fc11a1f387230eb6752f3e458c1537063dc73e04",
@@ -3455,7 +3455,7 @@
     "r4": {
       "request": "Peau verdâtre non désirée, yeux mal cadrés et absence de juice aux coups.",
       "visualScope": "Peau gris-brun et recentrage des yeux Rôdeurs uniquement.",
-      "feedbackScope": "À implémenter séparément après validation logicielle du visuel R4.",
+      "feedbackScope": "Implémenté dans la candidate mission 1 : flash, recul visuel et cinq éclats sur coup confirmé, sans changement des positions logiques ni des dégâts. Validation logicielle seulement ; rendu navigateur et ressenti à valider.",
       "skinColors": [
         "#26201c",
         "#3a3028",
@@ -3516,6 +3516,8 @@
         "assets": "621/621 PASS_LOGICIEL_SEULEMENT",
         "runtime": "338/338 PASS_SOFTWARE_ONLY",
         "countertests": "11/11 PASS",
+        "feedback": "90/90 PASS_SOFTWARE_ONLY",
+        "feedbackCountertests": "21/21 PASS",
         "nativeSheet": "60 frames, régénération logicielle PASS",
         "visualInspection": "PASS_LOGICIEL_SEULEMENT, quatre PNG inspectés",
         "stage3": "TRÈS MASSIF, PROVISOIRE ET NON VALIDÉ ARTISTIQUEMENT"
