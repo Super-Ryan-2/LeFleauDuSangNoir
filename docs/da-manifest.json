@@ -5309,7 +5309,7 @@
       "revision": "2026-12-28-SOUND-DESIGN-2",
       "arbitrations": [
         "Intégrer les 19 sons du pack initial et ajouter trois cris synthétisés non verbaux, sans parole ni voix enregistrée.",
-        "Alterner deux variantes pour chacune des cinq surfaces réellement mappées : herbe, boue, pierre, bois et cendre.",
+        "Alterner deux variantes pour chaque surface réellement visible. Après le retour de Ryan, le mapping suit les textures : pierre sur road-cobbles et boue sur ground-mud ; les samples herbe, bois et cendre restent disponibles sans être attribués à des sols qui ne montrent pas ces matières.",
         "Ne pas ajouter de pas de béton : aucun sol béton visible n’est déclaré dans cette mission.",
         "Conserver les dialogues sous-titrés, les mécaniques, l’équilibrage, les décors, les frames, les palettes et l’ordre des 12 scripts."
       ],
@@ -5885,7 +5885,7 @@
           "mission-1-30min/js/menu-prologue-init.js",
           "mission-1-30min/js/mission-1-system.js"
         ],
-        "footsteps": "Un pas tous les 1,45 m, deux variantes alternées et surface fournie par mission.getAudioSurface(next).",
+        "footsteps": "Un pas tous les 1,45 m, deux variantes alternées et surface fournie par mission.getAudioSurface(next). Le mapping est contrôlé par raycasting descendant sur 19 points de la scène complète : road-cobbles correspond à stone et ground-mud à mud, sans modification des textures.",
         "ambience": "Vent coupé dans les intérieurs ; feu et crépitements attenués par distance, avec panoramique et niveau réduit pour les bougies.",
         "events": "Épée, impact confirmé, alerte, télégraphe, attaque et respiration des Rôdeurs spatialisés ; trois cris au déclencheur unique d’arrivée dans le village.",
         "fireSources": {

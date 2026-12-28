@@ -2686,8 +2686,9 @@ function createMission1System(scene, camera, options = {}) {
   }
 
   // ---------- Sound design : surfaces et sources sonores visibles ----------
-  // Ce mapping ne change aucune texture ni aucune collision. Il suit les routes
-  // réellement dessinées et distingue les sols extérieurs des planchers intérieurs.
+  // Ce mapping ne change aucune texture ni aucune collision. Les routes visibles
+  // utilisent road-cobbles (pierre) ; les autres planchers génériques visibles
+  // utilisent ground-mud (boue), y compris dans les intérieurs et l’arène.
   function audioPointInRect(x, z, cx, cz, width, depth) {
     return Math.abs(x - cx) <= width / 2 + 0.0001 && Math.abs(z - cz) <= depth / 2 + 0.0001;
   }
@@ -2704,12 +2705,10 @@ function createMission1System(scene, camera, options = {}) {
       if (mainRoad || square || millPathFirst || millPathOnward || millPathJoint) return "stone";
       return "mud";
     }
-    // Les limites du chemin laissent accessible une large bande hors pavés :
-    // c’est la vraie zone herbeuse, contrairement à l’étroite approche du village.
-    if (zoneId === "millPath") return audioPointInRect(x, z, 40, -20, 7.4, 260) ? "stone" : "grass";
-    if (["house1", "house2", "house3", "millInterior"].includes(zoneId)) return "wood";
-    if (zoneId === "chapel") return "stone";
-    if (zoneId === "arena") return "ash";
+    if (zoneId === "millPath") return audioPointInRect(x, z, 40, -20, 7.4, 260) ? "stone" : "mud";
+    // buildGenericZone dessine ground-mud sous les maisons, la chapelle,
+    // le moulin intérieur et l’arène. Ne pas leur attribuer une matière audio
+    // que le joueur ne voit pas ; les autres samples restent disponibles.
     return "mud";
   }
 

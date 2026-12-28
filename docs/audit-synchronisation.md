@@ -198,6 +198,14 @@ Les commits `9a93ee0` et `4268e1e` constituent le socle de la passe précédente
 - **Contradiction documentaire :** `AGENTS.md` et plusieurs guides mentionnent encore **18 contrôles**, alors que le skill et la checklist validée en imposent **19**. Les 19 sont exécutés et consignés sans modifier silencieusement les anciens documents.
 - **Statut :** intégration logicielle sur la planche validée ; publication et rendu réel à vérifier séparément, aucun playtest demandé tant que le harnais historique n’est pas arbitré.
 
+### 20. P1 : correspondance entre les sols visibles et les pas de la mission 1
+
+- **Source :** retour de Ryan du 28 décembre 2026 sur des bruits de pas inadaptés au lieu où il marche, avec autorisation de corriger et de publier ce périmètre sur `main`.
+- **Constat et cause :** un raycasting descendant sur la scène complète, avec `buildEnvironment`, `createMission1System` et identification des textures par `TEXTURE_CACHE`, confirme huit décalages sur 19 points. Les bandes hors route du chemin du moulin jouent `grass`, les maisons et le moulin intérieur `wood`, la chapelle `stone` et l’arène `ash`, alors que le sol supérieur visible est `ground-mud` dans les huit cas. `buildGenericZone` utilise effectivement cette texture pour les planchers génériques.
+- **Action :** `getAudioSurface` attribue maintenant `stone` à `road-cobbles` et `mud` à `ground-mud`, sans changer les décors, textures, collisions ou assets. Les samples `grass`, `wood` et `ash` restent chargés et supportés par `playStep`, mais ne sont plus attribués à des sols qui ne montrent pas ces matières. Aucun diagnostic de la mission 4 n’est appliqué à la mission 1.
+- **Validation :** la suite `gallia-sound-design-test-v2` compare la texture supérieure et la surface audio sur 19 points et passe **89/89** sur le correctif. Rejouée contre l’ancien mapping, elle obtient **81/89** et détecte exactement les huit décalages. Il s’agit de simulations Node et de géométrie THREE, pas d’un vrai navigateur, de WebGL ou d’une écoute réelle.
+- **Statut :** correctif logiciel ciblé ; rendu navigateur, publication complète et perception des surfaces restent à vérifier séparément.
+
 ## Vérifications structurelles et chiffrées
 
 - Les **21 sections** du canvas sont présentes, avec le prologue, les **six missions**, les crédits, les dialogues, les plans, le bestiaire, les six boss, les contrôles, les statistiques, les cinq vertical slices, les assets et les critères de production.

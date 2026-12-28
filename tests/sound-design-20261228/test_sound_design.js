@@ -304,31 +304,85 @@ function testMissionMapping() {
   harness.sandbox.testScene = scene;
   harness.sandbox.testCamera = camera;
   harness.sandbox.testOptions = {};
+  harness.sandbox.testEnvironment = harness.evaluate('buildEnvironment(testScene)');
   const mission = harness.evaluate('createMission1System(testScene, testCamera, testOptions)');
   mission.drainEvents();
-  const cases = [
-    ['village', 0, 38, 'stone', 'route approche'],
-    ['village', 5, 20, 'mud', 'sol approche hors axe'],
-    ['village', 10, -10, 'mud', 'sol village hors pavés'],
-    ['village', 2.5, -27, 'stone', 'premier segment moulin'],
-    ['village', 4.4, -39.9, 'stone', 'segment moulin suivant'],
-    ['village', 10, -40, 'mud', 'hors chemin moulin'],
-    ['millPath', 40, 100, 'stone', 'route du chemin'],
-    ['millPath', 50, 100, 'grass', 'herbe accessible hors route du chemin'],
-    ['millExterior', 80, 16, 'mud', 'extérieur moulin'],
-    ['house1', -80, 9.5, 'wood', 'maison bois'],
-    ['house2', -120, 10.5, 'wood', 'maison 2 bois'],
-    ['house3', -160, 9.5, 'wood', 'maison 3 bois'],
-    ['chapel', -200, 12.5, 'stone', 'chapelle pierre'],
-    ['millInterior', 120, 0, 'wood', 'moulin intérieur bois'],
-    ['arena', 160, 10, 'ash', 'arène cendre']
-  ];
-  for (const [zone, x, z, expected, label] of cases) {
-    mission.getState().zone = zone;
-    const actual = mission.getAudioSurface({ x, z });
-    check(`surface ${label}`, actual === expected, { zone, x, z, expected, actual });
+  const THREE = harness.sandbox.THREE;
+  const textureCache = harness.evaluate('TEXTURE_CACHE');
+
+  function textureKey(map) {
+    if (!map) return null;
+    let found = null;
+    textureCache.forEach((texture, key) => {
+      if (!found && (map === texture || (map.image && map.image === texture.image))) found = key;
+    });
+    return found;
   }
-  check('zone herbe accessible dans les limites réelles', Math.abs(50 - 40) > 7.4 / 2 && 50 > 19.5 + 0.34 && 50 < 60.5 - 0.34 && harness.evaluate('APPROACH_HALF_WIDTH') < 7.4 / 2, { approachHalfWidth: harness.evaluate('APPROACH_HALF_WIDTH'), grassX: 50 });
+
+  function actuallyVisible(object) {
+    let current = object;
+    while (current) {
+      if (current.visible === false) return false;
+      current = current.parent;
+    }
+    return true;
+  }
+
+  function groundAt(zone, x, z) {
+    mission.getState().zone = zone;
+    for (const [id, zoneGroup] of Object.entries(mission.getZoneGroups())) zoneGroup.visible = id === zone;
+    scene.updateMatrixWorld(true);
+    const raycaster = new THREE.Raycaster(new THREE.Vector3(x, 20, z), new THREE.Vector3(0, -1, 0));
+    raycaster.camera = camera;
+    const hits = raycaster.intersectObjects(scene.children, true);
+    const grounds = [];
+    for (const hit of hits) {
+      const object = hit.object;
+      if (!actuallyVisible(object)) continue;
+      const materials = Array.isArray(object.material) ? object.material : [object.material];
+      for (const material of materials) {
+        const key = textureKey(material && material.map);
+        if (key !== 'ground-mud' && key !== 'road-cobbles') continue;
+        grounds.push({ name: object.name || '(sans nom)', texture: key, y: hit.point.y });
+        break;
+      }
+    }
+    const top = grounds[0] || null;
+    const audio = mission.getAudioSurface({ x, z }, zone);
+    return {
+      audio,
+      visibleTexture: top ? top.texture : null,
+      topGround: top,
+      matches: top ? ((top.texture === 'road-cobbles' && audio === 'stone') || (top.texture === 'ground-mud' && audio === 'mud')) : false
+    };
+  }
+
+  const cases = [
+    ['village', 0, 38, 'road-cobbles', 'stone', 'route approche'],
+    ['village', 5, 20, 'ground-mud', 'mud', 'sol approche hors axe'],
+    ['village', 0, -14, 'road-cobbles', 'stone', 'place pavée'],
+    ['village', 10, -10, 'ground-mud', 'mud', 'sol village hors pavés'],
+    ['village', 2.5, -27, 'road-cobbles', 'stone', 'premier segment moulin'],
+    ['village', 4.4, -39.9, 'road-cobbles', 'stone', 'segment moulin suivant'],
+    ['village', 6.1, -27.9, 'road-cobbles', 'stone', 'jointure moulin'],
+    ['village', 10, -40, 'ground-mud', 'mud', 'hors chemin moulin'],
+    ['millPath', 40, 100, 'road-cobbles', 'stone', 'route du chemin'],
+    ['millPath', 50, 100, 'ground-mud', 'mud', 'sol accessible hors route du chemin'],
+    ['millPath', 40, -20, 'road-cobbles', 'stone', 'route du chemin centre'],
+    ['millPath', 50, -20, 'ground-mud', 'mud', 'sol accessible hors route centre'],
+    ['millExterior', 80, 16, 'ground-mud', 'mud', 'extérieur moulin'],
+    ['house1', -80, 9.5, 'ground-mud', 'mud', 'maison 1 spawn'],
+    ['house2', -120, 10.5, 'ground-mud', 'mud', 'maison 2 spawn'],
+    ['house3', -160, 9.5, 'ground-mud', 'mud', 'maison 3 spawn'],
+    ['chapel', -200, 12.5, 'ground-mud', 'mud', 'chapelle spawn'],
+    ['millInterior', 120, 0, 'ground-mud', 'mud', 'moulin intérieur centre'],
+    ['arena', 160, 10, 'ground-mud', 'mud', 'arène']
+  ];
+  for (const [zone, x, z, expectedTexture, expectedSurface, label] of cases) {
+    const result = groundAt(zone, x, z);
+    check(`texture visible et surface ${label}`, result.visibleTexture === expectedTexture && result.audio === expectedSurface && result.matches, { zone, x, z, expectedTexture, expectedSurface, ...result });
+  }
+  check('bande hors route accessible conservée', Math.abs(50 - 40) > 7.4 / 2 && 50 > 19.5 + 0.34 && 50 < 60.5 - 0.34 && harness.evaluate('APPROACH_HALF_WIDTH') < 7.4 / 2, { approachHalfWidth: harness.evaluate('APPROACH_HALF_WIDTH'), outsideRoadX: 50 });
   for (const zone of ['village', 'millPath', 'millExterior']) check(`extérieur ${zone}`, mission.isOutdoorZone(zone) === true);
   for (const zone of ['house1', 'house2', 'house3', 'chapel', 'millInterior', 'arena']) check(`intérieur ${zone}`, mission.isOutdoorZone(zone) === false);
   check('six incendies du village', mission.getFireSources('village').length === 6 && mission.getFireSources('village').every((fire) => fire.volume === 1), mission.getFireSources('village'));
@@ -396,7 +450,7 @@ async function main() {
   const passed = checks.filter((entry) => entry.status === 'PASS').length;
   const failed = checks.length - passed;
   const report = {
-    schema: 'gallia-sound-design-test-v1',
+    schema: 'gallia-sound-design-test-v2',
     revision: '2026-12-28-SOUND-DESIGN-2',
     softwareOnly: true,
     realBrowser: false,

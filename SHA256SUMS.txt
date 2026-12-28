@@ -12,7 +12,7 @@ cd15fb3265049b4f8792ed75552d6f6d2a25fe0b6913ce591ca9519bd1af3bdb  ./assets/audio
 b0547a8e78e39192d7e0030203855f7252eeeae98455b73d7bf948ef26ca1e0a  ./assets/audio/Gallia_Valmire_Music/composition.json
 bba6fb0c72509e1d0bb52e78ad128582bc374bc51a894261070f4f0ecb16ccb5  ./assets/audio/Gallia_Valmire_Music/generate_music.py
 0b621c3aef2c7b0e140095d0c7fa71e370d7baea6a783cb75b5dd891759c5e4b  ./assets/audio/Gallia_Valmire_Music/verification.json
-6ad38e9109138b4846451065e155c70f5d052d3b8978796b3b80f5aefa8457db  ./assets/audio/Gallia_Valmire_SFX/LISEZ_MOI.txt
+aa19e341966862dd09862e7bf68c34c380da2f592a9425c3f7e34f3346766c34  ./assets/audio/Gallia_Valmire_SFX/LISEZ_MOI.txt
 26601ade5a8a9c62e5898d7b7b4f5aba5eb661045a7b953ba54960b360734d52  ./assets/audio/Gallia_Valmire_SFX/fire-crackle.wav.base64
 212693e9645463088f0d733a237a072983319dabf6249a0d86d9bb44fe7ea5c9  ./assets/audio/Gallia_Valmire_SFX/fire-loop.wav.base64
 58e53808d457feac61ac83e70fca9b170555c6497bbd5dbcba55c720e8e0b3b0  ./assets/audio/Gallia_Valmire_SFX/generate_sfx.py
@@ -54,9 +54,9 @@ f7a5c18e8305b2a649c3e1b4b340ee8bd74c5ec9b61095a2f0c7879a1a014268  ./assets/image
 61002fc09038f370a3c2f0fcc8b88a5fa3107df3a980f8b4da80bfc3969889fa  ./assets/images/References/04 - Sir Lucian - design validé.jpg
 61d2546d7edc0356117fbba7e3abdd9310e7352020b65d7f4b58a3caec5eea73  ./assets/images/References/mere-poses-ciblees-validees-20261227.svg
 73cd6f1b68284cb0158f1a5b01cf7cf6268eb9b8927cdf8ff1a48b0ad9265fc7  ./docs/DA-PIPELINE.md
-ce352ba485c3db6af8e2e733a86de25c43d84f44bd7086c6a9dad9eacd910984  ./docs/audit-synchronisation.md
+99a41bdd390b1d08db38b092d94659618f98cd8147613df0701bacbb96094615  ./docs/audit-synchronisation.md
 44994d8679ea0c42da120e477b8b961d8b6329010ac58b11e13120ed7dcb4a02  ./docs/bible-canonique.md
-b2ae30b4b188fe076bf582f710267b453b41c6c1082c6ffdd368e43cce25a0dd  ./docs/da-manifest.json
+cf5ee1547e013c01656a4c9c81284ff842621fed18ad48dac1e82ba7e71efc8a  ./docs/da-manifest.json
 4c2ca584f9f266059c9a0a282e18d06f68003021225ed2700764014547c6c98a  ./docs/index-references-DA.md
 0152515ae10750bace0841ff0d4e39565135fd50f6d411f0d621cdd4800cddcc  ./docs/mission-1-30min-audit.md
 deebff2f72e57c76287c9d82a07007224bf82a44f6f26ac30c06df981fa4efc6  ./docs/mission-1-30min-validation.json
@@ -70,7 +70,7 @@ c09e197bebe17b64c50baee9cb9829fc0ab7146ba72322f54d31bb8e8c5174fb  ./mission-1-30
 07ee4c7042b0607eee0374f3fe7b3e2f79970813495f221379f668b1e5b448d4  ./mission-1-30min/js/audio-system.js
 bf8d8eb37fafc1a4761b7c0a116f7c1bce7b4173ce9b5e01c712af00c0a7fce3  ./mission-1-30min/js/menu-prologue-init.js
 f7199dfd5e242390e09f1261014c4118a4501af3ae65d2fb4ca1eda8a1819ccf  ./mission-1-30min/js/mission-1-content.js
-abf6aba9c081443187187046fa368404858d315d62cf1777e31f9f7deb0292f4  ./mission-1-30min/js/mission-1-system.js
+28004586f5ab2056a6764c869ec04eee931aabbc8a703bb3e910bc88de3cb158  ./mission-1-30min/js/mission-1-system.js
 aa3ff3f248c439b88eab8b82c47accd27d1e451085d00df38611526a7dc852db  ./mission-1-30min/js/prologue-draw.js
 934d0d5e43a8aa6246a057690f24bb9b799d794f688abc14e0344f4ef5fa0f00  ./mission-1-30min/js/prologue-frames.js
 f41f727dcfc81b1b225e6a5bcd93a6596be7a8d53c43f09c04298cfbaed434e0  ./mission-1-30min/js/rodeur-system.js
@@ -163,4 +163,4 @@ a46f630ca10c57c7ac311162b8b24a3bfc9a7bc180044dee03511429933fa95e  ./tests/r5/rep
 995eb0e446ccfb447030f5ac711721a0b7a12603d53649b4311f231e9da77700  ./tests/r5/test_assets.py
 a9aa41d785ef647b3d0ba76557f50f65fe94e8440f2e423bc8ad20ea5aa65f4d  ./tests/r5/test_hit_feedback.js
 5d148b0ea3f239674ad656e419d585d02de012d6023365bf55e1842b5ba5cbb8  ./tests/r5/test_runtime.js
-ad4b6f69e9b5897f63b4e78fdc4d6f43fa90a4a0b26ac292f631f6c60e2ff797  ./tests/sound-design-20261228/test_sound_design.js
+0cfe780410f27de646944fc9891949a7536db59991a3ea5e6493c8eee8e8883d  ./tests/sound-design-20261228/test_sound_design.js
