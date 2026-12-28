@@ -466,6 +466,22 @@ function collisionId(moved) {
   return moved.collided;
 }
 
+test("les raccourcis ont des verrous physiques retirés par leur quartier", () => {
+  const state = Core.createInitialState();
+  const ids = () => Content.getSolids(state).map((solid) => solid.id);
+  assert.ok(ids().includes("raccourci-caserne"));
+  assert.ok(ids().includes("raccourci-egout-aqueduc"));
+  assert.ok(ids().includes("raccourci-egout-marche"));
+  assert.ok(ids().includes("raccourci-toits-cathedrale"));
+  const stopped = Content.moveWithCollisions(Core.vec(-17, 0, -8), 0, -5, 0.35, Content.getSolids(state));
+  assert.equal(stopped.collided, "raccourci-caserne");
+  state.shortcuts.push("caserne-fontaine", "egout-aqueduc-marche", "toits-cathedrale-citerne");
+  assert.equal(ids().includes("raccourci-caserne"), false);
+  assert.equal(ids().includes("raccourci-egout-aqueduc"), false);
+  assert.equal(ids().includes("raccourci-egout-marche"), false);
+  assert.equal(ids().includes("raccourci-toits-cathedrale"), false);
+});
+
 test("porte de l’abattoir : verrou narrative puis interaction d’entrée", () => {
   const state = Core.createInitialState();
   let moved = Content.moveWithCollisions(Core.vec(0, 0, -31), 0, -5, 0.35, Content.getSolids(state));
@@ -503,6 +519,25 @@ test("rivière ouverte : le sol de rue laisse place au lit à moins 1,2 m", () =
   state.valveOpen = true;
   assert.deepEqual(Content.sampleGround(30, -28, 0, state), { y: -1.2, type: "riverbed", id: "riviere-ouverte" });
   assert.equal(Content.sampleGround(30, -20, 0, state).y, 0);
+});
+
+test("les passerelles et les intérieurs ne traversent aucun bâtiment", () => {
+  const bounds = (value) => ({
+    minX: value.x - value.w / 2,
+    maxX: value.x + value.w / 2,
+    minZ: value.z - value.d / 2,
+    maxZ: value.z + value.d / 2
+  });
+  const overlap = (a, b) => Math.min(a.maxX, b.maxX) - Math.max(a.minX, b.minX) > 0.0001 && Math.min(a.maxZ, b.maxZ) - Math.max(a.minZ, b.minZ) > 0.0001;
+  Content.PLATFORMS.forEach((platform) => {
+    Content.BUILDINGS.forEach((building) => {
+      const sharedRoof = platform.y === building.h && platform.minX <= building.x - building.w / 2 && platform.maxX >= building.x + building.w / 2 && platform.minZ <= building.z - building.d / 2 && platform.maxZ >= building.z + building.d / 2;
+      assert.equal(sharedRoof || !overlap(platform, bounds(building)), true, `${platform.id} traverse ${building.id}`);
+    });
+  });
+  Content.ROOMS.forEach((room) => {
+    Content.BUILDINGS.forEach((building) => assert.equal(overlap(bounds(room), bounds(building)), false, `${room.id} empiète sur ${building.id}`));
+  });
 });
 
 test("sols, toits et égouts restent sur des couches cohérentes", () => {

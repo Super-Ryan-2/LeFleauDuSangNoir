@@ -204,7 +204,7 @@
     { id: "caserne-block-0", district: "caserne", x: -38, z: -35, w: 13, d: 8, h: 6, roof: "gable", tint: "stone" },
     { id: "caserne-block-1", district: "caserne", x: -19, z: -43, w: 7, d: 8, h: 8, roof: "flat", tint: "brick" },
     { id: "caserne-block-2", district: "caserne", x: -39, z: -14, w: 9, d: 5, h: 5, roof: "gable", tint: "plaster" },
-    { id: "caserne-block-3", district: "caserne", x: -18, z: -27, w: 5, d: 9, h: 7, roof: "flat", tint: "stone" },
+    { id: "caserne-block-3", district: "caserne", x: -17, z: -27, w: 4, d: 9, h: 7, roof: "flat", tint: "stone" },
     { id: "aqueduc-house-0", district: "aqueduc", x: 18, z: -43, w: 6, d: 8, h: 7, roof: "gable", tint: "stone" },
     { id: "aqueduc-house-1", district: "aqueduc", x: 46, z: -36, w: 6, d: 10, h: 6, roof: "flat", tint: "brick" },
     { id: "aqueduc-house-2", district: "aqueduc", x: 45, z: -14, w: 7, d: 5, h: 5, roof: "gable", tint: "plaster" },
@@ -215,7 +215,7 @@
     { id: "marche-house-3", district: "marche", x: -46, z: 17, w: 5, d: 6, h: 8, roof: "flat", tint: "stone" },
     { id: "marche-house-4", district: "marche", x: -22, z: 18, w: 5, d: 6, h: 6, roof: "gable", tint: "wood" },
     { id: "cathedrale-house-0", district: "cathedrale", x: 46, z: 41, w: 5, d: 8, h: 8, roof: "gable", tint: "stone" },
-    { id: "cathedrale-house-1", district: "cathedrale", x: 18, z: 42, w: 7, d: 5, h: 6, roof: "flat", tint: "plaster" },
+    { id: "cathedrale-house-1", district: "cathedrale", x: 18, z: 42, w: 6, d: 5, h: 6, roof: "flat", tint: "plaster" },
     { id: "cathedrale-house-2", district: "cathedrale", x: 46, z: 15, w: 5, d: 4, h: 5, roof: "gable", tint: "brick" },
     { id: "north-house-0", district: "abattoir", x: -18, z: -53, w: 8, d: 7, h: 7, roof: "gable", tint: "brick" },
     { id: "north-house-1", district: "abattoir", x: 18, z: -53, w: 8, d: 7, h: 8, roof: "flat", tint: "stone" },
@@ -231,9 +231,10 @@
   const PLATFORMS = Object.freeze([
     { id: "caserne-toit-0", minX: -45, maxX: -31, minZ: -39, maxZ: -31, y: 6, material: "roof" },
     { id: "caserne-toit-passerelle", minX: -48, maxX: -45, minZ: -36, maxZ: -20, y: 6, material: "wood" },
-    { id: "aqueduc-canal-haut", minX: 20, maxX: 45, minZ: -45, maxZ: -41, y: 5, material: "stone" },
-    { id: "aqueduc-passerelle", minX: 42, maxX: 45, minZ: -41, maxZ: -18, y: 5, material: "stone" },
-    { id: "marche-toit-0", minX: -45, maxX: -36, minZ: 23, maxZ: 38, y: 4, material: "roof" },
+    { id: "aqueduc-canal-haut", minX: 21, maxX: 45, minZ: -45, maxZ: -41, y: 5, material: "stone" },
+    { id: "aqueduc-passerelle", minX: 42, maxX: 43, minZ: -41, maxZ: -18, y: 5, material: "stone" },
+    { id: "aqueduc-passerelle-liaison", minX: 43, maxX: 45, minZ: -31, maxZ: -18, y: 5, material: "stone" },
+    { id: "marche-toit-0", minX: -45, maxX: -36, minZ: 23, maxZ: 36, y: 4, material: "roof" },
     { id: "marche-toit-passerelle", minX: -36, maxX: -20, minZ: 25, maxZ: 27, y: 4, material: "wood" },
     { id: "cathedrale-toit", minX: 21, maxX: 41, minZ: 20, maxZ: 42, y: 6, material: "cathedralRoof" },
     { id: "citerne-toit", minX: 34, maxX: 42, minZ: 14, maxZ: 22, y: 6, material: "stone" },
@@ -292,6 +293,51 @@
     return walls;
   }
 
+  function getDetailSolids(state = null) {
+    const solids = [
+      { id: "vanne-aqueduc-socle", kind: "circle", x: 24, z: -18, radius: 0.45, minY: 0, maxY: 1.4 },
+      { id: "ordre-royal-socle", kind: "circle", x: -23, z: -21, radius: 0.55, minY: 0, maxY: 1.05 },
+      { id: "archives-etagere-ouest", minX: -27, maxX: -26.35, minZ: -24.5, maxZ: -22.5, minY: 0, maxY: 2.4 },
+      { id: "archives-etagere-est", minX: -19.65, maxX: -19, minZ: -24.5, maxZ: -22.5, minY: 0, maxY: 2.4 },
+      { id: "clef-autel", minX: 29.8, maxX: 32.2, minZ: 36.9, maxZ: 38.7, minY: 0, maxY: 1.1 },
+      { id: "citerne-rituelle-socle", kind: "circle", x: 38, z: 18, radius: 1.1, minY: 6, maxY: 7.1 },
+      { id: "sortie-colonne-ouest", kind: "circle", x: -2.35, z: 42, radius: 0.3, minY: 9, maxY: 12 },
+      { id: "sortie-colonne-est", kind: "circle", x: 2.35, z: 42, radius: 0.3, minY: 9, maxY: 12 }
+    ];
+    BELLS.forEach((bell) => solids.push({ id: `${bell.id}-socle`, kind: "circle", x: bell.position.x, z: bell.position.z, radius: 0.5, minY: 0, maxY: 0.55 }));
+    PROPS.filter((prop) => prop.type === "poster").forEach((prop) => solids.push({
+      id: prop.id,
+      minX: prop.x - prop.w / 2,
+      maxX: prop.x + prop.w / 2,
+      minZ: prop.z - prop.d / 2,
+      maxZ: prop.z + prop.d / 2,
+      minY: 0,
+      maxY: prop.h
+    }));
+    if (state && state.boss.dead && !state.relicRecovered) {
+      solids.push({ id: "noeud-de-chair-socle", kind: "circle", x: 0, z: -45, radius: 0.55, minY: 0, maxY: 1 });
+    }
+    if (state && state.colosseDefeated && !state.colosseLoreRead) {
+      solids.push({ id: "page-colosse-socle", kind: "circle", x: 43, z: 7, radius: 0.35, minY: -3, maxY: -1.8 });
+    }
+    if (state && state.colosseDefeated && !state.colosseRefillUsed) {
+      solids.push({ id: "fioles-colosse-socle", kind: "circle", x: 45, z: 7, radius: 0.45, minY: -3, maxY: -2 });
+    }
+    if (state && !state.shortcuts.includes("egout-aqueduc-marche")) {
+      solids.push(
+        { id: "raccourci-egout-aqueduc", minX: 45, maxX: 49, minZ: -2.4, maxZ: -1.8, minY: 0, maxY: 3 },
+        { id: "raccourci-egout-marche", minX: -47, maxX: -43, minZ: -2.4, maxZ: -1.8, minY: 0, maxY: 3 }
+      );
+    }
+    if (state && !state.shortcuts.includes("toits-cathedrale-citerne")) {
+      solids.push({ id: "raccourci-toits-cathedrale", minX: 41, maxX: 45, minZ: 21.7, maxZ: 22.3, minY: 6, maxY: 9 });
+    }
+    if (state && !state.exitUnlocked) {
+      solids.push({ id: "sortie-palais-verrou", minX: -2.05, maxX: 2.05, minZ: 41.75, maxZ: 42.25, minY: 9, maxY: 12 });
+    }
+    return solids;
+  }
+
   function getSolids(state = null) {
     const solids = BUILDINGS.map((building) => ({
       id: building.id,
@@ -308,6 +354,7 @@
     PROPS.filter((prop) => prop.type === "stall" || prop.type === "weaponRack").forEach((prop) => {
       solids.push({ id: prop.id, minX: prop.x - prop.w / 2, maxX: prop.x + prop.w / 2, minZ: prop.z - prop.d / 2, maxZ: prop.z + prop.d / 2, minY: 0, maxY: prop.h, kind: "prop" });
     });
+    solids.push(...getDetailSolids(state));
     solids.push(
       { id: "fontaine", kind: "circle", x: CITY.fountain.x, z: CITY.fountain.z, radius: 2.25, minY: -0.2, maxY: 1.15 },
       { id: "abattoir-mur-ouest", minX: -13.5, maxX: -13, minZ: -57, maxZ: -33, minY: 0, maxY: 9, kind: "wall" },
@@ -323,7 +370,7 @@
       solids.push({ id: "barricade", minX: -19, maxX: -15, minZ: 12.4, maxZ: 13.6, minY: 0, maxY: 2.2, kind: "barricade", enabled: true });
     }
     if (state && !state.shortcuts.includes("caserne-fontaine")) {
-      solids.push({ id: "raccourci-caserne", minX: -19, maxX: -15, minZ: -13, maxZ: -9, minY: 0, maxY: 3, kind: "shortcut", enabled: true });
+      solids.push({ id: "raccourci-caserne", minX: -19, maxX: -15, minZ: -11.3, maxZ: -10.7, minY: 0, maxY: 3, kind: "shortcut", enabled: true });
     }
     if (state && !state.boss.active && !state.boss.dead) {
       solids.push({ id: "porte-abattoir", minX: -2.5, maxX: 2.5, minZ: -33.6, maxZ: -33, minY: 0, maxY: 5, kind: "abattoirDoor", enabled: true });
@@ -601,6 +648,7 @@
     SEWER_RECTS,
     PROPS,
     roomWallSolids,
+    getDetailSolids,
     getSolids,
     circleIntersectsBox,
     moveWithCollisions,
