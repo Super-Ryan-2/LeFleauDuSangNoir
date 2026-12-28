@@ -309,6 +309,7 @@
       solids.push({ id: prop.id, minX: prop.x - prop.w / 2, maxX: prop.x + prop.w / 2, minZ: prop.z - prop.d / 2, maxZ: prop.z + prop.d / 2, minY: 0, maxY: prop.h, kind: "prop" });
     });
     solids.push(
+      { id: "fontaine", kind: "circle", x: CITY.fountain.x, z: CITY.fountain.z, radius: 2.25, minY: -0.2, maxY: 1.15 },
       { id: "abattoir-mur-ouest", minX: -13.5, maxX: -13, minZ: -57, maxZ: -33, minY: 0, maxY: 9, kind: "wall" },
       { id: "abattoir-mur-est", minX: 13, maxX: 13.5, minZ: -57, maxZ: -33, minY: 0, maxY: 9, kind: "wall" },
       { id: "abattoir-mur-nord", minX: -13.5, maxX: 13.5, minZ: -57.5, maxZ: -57, minY: 0, maxY: 9, kind: "wall" },
@@ -324,7 +325,7 @@
     if (state && !state.shortcuts.includes("caserne-fontaine")) {
       solids.push({ id: "raccourci-caserne", minX: -19, maxX: -15, minZ: -13, maxZ: -9, minY: 0, maxY: 3, kind: "shortcut", enabled: true });
     }
-    if (state && !Core.canEnterAbattoir(state) && !state.boss.dead) {
+    if (state && !state.boss.active && !state.boss.dead) {
       solids.push({ id: "porte-abattoir", minX: -2.5, maxX: 2.5, minZ: -33.6, maxZ: -33, minY: 0, maxY: 5, kind: "abattoirDoor", enabled: true });
     }
     return solids.filter((solid) => solid.enabled !== false);
@@ -336,6 +337,27 @@
     return (x - nearestX) ** 2 + (z - nearestZ) ** 2 < radius ** 2;
   }
 
+  function circleIntersectsSolid(x, z, radius, solid) {
+    if (solid.kind === "circle") return Math.hypot(x - solid.x, z - solid.z) < radius + solid.radius;
+    return circleIntersectsBox(x, z, radius, solid);
+  }
+
+  function resolveCircleSolid(result, solid, radius, oldX, oldZ) {
+    const dx = result.x - solid.x;
+    const dz = result.z - solid.z;
+    const minimum = radius + solid.radius;
+    const distance = Math.hypot(dx, dz);
+    if (distance >= minimum) return false;
+    if (distance > 0.000001) {
+      result.x = solid.x + (dx / distance) * minimum;
+      result.z = solid.z + (dz / distance) * minimum;
+    } else {
+      result.x = oldX;
+      result.z = oldZ;
+    }
+    return true;
+  }
+
   function moveWithCollisions(position, deltaX, deltaZ, radius, solids, height = 1.7) {
     const result = Core.copyVec(position);
     const distance = Math.hypot(deltaX, deltaZ);
@@ -344,10 +366,16 @@
     const stepZ = deltaZ / steps;
     let collided = null;
     for (let step = 0; step < steps; step += 1) {
+      const oldStepX = result.x;
+      const oldStepZ = result.z;
       const oldX = result.x;
       result.x += stepX;
       for (const solid of solids) {
         if (solid.enabled === false || solid.maxY <= result.y + 0.45 || solid.minY >= result.y + height) continue;
+        if (solid.kind === "circle") {
+          if (resolveCircleSolid(result, solid, radius, oldStepX, oldStepZ)) collided = solid.id;
+          continue;
+        }
         if (!circleIntersectsBox(result.x, result.z, radius, solid)) continue;
         result.x = stepX > 0 ? Math.min(result.x, solid.minX - radius) : stepX < 0 ? Math.max(result.x, solid.maxX + radius) : oldX;
         collided = solid.id;
@@ -356,6 +384,10 @@
       result.z += stepZ;
       for (const solid of solids) {
         if (solid.enabled === false || solid.maxY <= result.y + 0.45 || solid.minY >= result.y + height) continue;
+        if (solid.kind === "circle") {
+          if (resolveCircleSolid(result, solid, radius, oldStepX, oldStepZ)) collided = solid.id;
+          continue;
+        }
         if (!circleIntersectsBox(result.x, result.z, radius, solid)) continue;
         result.z = stepZ > 0 ? Math.min(result.z, solid.minZ - radius) : stepZ < 0 ? Math.max(result.z, solid.maxZ + radius) : oldZ;
         collided = solid.id;
@@ -377,7 +409,8 @@
   }
 
   function sampleGround(x, z, currentY = 0, state = null) {
-    const candidates = [{ y: 0, type: "street", id: "sol" }];
+    const inOpenRiver = Boolean(state && state.valveOpen && x >= 16 && x <= 48 && z >= -30 && z <= -26);
+    const candidates = inOpenRiver ? [] : [{ y: 0, type: "street", id: "sol" }];
     SEWER_RECTS.forEach((rect) => {
       if (x >= rect.minX && x <= rect.maxX && z >= rect.minZ && z <= rect.maxZ) candidates.push({ y: rect.y, type: "sewer", id: rect.id });
     });
@@ -388,7 +421,7 @@
       const y = rampHeight(ramp, x, z);
       if (y !== null) candidates.push({ y, type: ramp.sewer ? "sewer" : "ramp", id: ramp.id });
     });
-    if (state && state.valveOpen && x >= 16 && x <= 48 && z >= -30 && z <= -26) candidates.push({ y: -1.2, type: "riverbed", id: "riviere-ouverte" });
+    if (inOpenRiver) candidates.push({ y: -1.2, type: "riverbed", id: "riviere-ouverte" });
     const reachable = candidates.filter((candidate) => candidate.y <= currentY + 0.56).sort((a, b) => b.y - a.y);
     return reachable[0] || { y: -20, type: "void", id: "chute" };
   }
@@ -572,6 +605,7 @@
     circleIntersectsBox,
     moveWithCollisions,
     rampHeight,
+    circleIntersectsSolid,
     sampleGround,
     districtAt,
     getInteractions,

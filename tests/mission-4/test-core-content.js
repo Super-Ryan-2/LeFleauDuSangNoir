@@ -466,14 +466,43 @@ function collisionId(moved) {
   return moved.collided;
 }
 
-test("porte de l’abattoir : verrou puis ouverture", () => {
+test("porte de l’abattoir : verrou narrative puis interaction d’entrée", () => {
   const state = Core.createInitialState();
   let moved = Content.moveWithCollisions(Core.vec(0, 0, -31), 0, -5, 0.35, Content.getSolids(state));
   assert.equal(moved.collided, "porte-abattoir");
   Core.DISTRICTS.forEach((district) => readyDistrict(state, district));
   meetRovan(state, "caserne");
+  assert.equal(Core.canEnterAbattoir(state), true);
   moved = Content.moveWithCollisions(Core.vec(0, 0, -31), 0, -2, 0.35, Content.getSolids(state));
+  assert.equal(moved.collided, "porte-abattoir");
+  assert.ok(moved.position.z >= -32.650001);
+  const door = Content.getInteractions(state).find((item) => item.id === "porte-abattoir");
+  const entered = Content.applyInteraction(state, door);
+  assert.equal(entered.type, "abattoir-door");
+  assert.equal(entered.ok, true);
+  assert.equal(state.boss.active, true);
+  moved = Content.moveWithCollisions(Core.vec(0, 0, -31), 0, -2, 0.35, Content.getSolids(state));
+  assert.equal(moved.collided, null);
   assert.ok(Math.abs(moved.position.z + 33) < 0.000001);
+});
+
+test("fontaine : collision circulaire et contour sans traversée", () => {
+  const state = Core.createInitialState();
+  const solids = Content.getSolids(state);
+  const stopped = Content.moveWithCollisions(Core.vec(0, 0, 4), 0, -5, 0.35, solids);
+  assert.equal(stopped.collided, "fontaine");
+  assert.ok(Math.abs(stopped.position.z - 2.6) < 0.000001, stopped.position.z);
+  const around = Content.moveWithCollisions(Core.vec(0, 0, 4), 5, -5, 0.35, solids);
+  assert.ok(Math.hypot(around.position.x, around.position.z) >= 2.599999);
+  assert.equal(Content.circleIntersectsSolid(0, 0, 0.35, solids.find((solid) => solid.id === "fontaine")), true);
+});
+
+test("rivière ouverte : le sol de rue laisse place au lit à moins 1,2 m", () => {
+  const state = Core.createInitialState();
+  assert.equal(Content.sampleGround(30, -28, 0, state).y, 0);
+  state.valveOpen = true;
+  assert.deepEqual(Content.sampleGround(30, -28, 0, state), { y: -1.2, type: "riverbed", id: "riviere-ouverte" });
+  assert.equal(Content.sampleGround(30, -20, 0, state).y, 0);
 });
 
 test("sols, toits et égouts restent sur des couches cohérentes", () => {
