@@ -483,7 +483,7 @@
     return "fontaine";
   }
 
-  function getInteractions(state) {
+  function getInteractions(state, time = 0) {
     const list = [];
     BELLS.forEach((bell, index) => list.push({
       id: bell.id,
@@ -514,16 +514,16 @@
       position: hook.ground,
       radius: 2.5,
       label: "Abaisser le croc sur le Boucher",
-      enabled: state.boss.active && state.boss.hooksLowered && state.boss.nodeUntil <= 0
+      enabled: state.boss.active && state.boss.hooksLowered && state.boss.nodeUntil <= time
     }));
     return list;
   }
 
-  function nearestInteraction(state, playerPosition, yaw, maxDistance = 3) {
+  function nearestInteraction(state, playerPosition, yaw, maxDistance = 3, time = 0) {
     const forward = Core.flatDirection(yaw);
     let best = null;
     let bestScore = Infinity;
-    for (const interaction of getInteractions(state)) {
+    for (const interaction of getInteractions(state, time)) {
       if (!interaction.enabled) continue;
       const distance = Core.distance2D(playerPosition, interaction.position);
       const vertical = Math.abs((playerPosition.y + 1.2) - (interaction.position.y + 1.2));

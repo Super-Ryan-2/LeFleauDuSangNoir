@@ -482,6 +482,22 @@ test("les raccourcis ont des verrous physiques retirés par leur quartier", () =
   assert.equal(ids().includes("raccourci-toits-cathedrale"), false);
 });
 
+test("les crocs redeviennent utilisables après expiration de la fenêtre du Nœud", () => {
+  const state = Core.createInitialState();
+  state.boss.active = true;
+  state.boss.hooksLowered = true;
+  state.boss.nodeUntil = 12;
+  const hookAt = (time) => Content.getInteractions(state, time).find((item) => item.id === "croc-0");
+  assert.equal(hookAt(11.99).enabled, false);
+  assert.equal(hookAt(12).enabled, true);
+  assert.equal(hookAt(13).enabled, true);
+  const nearHook = Core.vec(-9, 0, -47);
+  assert.equal(Content.nearestInteraction(state, nearHook, 0, 3, 11.99), null);
+  assert.equal(Content.nearestInteraction(state, nearHook, 0, 3, 12.5).id, "croc-0");
+  state.boss.nodeUntil = 0;
+  assert.equal(hookAt(0).enabled, true);
+});
+
 test("porte de l’abattoir : verrou narrative puis interaction d’entrée", () => {
   const state = Core.createInitialState();
   let moved = Content.moveWithCollisions(Core.vec(0, 0, -31), 0, -5, 0.35, Content.getSolids(state));

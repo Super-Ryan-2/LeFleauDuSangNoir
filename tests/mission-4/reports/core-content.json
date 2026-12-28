@@ -1,8 +1,8 @@
 {
   "suite": "mission-4-core-content",
-  "passed": 34,
+  "passed": 35,
   "failed": 0,
-  "total": 34,
+  "total": 35,
   "mode": "PASS_SOFTWARE_ONLY",
   "failures": []
 }
