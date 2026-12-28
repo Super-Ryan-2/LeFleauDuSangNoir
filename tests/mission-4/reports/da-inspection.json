@@ -1,0 +1,38 @@
+{
+  "suite": "mission-4-da-inspection",
+  "mode": "PASS_PARTIAL_SOFTWARE_ONLY",
+  "date": "2026-12-28",
+  "inspectedImage": "tests/mission-4/reports/mission-4-textures-contact.png",
+  "inspectedImageSha256": "b862e369f6d84755e88499afad87b461adbc51aac3109232ddd5e391889f6897",
+  "publishedSheet": "mission-4-cite-noire/assets/mission-4-textures.svg",
+  "publishedSheetSha256": "24c07c8f034e39a4f00c786762bfcf54c0ae1e733952ffca018436f0a6671be7",
+  "textureCount": 24,
+  "layout": [
+    "pavés, boue, pierre, brique",
+    "plâtre, bois, tuiles, pierre de cathédrale",
+    "métal, tissu, porte, fenêtre",
+    "affiche PORTEUR, cloche, bannière, eau d’égout",
+    "flaque noire, particule noire, Nœud de chair, signal du Nœud",
+    "trois frames de feu, lanterne"
+  ],
+  "observations": [
+    "Les joints de pavés, les rangs de briques, les tuiles et les croix de la cathédrale sont visibles.",
+    "L’affiche porte le mot PORTEUR et une silhouette noire sans yeux rouges.",
+    "Les trois flammes ont des silhouettes proches mais des ondulations distinctes ; la lanterne possède anneau, chapeau, montants et base.",
+    "La flaque et la particule de Sang Noir sont strictement noires ; le signal du Nœud utilise le rouge de gameplay existant.",
+    "Le Nœud de chair présente une masse brune, des veines noires et une croix centrale lisible."
+  ],
+  "correctionsAfterFirstInspection": [
+    "Bois éclaircis avec des bruns déjà présents dans la palette surface.",
+    "Métal éclaircis avec des gris déjà présents dans la palette surface.",
+    "Tissu éclaircis avec des gris-bleus déjà présents dans la palette surface.",
+    "Planche et manifeste régénérés depuis le build ; 12/12 contrôles rejoués deux fois."
+  ],
+  "remainingLimits": [
+    "Le bois, le tissu, le métal et l’eau restent volontairement sombres et doivent être jugés sous la lanterne dans la scène.",
+    "Cette inspection logicielle ne constitue ni une capture WebGL, ni une validation artistique par Ryan.",
+    "Aucune mesure de performances, aucun navigateur réel et aucun playtest humain."
+  ],
+  "artisticValidationByRyan": false,
+  "webglValidated": false
+}

@@ -1,0 +1,470 @@
+{
+  "version": "1.0.0-m4-da1",
+  "mission": 4,
+  "visualRevision": "2026-12-28-M4-DA1",
+  "status": "PROPOSITIONS PROCÉDURALES EN ATTENTE DE VALIDATION VISUELLE PAR RYAN",
+  "pipeline": [
+    "Source procédurale et empreinte SHA-256 enregistrées dans docs/da-manifest.json",
+    "Résolution native déclarée par texture",
+    "Contraste, luminosité et désaturation paramétrés par famille",
+    "Quantification vers une palette fixe existante",
+    "Dithering ordonné Bayer 4x4, jamais de bruit coloré aléatoire",
+    "Dessin exclusif via pixelTexture() puis px()",
+    "NearestFilter, generateMipmaps=false et image-rendering:pixelated",
+    "Planche extraite des textures effectivement instanciées et inspectée avant publication"
+  ],
+  "bayer4x4": [
+    [
+      0,
+      8,
+      2,
+      10
+    ],
+    [
+      12,
+      4,
+      14,
+      6
+    ],
+    [
+      3,
+      11,
+      1,
+      9
+    ],
+    [
+      15,
+      7,
+      13,
+      5
+    ]
+  ],
+  "ditherStrength": 14,
+  "families": {
+    "surface": {
+      "saturation": 0.72,
+      "contrast": 1.08,
+      "brightness": 0.92,
+      "palette": [
+        "#000000",
+        "#050811",
+        "#090d12",
+        "#11141b",
+        "#171922",
+        "#1c1d25",
+        "#23232a",
+        "#293039",
+        "#303741",
+        "#383d46",
+        "#3d4148",
+        "#454c52",
+        "#565c60",
+        "#646b6a",
+        "#747875",
+        "#90827e",
+        "#afafb5",
+        "#d2d0d0",
+        "#1c1816",
+        "#302822",
+        "#44382e",
+        "#58483a",
+        "#6f5040",
+        "#886a58",
+        "#ac8368",
+        "#d3bdae",
+        "#1d2424",
+        "#293330",
+        "#38453d",
+        "#4b5848",
+        "#626b55",
+        "#7b8063"
+      ]
+    },
+    "fire": {
+      "saturation": 0.9,
+      "contrast": 1.05,
+      "brightness": 1,
+      "palette": [
+        "#000000",
+        "#1b1d24",
+        "#2b1c15",
+        "#4a2b1a",
+        "#7e2d18",
+        "#c84c1d",
+        "#f07d28",
+        "#ffb34d",
+        "#ffe0a0",
+        "#fff0b0",
+        "#6b4a2c",
+        "#d66a28"
+      ]
+    },
+    "signal": {
+      "saturation": 1,
+      "contrast": 1,
+      "brightness": 1,
+      "palette": [
+        "#000000",
+        "#6f1518",
+        "#b52a2d",
+        "#d2d0d0",
+        "#f07d28",
+        "#ffb34d"
+      ]
+    },
+    "interface": {
+      "saturation": 1,
+      "contrast": 1,
+      "brightness": 1,
+      "palette": [
+        "#000000",
+        "#100f0d",
+        "#1c1816",
+        "#58483a",
+        "#8a8068",
+        "#a49792",
+        "#d2d0d0",
+        "#6f1518",
+        "#b52a2d"
+      ]
+    }
+  },
+  "selection": {
+    "fireKeyPattern": "^fire-",
+    "signalKeyPattern": "^signal-",
+    "defaultFamily": "surface",
+    "strictBlackKeyPattern": "blood|puddle"
+  },
+  "preservedAssets": {
+    "mission1": "Les frames, palettes et assets gelés de la mission 1 ne sont ni importés ni modifiés par ce module.",
+    "blackBlood": "#000000",
+    "humanBlood": "Aucun sang humain rouge dans la mission 4 ; les Sentinelles utilisent un impact neutre #d2d0d0.",
+    "redSignals": "Les rouges #6f1518 et #b52a2d sont réservés aux yeux infectés et signaux de gameplay, jamais au Sang Noir."
+  },
+  "assets": [
+    {
+      "key": "m4-ground-cobbles",
+      "source": "Dessin procédural original dans mission-4-cite-noire/js/textures.js",
+      "raster": [
+        64,
+        64
+      ],
+      "family": "surface",
+      "palette": "surface",
+      "status": "PROPOSITION PROCÉDURALE M4 EN ATTENTE DE VALIDATION VISUELLE PAR RYAN",
+      "encoding": "pixelTexture/px, Bayer 4x4, NearestFilter, sans mipmaps",
+      "sourceSha256": "a807edbf62c07bf669b0cf7e1fbadbd1817818bda0193bc028e809ee0752c057"
+    },
+    {
+      "key": "m4-ground-mud",
+      "source": "Dessin procédural original dans mission-4-cite-noire/js/textures.js",
+      "raster": [
+        32,
+        32
+      ],
+      "family": "surface",
+      "palette": "surface",
+      "status": "PROPOSITION PROCÉDURALE M4 EN ATTENTE DE VALIDATION VISUELLE PAR RYAN",
+      "encoding": "pixelTexture/px, Bayer 4x4, NearestFilter, sans mipmaps",
+      "sourceSha256": "a807edbf62c07bf669b0cf7e1fbadbd1817818bda0193bc028e809ee0752c057"
+    },
+    {
+      "key": "m4-stone-wall",
+      "source": "Dessin procédural original dans mission-4-cite-noire/js/textures.js",
+      "raster": [
+        32,
+        32
+      ],
+      "family": "surface",
+      "palette": "surface",
+      "status": "PROPOSITION PROCÉDURALE M4 EN ATTENTE DE VALIDATION VISUELLE PAR RYAN",
+      "encoding": "pixelTexture/px, Bayer 4x4, NearestFilter, sans mipmaps",
+      "sourceSha256": "a807edbf62c07bf669b0cf7e1fbadbd1817818bda0193bc028e809ee0752c057"
+    },
+    {
+      "key": "m4-brick-wall",
+      "source": "Dessin procédural original dans mission-4-cite-noire/js/textures.js",
+      "raster": [
+        32,
+        32
+      ],
+      "family": "surface",
+      "palette": "surface",
+      "status": "PROPOSITION PROCÉDURALE M4 EN ATTENTE DE VALIDATION VISUELLE PAR RYAN",
+      "encoding": "pixelTexture/px, Bayer 4x4, NearestFilter, sans mipmaps",
+      "sourceSha256": "a807edbf62c07bf669b0cf7e1fbadbd1817818bda0193bc028e809ee0752c057"
+    },
+    {
+      "key": "m4-plaster-wall",
+      "source": "Dessin procédural original dans mission-4-cite-noire/js/textures.js",
+      "raster": [
+        32,
+        32
+      ],
+      "family": "surface",
+      "palette": "surface",
+      "status": "PROPOSITION PROCÉDURALE M4 EN ATTENTE DE VALIDATION VISUELLE PAR RYAN",
+      "encoding": "pixelTexture/px, Bayer 4x4, NearestFilter, sans mipmaps",
+      "sourceSha256": "a807edbf62c07bf669b0cf7e1fbadbd1817818bda0193bc028e809ee0752c057"
+    },
+    {
+      "key": "m4-wood",
+      "source": "Dessin procédural original dans mission-4-cite-noire/js/textures.js",
+      "raster": [
+        16,
+        16
+      ],
+      "family": "surface",
+      "palette": "surface",
+      "status": "PROPOSITION PROCÉDURALE M4 EN ATTENTE DE VALIDATION VISUELLE PAR RYAN",
+      "encoding": "pixelTexture/px, Bayer 4x4, NearestFilter, sans mipmaps",
+      "sourceSha256": "a807edbf62c07bf669b0cf7e1fbadbd1817818bda0193bc028e809ee0752c057"
+    },
+    {
+      "key": "m4-roof-tiles",
+      "source": "Dessin procédural original dans mission-4-cite-noire/js/textures.js",
+      "raster": [
+        32,
+        32
+      ],
+      "family": "surface",
+      "palette": "surface",
+      "status": "PROPOSITION PROCÉDURALE M4 EN ATTENTE DE VALIDATION VISUELLE PAR RYAN",
+      "encoding": "pixelTexture/px, Bayer 4x4, NearestFilter, sans mipmaps",
+      "sourceSha256": "a807edbf62c07bf669b0cf7e1fbadbd1817818bda0193bc028e809ee0752c057"
+    },
+    {
+      "key": "m4-cathedral-stone",
+      "source": "Dessin procédural original dans mission-4-cite-noire/js/textures.js",
+      "raster": [
+        32,
+        32
+      ],
+      "family": "surface",
+      "palette": "surface",
+      "status": "PROPOSITION PROCÉDURALE M4 EN ATTENTE DE VALIDATION VISUELLE PAR RYAN",
+      "encoding": "pixelTexture/px, Bayer 4x4, NearestFilter, sans mipmaps",
+      "sourceSha256": "a807edbf62c07bf669b0cf7e1fbadbd1817818bda0193bc028e809ee0752c057"
+    },
+    {
+      "key": "m4-metal",
+      "source": "Dessin procédural original dans mission-4-cite-noire/js/textures.js",
+      "raster": [
+        16,
+        16
+      ],
+      "family": "surface",
+      "palette": "surface",
+      "status": "PROPOSITION PROCÉDURALE M4 EN ATTENTE DE VALIDATION VISUELLE PAR RYAN",
+      "encoding": "pixelTexture/px, Bayer 4x4, NearestFilter, sans mipmaps",
+      "sourceSha256": "a807edbf62c07bf669b0cf7e1fbadbd1817818bda0193bc028e809ee0752c057"
+    },
+    {
+      "key": "m4-fabric",
+      "source": "Dessin procédural original dans mission-4-cite-noire/js/textures.js",
+      "raster": [
+        16,
+        16
+      ],
+      "family": "surface",
+      "palette": "surface",
+      "status": "PROPOSITION PROCÉDURALE M4 EN ATTENTE DE VALIDATION VISUELLE PAR RYAN",
+      "encoding": "pixelTexture/px, Bayer 4x4, NearestFilter, sans mipmaps",
+      "sourceSha256": "a807edbf62c07bf669b0cf7e1fbadbd1817818bda0193bc028e809ee0752c057"
+    },
+    {
+      "key": "m4-door",
+      "source": "Dessin procédural original dans mission-4-cite-noire/js/textures.js",
+      "raster": [
+        16,
+        32
+      ],
+      "family": "surface",
+      "palette": "surface",
+      "status": "PROPOSITION PROCÉDURALE M4 EN ATTENTE DE VALIDATION VISUELLE PAR RYAN",
+      "encoding": "pixelTexture/px, Bayer 4x4, NearestFilter, sans mipmaps",
+      "sourceSha256": "a807edbf62c07bf669b0cf7e1fbadbd1817818bda0193bc028e809ee0752c057"
+    },
+    {
+      "key": "m4-window",
+      "source": "Dessin procédural original dans mission-4-cite-noire/js/textures.js",
+      "raster": [
+        16,
+        16
+      ],
+      "family": "surface",
+      "palette": "surface",
+      "status": "PROPOSITION PROCÉDURALE M4 EN ATTENTE DE VALIDATION VISUELLE PAR RYAN",
+      "encoding": "pixelTexture/px, Bayer 4x4, NearestFilter, sans mipmaps",
+      "sourceSha256": "a807edbf62c07bf669b0cf7e1fbadbd1817818bda0193bc028e809ee0752c057"
+    },
+    {
+      "key": "m4-poster-porteur",
+      "source": "Dessin procédural original dans mission-4-cite-noire/js/textures.js",
+      "raster": [
+        32,
+        32
+      ],
+      "family": "surface",
+      "palette": "surface",
+      "status": "PROPOSITION PROCÉDURALE M4 EN ATTENTE DE VALIDATION VISUELLE PAR RYAN",
+      "encoding": "pixelTexture/px, Bayer 4x4, NearestFilter, sans mipmaps",
+      "sourceSha256": "a807edbf62c07bf669b0cf7e1fbadbd1817818bda0193bc028e809ee0752c057"
+    },
+    {
+      "key": "m4-bell",
+      "source": "Dessin procédural original dans mission-4-cite-noire/js/textures.js",
+      "raster": [
+        16,
+        16
+      ],
+      "family": "surface",
+      "palette": "surface",
+      "status": "PROPOSITION PROCÉDURALE M4 EN ATTENTE DE VALIDATION VISUELLE PAR RYAN",
+      "encoding": "pixelTexture/px, Bayer 4x4, NearestFilter, sans mipmaps",
+      "sourceSha256": "a807edbf62c07bf669b0cf7e1fbadbd1817818bda0193bc028e809ee0752c057"
+    },
+    {
+      "key": "m4-banner-royal",
+      "source": "Dessin procédural original dans mission-4-cite-noire/js/textures.js",
+      "raster": [
+        16,
+        32
+      ],
+      "family": "surface",
+      "palette": "surface",
+      "status": "PROPOSITION PROCÉDURALE M4 EN ATTENTE DE VALIDATION VISUELLE PAR RYAN",
+      "encoding": "pixelTexture/px, Bayer 4x4, NearestFilter, sans mipmaps",
+      "sourceSha256": "a807edbf62c07bf669b0cf7e1fbadbd1817818bda0193bc028e809ee0752c057"
+    },
+    {
+      "key": "m4-sewer-water",
+      "source": "Dessin procédural original dans mission-4-cite-noire/js/textures.js",
+      "raster": [
+        32,
+        32
+      ],
+      "family": "surface",
+      "palette": "surface",
+      "status": "PROPOSITION PROCÉDURALE M4 EN ATTENTE DE VALIDATION VISUELLE PAR RYAN",
+      "encoding": "pixelTexture/px, Bayer 4x4, NearestFilter, sans mipmaps",
+      "sourceSha256": "a807edbf62c07bf669b0cf7e1fbadbd1817818bda0193bc028e809ee0752c057"
+    },
+    {
+      "key": "m4-black-puddle",
+      "source": "Dessin procédural original dans mission-4-cite-noire/js/textures.js",
+      "raster": [
+        32,
+        32
+      ],
+      "family": null,
+      "palette": null,
+      "status": "PROPOSITION PROCÉDURALE M4 EN ATTENTE DE VALIDATION VISUELLE PAR RYAN",
+      "encoding": "pixelTexture/px, Bayer 4x4, NearestFilter, sans mipmaps",
+      "sourceSha256": "a807edbf62c07bf669b0cf7e1fbadbd1817818bda0193bc028e809ee0752c057"
+    },
+    {
+      "key": "m4-blood-particle",
+      "source": "Dessin procédural original dans mission-4-cite-noire/js/textures.js",
+      "raster": [
+        8,
+        8
+      ],
+      "family": null,
+      "palette": null,
+      "status": "PROPOSITION PROCÉDURALE M4 EN ATTENTE DE VALIDATION VISUELLE PAR RYAN",
+      "encoding": "pixelTexture/px, Bayer 4x4, NearestFilter, sans mipmaps",
+      "sourceSha256": "a807edbf62c07bf669b0cf7e1fbadbd1817818bda0193bc028e809ee0752c057"
+    },
+    {
+      "key": "m4-flesh-node",
+      "source": "Dessin procédural original dans mission-4-cite-noire/js/textures.js",
+      "raster": [
+        16,
+        16
+      ],
+      "family": "surface",
+      "palette": "surface",
+      "status": "PROPOSITION PROCÉDURALE M4 EN ATTENTE DE VALIDATION VISUELLE PAR RYAN",
+      "encoding": "pixelTexture/px, Bayer 4x4, NearestFilter, sans mipmaps",
+      "sourceSha256": "a807edbf62c07bf669b0cf7e1fbadbd1817818bda0193bc028e809ee0752c057"
+    },
+    {
+      "key": "signal-node",
+      "source": "Dessin procédural original dans mission-4-cite-noire/js/textures.js",
+      "raster": [
+        8,
+        8
+      ],
+      "family": "signal",
+      "palette": "signal",
+      "status": "PROPOSITION PROCÉDURALE M4 EN ATTENTE DE VALIDATION VISUELLE PAR RYAN",
+      "encoding": "pixelTexture/px, Bayer 4x4, NearestFilter, sans mipmaps",
+      "sourceSha256": "a807edbf62c07bf669b0cf7e1fbadbd1817818bda0193bc028e809ee0752c057"
+    },
+    {
+      "key": "fire-0",
+      "source": "Dessin procédural original dans mission-4-cite-noire/js/textures.js",
+      "raster": [
+        16,
+        24
+      ],
+      "family": "fire",
+      "palette": "fire",
+      "status": "PROPOSITION PROCÉDURALE M4 EN ATTENTE DE VALIDATION VISUELLE PAR RYAN",
+      "encoding": "pixelTexture/px, Bayer 4x4, NearestFilter, sans mipmaps",
+      "sourceSha256": "a807edbf62c07bf669b0cf7e1fbadbd1817818bda0193bc028e809ee0752c057"
+    },
+    {
+      "key": "fire-1",
+      "source": "Dessin procédural original dans mission-4-cite-noire/js/textures.js",
+      "raster": [
+        16,
+        24
+      ],
+      "family": "fire",
+      "palette": "fire",
+      "status": "PROPOSITION PROCÉDURALE M4 EN ATTENTE DE VALIDATION VISUELLE PAR RYAN",
+      "encoding": "pixelTexture/px, Bayer 4x4, NearestFilter, sans mipmaps",
+      "sourceSha256": "a807edbf62c07bf669b0cf7e1fbadbd1817818bda0193bc028e809ee0752c057"
+    },
+    {
+      "key": "fire-2",
+      "source": "Dessin procédural original dans mission-4-cite-noire/js/textures.js",
+      "raster": [
+        16,
+        24
+      ],
+      "family": "fire",
+      "palette": "fire",
+      "status": "PROPOSITION PROCÉDURALE M4 EN ATTENTE DE VALIDATION VISUELLE PAR RYAN",
+      "encoding": "pixelTexture/px, Bayer 4x4, NearestFilter, sans mipmaps",
+      "sourceSha256": "a807edbf62c07bf669b0cf7e1fbadbd1817818bda0193bc028e809ee0752c057"
+    },
+    {
+      "key": "fire-lantern",
+      "source": "Dessin procédural original dans mission-4-cite-noire/js/textures.js",
+      "raster": [
+        24,
+        32
+      ],
+      "family": "fire",
+      "palette": "fire",
+      "status": "PROPOSITION PROCÉDURALE M4 EN ATTENTE DE VALIDATION VISUELLE PAR RYAN",
+      "encoding": "pixelTexture/px, Bayer 4x4, NearestFilter, sans mipmaps",
+      "sourceSha256": "a807edbf62c07bf669b0cf7e1fbadbd1817818bda0193bc028e809ee0752c057"
+    }
+  ],
+  "sourceFiles": {
+    "js/da.js": "29f4d2300a32280d5fe361748bdca244f1beb8629376f8fd80c85f7c9b4de350",
+    "js/textures.js": "a807edbf62c07bf669b0cf7e1fbadbd1817818bda0193bc028e809ee0752c057",
+    "vendor/three.r128.min.js": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2",
+    "vendor/THREE-LICENSE.txt": "7dddf7c5b8fd10ee654db8857d75d104b5557889aa5a91fc4ca545ea7c07062f"
+  },
+  "proof": {
+    "file": "assets/mission-4-textures.svg",
+    "sha256": "24c07c8f034e39a4f00c786762bfcf54c0ae1e733952ffca018436f0a6671be7",
+    "mode": "PLANCHE LOGICIELLE EXTRAITE DU BUILD, PAS UNE CAPTURE WEBGL",
+    "contactSheetLocalSha256": "b862e369f6d84755e88499afad87b461adbc51aac3109232ddd5e391889f6897"
+  }
+}
