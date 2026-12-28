@@ -66,7 +66,8 @@
       humanBlood: "Aucun sang humain rouge dans la mission 4 ; les Sentinelles utilisent un impact neutre #d2d0d0.",
       redSignals: "Les rouges #6f1518 et #b52a2d sont réservés aux yeux infectés et signaux de gameplay, jamais au Sang Noir."
     },
-    assets: []
+    assets: [],
+    geometryAssets: []
   };
 
   const PALETTE_RGB = {};
@@ -268,6 +269,14 @@
     });
   }
 
+  function declareGeometryAssets(assets) {
+    assets.forEach((asset) => {
+      const index = MANIFEST.geometryAssets.findIndex((entry) => entry.key === asset.key);
+      if (index >= 0) MANIFEST.geometryAssets[index] = asset;
+      else MANIFEST.geometryAssets.push(asset);
+    });
+  }
+
   return {
     MANIFEST,
     DAPipeline,
@@ -275,6 +284,7 @@
     familyForKey,
     parseColor,
     declareAssets,
+    declareGeometryAssets,
     pixelTexture: (...args) => defaultPipeline.pixelTexture(...args),
     px: (...args) => defaultPipeline.px(...args),
     pixelLine: (...args) => defaultPipeline.pixelLine(...args),

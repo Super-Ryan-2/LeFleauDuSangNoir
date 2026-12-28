@@ -1,11 +1,12 @@
 {
   "suite": "mission-4-da",
-  "passed": 12,
+  "passed": 13,
   "failed": 0,
-  "total": 12,
+  "total": 13,
   "mode": "PASS_SOFTWARE_ONLY",
   "manifestVersion": "1.0.0-m4-da1",
   "textureCount": 24,
+  "geometryAssetCount": 4,
   "operations": 19644,
   "textures": [
     {

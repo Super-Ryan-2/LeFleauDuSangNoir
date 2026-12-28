@@ -7,6 +7,7 @@ const path = require("node:path");
 const THREE = require("../../mission-4-cite-noire/vendor/three.r128.min.js");
 const DA = require("../../mission-4-cite-noire/js/da.js");
 const Textures = require("../../mission-4-cite-noire/js/textures.js");
+const World = require("../../mission-4-cite-noire/js/world.js");
 const { FakeCanvas, createFakeDocument, encodePNG, hexPixel, parseColor } = require("./helpers/fake-canvas.js");
 
 const ROOT = path.join(__dirname, "../..");
@@ -142,10 +143,15 @@ test("la planche et le manifeste sont générés depuis les textures instanciée
   manifest.sourceFiles = {
     "js/da.js": fileSHA("js/da.js"),
     "js/textures.js": fileSHA("js/textures.js"),
+    "js/world.js": fileSHA("js/world.js"),
     "vendor/three.r128.min.js": fileSHA("vendor/three.r128.min.js"),
     "vendor/THREE-LICENSE.txt": fileSHA("vendor/THREE-LICENSE.txt")
   };
   manifest.assets = manifest.assets.map((asset) => ({ ...asset, sourceSha256: manifest.sourceFiles["js/textures.js"] }));
+  manifest.geometryAssets = clone(DA.MANIFEST.geometryAssets).map((asset) => ({
+    ...asset,
+    sourceSha256: manifest.sourceFiles[asset.sourceFile]
+  }));
   manifest.proof = {
     file: "assets/mission-4-textures.svg",
     sha256: sha256(planche.svg),
@@ -168,6 +174,28 @@ test("les 24 familles de textures sont déclarées et instanciées", () => {
     assert.deepEqual(declaration.raster, [definition.width, definition.height]);
     assert.equal(declaration.family, DA.familyForKey(definition.key));
     assert.match(declaration.status, /ATTENTE DE VALIDATION/);
+  });
+});
+
+test("les géométries sont déclarées séparément des 24 textures avec leurs sources", () => {
+  const manifest = JSON.parse(fs.readFileSync(path.join(MODULE, "docs/da-manifest.json"), "utf8"));
+  assert.equal(manifest.assets.length, 24);
+  assert.equal(Textures.DEFINITIONS.length, 24);
+  assert.ok(World.GEOMETRY_ASSETS.length >= 4);
+  assert.equal(manifest.geometryAssets.length, World.GEOMETRY_ASSETS.length);
+  const keys = new Set();
+  World.GEOMETRY_ASSETS.forEach((asset) => {
+    assert.equal(keys.has(asset.key), false, asset.key);
+    keys.add(asset.key);
+    assert.equal(asset.raster, null);
+    assert.equal(asset.sourceFile, "js/world.js");
+    assert.ok(asset.source.length > 20);
+    assert.ok(asset.nativeResolution.length > 20);
+    assert.match(asset.status, /ATTENTE DE VALIDATION/);
+    assert.ok(DA.MANIFEST.families[asset.family], asset.family);
+    const declaration = manifest.geometryAssets.find((entry) => entry.key === asset.key);
+    assert.equal(declaration.sourceSha256, manifest.sourceFiles[asset.sourceFile], asset.key);
+    assert.equal(declaration.sourceSha256, fileSHA(asset.sourceFile), asset.key);
   });
 });
 
@@ -295,6 +323,7 @@ const report = {
   mode: "PASS_SOFTWARE_ONLY",
   manifestVersion: DA.MANIFEST.version,
   textureCount: Textures.DEFINITIONS.length,
+  geometryAssetCount: World.GEOMETRY_ASSETS.length,
   operations: pipeline.getStats().operations,
   textures: textureProofs,
   planche: {
@@ -308,5 +337,5 @@ const report = {
   failures
 };
 fs.writeFileSync(path.join(REPORTS, "da.json"), `${JSON.stringify(report, null, 2)}\n`);
-console.log(JSON.stringify({ suite: report.suite, passed, failed: failures.length, total: report.total, textures: report.textureCount, operations: report.operations, mode: report.mode }, null, 2));
+console.log(JSON.stringify({ suite: report.suite, passed, failed: failures.length, total: report.total, textures: report.textureCount, geometryAssets: report.geometryAssetCount, operations: report.operations, mode: report.mode }, null, 2));
 if (failures.length) process.exitCode = 1;

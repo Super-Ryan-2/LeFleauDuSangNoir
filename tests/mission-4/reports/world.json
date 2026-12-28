@@ -1,0 +1,29 @@
+{
+  "suite": "mission-4-world",
+  "passed": 16,
+  "failed": 0,
+  "total": 16,
+  "mode": "PASS_SOFTWARE_ONLY",
+  "threeRevision": "128",
+  "proof": {
+    "stats": {
+      "meshes": 260,
+      "triangles": 25794,
+      "points": 2,
+      "instances": 150,
+      "logicalIds": 127,
+      "textures": 24,
+      "batches": 20,
+      "hiddenBatchSources": 1076
+    },
+    "vertices": 62621,
+    "logicalIdCount": 127,
+    "batchSourcesCompared": 1076
+  },
+  "limits": [
+    "Géométries et matrices instanciées sous Node avec Three.js r128",
+    "Aucun renderer WebGL, aucun GPU, aucune capture et aucune mesure de FPS",
+    "Les bounds et contacts logiciels ne remplacent pas l’inspection visuelle dans la scène complète"
+  ],
+  "failures": []
+}
