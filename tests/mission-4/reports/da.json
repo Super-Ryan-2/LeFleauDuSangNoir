@@ -517,7 +517,7 @@
   ],
   "planche": {
     "file": "mission-4-cite-noire/assets/mission-4-textures.svg",
-    "sha256": "24c07c8f034e39a4f00c786762bfcf54c0ae1e733952ffca018436f0a6671be7",
+    "sha256": "e7d5f0f4d3235245dfeaffdae89a064325dc3d2e276031fe1d423d43439d4864",
     "width": 1000,
     "height": 1440,
     "note": "Planche logicielle extraite des textures du build ; inspection humaine et rendu WebGL toujours requis."

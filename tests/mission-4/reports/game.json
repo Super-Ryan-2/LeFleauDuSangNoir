@@ -31,14 +31,14 @@
       },
       "three": {
         "world": {
-          "meshes": 260,
-          "triangles": 25794,
+          "meshes": 429,
+          "triangles": 155496,
           "points": 2,
-          "instances": 150,
-          "logicalIds": 127,
+          "instances": 836,
+          "logicalIds": 147,
           "textures": 24,
-          "batches": 20,
-          "hiddenBatchSources": 1076
+          "batches": 27,
+          "hiddenBatchSources": 4919
         },
         "entities": {
           "actors": 36,

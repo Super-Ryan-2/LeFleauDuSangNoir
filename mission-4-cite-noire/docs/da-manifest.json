@@ -466,7 +466,7 @@
       "raster": null,
       "status": "PROPOSITION DE GÉOMÉTRIE M4 EN ATTENTE DE VALIDATION VISUELLE PAR RYAN",
       "encoding": "Three.js r128, géométries partagées, nearest-neighbor sur les textures, aucune ressource réseau",
-      "sourceSha256": "f19d56bf615f328eae43afe85ffbf5e939b7c9fee87f2f20d37a7e5cbd336187"
+      "sourceSha256": "8baaac5b93c637904c9b3bcf409f3b4f221c5457e2d5e03eab3d156a5aedbe2c"
     },
     {
       "key": "m4-geometry-aqueduc-egouts",
@@ -478,7 +478,7 @@
       "raster": null,
       "status": "PROPOSITION DE GÉOMÉTRIE M4 EN ATTENTE DE VALIDATION VISUELLE PAR RYAN",
       "encoding": "Three.js r128, géométries partagées, nearest-neighbor sur les textures, aucune ressource réseau",
-      "sourceSha256": "f19d56bf615f328eae43afe85ffbf5e939b7c9fee87f2f20d37a7e5cbd336187"
+      "sourceSha256": "8baaac5b93c637904c9b3bcf409f3b4f221c5457e2d5e03eab3d156a5aedbe2c"
     },
     {
       "key": "m4-geometry-abattoir",
@@ -490,7 +490,7 @@
       "raster": null,
       "status": "PROPOSITION DE GÉOMÉTRIE M4 EN ATTENTE DE VALIDATION VISUELLE PAR RYAN",
       "encoding": "Three.js r128, géométries partagées, nearest-neighbor sur les textures, aucune ressource réseau",
-      "sourceSha256": "f19d56bf615f328eae43afe85ffbf5e939b7c9fee87f2f20d37a7e5cbd336187"
+      "sourceSha256": "8baaac5b93c637904c9b3bcf409f3b4f221c5457e2d5e03eab3d156a5aedbe2c"
     },
     {
       "key": "m4-geometry-feu-signalisation",
@@ -502,7 +502,7 @@
       "raster": null,
       "status": "PROPOSITION DE GÉOMÉTRIE M4 EN ATTENTE DE VALIDATION VISUELLE PAR RYAN",
       "encoding": "Three.js r128, géométries partagées, nearest-neighbor sur les textures, aucune ressource réseau",
-      "sourceSha256": "f19d56bf615f328eae43afe85ffbf5e939b7c9fee87f2f20d37a7e5cbd336187"
+      "sourceSha256": "8baaac5b93c637904c9b3bcf409f3b4f221c5457e2d5e03eab3d156a5aedbe2c"
     },
     {
       "key": "m4-geometry-porteur-premiere-personne",
@@ -580,15 +580,16 @@
   "sourceFiles": {
     "js/da.js": "a9213a6fdd8083ab7c688f58a390c97a1a2f9f568ae2a41fe3c539defba9a974",
     "js/textures.js": "a807edbf62c07bf669b0cf7e1fbadbd1817818bda0193bc028e809ee0752c057",
-    "js/world.js": "f19d56bf615f328eae43afe85ffbf5e939b7c9fee87f2f20d37a7e5cbd336187",
+    "js/world.js": "8baaac5b93c637904c9b3bcf409f3b4f221c5457e2d5e03eab3d156a5aedbe2c",
     "js/entities.js": "8bbf7f77be863e3256b4236e914ce1ee8641f8305ff78176c1423f00d1a17504",
     "vendor/three.r128.min.js": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2",
     "vendor/THREE-LICENSE.txt": "7dddf7c5b8fd10ee654db8857d75d104b5557889aa5a91fc4ca545ea7c07062f"
   },
   "proof": {
     "file": "assets/mission-4-textures.svg",
-    "sha256": "24c07c8f034e39a4f00c786762bfcf54c0ae1e733952ffca018436f0a6671be7",
+    "sha256": "e7d5f0f4d3235245dfeaffdae89a064325dc3d2e276031fe1d423d43439d4864",
     "mode": "PLANCHE LOGICIELLE EXTRAITE DU BUILD, PAS UNE CAPTURE WEBGL",
-    "contactSheetLocalSha256": "b862e369f6d84755e88499afad87b461adbc51aac3109232ddd5e391889f6897"
+    "contactSheetLocalSha256": "a86fc7f62b724dd35762f473e3e09e9c8b19bf448fe4df327eb58a54fc2e7a79",
+    "contactSheetBackground": "Damier de contrôle #58483a/#a49792 uniquement dans la planche, absent des rasters sources"
   }
 }

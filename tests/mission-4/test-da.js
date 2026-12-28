@@ -100,6 +100,8 @@ function makePlanche() {
   const height = 60 + rows * cellHeight;
   const contact = new FakeCanvas(width, height);
   const background = parseColor("#100f0d");
+  const contrastA = parseColor("#58483a");
+  const contrastB = parseColor("#a49792");
   for (let index = 0; index < contact.data.length; index += 4) {
     contact.data[index] = background[0];
     contact.data[index + 1] = background[1];
@@ -116,7 +118,19 @@ function makePlanche() {
     const texture = textures[definition.key];
     const png = encodePNG(texture.image).toString("base64");
     const family = DA.familyForKey(definition.key) || "noir-strict";
-    items.push(`  <g id="${definition.key}">\n    <text x="${x}" y="${y - 10}" class="label">${definition.key} · ${definition.width}×${definition.height} · ${family}</text>\n    <rect x="${x - 4}" y="${y - 4}" width="${definition.width * scale + 8}" height="${definition.height * scale + 8}" class="frame"/>\n    <image x="${x}" y="${y}" width="${definition.width * scale}" height="${definition.height * scale}" href="data:image/png;base64,${png}" image-rendering="pixelated"/>\n    <text x="${x}" y="${y + definition.height * scale + 16}" class="meta">${statsByKey.get(definition.key).operations} opérations · ${textureProofs[index].opaquePixels} pixels opaques</text>\n  </g>`);
+    const scaledWidth = definition.width * scale;
+    const scaledHeight = definition.height * scale;
+    for (let py = 0; py < scaledHeight; py += 1) {
+      for (let px = 0; px < scaledWidth; px += 1) {
+        const target = ((y + py) * width + x + px) * 4;
+        const color = (Math.floor(px / 12) + Math.floor(py / 12)) % 2 ? contrastA : contrastB;
+        contact.data[target] = color[0];
+        contact.data[target + 1] = color[1];
+        contact.data[target + 2] = color[2];
+        contact.data[target + 3] = 255;
+      }
+    }
+    items.push(`  <g id="${definition.key}">\n    <text x="${x}" y="${y - 10}" class="label">${definition.key} · ${definition.width}×${definition.height} · ${family}</text>\n    <rect x="${x}" y="${y}" width="${scaledWidth}" height="${scaledHeight}" fill="url(#inspection-contrast)"/>\n    <rect x="${x - 4}" y="${y - 4}" width="${scaledWidth + 8}" height="${scaledHeight + 8}" class="frame"/>\n    <image x="${x}" y="${y}" width="${scaledWidth}" height="${scaledHeight}" href="data:image/png;base64,${png}" image-rendering="pixelated"/>\n    <text x="${x}" y="${y + scaledHeight + 16}" class="meta">${statsByKey.get(definition.key).operations} opérations · ${textureProofs[index].opaquePixels} pixels opaques</text>\n  </g>`);
     for (let py = 0; py < definition.height; py += 1) {
       for (let px = 0; px < definition.width; px += 1) {
         const source = (py * definition.width + px) * 4;
@@ -132,7 +146,7 @@ function makePlanche() {
       }
     }
   });
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">\n  <title>Mission 4 — textures natives extraites du build</title>\n  <desc>Planche logicielle générée depuis les CanvasTexture de js/textures.js. Ce n’est pas une capture WebGL.</desc>\n  <style>rect.background{fill:#100f0d}text{font-family:monospace;fill:#d2d0d0}.title{font-size:18px}.label{font-size:11px}.meta{font-size:9px;fill:#a49792}.frame{fill:none;stroke:#58483a;stroke-width:1}image{image-rendering:pixelated}</style>\n  <rect width="100%" height="100%" class="background"/>\n  <text x="20" y="28" class="title">LEFLÉAU DU SANG NOIR · MISSION 4 · ${DA.MANIFEST.visualRevision} · PREUVE LOGICIELLE</text>\n${items.join("\n")}\n</svg>\n`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">\n  <title>Mission 4 — textures natives extraites du build</title>\n  <desc>Planche logicielle générée depuis les CanvasTexture de js/textures.js. Ce n’est pas une capture WebGL. Le damier est uniquement un fond de contrôle des zones sombres et transparentes.</desc>\n  <style>rect.background{fill:#100f0d}text{font-family:monospace;fill:#d2d0d0}.title{font-size:18px}.label{font-size:11px}.meta{font-size:9px;fill:#a49792}.frame{fill:none;stroke:#58483a;stroke-width:1}image{image-rendering:pixelated}</style>\n  <defs><pattern id="inspection-contrast" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#a49792"/><rect width="12" height="12" fill="#58483a"/><rect x="12" y="12" width="12" height="12" fill="#58483a"/></pattern></defs>\n  <rect width="100%" height="100%" class="background"/>\n  <text x="20" y="28" class="title">LEFLÉAU DU SANG NOIR · MISSION 4 · ${DA.MANIFEST.visualRevision} · PREUVE LOGICIELLE</text>\n${items.join("\n")}\n</svg>\n`;
   return { svg, contactPNG: encodePNG(contact), width, height };
 }
 
@@ -160,7 +174,8 @@ test("la planche et le manifeste sont générés depuis les textures instanciée
     file: "assets/mission-4-textures.svg",
     sha256: sha256(planche.svg),
     mode: "PLANCHE LOGICIELLE EXTRAITE DU BUILD, PAS UNE CAPTURE WEBGL",
-    contactSheetLocalSha256: sha256(planche.contactPNG)
+    contactSheetLocalSha256: sha256(planche.contactPNG),
+    contactSheetBackground: "Damier de contrôle #58483a/#a49792 uniquement dans la planche, absent des rasters sources"
   };
   fs.writeFileSync(path.join(MODULE, "docs/da-manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
   assert.ok(fs.statSync(planchePath).size > 1000);
@@ -310,6 +325,8 @@ test("le manifeste publié porte les empreintes des sources exactes", () => {
   manifest.assets.forEach((asset) => assert.equal(asset.sourceSha256, manifest.sourceFiles["js/textures.js"], asset.key));
   const planchePath = path.join(MODULE, manifest.proof.file);
   assert.equal(sha256(fs.readFileSync(planchePath)), manifest.proof.sha256);
+  assert.equal(sha256(fs.readFileSync(path.join(REPORTS, "mission-4-textures-contact.png"))), manifest.proof.contactSheetLocalSha256);
+  assert.match(manifest.proof.contactSheetBackground, /absent des rasters sources/);
   assert.equal(manifest.assets.length, Textures.DEFINITIONS.length);
 });
 

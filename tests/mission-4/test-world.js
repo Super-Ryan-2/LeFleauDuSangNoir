@@ -56,8 +56,35 @@ function objectBox(object) {
   return box;
 }
 
+function objectVertexBox(object) {
+  const box = new THREE.Box3();
+  const vertex = new THREE.Vector3();
+  object.updateWorldMatrix(true, true);
+  object.traverse((child) => {
+    if (!child.isMesh || !child.geometry || !child.geometry.attributes.position) return;
+    const position = child.geometry.attributes.position;
+    for (let index = 0; index < position.count; index += 1) {
+      vertex.fromBufferAttribute(position, index).applyMatrix4(child.matrixWorld);
+      box.expandByPoint(vertex);
+    }
+  });
+  return box;
+}
+
+function beamEndpoints(object) {
+  object.updateWorldMatrix(true, false);
+  return [
+    new THREE.Vector3(0, -0.5, 0).applyMatrix4(object.matrixWorld),
+    new THREE.Vector3(0, 0.5, 0).applyMatrix4(object.matrixWorld)
+  ];
+}
+
 function close(actual, expected, tolerance = 0.0001, label = "") {
   assert.ok(Math.abs(actual - expected) <= tolerance, `${label}: ${actual} != ${expected}`);
+}
+
+function closeVector(actual, expected, tolerance = 0.0001, label = "") {
+  close(actual.distanceTo(expected), 0, tolerance, label);
 }
 
 test("la scène réelle Three.js s’instancie avec les 24 textures et des géométries finies", () => {
@@ -225,7 +252,7 @@ test("les objectifs ouvrent exactement les états visibles et physiques associé
   close(world.doorOpen, 1, 0.001, "porte après boss");
 });
 
-test("la phase 2 du Boucher abaisse les crocs et allume six zones", () => {
+test("la phase 2 abaisse les crocs sans détacher leurs chaînes et allume six zones", () => {
   const state = Core.createInitialState();
   state.phase = "boss";
   state.boss.active = true;
@@ -234,8 +261,40 @@ test("la phase 2 du Boucher abaisse les crocs et allume six zones", () => {
   state.boss.fireZoneCount = 6;
   settle(state, 3);
   close(world.doorOpen, 1, 0.001, "porte active");
-  world.hooks.forEach((hook) => close(hook.group.position.y, 2.8, 0.01, hook.group.name));
+  const assertAnchor = (hook, expectedY) => {
+    close(hook.group.position.y, expectedY, 0.01, hook.group.name);
+    const visible = hook.links.filter((link) => link.visible);
+    const expectedLinks = Math.ceil((hook.anchorY - expectedY) / hook.linkSpacing);
+    assert.equal(visible.length, expectedLinks, `${hook.group.name}: nombre de maillons`);
+    const top = objectVertexBox(visible[visible.length - 1]);
+    assert.ok(top.max.y >= 8.62 && top.min.y <= 8.98, `${hook.group.name}: chaîne détachée ${JSON.stringify({ min: top.min.y, max: top.max.y })}`);
+  };
+  world.hooks.forEach((hook) => assertAnchor(hook, hook.loweredY));
   assert.equal(world.fires.filter((fire) => fire.flame.visible).length, 7);
+  state.boss.active = false;
+  state.boss.dead = true;
+  settle(state, 3);
+  world.hooks.forEach((hook) => assertAnchor(hook, hook.baseY));
+  proof.hookChains = { lowered: 22, raised: 12, anchorY: 8.8, detached: 0 };
+});
+
+test("les gouttes du Sang Noir descendent puis recommencent cycliquement en haut", () => {
+  const fresh = instantiate().world;
+  const state = Core.createInitialState();
+  const drops = fresh.animated.filter((item) => item.type === "blackDrop");
+  assert.equal(drops.length, 6);
+  fresh.sync(state, 0, 0);
+  const initialY = drops.map((item) => item.object.position.y);
+  fresh.sync(state, 0.1, 0);
+  drops.forEach((item, index) => {
+    assert.ok(item.object.position.y < initialY[index], `${item.object.name}: la goutte doit descendre`);
+    assert.ok(item.object.position.y >= 0.53 && item.object.position.y <= 1.88, `${item.object.name}: hors course`);
+  });
+  fresh.sync(state, 1.8, 0);
+  const beforeWrap = drops[0].object.position.y;
+  fresh.sync(state, 1.9, 0);
+  assert.ok(drops[0].object.position.y > beforeWrap, "le cycle doit replacer la goutte en haut");
+  proof.blackDrops = { count: 6, direction: "down", top: 1.88, bottom: 0.53, wrap: true };
 });
 
 test("le rite retire toutes les flaques et ouvre la sortie sans éteindre le feu du marché", () => {
@@ -288,6 +347,148 @@ test("le Sang Noir utilise uniquement la texture stricte et la couleur noire du 
   const allowed = new Set();
   Object.values(DA.MANIFEST.families).forEach((family) => family.palette.forEach((color) => allowed.add(color)));
   Object.values(WorldModule.PALETTE).forEach((color) => assert.ok(allowed.has(color), color));
+});
+
+test("les 77 animations ajoutées restent finies et les étoiles sont instanciées", () => {
+  const expected = { current: 30, sign: 6, debris: 14, stream: 4, blackDrop: 6, decorFlame: 17 };
+  const counts = {};
+  world.animated.forEach((item) => { counts[item.type] = (counts[item.type] || 0) + 1; });
+  assert.deepEqual(counts, expected);
+  const state = Core.createInitialState();
+  for (let frame = 0; frame < 90; frame += 1) world.sync(state, 20 + frame / 60, 1 / 60);
+  world.root.updateMatrixWorld(true);
+  world.animated.forEach((item) => {
+    assert.ok(item.object.position.toArray().every(Number.isFinite), `${item.type}: position`);
+    assert.ok(item.object.scale.toArray().every(Number.isFinite), `${item.type}: scale`);
+    assert.ok(item.object.matrixWorld.elements.every(Number.isFinite), `${item.type}: matrix`);
+  });
+  assert.equal(world.rain.geometry.attributes.position.count, 640);
+  assert.equal(world.sewerDrops.geometry.attributes.position.count, 140);
+  assert.ok(world.stars.isInstancedMesh);
+  assert.equal(world.stars.count, 96);
+  const stats = world.computeStats();
+  assert.equal(stats.points, 2);
+  assert.ok(stats.meshes > 100 && stats.meshes < 500, JSON.stringify(stats));
+  proof.animationCounts = counts;
+  proof.animatedStats = stats;
+});
+
+test("les étagères, bougies, rouleaux, flux et enseignes ont des supports explicites", () => {
+  ["archives-etagere-ouest", "archives-etagere-est"].forEach((id) => {
+    const group = world.logical.get(id);
+    assert.equal(group.getObjectByName(`${id}-matiere`) == null, true, id);
+    for (let shelf = 0; shelf < 5; shelf += 1) assert.ok(group.getObjectByName(`${id}-planche-${shelf}`), `${id}: planche ${shelf}`);
+    for (let book = 0; book < 7; book += 1) assert.ok(group.getObjectByName(`${id}-livre-${book}`), `${id}: livre ${book}`);
+  });
+  const candleShelf = world.root.getObjectByName("archives-detail-bougie-etagere");
+  const candleHolder = world.root.getObjectByName("archives-detail-bougeoir");
+  close(objectVertexBox(candleHolder).min.y, objectVertexBox(candleShelf).max.y, 0.0001, "bougie des archives");
+  const scroll = world.root.getObjectByName("archives-detail-rouleau-0-0");
+  const scrollShelf = world.root.getObjectByName("archives-etagere-ouest-planche-3");
+  close(objectVertexBox(scroll).min.y, objectVertexBox(scrollShelf).max.y, 0.0001, "rouleau des archives");
+  const streamBox = objectVertexBox(world.root.getObjectByName("fontaine-detail-flux-noir-0"));
+  close(streamBox.min.y, 0.47, 0.0001, "bas du flux");
+  close(streamBox.max.y, 1.94, 0.0001, "haut du flux");
+  world.animated.filter((item) => item.type === "sign").forEach((item) => {
+    const supportName = item.object.name.replace(/-pivot$/, "-support");
+    assert.ok(item.object.getObjectByName(supportName), supportName);
+  });
+  assert.ok(world.logical.has("palais-gallia-lointain"));
+});
+
+test("les détails décoratifs ajoutés ont des contacts physiques explicites", () => {
+  const fresh = instantiate().world;
+  fresh.root.updateMatrixWorld(true);
+  const root = fresh.root;
+
+  Content.BUILDINGS.forEach((building) => {
+    const pipe = root.getObjectByName(`${building.id}-detail-descente`);
+    const elbow = root.getObjectByName(`${building.id}-detail-descente-coude`);
+    const drain = root.getObjectByName(`${building.id}-detail-descente-drain`);
+    assert.ok(pipe && elbow && drain, `${building.id}: descente complète`);
+    const pipeEnds = beamEndpoints(pipe);
+    const elbowEnds = beamEndpoints(elbow);
+    closeVector(pipeEnds[0], elbowEnds[0], 0.0001, `${building.id}: raccord descente-coude`);
+    const drainBox = objectVertexBox(drain);
+    const outlet = elbowEnds[1];
+    assert.ok(outlet.x >= drainBox.min.x - 0.05 && outlet.x <= drainBox.max.x + 0.05, `${building.id}: coude horizontal dans le drain`);
+    assert.ok(outlet.z >= drainBox.min.z - 0.05 && outlet.z <= drainBox.max.z + 0.05, `${building.id}: coude longitudinal dans le drain`);
+    assert.ok(outlet.y >= drainBox.min.y - 0.05 && outlet.y <= drainBox.max.y + 0.05, `${building.id}: coude vertical dans le drain`);
+    close(drainBox.min.y, 0, 0.0001, `${building.id}: drain au sol`);
+  });
+
+  Content.PROPS.filter((prop) => prop.type === "weaponRack").forEach((prop) => {
+    const stone = objectVertexBox(root.getObjectByName(`${prop.id}-detail-pierre-aiguiser`));
+    const rack = objectVertexBox(root.getObjectByName(`${prop.id}-structure`));
+    assert.ok(stone.intersectsBox(rack), `${prop.id}: pierre à aiguiser détachée`);
+  });
+  Content.PROPS.filter((prop) => prop.type === "poster").forEach((prop) => {
+    const poster = objectVertexBox(root.getObjectByName(`${prop.id}-affiche`));
+    [-1, 1].forEach((side) => {
+      const nail = objectVertexBox(root.getObjectByName(`${prop.id}-detail-clou-${side}`));
+      assert.ok(nail.intersectsBox(poster), `${prop.id}: clou ${side} détaché`);
+    });
+  });
+
+  const waterY = objectVertexBox(root.getObjectByName("riviere-courant-surface")).min.y;
+  for (let index = 0; index < 14; index += 1) {
+    const debris = objectVertexBox(root.getObjectByName(`riviere-detail-debris-${index}`));
+    assert.ok(debris.min.y < waterY && debris.max.y > waterY, `débris ${index}: pas partiellement immergé`);
+  }
+  for (let index = 0; index < 6; index += 1) {
+    [0, 1].forEach((side) => {
+      const firstLink = objectVertexBox(root.getObjectByName(`riviere-detail-chaine-${index}-${side}-0`));
+      const lastLink = objectVertexBox(root.getObjectByName(`riviere-detail-chaine-${index}-${side}-36`));
+      const firstCap = objectVertexBox(root.getObjectByName(`riviere-detail-chapeau-${index}-${side}`));
+      const lastCap = objectVertexBox(root.getObjectByName(`riviere-detail-chapeau-${index + 1}-${side}`));
+      assert.ok(firstLink.intersectsBox(firstCap), `chaîne ${index}/${side}: départ détaché`);
+      assert.ok(lastLink.intersectsBox(lastCap), `chaîne ${index}/${side}: arrivée détachée`);
+    });
+  }
+
+  [-1, 1].forEach((side) => {
+    const fixation = root.getObjectByName(`archives-detail-carte-fixation-${side}`);
+    const ends = beamEndpoints(fixation);
+    const wall = objectVertexBox(root.getObjectByName("archives-mur-nord"));
+    const upright = objectVertexBox(root.getObjectByName(`archives-detail-carte-montant-${side}`));
+    assert.ok(wall.containsPoint(ends[0]), `carte: fixation ${side} hors du mur`);
+    assert.ok(upright.containsPoint(ends[1]), `carte: fixation ${side} hors du montant`);
+  });
+
+  Content.ARENA.hooks.forEach((hook, index) => {
+    const hub = root.getObjectByName(`abattoir-detail-poulie-moyeu-${index}`);
+    const ring = objectVertexBox(root.getObjectByName(`abattoir-detail-poulie-${index}`));
+    const hubBox = objectVertexBox(hub);
+    assert.ok(hub, `poulie ${index}: moyeu absent`);
+    for (let spoke = 0; spoke < 4; spoke += 1) {
+      const beam = root.getObjectByName(`abattoir-detail-poulie-rayon-${index}-${spoke}`);
+      const ends = beamEndpoints(beam);
+      assert.ok(hubBox.containsPoint(ends[0]), `poulie ${index}: rayon ${spoke} hors du moyeu`);
+      assert.ok(ring.containsPoint(ends[1]), `poulie ${index}: rayon ${spoke} hors de la jante`);
+      close(Math.hypot(ends[1].x - hub.position.x, ends[1].y - hub.position.y), 0.28, 0.0001, `poulie ${index}: rayon ${spoke}`);
+      close(ends[1].z, hook.position.z, 0.0001, `poulie ${index}: plan ${spoke}`);
+    }
+  });
+
+  for (let door = 0; door < 2; door += 1) {
+    for (let hinge = 0; hinge < 4; hinge += 1) {
+      const barrel = objectVertexBox(root.getObjectByName(`porte-abattoir-detail-charniere-${door}-${hinge}`));
+      const head = objectVertexBox(root.getObjectByName(`porte-abattoir-detail-charniere-tete-${door}-${hinge}`));
+      assert.ok(head.intersectsBox(barrel), `porte ${door}: tête de charnière ${hinge} détachée`);
+    }
+  }
+
+  proof.detailContacts = {
+    downspouts: Content.BUILDINGS.length,
+    sharpeningStones: 2,
+    posterNails: 4,
+    immersedDebris: 14,
+    riverChainEnds: 24,
+    mapFixations: 2,
+    pulleySpokes: Content.ARENA.hooks.length * 4,
+    hingeHeads: 8,
+    detached: 0
+  };
 });
 
 test("deux constructions et synchronisations produisent le même état logique", () => {

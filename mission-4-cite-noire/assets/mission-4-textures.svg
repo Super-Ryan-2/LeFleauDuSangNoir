@@ -1,149 +1,174 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="1440" viewBox="0 0 1000 1440">
   <title>Mission 4 — textures natives extraites du build</title>
-  <desc>Planche logicielle générée depuis les CanvasTexture de js/textures.js. Ce n’est pas une capture WebGL.</desc>
+  <desc>Planche logicielle générée depuis les CanvasTexture de js/textures.js. Ce n’est pas une capture WebGL. Le damier est uniquement un fond de contrôle des zones sombres et transparentes.</desc>
   <style>rect.background{fill:#100f0d}text{font-family:monospace;fill:#d2d0d0}.title{font-size:18px}.label{font-size:11px}.meta{font-size:9px;fill:#a49792}.frame{fill:none;stroke:#58483a;stroke-width:1}image{image-rendering:pixelated}</style>
+  <defs><pattern id="inspection-contrast" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#a49792"/><rect width="12" height="12" fill="#58483a"/><rect x="12" y="12" width="12" height="12" fill="#58483a"/></pattern></defs>
   <rect width="100%" height="100%" class="background"/>
   <text x="20" y="28" class="title">LEFLÉAU DU SANG NOIR · MISSION 4 · 2026-12-28-M4-DA1 · PREUVE LOGICIELLE</text>
   <g id="m4-ground-cobbles">
     <text x="20" y="40" class="label">m4-ground-cobbles · 64×64 · surface</text>
+    <rect x="20" y="50" width="192" height="192" fill="url(#inspection-contrast)"/>
     <rect x="16" y="46" width="200" height="200" class="frame"/>
     <image x="20" y="50" width="192" height="192" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAADcklEQVR42u1bsU4cQQx1myJFIqQIERogElDRJSkoKEBIpEoRpUhBQQX/Xy96KxlZk50Z2+PdZe+mGJY9zxjfse/NG9tHXw5Phourn8PX42/jdd/uCT8wnl6eh4e/98Off4/D7a/fw/XN/XB6ejnarr7fjHbYMDAPc1I77jGkHTbMYb8l/1PrOT6MWnzSro2P8EnAGSb+uL4br3zPn5S0w1nOjivsMnDYsU5+GHyfruc56XpLfCX7VHzjB7DWQCBr/n0M2nsOYFxLTDFmpzDHc3L22nppl8OyXsMZWs6hEiZbMZezaznBg2mLf1xpbQzKgcezc8BaOkCLGd6PpzDn5YQapqUdv8MuH+uajim9P+LtSIsZzT6d2uUbkfO0/nmttLOvVs5xcQA7fm97eucADwfgcchpZ6u2ZudaTsn5j9IBmvXk2cfhEE54pJjkdTXMz6Htp9ZjfDo4qusATNoijjsHLKkDavu0BpMIwnOeL9n5b9fiAyz+ywdotLNmHy5pc4nJOTjBGx/tG+Y7B0zlA6Ix37pPa+05zjLrAKv2Zx3g5QSNdi9xRmQ+YSc4oOUc0jnAgumadq9hcm67p25AUZgtYbJ2NtDYW/yX4l+MAxBc1wEL3TMpqjjAk1dPMYfXSzoCr3nz9iVOytUqLTqCPHl1LeZKZwP8J7zrU7tHR3D8FIHXreYDuw6w5gMk5uSjqcGsPLPnMFurFVri0+qYaj6ACU6+EUuOTq731vIs+3wpPrcOmKoD7IpeMHOA/M9EYxJvvtWfzP6a8gGefdp7NvDkC9JaYIT/NxKMrt9b6vOeHGKU/6wO2PUhOa3rgNbzdEstj4OJyjF6dARF5O1bzwaavH7JnuMEluil+HpdwIsh3m93si6wVF5+7v4A1g+qukBrDnCq/t7SR1jjFA8nZOsCWznPzxEn5bQ9vx6JOfh8bznCNx2AxyVSu3s4RWI36rxf6yMkS45ONiNotDsfbVtrgZgPjqmd9zn+8HyAZcD5InmD85NldEB6zc2P4owPHz+vowMi6/st3+GJ1CHq7wu09uFF9fTwY9maD6jZJVf0s8DS+7KWUzbVJ6jt1z8+OwvrQ4z6PgJFnee5CbE1XyALqtGctGqfYO8P2GI+gDkhV/+f6zy/ZJ8hefZRiTGvtrfU/719hpqeI7LUALfcB5Abr7qwrKB8J5BjAAAAAElFTkSuQmCC" image-rendering="pixelated"/>
     <text x="20" y="258" class="meta">7010 opérations · 4096 pixels opaques</text>
   </g>
   <g id="m4-ground-mud">
     <text x="260" y="40" class="label">m4-ground-mud · 32×32 · surface</text>
+    <rect x="260" y="50" width="96" height="96" fill="url(#inspection-contrast)"/>
     <rect x="256" y="46" width="104" height="104" class="frame"/>
     <image x="260" y="50" width="96" height="96" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACEElEQVR42q1XMU4EMQx0gwQFxSGEkICG00mIAlHSUCBR8AIqCv7/iUWJdqK5WdvJ7lGscj472cQzGXvt7Hw33d/eTBeXV3Us9uvTY/0NW/2wEff98zu9f3x14xHH6xsHV8fDodr7/fO0u75r9ufbS7MxOfL35rNteDlOVCbyptRGHNvZWOZn8YYXYMdbbGy8F88HhN+QzgjjCFMslGE+MhowVczY5pNEdiPiQDyvb+7O5qB/sxPuWGHjKRhGNliu88r/RxxQzHAdFdPogW70OMPr81M5UHbj3VvoAmeIMVTdUIwzXck54OxYsdRMaRxIma1b5puHMUul+ltmZiX0MPdsb6wb8DDLtL1J9jz2MPc4xJkzDyPeKV8pxpQzEc1HPHOszBvigD7t//kFGVe8+44DaG1pHCjOegLCXjFVDCOMe7oCiEMd6NX/DONRTmBjxhjz9Rm595m/9QvEEbcWNIdcO48bfDsiPYgy6elJqwXc4YzUhiNlJHJt6SdsbX1XWxWvxwnNhI32cPAj7Vs4EveEQf1eWyMwQmxGuLC5J1Rh8fxRz8i1xCIWj45e3z/KoVqM8HKtgsyBkZ7Qs8EZjwMtAz1Nz7De0iMuOqK1fT4LFvqDyN/rDxbfBR6GHou5cdGesFcrVHEt+vbz7rGn5QubtF91gUWrdUSZ9p8y6kkjPTjp21B7x/IwJ7TH9DjxB98VQ0h47PXhAAAAAElFTkSuQmCC" image-rendering="pixelated"/>
     <text x="260" y="162" class="meta">1524 opérations · 1024 pixels opaques</text>
   </g>
   <g id="m4-stone-wall">
     <text x="500" y="40" class="label">m4-stone-wall · 32×32 · surface</text>
+    <rect x="500" y="50" width="96" height="96" fill="url(#inspection-contrast)"/>
     <rect x="496" y="46" width="104" height="104" class="frame"/>
     <image x="500" y="50" width="96" height="96" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABE0lEQVR42u1XMQ7CMAzMQ2CqGGDqBgwdGECVYGJADAz8/xNBF+kiE0odmlRFkCF1LrEtK2ddEzObL+yUw+CzrLf2eG1ts2vt/nR2tg/DH3Mmqdc7e7nd3R79+jD8MfcFwAFJN83BJ4/BLIAYFsljsS9gcgomLQBc4GjJdRfHwHI/9Nfiwx6pqpUbwEZyG1omeLevWa1HUETpAcMjJkewkiO5TkvOJcef6MiLDnCRHBGjCInD/ZDjITqiUoAifrsHNK0eu0eMptW5e0TmBzapHKfGm6+5D6RqfZIO5NL6Lo77cLkP/KcOhP+GogNZdCAl3usA+SQ3MVg26dD4ogNROpD77fj0LojRgbHeju5dMPadTxsPO4Ed/iDMFC4AAAAASUVORK5CYII=" image-rendering="pixelated"/>
     <text x="500" y="162" class="meta">1617 opérations · 1024 pixels opaques</text>
   </g>
   <g id="m4-brick-wall">
     <text x="740" y="40" class="label">m4-brick-wall · 32×32 · surface</text>
+    <rect x="740" y="50" width="96" height="96" fill="url(#inspection-contrast)"/>
     <rect x="736" y="46" width="104" height="104" class="frame"/>
     <image x="740" y="50" width="96" height="96" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABEklEQVR42u1XsQrCMBB9i6CDQ0VEsF0sBXWQgos4O/gJ/v+PRBK4cg1pehe1OmQI6eU16ZH38nLFbF6Ycrsxi+XK9VPHKKvGtIe9uV/PXaO4WO8Mx3l/vLQdbseej1tvDX8+x/n6sJnYgF6s61MXU6Z23D77PeF+ctRLcNgPusWqxmU0dYyfayDEuYTT0LZKOPfXdxSEOA21kCaG5o9pglrWQLIPaPCYpiDhVINTQlJNZA1A690Sn9D4CLTe/QmcayZrABrOYj4R00zMJyDllM4/4bSVEjzmI1kDiHGWejdoNIWhGi+VU62msgbw7fte5ANjdb+Ec2kN6dcLWQPgZ13Dud/4fFU9kML5u/+Kf1UPvABKd4De6+62DgAAAABJRU5ErkJggg==" image-rendering="pixelated"/>
     <text x="740" y="162" class="meta">1733 opérations · 1024 pixels opaques</text>
   </g>
   <g id="m4-plaster-wall">
     <text x="20" y="270" class="label">m4-plaster-wall · 32×32 · surface</text>
+    <rect x="20" y="280" width="96" height="96" fill="url(#inspection-contrast)"/>
     <rect x="16" y="276" width="104" height="104" class="frame"/>
     <image x="20" y="280" width="96" height="96" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABzUlEQVR42u1WPU/DQAzNggQDQ1GFkGgXqkoVU7dMDBmQKsHEgBgYGJhgBYmJgV/APw56Jz1wHPs+0qYTw9XxOb179/LOdnX/+NQ+v760sG8f7+3B4aSdnZ22R8cnwddxz7++vQvPVpzrwep4hR9M0M7my/DyYnHZmbfsVbMJG6fe43qT6XkvXtEBovXqIgwiRkzG6fPEXlz7kgHOMd5hgAACiPkyebKY/f76DAM+NsZ6ZODmYfPHAJFgAn+QIEo0EPOLNSBBSFqH2mwN4JlIPSasb4xnaEIuHtOAjPcYAFJ+Mw1iKANaA6Qft6hK5YEcTWChnWpA5gFLmPJ9bD6KBnQesJiQm1saYXywBrSwNAhs4J1cgtEa6DCQUwuY5yUIbq7/jyTDmjBaLSAAmStG14D8xnJzjpJakK2BWBWkr7NmTh4o1kDq3msmqINR+wF9/2NM7FwD/Aw67mliKw1YhcbSQoyJpAZkgSjtCcmEpwmAH60njFkJYrAG1nXzm9XCyerG7RGtPKBBlPcDddMb1ollOx5jojgPWABye0I2nt7tyNJAjAHvxF4tkFWUxW2rPOCdvLgW6KKy7/EPYLAGdNu1134gZaly1opYLfgBaBjLCc+LGvQAAAAASUVORK5CYII=" image-rendering="pixelated"/>
     <text x="20" y="392" class="meta">1296 opérations · 1024 pixels opaques</text>
   </g>
   <g id="m4-wood">
     <text x="260" y="270" class="label">m4-wood · 16×16 · surface</text>
+    <rect x="260" y="280" width="48" height="48" fill="url(#inspection-contrast)"/>
     <rect x="256" y="276" width="56" height="56" class="frame"/>
     <image x="260" y="280" width="48" height="48" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAeklEQVR42mOQkRD772Kh999AQwmMieXDxBhgAhEeVnAFIBqZjy6PzGcgxwUwzXADbB094IpI5TOQGwYoLkAOFFgYIPPR5bEGIiEbYQZjDQN8NoD46JhkFyC7gqwwoNgFFIcBwVgAJQxkG0nh0y8doOcFDANIDQNYQAIAGeh+oOg6T1cAAAAASUVORK5CYII=" image-rendering="pixelated"/>
     <text x="260" y="344" class="meta">422 opérations · 256 pixels opaques</text>
   </g>
   <g id="m4-roof-tiles">
     <text x="500" y="270" class="label">m4-roof-tiles · 32×32 · surface</text>
+    <rect x="500" y="280" width="96" height="96" fill="url(#inspection-contrast)"/>
     <rect x="496" y="276" width="104" height="104" class="frame"/>
     <image x="500" y="280" width="96" height="96" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABL0lEQVR42t1WsRKCMAzNh+gEDjr1jkEdGBj0HJz8/3/Bi156aa82CS0HONTQPlIp7+UR2O0P49FdP+PS333ct+2IGOHuPIz98PCxaU4Brs3Ha54P+IMTvCGOtAHOaXPCcc7xqflAT0gRn5zm/gSd+653LvgTfkKKuB7n4/20L+XTGwJcWHJAzAnnlDizcKrFaR1qc2rVDMSclHJq1czyGtByXhtP+gDnLOZcg+c08ysfNJyKnG/eB+aoc8Rvz1f22xH4QO061/iAL8PqdS7gfP91+UDue66p81n7gVIfUPcDkzQh5Oc0sV4fkDhHjI/gxAbNQIm30+suyU/6gMip1EMa8tfjA5oejpdSzgdSuOgDpX1/mQ8YejiJ8xT+n/2ARhNFPjC3JrI+YPH+zfvAG3UJ9EiDOwBNAAAAAElFTkSuQmCC" image-rendering="pixelated"/>
     <text x="500" y="392" class="meta">1123 opérations · 1024 pixels opaques</text>
   </g>
   <g id="m4-cathedral-stone">
     <text x="740" y="270" class="label">m4-cathedral-stone · 32×32 · surface</text>
+    <rect x="740" y="280" width="96" height="96" fill="url(#inspection-contrast)"/>
     <rect x="736" y="276" width="104" height="104" class="frame"/>
     <image x="740" y="280" width="96" height="96" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABSElEQVR42u1XsRKCMAzth+jEOejEpg4MDHrc6eTgOTg4OOn/z3jhLljSliZpPRgcQnlQ62v6EhJTFJt2SjNwqeqmvd4fbMP5uMiuOop+D/MP58uXAAB8CItzMRIAXG7r7h2MXDwgcLo1/c64GAlISNvY6wHuuC737fP96gzuJTtH7GgAmXEwJSA9vmQN+Dyg1oDG4E8Xy1VncJ8UhpMT0MQxJaDNI4bGMZ51DFMC2jxitHFMCWjzSE/Ap1ZUeciQQGxeaBMDDfgm5SIQ8kRUA+DaMbOPYMyiGhgLtRwE5p8HwN2SOMbj+Uke4OZySsD+UKHQYjhrHkCVS0YnD+DCHBzygGQTAw3YLzk45AFJRpyPBv71gKYvoCVZcl8gFWKoJuTWE05VLBWQryrO0hdIPGE3Jsl9AXfnNrZ7w+S+QJOMfL2hSgNT2genndpQDWC7ogAAAABJRU5ErkJggg==" image-rendering="pixelated"/>
     <text x="740" y="392" class="meta">686 opérations · 1024 pixels opaques</text>
   </g>
   <g id="m4-metal">
     <text x="20" y="500" class="label">m4-metal · 16×16 · surface</text>
+    <rect x="20" y="510" width="48" height="48" fill="url(#inspection-contrast)"/>
     <rect x="16" y="506" width="56" height="56" class="frame"/>
     <image x="20" y="510" width="48" height="48" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA7ElEQVR42p2TrQ7CQBCE91moAQSpo5AgmgBpAgpBKhAIFFhIUAiegDc+8kGm2dIfCqKdm97e/sxNbRBPQjJbBnCWZuFXbrzicRqiaBgW603Y7vYVZJ81SLxi4UYmPpyvl1ISnsPpWKnsY+HGAW2QcZVnrwOqAIoTBxKrzu0fDeiA7sBCAz/jL9yUWW2CzA+2dSKtTAtakvIE+kp1/HG/va+xbkYlY0awkw+6zKxb8NykpsemTsTlj5IPfKV5MiqePJu2amLeYboNDsb9XoGfGhALkszkbdnzmyY+tuQDebuLI9VBowae1/2dfv8Jwo/FdVIY0CQAAAAASUVORK5CYII=" image-rendering="pixelated"/>
     <text x="20" y="574" class="meta">361 opérations · 256 pixels opaques</text>
   </g>
   <g id="m4-fabric">
     <text x="260" y="500" class="label">m4-fabric · 16×16 · surface</text>
+    <rect x="260" y="510" width="48" height="48" fill="url(#inspection-contrast)"/>
     <rect x="256" y="506" width="56" height="56" class="frame"/>
     <image x="260" y="510" width="48" height="48" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAf0lEQVR42mOQkVX9r2lg+V9ZWeu/gbnjf1L5DCACxLGwdQNLkMpngJkkq6IClySFz0CKzeKSShjyDMT6GaSZojAAGUB2GIA0UxQGMOdjkycYBjCnk50OQAZQlA5gzic7DHCFPkYYgCSQMbKfYd4gOx1gS4Ek5wXkqCQ7L2DjAwCnr4zP5uy6MQAAAABJRU5ErkJggg==" image-rendering="pixelated"/>
     <text x="260" y="574" class="meta">526 opérations · 256 pixels opaques</text>
   </g>
   <g id="m4-door">
     <text x="500" y="500" class="label">m4-door · 16×32 · surface</text>
+    <rect x="500" y="510" width="48" height="96" fill="url(#inspection-contrast)"/>
     <rect x="496" y="506" width="56" height="104" class="frame"/>
     <image x="500" y="510" width="48" height="96" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAgCAYAAAAbifjMAAAAyElEQVR42mNgoAaQkRD7b6Ch9B9EKytr/SeWDzcAJMjJKwSWEBSR/k8sH8UFMJMjPKz+E8tHMQBkMrJTieFjDQMXC73/xPLhBmgaWP6XkVX9D6JlVVT+E8tHMcDA3PF/SnYWmIbxQf5E54PUwPgoBpBiM4xPvTBAjmeQBLH84ZQOiPWzq08Q+WEA0jyhqQ5MkxwGIE3omOQwQNY8MGEwTNIBzryAL//j42OUB6DCglB5ACtQUMoDmMmk0sO1PCC5bgSFMiWYYgMANRhvakpIK7YAAAAASUVORK5CYII=" image-rendering="pixelated"/>
     <text x="500" y="622" class="meta">596 opérations · 438 pixels opaques</text>
   </g>
   <g id="m4-window">
     <text x="740" y="500" class="label">m4-window · 16×16 · surface</text>
+    <rect x="740" y="510" width="48" height="48" fill="url(#inspection-contrast)"/>
     <rect x="736" y="506" width="56" height="56" class="frame"/>
     <image x="740" y="510" width="48" height="48" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAbklEQVR42mOQkRD7TwlmoJoBBhpK/10s9FBoGEYXB9EYBoAEO7IiUDCyATAc4WGF3QCQQpCm/AAHOE2SC0Amw2yGGYLsDZjNMEOo7wJk24jB1DcA3Y8gPslhQHY6wKWIGBrFAFIxhgFku2BAcyMApoZ9qcjJ+PwAAAAASUVORK5CYII=" image-rendering="pixelated"/>
     <text x="740" y="574" class="meta">181 opérations · 256 pixels opaques</text>
   </g>
   <g id="m4-poster-porteur">
     <text x="20" y="730" class="label">m4-poster-porteur · 32×32 · surface</text>
+    <rect x="20" y="740" width="96" height="96" fill="url(#inspection-contrast)"/>
     <rect x="16" y="736" width="104" height="104" class="frame"/>
     <image x="20" y="740" width="96" height="96" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAA/UlEQVR42u2XMQ7CMAxFcwrEwMTEhBgRMwNH4Ajcg+sgdeJ8QUYKMpGp/RM3yUAlK0qj1N/Pv6kawgjX+biPPWIcAY/7LU7TM7YePwJoslmv3pEW05wCWefzfOT7afwikBatI394ft+6XyWgVSARQfaLBJAK3Alwg2g9/UVgzhPk/MNuKxNo4XoScL2cZAItRKT335VACKEPAUqch4WAmwckAc0ISMktIlw90JVAqQeEIjACc+gREkUErMkREWYCaHKrCDMB3mNEgAuBvCKUQhUBCac1qUWESkDqJdJ7zQtF54BH76tPQinZ4ucA4o0qAvS5XDLGJPD/N+x5vQAmW7yWU/GDuAAAAABJRU5ErkJggg==" image-rendering="pixelated"/>
     <text x="20" y="852" class="meta">1007 opérations · 900 pixels opaques</text>
   </g>
   <g id="m4-bell">
     <text x="260" y="730" class="label">m4-bell · 16×16 · surface</text>
+    <rect x="260" y="740" width="48" height="48" fill="url(#inspection-contrast)"/>
     <rect x="256" y="736" width="56" height="56" class="frame"/>
     <image x="260" y="740" width="48" height="48" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAq0lEQVR42mNgIAAMzB3/M5ALQJphmCLNVDGEJI0Wtm5gTbaOHv81DSz/w/hEG5CSnfUfhEEaQYaANLv6BJFuAEwzzCVEaQbZBDMAZjPMEKK8AbIJ2QuwMIDRBA0A2YTsApjzQbSLhR4YE3QBcugj80GaDTSU/uO1PSwmAexv7wiP/+h8kAERHlb/8QYgLOBAtuPi4zRAWVnrPzoGOR1djOj0ANIMw2TnSEKaAZI0qh4taGmGAAAAAElFTkSuQmCC" image-rendering="pixelated"/>
     <text x="260" y="804" class="meta">85 opérations · 98 pixels opaques</text>
   </g>
   <g id="m4-banner-royal">
     <text x="500" y="730" class="label">m4-banner-royal · 16×32 · surface</text>
+    <rect x="500" y="740" width="48" height="96" fill="url(#inspection-contrast)"/>
     <rect x="496" y="736" width="56" height="104" class="frame"/>
     <image x="500" y="740" width="48" height="96" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAgCAYAAAAbifjMAAAAs0lEQVR42mNgoBaQkVX9z8DA8J+TVwhMC4pI4+RD1WIawMohiKIJFx+nATCbQAqRbUbnE3QBMp2SnYUhjtcFyDaBNMMw2WEA0kxyGMBsDYtJ+F9SUQrnEx0GMM3oNNFhALMZWTOIT3QYUOSCYRIGsHiHaSY7L8BspigvYKOJzgtklQcG5o5gTHF5ADOEovIA5hqKwwBkCMVlIrJLyC4TYS4Z5Olg4OoFkAJkTKr8IDCAXAAAZL3HHv1FFr4AAAAASUVORK5CYII=" image-rendering="pixelated"/>
     <text x="500" y="852" class="meta">381 opérations · 348 pixels opaques</text>
   </g>
   <g id="m4-sewer-water">
     <text x="740" y="730" class="label">m4-sewer-water · 32×32 · surface</text>
+    <rect x="740" y="740" width="96" height="96" fill="url(#inspection-contrast)"/>
     <rect x="736" y="736" width="104" height="104" class="frame"/>
     <image x="740" y="740" width="96" height="96" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABFUlEQVR42u1X0Q6CMAzsi4k++IAxMUZ5MfD/n4ip5kjXdG5DysD4sNSjGxTu1p1EREPl8f6x2zdBYkFMw+X6eF1ozrdgAuPD8WTmZxuoRFeoK0Vsu868zpGLvbf9uBaYC+eX0Dig4NsRe4HJGkg9IIUL1lfeBRAXc8McMcdSbMDIW9xbMaWlyV/g06dG4RzlPOBIfp59LdVf3AeqayCHy1zuS9eT5ER2PGB5A4mrnQXg2sqjbaPjcZRzdH4dndBbA6n70Cr8gDylwF3sVHM4G8oq1sLSnTB3N40FzKUBPGSbGvDwA0UakJyhWejmsZgnTHGW4wm1B4x5xN/2hNvyA5YnjGEXP+DtCeU/rb8nLPYDXj4A8QmC/Sol4henygAAAABJRU5ErkJggg==" image-rendering="pixelated"/>
     <text x="740" y="852" class="meta">614 opérations · 1024 pixels opaques</text>
   </g>
   <g id="m4-black-puddle">
     <text x="20" y="960" class="label">m4-black-puddle · 32×32 · noir-strict</text>
+    <rect x="20" y="970" width="96" height="96" fill="url(#inspection-contrast)"/>
     <rect x="16" y="966" width="104" height="104" class="frame"/>
     <image x="20" y="970" width="96" height="96" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAUElEQVR42u2WwQkAMAwCs//SdoVCCGdaD3wrEohVIYRl6FKY8UgQNYUZt4JoSBYhRJuLNMYbKOv6LQLgN6AfGvA/wokw+EPavQcsFlEI73IAvg1/jyq5z5oAAAAASUVORK5CYII=" image-rendering="pixelated"/>
     <text x="20" y="1082" class="meta">21 opérations · 385 pixels opaques</text>
   </g>
   <g id="m4-blood-particle">
     <text x="260" y="960" class="label">m4-blood-particle · 8×8 · noir-strict</text>
+    <rect x="260" y="970" width="24" height="24" fill="url(#inspection-contrast)"/>
     <rect x="256" y="966" width="32" height="32" class="frame"/>
     <image x="260" y="970" width="24" height="24" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAGklEQVR42mNgQAX/oRgnoLGC/2iYBgqwugEABZAV62dIDwQAAAAASUVORK5CYII=" image-rendering="pixelated"/>
     <text x="260" y="1010" class="meta">3 opérations · 22 pixels opaques</text>
   </g>
   <g id="m4-flesh-node">
     <text x="500" y="960" class="label">m4-flesh-node · 16×16 · surface</text>
+    <rect x="500" y="970" width="48" height="48" fill="url(#inspection-contrast)"/>
     <rect x="496" y="966" width="56" height="56" class="frame"/>
     <image x="500" y="970" width="48" height="48" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAlUlEQVR42mNgwA/+QzHZgDwDXCz0/htoKME0/4fxQTTRmqGKwRjGJ2gITFOEhxWKATA+iMZpCMwGkCKQpo6sCLgB+QEOhA2BCYJwUnbof6QABPNhmmFqoGGEEtIYGGQzCONTQ9AA5LDAZQBGGMCci6yQpDDAFgvIhqCHAYYLYBjZAGRDiIpKXOkAljJpkxKpkhdIzY0AhNrd5JOS1ngAAAAASUVORK5CYII=" image-rendering="pixelated"/>
     <text x="500" y="1034" class="meta">281 opérations · 157 pixels opaques</text>
   </g>
   <g id="signal-node">
     <text x="740" y="960" class="label">signal-node · 8×8 · signal</text>
+    <rect x="740" y="970" width="24" height="24" fill="url(#inspection-contrast)"/>
     <rect x="736" y="966" width="32" height="32" class="frame"/>
     <image x="740" y="970" width="24" height="24" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAN0lEQVR42mPIF5X4D8MMDAxgjCIGIrZq6YIxTAGMj6Lg0oULcAUgNlwBTBAPJqCAoBVEORKfNwFv7mJJGERPDgAAAABJRU5ErkJggg==" image-rendering="pixelated"/>
     <text x="740" y="1010" class="meta">5 opérations · 64 pixels opaques</text>
   </g>
   <g id="fire-0">
     <text x="20" y="1190" class="label">fire-0 · 16×24 · fire</text>
+    <rect x="20" y="1200" width="48" height="72" fill="url(#inspection-contrast)"/>
     <rect x="16" y="1196" width="56" height="80" class="frame"/>
     <image x="20" y="1200" width="48" height="72" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAYCAYAAADzoH0MAAAAXklEQVR42mNgGDKgTlfiPwgPjAFka4ZpJMsAsjVTZOvAGwDTdMJHFowHzpDB4xqKDIAp/lCrgYKJMmSIaqaa7aDQBmn6v9kXjEFsomIA3QCSXQGS1JYRJQrjNIQcAwCcuAcKDGPDkAAAAABJRU5ErkJggg==" image-rendering="pixelated"/>
     <text x="20" y="1288" class="meta">51 opérations · 137 pixels opaques</text>
   </g>
   <g id="fire-1">
     <text x="260" y="1190" class="label">fire-1 · 16×24 · fire</text>
+    <rect x="260" y="1200" width="48" height="72" fill="url(#inspection-contrast)"/>
     <rect x="256" y="1196" width="56" height="80" class="frame"/>
     <image x="260" y="1200" width="48" height="72" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAYCAYAAADzoH0MAAAAVklEQVR42mNgGPSgTlfiPwjTVzPFGgfOgMFlCFXD5ISPLBiTbNDAGjAwmmEKP9RqoGD6GECx7QPvBfTQB2n8v9kXjEFsomMDlyuIMkRbRvQ/MZiqBgAAMl0IzFv9K7sAAAAASUVORK5CYII=" image-rendering="pixelated"/>
     <text x="260" y="1288" class="meta">51 opérations · 138 pixels opaques</text>
   </g>
   <g id="fire-2">
     <text x="500" y="1190" class="label">fire-2 · 16×24 · fire</text>
+    <rect x="500" y="1200" width="48" height="72" fill="url(#inspection-contrast)"/>
     <rect x="496" y="1196" width="56" height="80" class="frame"/>
     <image x="500" y="1200" width="48" height="72" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAYCAYAAADzoH0MAAAAVUlEQVR42mNgGHSgTlfiPwgPnAFUdcXgMIhiQwbOAJiGEz6yYEySAUNUM9Vs/1CrgYJHqiEUGYAcEyBN/zf7gjGITVTM4LKdKAO0ZUT/E4Nx2k6OAQC2AQVI6JE6hgAAAABJRU5ErkJggg==" image-rendering="pixelated"/>
     <text x="500" y="1288" class="meta">51 opérations · 136 pixels opaques</text>
   </g>
   <g id="fire-lantern">
     <text x="740" y="1190" class="label">fire-lantern · 24×32 · fire</text>
+    <rect x="740" y="1200" width="72" height="96" fill="url(#inspection-contrast)"/>
     <rect x="736" y="1196" width="80" height="104" class="frame"/>
     <image x="740" y="1200" width="72" height="96" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAgCAYAAAAIXrg4AAAAeklEQVR42mNgIBFke+n8Z6AFABmMjoeOBdgMp4slVA0iaVmV/8iY5hZQPRVR1QJ8kUqVCB/6FiCnFBD+UKuBFcPkSY4Xulvwf7MvVjwELXiwAIJHLRi1YATmg6FfFlHVAnTDicVEW4Je95KKB9YCbRnR/9TAA2cBLQAAlCDM7/44RTgAAAAASUVORK5CYII=" image-rendering="pixelated"/>
     <text x="740" y="1312" class="meta">19 opérations · 372 pixels opaques</text>
