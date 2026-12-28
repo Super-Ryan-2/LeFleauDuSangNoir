@@ -165,8 +165,8 @@
     { id: "aqueduc-veine-0", type: "veine", group: "aqueduc-rive", district: "aqueduc", position: V(20, 2.5, -25), anchorY: 2.5 },
     { id: "aqueduc-veine-1", type: "veine", group: "aqueduc-rive", district: "aqueduc", position: V(29, 2.5, -29), anchorY: 2.5 },
     { id: "aqueduc-veine-2", type: "veine", group: "aqueduc-rive", district: "aqueduc", position: V(40, 2.5, -25), anchorY: 2.5 },
-    { id: "aqueduc-veine-3", type: "veine", group: "aqueduc-haut", district: "aqueduc", position: V(26, 5, -43), anchorY: 5 },
-    { id: "aqueduc-veine-4", type: "veine", group: "aqueduc-haut", district: "aqueduc", position: V(44, 5, -41), anchorY: 5 },
+    { id: "aqueduc-veine-3", type: "veine", group: "aqueduc-haut", district: "aqueduc", position: V(26, 7.5, -43), anchorY: 7.5 },
+    { id: "aqueduc-veine-4", type: "veine", group: "aqueduc-haut", district: "aqueduc", position: V(44, 7.5, -41), anchorY: 7.5 },
 
     { id: "marche-traqueur-0", type: "traqueur", group: "marche-meute", district: "marche", position: V(-38, 0, 25) },
     { id: "marche-traqueur-1", type: "traqueur", group: "marche-meute", district: "marche", position: V(-34, 0, 22) },
@@ -178,8 +178,8 @@
     { id: "cathedrale-elite", type: "sentinel", elite: true, group: "cathedrale-nef", district: "cathedrale", position: V(31, 0, 28) },
     { id: "cathedrale-choriste-0", type: "choriste", group: "cathedrale-nef", district: "cathedrale", position: V(23, 0, 33) },
     { id: "cathedrale-choriste-1", type: "choriste", group: "cathedrale-nef", district: "cathedrale", position: V(39, 0, 33) },
-    { id: "cathedrale-veine-0", type: "veine", group: "cathedrale-toits", district: "cathedrale", position: V(25, 7.5, 26), anchorY: 7.5 },
-    { id: "cathedrale-veine-1", type: "veine", group: "cathedrale-toits", district: "cathedrale", position: V(37, 7.5, 31), anchorY: 7.5 },
+    { id: "cathedrale-veine-0", type: "veine", group: "cathedrale-toits", district: "cathedrale", position: V(25, 8.5, 26), anchorY: 8.5 },
+    { id: "cathedrale-veine-1", type: "veine", group: "cathedrale-toits", district: "cathedrale", position: V(37, 8.5, 31), anchorY: 8.5 },
 
     { id: "egout-colosse", type: "colosse", optional: true, group: "egout-colosse", district: "egout", position: V(43, -3, 7) },
     { id: "egout-veine-0", type: "veine", optional: true, group: "egout-colosse", district: "egout", position: V(47, -0.5, 4), anchorY: -0.5 }

@@ -1,0 +1,93 @@
+{
+  "suite": "mission-4-combat",
+  "passed": 29,
+  "failed": 0,
+  "total": 29,
+  "mode": "PASS_SOFTWARE_ONLY",
+  "canon": {
+    "bossHp": 1250,
+    "bossDamages": {
+      "chain": 18,
+      "cleaver": 30,
+      "charge": 25,
+      "hook": 15
+    },
+    "phaseThresholds": [
+      0.6,
+      0.3
+    ],
+    "nodeWindowSeconds": 6,
+    "counterResetSeconds": 12,
+    "normalAttackersMaximum": 2,
+    "traqueurLeapSpacingSeconds": 0.8,
+    "choristeInterruptionLockSeconds": 3
+  },
+  "provisionalValues": {
+    "reason": "La bible ne fixe pas ces valeurs ; elles nécessitent un playtest d’équilibrage.",
+    "normalEnemyDamage": {
+      "traqueur": 16,
+      "choriste": 12,
+      "veine": 20,
+      "sentinel": 24,
+      "colosse": 32
+    },
+    "fireDamagePerSecond": 10,
+    "sentinelFrontalMultiplier": 0.25,
+    "hookPullDistance": 4
+  },
+  "limits": [
+    "Simulation Node uniquement",
+    "Aucun rendu WebGL ou navigateur réel",
+    "Aucun playtest humain",
+    "Équilibrage et lisibilité des télégraphes non validés"
+  ],
+  "evidence": [
+    {
+      "name": "director-max-attaquants",
+      "data": {
+        "maximum": 2,
+        "frames": 600
+      }
+    },
+    {
+      "name": "traqueur-leap-starts",
+      "data": [
+        0.45,
+        2.066666666666667,
+        3.6666666666666665,
+        4.983333333333333,
+        6.266666666666667,
+        7.55,
+        8.816666666666666,
+        10.1,
+        11.383333333333333,
+        12.666666666666666,
+        13.95
+      ]
+    },
+    {
+      "name": "boucher-phase-3",
+      "data": [
+        {
+          "id": "cleaver",
+          "start": 0.8,
+          "telegraph": 1.1,
+          "parryable": false
+        },
+        {
+          "id": "charge",
+          "start": 3.1,
+          "telegraph": 0.8,
+          "parryable": false
+        },
+        {
+          "id": "chain",
+          "start": 5.3,
+          "telegraph": 0.65,
+          "parryable": true
+        }
+      ]
+    }
+  ],
+  "failures": []
+}
