@@ -184,6 +184,10 @@ function init() {
   let riteFadeElapsed = 0;
   let nextHeartbeat = 0;
   let nearestFireDistance = 99;
+  let nearestFirePan = 0;
+  let nearestFireVolume = 1;
+  let currentSurface = "mud";
+  let nextRodeurBreath = 0;
   let blackoutNext = "start";
   let currentDialogueId = null;
   let missionComplete = false;
@@ -350,6 +354,102 @@ function init() {
     audio.playDoorSlam(closedCount);
   }
 
+  function spatialAudioOptions(position, maximum = 14) {
+    if (!position || !Number.isFinite(position.x) || !Number.isFinite(position.z)) return { maxDistance: maximum };
+    const dx = position.x - camera.position.x;
+    const dz = position.z - camera.position.z;
+    const distance = Math.hypot(dx, dz);
+    const rightX = Math.cos(yaw);
+    const rightZ = -Math.sin(yaw);
+    const side = distance > 0.0001 ? (dx * rightX + dz * rightZ) / distance : 0;
+    const pan = clampNumber(side * Math.min(1, distance / 2), -1, 1);
+    return { distance, pan, maxDistance: maximum };
+  }
+
+  function eventAudioPosition(event) {
+    if (event && (event.source === "boss" || String(event.type || "").startsWith("boss"))) {
+      const boss = mission.getState().boss;
+      return boss && Number.isFinite(boss.x) && Number.isFinite(boss.z) ? boss : null;
+    }
+    if (!event || !event.id) return null;
+    const actor = mission.getEnemyViews().get(event.id);
+    if (actor) return actor.mesh.position;
+    const target = arrival.getAttackTargets().find((item) => item.id === event.id);
+    if (target) return target.position;
+    const match = /^arrival-villager-(\d+)$/.exec(event.id);
+    if (match) {
+      const index = Number(match[1]);
+      const exterior = arrival.actors[index];
+      if (exterior) return exterior.mesh.position;
+      const interior = arrival.getInteriorActors().find((entry) => entry.index === index);
+      if (interior) return interior.mesh.position;
+    }
+    return null;
+  }
+
+  function updateNearestFire(zoneId = mission.getState().zone) {
+    const sources = typeof mission.getFireSources === "function"
+      ? mission.getFireSources(zoneId)
+      : zoneId === "village" ? FIRE_SPRITES : [];
+    let nearest = null;
+    let nearestDistance = Infinity;
+    sources.forEach((source) => {
+      const distance = Math.hypot(camera.position.x - source.x, camera.position.z - source.z);
+      if (distance < nearestDistance) {
+        nearest = source;
+        nearestDistance = distance;
+      }
+    });
+    if (!nearest) {
+      nearestFireDistance = 99;
+      nearestFirePan = 0;
+      nearestFireVolume = 1;
+      return;
+    }
+    nearestFireDistance = nearestDistance;
+    nearestFirePan = spatialAudioOptions(nearest, 9).pan || 0;
+    nearestFireVolume = Number.isFinite(nearest.volume) ? nearest.volume : 1;
+  }
+
+  function playVillagerArrivalCries() {
+    const candidates = arrival.actors
+      .filter((actor) => !actor.hidden && actor.hp > 0 && actor.mesh.visible)
+      .map((actor) => ({
+        actor,
+        distance: Math.hypot(camera.position.x - actor.mesh.position.x, camera.position.z - actor.mesh.position.z)
+      }))
+      .sort((left, right) => left.distance - right.distance)
+      .slice(0, 3);
+    candidates.forEach((entry, index) => {
+      audio.playVillagerCry(index % 3, {
+        ...spatialAudioOptions(entry.actor.mesh.position, 18),
+        delay: 0.12 + index * 0.17
+      });
+    });
+  }
+
+  function updateRodeurBreath(time) {
+    if (time < nextRodeurBreath) return;
+    const zone = mission.getState().zone;
+    let nearest = null;
+    let nearestDistance = Infinity;
+    mission.getEnemyViews().forEach((actor) => {
+      if (actor.zone !== zone || actor.hp <= 0 || actor.state === "dead" || actor.state === "dormant") return;
+      const distance = Math.hypot(camera.position.x - actor.mesh.position.x, camera.position.z - actor.mesh.position.z);
+      if (distance <= 7 && distance < nearestDistance) {
+        nearest = actor;
+        nearestDistance = distance;
+      }
+    });
+    if (!nearest) {
+      nextRodeurBreath = time + 0.5;
+      return;
+    }
+    audio.playRodeurBreath(spatialAudioOptions(nearest.mesh.position, 7));
+    const phase = nearest.definition && Number.isFinite(nearest.definition.phase) ? nearest.definition.phase : 0;
+    nextRodeurBreath = time + 3.8 + (phase % 3) * 0.35;
+  }
+
   function updateAudio(time, nearestFireDistance = 99) {
     let audioMode = mode;
     if (mode === "options") audioMode = optionsReturnMode === "menu" ? "menu" : "paused";
@@ -357,7 +457,13 @@ function init() {
     // Le fondu du rite réutilise le niveau sonore du blackout existant, sans
     // ajouter de nouveau cue ni modifier le mixage de audio-system.js.
     if (mode === "rite-fade") audioMode = "blackout";
-    audio.update(time, audioMode, nearestFireDistance, Math.max(rodeurs.getThreatLevel(), mission.getThreatLevel()));
+    const zone = mission.getState().zone;
+    const outdoor = typeof mission.isOutdoorZone === "function" ? mission.isOutdoorZone(zone) : zone === "village";
+    audio.update(time, audioMode, nearestFireDistance, Math.max(rodeurs.getThreatLevel(), mission.getThreatLevel()), {
+      outdoor,
+      firePan: nearestFirePan,
+      fireVolume: nearestFireVolume
+    });
   }
 
   function updateHealthView() {
@@ -886,12 +992,14 @@ function init() {
     let confirmedKills = 0;
     let confirmedPnjKills = 0;
     let heartHits = 0;
+    let confirmedHitPosition = null;
+    let confirmedHitDistance = Infinity;
     events.forEach((event) => {
-      if (event.type === "alert" || event.type === "bossPhase") audio.playRodeurAlert();
-      else if (event.type === "telegraph" || event.type === "bossTelegraph") audio.playRodeurTelegraph();
-      else if (event.type === "attack") audio.playRodeurAttack();
+      if (event.type === "alert" || event.type === "bossPhase") audio.playRodeurAlert(spatialAudioOptions(eventAudioPosition(event), 14));
+      else if (event.type === "telegraph" || event.type === "bossTelegraph") audio.playRodeurTelegraph(spatialAudioOptions(eventAudioPosition(event), 14));
+      else if (event.type === "attack") audio.playRodeurAttack(spatialAudioOptions(eventAudioPosition(event), 14));
       else if (event.type === "bossStrike") {
-        audio.playRodeurAttack();
+        audio.playRodeurAttack(spatialAudioOptions(eventAudioPosition(event), 14));
         // Remplacer l’impulsion, jamais l’additionner, borne le tremblement.
         bossShakeRemaining = BOSS_SHAKE_DURATION;
       } else if (event.type === "bossEvaded" && event.reason === "jump") {
@@ -905,6 +1013,14 @@ function init() {
         }
       } else if (event.type === "hit" || event.type === "bossHit" || event.type === "pnjHit") {
         confirmedHits += 1;
+        const hitPosition = eventAudioPosition(event);
+        if (hitPosition) {
+          const hitDistance = Math.hypot(camera.position.x - hitPosition.x, camera.position.z - hitPosition.z);
+          if (hitDistance < confirmedHitDistance) {
+            confirmedHitPosition = hitPosition;
+            confirmedHitDistance = hitDistance;
+          }
+        }
         if (event.type === "bossHit" && event.heart) heartHits += 1;
       } else if (event.type === "kill") confirmedKills += 1;
       else if (event.type === "pnjKill") confirmedPnjKills += 1;
@@ -943,7 +1059,7 @@ function init() {
       } else if (event.type === "dialogue") {
         setDialogue(event.value);
       } else if (event.type === "dash") {
-        audio.playStep();
+        audio.playStep(currentSurface);
       } else if (event.type === "hidden") {
         showCombatMessage("CACHÉ · LES CRÉATURES PERDENT TA TRACE", 1.2);
       } else if (event.type === "unhidden") {
@@ -975,7 +1091,7 @@ function init() {
       }
     });
     if (confirmedHits > 0) {
-      audio.playImpact();
+      audio.playImpact(spatialAudioOptions(confirmedHitPosition, 12));
       showCombatMessage(heartHits > 0 ? `CŒUR TOUCHÉ · ${heartHits} COUP(S) RENFORCÉ(S)` : confirmedKills > 0 ? "RÔDEUR ABATTU" : confirmedPnjKills > 0 ? "PNJ ABATTU" : "COUP CONFIRMÉ", 0.65);
     }
     if (zoneChanged && mode === "playing" && devOverlaysEngaged) rebuildDevDebug();
@@ -1146,6 +1262,10 @@ function init() {
     stepDistance = 0;
     combatMessageRemaining = 0;
     nearestFireDistance = 99;
+    nearestFirePan = 0;
+    nearestFireVolume = 1;
+    currentSurface = "mud";
+    nextRodeurBreath = 0;
     bossShakeRemaining = 0;
     rodeurs.reset();
     attackWarning.classList.add("hidden");
@@ -1600,7 +1720,7 @@ function init() {
     camera.rotation.y = Math.sin(time * 0.07) * 0.06;
     camera.rotation.x = -0.035;
     camera.rotation.z = shakeEnabled ? (noise(tick + 77) - 0.5) * 0.0015 : 0;
-    nearestFireDistance = Math.min(...FIRE_SPRITES.map((fire) => Math.hypot(camera.position.x - fire.x, camera.position.z - fire.z)));
+    updateNearestFire("village");
     view.weaponRoot.visible = false;
     view.lanternLight.intensity = 0;
   }
@@ -1616,17 +1736,19 @@ function init() {
     const next = mission.movePlayer(camera.position, yaw, keys, controlActive ? step : 0, !controlActive);
     const traveled = Math.hypot(next.x - previousX, next.z - previousZ);
     camera.position.set(next.x, next.y, next.z);
+    currentSurface = typeof mission.getAudioSurface === "function" ? mission.getAudioSurface(next) : "mud";
     if (traveled > 0.0001 && !dialogue) {
       stepDistance += traveled;
       if (stepDistance >= 1.45) {
         stepDistance %= 1.45;
-        audio.playStep();
+        audio.playStep(currentSurface);
       }
     }
     if (controlActive && !arrivalSeen && mission.getState().zone === "village" && next.z <= VILLAGE_ENTRY_Z) {
       arrivalSeen = true;
       arrival.trigger();
       playBell();
+      playVillagerArrivalCries();
     }
 
     if (attackRequested && controlActive) {
@@ -1655,12 +1777,7 @@ function init() {
       handleGameEvents(mission.drainEvents());
     }
 
-    const zone = mission.getState().zone;
-    if (zone === "village") {
-      nearestFireDistance = Math.min(...FIRE_SPRITES.map((fire) => Math.hypot(camera.position.x - fire.x, camera.position.z - fire.z)));
-    } else {
-      nearestFireDistance = 99;
-    }
+    updateNearestFire();
     const dread = clampNumber(1 - nearestFireDistance / 7, 0, 1);
     const tick = Math.floor(time * 12);
     if (shakeEnabled) {
@@ -1938,6 +2055,7 @@ function init() {
         updateAudio(time, nearestFireDistance);
         return;
       }
+      if (timerActive) updateRodeurBreath(worldTime);
       const inVillage = mission.getState().zone === "village";
       // Les fuyards poursuivent leur course hors écran. Leurs sprites extérieurs
       // restent masqués dans les autres zones, mais leurs états intérieur/extérieur

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Génère le sound design original non vocal de Valmire.
+"""Génère le sound design original de Valmire, sans parole ni échantillon externe.
 
 Les WAV natifs sont produits dans --output-dir. Les fichiers .wav.base64
 destinés au connecteur GitHub texte sont produits dans --base64-dir.
-Aucune voix, aucun échantillon externe et aucune donnée aléatoire non seedée.
+Les trois cris de villageois sont des synthèses non verbales originales ;
+aucune voix enregistrée et aucune donnée aléatoire non seedée ne sont utilisées.
 """
 
 import argparse
@@ -24,7 +25,7 @@ CHANNELS = 1
 BITS_PER_SAMPLE = 16
 SEED = 24122026
 SCHEMA = "gallia-valmire-sfx-v1"
-REVISION = "2026-12-28-SOUND-DESIGN-1"
+REVISION = "2026-12-28-SOUND-DESIGN-2"
 
 
 def time_array(duration):
@@ -205,6 +206,24 @@ def rodeur_breath(rng, duration):
     return finish(noise * (inhale + exhale) * rasp, peak=0.56, rms=0.10, highpass=70.0)
 
 
+def villager_cry(rng, duration, variant):
+    """Cri original non verbal : contour de hauteur et souffle, sans phonème."""
+    t = time_array(duration)
+    base = 215.0 + variant * 31.0
+    rise = np.clip(t / (duration * 0.28), 0.0, 1.0)
+    fall = np.clip((t - duration * 0.30) / (duration * 0.70), 0.0, 1.0)
+    frequency = base * (1.0 + 0.42 * rise - 0.30 * fall)
+    phase = 2.0 * np.pi * np.cumsum(frequency) / SR
+    glottal = np.zeros_like(t)
+    for harmonic in range(1, 6):
+        glottal += np.sin(harmonic * phase + variant * 0.19 + harmonic * 0.11) / (harmonic ** 1.45)
+    breath = filtered(rng.normal(0.0, 1.0, len(t)), "bandpass", [850 + variant * 120, 4300])
+    tremolo = 0.82 + 0.18 * np.sin(2.0 * np.pi * (6.0 + variant) * t)
+    env = envelope(t, 0.035 + variant * 0.006, duration * 0.52)
+    audio = (glottal * 0.30 + breath * 0.14) * tremolo * env
+    return finish(audio, peak=0.62, rms=0.12, highpass=75.0)
+
+
 def asset_metadata():
     assets = []
     base_durations = {"grass": 0.19, "mud": 0.23, "stone": 0.17, "wood": 0.22, "ash": 0.24}
@@ -233,6 +252,10 @@ def asset_metadata():
         {"key": "rodeur-attack", "nativeFile": "rodeur-attack.wav", "category": "rodeur", "durationSeconds": 0.30, "loop": False, "trigger": "attaque du Rôdeur, touche ou non", "maxDistance": 14},
         {"key": "rodeur-breath", "nativeFile": "rodeur-breath.wav", "category": "rodeur", "durationSeconds": 1.35, "loop": False, "trigger": "respiration non vocale avec cooldown sous 7 m", "maxDistance": 7},
     ])
+    assets.extend([
+        {"key": f"villager-cry-{variant}", "nativeFile": f"villager-cry-{variant}.wav", "category": "villager", "variant": variant, "durationSeconds": duration, "loop": False, "trigger": "entrée dans le village et fuite, cri synthétisé non verbal sans parole", "maxDistance": 18}
+        for variant, duration in enumerate((0.72, 0.82, 0.92))
+    ])
     return assets
 
 
@@ -260,6 +283,8 @@ def synthesize(meta, index):
         return rodeur_attack(rng, duration)
     if key == "rodeur-breath":
         return rodeur_breath(rng, duration)
+    if meta["category"] == "villager":
+        return villager_cry(rng, duration, meta["variant"])
     raise ValueError(key)
 
 
@@ -365,7 +390,8 @@ def main():
         "proceduralFallback": True,
         "externalSamples": False,
         "voicesIncluded": False,
-        "voiceStatus": "Cris de villageois bloqués en attente de sources vocales et de droits explicites",
+        "nonVerbalCriesIncluded": True,
+        "voiceStatus": "Trois cris de villageois originaux synthétisés, non verbaux et sans parole ; aucune voix enregistrée. Les dialogues restent sous-titrés.",
         "assets": manifest_assets,
     }
     verification = {

@@ -1,5 +1,5 @@
 965b3b0e189b3e4ab7a4ab23bba1a82f943e2cc89150202a69dbbde169330e2b  ./AGENTS.md
-b3f2fbde0548687109a13f33190a025e7ada71827000eee1312a38681553df53  ./LeFleauDuSangNoir-Mission1-30min.html
+7e36b295c2da7a3ea575b366fbf42e18512937a1ad870b9ed44a182bd49302da  ./LeFleauDuSangNoir-Mission1-30min.html
 77b61510496ee0e326ea46e6a16cdeb4507a1a17f6dc377b8e430ad5fb359247  ./LeFléauDuSangNoir.html
 1a042e1a271e3f16f2b82cb8add50264fddf49c9e95c68a605913f03bf6f5c4c  ./Mission 1/dialogue-villageois-aveugle.md
 be33b96d05167d2f2728737b2002c077efcea0dded20478bab13d04810ded15c  ./README.md
@@ -12,6 +12,32 @@ cd15fb3265049b4f8792ed75552d6f6d2a25fe0b6913ce591ca9519bd1af3bdb  ./assets/audio
 b0547a8e78e39192d7e0030203855f7252eeeae98455b73d7bf948ef26ca1e0a  ./assets/audio/Gallia_Valmire_Music/composition.json
 bba6fb0c72509e1d0bb52e78ad128582bc374bc51a894261070f4f0ecb16ccb5  ./assets/audio/Gallia_Valmire_Music/generate_music.py
 0b621c3aef2c7b0e140095d0c7fa71e370d7baea6a783cb75b5dd891759c5e4b  ./assets/audio/Gallia_Valmire_Music/verification.json
+6ad38e9109138b4846451065e155c70f5d052d3b8978796b3b80f5aefa8457db  ./assets/audio/Gallia_Valmire_SFX/LISEZ_MOI.txt
+26601ade5a8a9c62e5898d7b7b4f5aba5eb661045a7b953ba54960b360734d52  ./assets/audio/Gallia_Valmire_SFX/fire-crackle.wav.base64
+212693e9645463088f0d733a237a072983319dabf6249a0d86d9bb44fe7ea5c9  ./assets/audio/Gallia_Valmire_SFX/fire-loop.wav.base64
+58e53808d457feac61ac83e70fca9b170555c6497bbd5dbcba55c720e8e0b3b0  ./assets/audio/Gallia_Valmire_SFX/generate_sfx.py
+ac49739adbbf248996f401e848822ef73a9a255da40cc84e0d00e926c4f1e4c5  ./assets/audio/Gallia_Valmire_SFX/manifest.json
+98607d87df3ba376be03a0751b91a0593729e25a439875e6401fd22b4cd99cd8  ./assets/audio/Gallia_Valmire_SFX/rodeur-alert.wav.base64
+a2496a87ffd3cee29681097f4c6cb2a5d1293856436fef8b1e221108e964921c  ./assets/audio/Gallia_Valmire_SFX/rodeur-attack.wav.base64
+72aba2bc940ad52d2c6a339dc942517f096896164ee08511ca43a5a4cb547165  ./assets/audio/Gallia_Valmire_SFX/rodeur-breath.wav.base64
+09c8917e69ee00d54640bcfc5fe7cb342e28b5297ad4545ff34ab82cbc9fd14d  ./assets/audio/Gallia_Valmire_SFX/rodeur-telegraph.wav.base64
+eecc4967e016f828e27c64ab9a665ef0061a67fbeecb6ba326ca2f343b2fa92f  ./assets/audio/Gallia_Valmire_SFX/step-ash-0.wav.base64
+efcac659fa9b6f9bbe59e20eef86b881cdd33f360eea18b751b3ef01d5ad702d  ./assets/audio/Gallia_Valmire_SFX/step-ash-1.wav.base64
+ad211e8f8edac60a6ad117e4a77c363bd299637f9705cc2a39d16db90edf4a17  ./assets/audio/Gallia_Valmire_SFX/step-grass-0.wav.base64
+95944d03424d62800cff55f639e427c9d951c68cce5868f60bc45f650a27789b  ./assets/audio/Gallia_Valmire_SFX/step-grass-1.wav.base64
+52cc39d187921b2cbe7aad78c688533b94ac9f1266575bfb228729f0a2d9f699  ./assets/audio/Gallia_Valmire_SFX/step-mud-0.wav.base64
+1e0d7209db9dd15f0ed8b437421b6d016f160c5b5a6e0076662de27a9ea883b1  ./assets/audio/Gallia_Valmire_SFX/step-mud-1.wav.base64
+a7d2dd2aadd91762e3c39dd68a40a4d27287350858c87dcf09f120a5e9086332  ./assets/audio/Gallia_Valmire_SFX/step-stone-0.wav.base64
+6e57ce0919b5cc71e9db5a711213e8f389b50bf640ef9c6522d9fb24e8f65103  ./assets/audio/Gallia_Valmire_SFX/step-stone-1.wav.base64
+4a225e9640113e2d57b0c9f0d951e2eb79b3d54e0162da5f9ada74863c0dc300  ./assets/audio/Gallia_Valmire_SFX/step-wood-0.wav.base64
+85693b03e8709b020de7832356d528dc77a8ed6ae0127017c7b4916488a3207d  ./assets/audio/Gallia_Valmire_SFX/step-wood-1.wav.base64
+cf61c26dbd59542ae4405878bbfa48208012cb22616e91e849d7b965f9105223  ./assets/audio/Gallia_Valmire_SFX/sword-impact.wav.base64
+37fc75ba955869666c32783fb39ef25a2f2f8ad78c479c8d1e03061c4958dab9  ./assets/audio/Gallia_Valmire_SFX/sword-whoosh.wav.base64
+6547db17861b5b159a61327bad3aa9957ef7106a5b8a4011f1e286f988f49c4d  ./assets/audio/Gallia_Valmire_SFX/verification.json
+7333d58579d62f8996b3db3e42d127b3d749e09086e80257eb62ab89e1fe1090  ./assets/audio/Gallia_Valmire_SFX/villager-cry-0.wav.base64
+7803aa6d7b940821640d9118dc1cd9d9a2f343ce13fca14f0c440ea8b579871e  ./assets/audio/Gallia_Valmire_SFX/villager-cry-1.wav.base64
+40dce38515f7051fd1778575d597003a6ef03576c66ae0c5b6eb00aa064bd9a8  ./assets/audio/Gallia_Valmire_SFX/villager-cry-2.wav.base64
+df1c4d311b7362df1020a8267b6776034548c5252ab1746776d9fc8f3b70126d  ./assets/audio/Gallia_Valmire_SFX/wind-outdoor.wav.base64
 aac0dcfa5c9d8b277a611aca92ff1cd0f6903ada92825332beaa477f804acdb3  ./assets/images/Jeu/apercu-prologue-digitise.png
 ce8644408723559adde3b96d1bb5aaac0c1d486cfa3cfc35334a8a1997f59e14  ./assets/images/Jeu/apercu-rodeurs-proposition.png
 dfb3107739ed9e37a1df8c671a6721ea46c901191a64b35c3e1afcb96b2f372d  ./assets/images/Jeu/apercu-villageois-aveugle.png
@@ -30,7 +56,7 @@ f7a5c18e8305b2a649c3e1b4b340ee8bd74c5ec9b61095a2f0c7879a1a014268  ./assets/image
 73cd6f1b68284cb0158f1a5b01cf7cf6268eb9b8927cdf8ff1a48b0ad9265fc7  ./docs/DA-PIPELINE.md
 ce352ba485c3db6af8e2e733a86de25c43d84f44bd7086c6a9dad9eacd910984  ./docs/audit-synchronisation.md
 44994d8679ea0c42da120e477b8b961d8b6329010ac58b11e13120ed7dcb4a02  ./docs/bible-canonique.md
-bfdf4c77331c33f801ebe242fc7090ff2720bf19c808d1879ffc10090752519f  ./docs/da-manifest.json
+b2ae30b4b188fe076bf582f710267b453b41c6c1082c6ffdd368e43cce25a0dd  ./docs/da-manifest.json
 4c2ca584f9f266059c9a0a282e18d06f68003021225ed2700764014547c6c98a  ./docs/index-references-DA.md
 0152515ae10750bace0841ff0d4e39565135fd50f6d411f0d621cdd4800cddcc  ./docs/mission-1-30min-audit.md
 deebff2f72e57c76287c9d82a07007224bf82a44f6f26ac30c06df981fa4efc6  ./docs/mission-1-30min-validation.json
@@ -41,10 +67,10 @@ ce95b39361fb55a0db3248bd5cb75b65080de0cef3369e01c86e7e74a0d93b66  ./mission-1-30
 9d238f72d0ca6cc50112119a0c117a006360d39726674ed926bbaa8b456a19ad  ./mission-1-30min/css/menu-prologue-style.css
 a9d3ca4097413f1713de7958af7a2095c16271d9ea82cb1cd5dc24270bac59d8  ./mission-1-30min/css/pixel-font.css
 c09e197bebe17b64c50baee9cb9829fc0ab7146ba72322f54d31bb8e8c5174fb  ./mission-1-30min/js/arrival-system.js
-0dd160b948c35cf6f06b945c31eee95c2451a084ea04e59ee9a035d1ebf2f90a  ./mission-1-30min/js/audio-system.js
-8a162a11c60ba1e91793e7e94873a0ead0182f77666268f5e69dc7c6c69911fc  ./mission-1-30min/js/menu-prologue-init.js
+07ee4c7042b0607eee0374f3fe7b3e2f79970813495f221379f668b1e5b448d4  ./mission-1-30min/js/audio-system.js
+bf8d8eb37fafc1a4761b7c0a116f7c1bce7b4173ce9b5e01c712af00c0a7fce3  ./mission-1-30min/js/menu-prologue-init.js
 f7199dfd5e242390e09f1261014c4118a4501af3ae65d2fb4ca1eda8a1819ccf  ./mission-1-30min/js/mission-1-content.js
-21c374a9f9a7f7d204e546711033878ab09cce82f753bf6c2a8a095c2a06f5d9  ./mission-1-30min/js/mission-1-system.js
+abf6aba9c081443187187046fa368404858d315d62cf1777e31f9f7deb0292f4  ./mission-1-30min/js/mission-1-system.js
 aa3ff3f248c439b88eab8b82c47accd27d1e451085d00df38611526a7dc852db  ./mission-1-30min/js/prologue-draw.js
 934d0d5e43a8aa6246a057690f24bb9b799d794f688abc14e0344f4ef5fa0f00  ./mission-1-30min/js/prologue-frames.js
 f41f727dcfc81b1b225e6a5bcd93a6596be7a8d53c43f09c04298cfbaed434e0  ./mission-1-30min/js/rodeur-system.js
@@ -137,3 +163,4 @@ a46f630ca10c57c7ac311162b8b24a3bfc9a7bc180044dee03511429933fa95e  ./tests/r5/rep
 995eb0e446ccfb447030f5ac711721a0b7a12603d53649b4311f231e9da77700  ./tests/r5/test_assets.py
 a9aa41d785ef647b3d0ba76557f50f65fe94e8440f2e423bc8ad20ea5aa65f4d  ./tests/r5/test_hit_feedback.js
 5d148b0ea3f239674ad656e419d585d02de012d6023365bf55e1842b5ba5cbb8  ./tests/r5/test_runtime.js
+ad4b6f69e9b5897f63b4e78fdc4d6f43fa90a4a0b26ac292f631f6c60e2ff797  ./tests/sound-design-20261228/test_sound_design.js

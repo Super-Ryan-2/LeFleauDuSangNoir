@@ -2685,6 +2685,88 @@ function createMission1System(scene, camera, options = {}) {
     };
   }
 
+  // ---------- Sound design : surfaces et sources sonores visibles ----------
+  // Ce mapping ne change aucune texture ni aucune collision. Il suit les routes
+  // réellement dessinées et distingue les sols extérieurs des planchers intérieurs.
+  function audioPointInRect(x, z, cx, cz, width, depth) {
+    return Math.abs(x - cx) <= width / 2 + 0.0001 && Math.abs(z - cz) <= depth / 2 + 0.0001;
+  }
+
+  function getAudioSurface(position = camera.position, zoneId = state.zone) {
+    const x = position && Number.isFinite(position.x) ? position.x : camera.position.x;
+    const z = position && Number.isFinite(position.z) ? position.z : camera.position.z;
+    if (zoneId === "village") {
+      const mainRoad = audioPointInRect(x, z, 0, -2, 7.4, 96);
+      const square = audioPointInRect(x, z, 0, -14, 14, 44);
+      const millPathFirst = audioPointInRect(x, z, 2.5, -27, 7, 3.6);
+      const millPathOnward = audioPointInRect(x, z, 4.4, -39.9, 3.6, 22.2);
+      const millPathJoint = audioPointInRect(x, z, 6.1, -27.9, 0.2, 1.8);
+      if (mainRoad || square || millPathFirst || millPathOnward || millPathJoint) return "stone";
+      return "mud";
+    }
+    // Les limites du chemin laissent accessible une large bande hors pavés :
+    // c’est la vraie zone herbeuse, contrairement à l’étroite approche du village.
+    if (zoneId === "millPath") return audioPointInRect(x, z, 40, -20, 7.4, 260) ? "stone" : "grass";
+    if (["house1", "house2", "house3", "millInterior"].includes(zoneId)) return "wood";
+    if (zoneId === "chapel") return "stone";
+    if (zoneId === "arena") return "ash";
+    return "mud";
+  }
+
+  function isOutdoorZone(zoneId = state.zone) {
+    if (zoneId === "village") return true;
+    const zone = MISSION1_ZONE_DEFINITIONS[zoneId];
+    return Boolean(zone && zone.outdoor);
+  }
+
+  function getFireSources(zoneId = state.zone) {
+    const zone = MISSION1_ZONE_DEFINITIONS[zoneId];
+    if (!zone) return [];
+    if (zoneId === "village") {
+      return FIRE_SPRITES.map((fire) => ({ x: fire.x, z: fire.z, volume: 1, kind: "fire" }));
+    }
+    const sources = [];
+    (zone.hazards || []).forEach((hazard) => {
+      if (hazard.type !== "flames") return;
+      for (let index = 0; index < 10; index += 1) {
+        sources.push({ x: hazard.x - hazard.width / 2 + 0.5 + index, z: hazard.z, volume: 1, kind: "fire" });
+      }
+    });
+    if (["house1", "house2", "house3", "chapel"].includes(zoneId)) {
+      const [cx, cz] = zone.center;
+      const wallX = zone.width / 2 - 0.30;
+      [-1, 1].forEach((side) => {
+        [-zone.depth / 4, zone.depth / 4].forEach((offset) => {
+          sources.push({ x: cx + side * (wallX - 0.20), z: cz + offset, volume: 0.22, kind: "candle" });
+        });
+      });
+    }
+    // Les flammes des modèles existants ont aussi une source audio. Les cônes
+    // intérieur et extérieur d’une même bougie ne forment qu’une seule source.
+    [...(zone.rects || []), ...(zone.obstacles || [])].forEach((model) => {
+      let offsets = [];
+      let volume = 0.22;
+      let kind = "candle";
+      if (model.kind === "altar") offsets = [-0.82, 0.82];
+      else if (model.kind === "candles") offsets = [-0.25, 0, 0.25];
+      else if (model.kind === "fire" || model.kind === "flame") {
+        offsets = [0];
+        volume = 1;
+        kind = "fire";
+      }
+      if (!offsets.length || model.targetId || model.visual === false) return;
+      const yaw = model.yaw || 0;
+      const scale = Number.isFinite(model.scale) ? model.scale : 1;
+      const cos = Math.cos(yaw);
+      const sin = Math.sin(yaw);
+      offsets.forEach((offset) => {
+        const x = offset * scale;
+        sources.push({ x: model.x + x * cos, z: model.z - x * sin, volume, kind });
+      });
+    });
+    return sources;
+  }
+
   const api = {
     clampPlayer,
     reset,
@@ -2710,6 +2792,9 @@ function createMission1System(scene, camera, options = {}) {
     getObjective,
     getProgress,
     getStats,
+    getAudioSurface,
+    isOutdoorZone,
+    getFireSources,
     getHudState,
     getNearestTelegraph,
     getThreatLevel,

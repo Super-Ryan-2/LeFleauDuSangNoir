@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Le Fléau du Sang Noir : Les Cendres de Valmire</title>
   <!--
   Three.js r128, projet mrdoob/three.js, tag r128.
@@ -156,7 +156,7 @@ THE SOFTWARE.
           <p class="kicker">Confort et présentation</p>
           <h2 id="options-title">Options</h2>
           <div class="options-grid">
-            <button id="toggle-sound" class="toggle" type="button" aria-pressed="true"><span>Son procédural sans voix</span><span class="state">OUI</span></button>
+            <button id="toggle-sound" class="toggle" type="button" aria-pressed="true"><span>Sound design, sans parole</span><span class="state">OUI</span></button>
             <button id="toggle-retro" class="toggle" type="button" aria-pressed="true"><span>Grain, scanlines et distorsion</span><span class="state">OUI</span></button>
             <button id="toggle-animation" class="toggle" type="button" aria-pressed="true"><span>Feux animés à 8 images/s</span><span class="state">OUI</span></button>
             <button id="toggle-lantern" class="toggle" type="button" aria-pressed="true"><span>Lanterne en sprite</span><span class="state">OUI</span></button>
@@ -166,7 +166,7 @@ THE SOFTWARE.
           <label class="range-row" for="fov-range"><span>Champ de vision · <output id="fov-value">68</output>°</span><span class="range-line"><input id="fov-range" type="range" min="60" max="90" step="1" value="68"></span></label>
           <label class="select-row" for="subtitle-size"><span>Taille des textes et sous-titres</span><select id="subtitle-size"><option value="normal">Normale</option><option value="large">Grande</option></select></label>
           <div class="options-actions"><button id="close-options" class="text-button" type="button">Retour</button></div>
-          <p class="panel-note">Sons procéduraux sans voix : drone, feu et crépitements, pas, épée, impacts, Rôdeurs et portes. Le son démarre après un geste utilisateur et ne remplace pas le mix final.</p>
+          <p class="panel-note">Sound design sans parole : pas selon la surface, vent extérieur, feu et crépitements à proximité, épée, impacts, Rôdeurs et cris non verbaux des fuyards. Les samples locaux sont vérifiés puis décodés après un geste utilisateur ; le repli procédural reste actif en cas d’échec. Écoute et mix final encore à valider.</p>
         </div>
       </section>
 

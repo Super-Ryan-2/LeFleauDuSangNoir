@@ -1,7 +1,9 @@
-// Sound design procédural local, sans voix ni échantillon externe.
-// Le contexte n'est créé qu'après un geste utilisateur. Les impacts ne sont
-// déclenchés par le gameplay que lorsqu'un coup est réellement confirmé.
+// Le contexte n'est créé qu'après un geste utilisateur. Les samples sont chargés
+// en même origine après ce geste ; la synthèse procédurale reste le repli si un
+// asset manque, si son empreinte est invalide ou si Web Audio ne peut le décoder.
 function createAudioSystem() {
+  const SFX_BASE = "assets/audio/Gallia_Valmire_SFX/";
+  const SURFACES = ["grass", "mud", "stone", "wood", "ash"];
   let context = null;
   let masterGain = null;
   let effectsGain = null;
@@ -9,6 +11,8 @@ function createAudioSystem() {
   let droneGain = null;
   let fireGain = null;
   let fireFilter = null;
+  let windGain = null;
+  let windFilter = null;
   let noiseBuffer = null;
   let enabled = true;
   let lastUpdate = -1;
@@ -16,7 +20,18 @@ function createAudioSystem() {
   let stepFlip = 0;
   let currentFireLevel = 0.0001;
   let currentDroneLevel = 0.0001;
+  let currentWindLevel = 0.0001;
+  let lastSurface = "mud";
+  let loadPromise = null;
+  let assetLoadState = "idle";
+  let manifestRevision = null;
+  let hashVerified = 0;
+  let hashSkipped = 0;
   const counts = {};
+  const buffers = new Map();
+  const assetMetadata = new Map();
+  const assetErrors = [];
+  const loopSamples = new Map();
 
   function count(name) {
     counts[name] = (counts[name] || 0) + 1;
@@ -35,6 +50,123 @@ function createAudioSystem() {
       channel[index] = white * 0.62 + previous * 0.38;
     }
     return buffer;
+  }
+
+  function hexDigest(buffer) {
+    return Array.from(new Uint8Array(buffer)).map((value) => value.toString(16).padStart(2, "0")).join("");
+  }
+
+  function decodeBase64(text) {
+    const compact = String(text || "").replace(/\s+/g, "");
+    if (!compact) throw new Error("Base64 vide");
+    const binary = window.atob(compact);
+    const bytes = new Uint8Array(binary.length);
+    for (let index = 0; index < binary.length; index += 1) bytes[index] = binary.charCodeAt(index);
+    return bytes;
+  }
+
+  function decodeAudio(bytes) {
+    return new Promise((resolve, reject) => {
+      if (!context || typeof context.decodeAudioData !== "function") {
+        reject(new Error("decodeAudioData indisponible"));
+        return;
+      }
+      const data = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
+      let settled = false;
+      const succeed = (buffer) => {
+        if (settled) return;
+        settled = true;
+        resolve(buffer);
+      };
+      const fail = (error) => {
+        if (settled) return;
+        settled = true;
+        reject(error instanceof Error ? error : new Error(String(error || "Décodage audio impossible")));
+      };
+      try {
+        const result = context.decodeAudioData(data, succeed, fail);
+        if (result && typeof result.then === "function") result.then(succeed, fail);
+      } catch (error) {
+        fail(error);
+      }
+    });
+  }
+
+  function startSampleLoop(key) {
+    if (!context || !ambienceGain || loopSamples.has(key) || !buffers.has(key)) return;
+    const meta = assetMetadata.get(key);
+    if (!meta || !meta.loop) return;
+    const source = context.createBufferSource();
+    const gain = context.createGain();
+    source.buffer = buffers.get(key);
+    source.loop = true;
+    gain.gain.value = 0.0001;
+    source.connect(gain);
+    gain.connect(ambienceGain);
+    source.start();
+    loopSamples.set(key, { source, gain });
+    count(`loop:${key}`);
+  }
+
+  async function loadAsset(meta) {
+    const response = await window.fetch(SFX_BASE + meta.file, { credentials: "same-origin", cache: "no-cache" });
+    if (!response || !response.ok) throw new Error(`HTTP ${response ? response.status : "sans réponse"} pour ${meta.file}`);
+    const bytes = decodeBase64(await response.text());
+    if (Number.isFinite(meta.bytes) && bytes.length !== meta.bytes) {
+      throw new Error(`Taille invalide pour ${meta.key}: ${bytes.length} au lieu de ${meta.bytes}`);
+    }
+    const cryptoObject = window.crypto;
+    if (cryptoObject && cryptoObject.subtle && typeof cryptoObject.subtle.digest === "function" && meta.sha256) {
+      const digest = await cryptoObject.subtle.digest("SHA-256", bytes);
+      if (hexDigest(digest) !== String(meta.sha256).toLowerCase()) throw new Error(`SHA-256 invalide pour ${meta.key}`);
+      hashVerified += 1;
+    } else {
+      hashSkipped += 1;
+    }
+    const buffer = await decodeAudio(bytes);
+    buffers.set(meta.key, buffer);
+    assetMetadata.set(meta.key, meta);
+    count("assetReady");
+    if (meta.loop) startSampleLoop(meta.key);
+    return true;
+  }
+
+  async function loadAssets() {
+    if (typeof window.fetch !== "function" || typeof window.atob !== "function") {
+      assetLoadState = "unavailable";
+      count("assetLoadUnavailable");
+      return false;
+    }
+    assetLoadState = "loading";
+    try {
+      const response = await window.fetch(SFX_BASE + "manifest.json", { credentials: "same-origin", cache: "no-cache" });
+      if (!response || !response.ok) throw new Error(`HTTP ${response ? response.status : "sans réponse"} pour manifest.json`);
+      const manifest = await response.json();
+      if (!manifest || !Array.isArray(manifest.assets)) throw new Error("Manifeste SFX invalide");
+      manifestRevision = manifest.revision || null;
+      count("manifestLoaded");
+      await Promise.all(manifest.assets.map(async (meta) => {
+        if (!meta || !meta.key || !meta.file) {
+          assetErrors.push({ key: "unknown", message: "Entrée de manifeste invalide" });
+          return false;
+        }
+        assetMetadata.set(meta.key, meta);
+        try {
+          return await loadAsset(meta);
+        } catch (error) {
+          assetErrors.push({ key: meta.key, message: error && error.message ? error.message : String(error) });
+          count("assetFallback");
+          return false;
+        }
+      }));
+      assetLoadState = assetErrors.length === 0 ? "ready" : buffers.size > 0 ? "partial" : "error";
+      return assetLoadState === "ready";
+    } catch (error) {
+      assetLoadState = "error";
+      assetErrors.push({ key: "manifest", message: error && error.message ? error.message : String(error) });
+      count("assetLoadError");
+      return false;
+    }
   }
 
   function ensure() {
@@ -86,6 +218,22 @@ function createAudioSystem() {
       fireSource.loop = true;
       fireSource.connect(fireGain);
       fireSource.start();
+
+      windFilter = context.createBiquadFilter();
+      windFilter.type = "lowpass";
+      windFilter.frequency.value = 480;
+      windFilter.Q.value = 0.45;
+      windFilter.connect(ambienceGain);
+      windGain = context.createGain();
+      windGain.gain.value = 0.0001;
+      windGain.connect(windFilter);
+      const windSource = context.createBufferSource();
+      windSource.buffer = noiseBuffer;
+      windSource.loop = true;
+      windSource.connect(windGain);
+      windSource.start();
+
+      loadPromise = loadAssets();
     }
     if (context.state === "suspended" && context.resume) {
       const result = context.resume();
@@ -149,6 +297,46 @@ function createAudioSystem() {
     source.start(start, offset % 1.5, duration);
   }
 
+  function spatialInput(options = {}, defaultMaximum = 0) {
+    if (!context || !effectsGain) return null;
+    const distance = Number.isFinite(options.distance) ? Math.max(0, options.distance) : 0;
+    const maximum = Number.isFinite(options.maxDistance) ? Math.max(0, options.maxDistance) : defaultMaximum;
+    const proximity = maximum > 0 ? Math.max(0, Math.min(1, 1 - distance / maximum)) : 1;
+    const attenuation = proximity * proximity;
+    if (attenuation <= 0.000001) return null;
+    const input = context.createGain();
+    input.gain.value = attenuation;
+    const pan = Number.isFinite(options.pan) ? Math.max(-1, Math.min(1, options.pan)) : 0;
+    if (typeof context.createStereoPanner === "function") {
+      const panner = context.createStereoPanner();
+      panner.pan.value = pan;
+      input.connect(panner);
+      panner.connect(effectsGain);
+    } else {
+      input.connect(effectsGain);
+    }
+    return input;
+  }
+
+  function playSample(key, destination, gainValue = 1, delay = 0) {
+    if (!context || !destination || !buffers.has(key)) return false;
+    const source = context.createBufferSource();
+    const gain = context.createGain();
+    source.buffer = buffers.get(key);
+    source.loop = false;
+    gain.gain.value = gainValue;
+    source.connect(gain);
+    gain.connect(destination);
+    source.start(context.currentTime + Math.max(0, Number.isFinite(delay) ? delay : 0));
+    count(`sample:${key}`);
+    return true;
+  }
+
+  function normalizeStepArguments(surface, options) {
+    if (surface && typeof surface === "object") return { surface: surface.surface || "mud", options: surface };
+    return { surface: surface || "mud", options: options || {} };
+  }
+
   function playBell() {
     if (!ensure()) return;
     count("bell");
@@ -194,48 +382,108 @@ function createAudioSystem() {
     noiseBurst({ duration: 0.12, peak: Math.min(0.12, 0.05 * closedCount), from: 520, to: 120 });
   }
 
-  function playStep() {
+  function playStep(surface = "mud", options = {}) {
+    const arguments_ = normalizeStepArguments(surface, options);
+    const normalized = SURFACES.includes(arguments_.surface) ? arguments_.surface : "mud";
+    const settings = arguments_.options;
     if (!ensure()) return;
     count("step");
+    lastSurface = normalized;
     stepFlip = 1 - stepFlip;
-    noiseBurst({ duration: 0.11, peak: 0.11, from: stepFlip ? 430 : 360, to: 110, offset: stepFlip ? 0.31 : 0.77 });
-    tone({ type: "sine", from: stepFlip ? 88 : 76, to: 42, duration: 0.12, peak: 0.09 });
+    const key = `step-${normalized}-${stepFlip}`;
+    const input = spatialInput(settings, 0);
+    if (!input) return;
+    if (playSample(key, input, 0.72, settings.delay)) return;
+    count(`fallback:${key}`);
+    noiseBurst({ duration: 0.11, peak: 0.11, from: stepFlip ? 430 : 360, to: 110, offset: stepFlip ? 0.31 : 0.77, destination: input, delay: settings.delay || 0 });
+    tone({ type: "sine", from: stepFlip ? 88 : 76, to: 42, duration: 0.12, peak: 0.09, destination: input, delay: settings.delay || 0 });
   }
 
-  function playSword() {
+  function playSword(options = {}) {
     if (!ensure()) return;
     count("sword");
-    noiseBurst({ duration: 0.24, peak: 0.16, filterType: "bandpass", from: 1500, to: 420, attack: 0.025 });
-    tone({ type: "triangle", from: 180, to: 70, duration: 0.18, peak: 0.045 });
+    const input = spatialInput(options, 0);
+    if (!input) return;
+    if (playSample("sword-whoosh", input, 0.55, options.delay)) return;
+    count("fallback:sword-whoosh");
+    noiseBurst({ duration: 0.24, peak: 0.16, filterType: "bandpass", from: 1500, to: 420, attack: 0.025, destination: input, delay: options.delay || 0 });
+    tone({ type: "triangle", from: 180, to: 70, duration: 0.18, peak: 0.045, destination: input, delay: options.delay || 0 });
   }
 
-  function playImpact() {
+  function playImpact(options = {}) {
     if (!ensure()) return;
     count("impact");
-    noiseBurst({ duration: 0.16, peak: 0.22, from: 880, to: 130 });
-    tone({ type: "triangle", from: 110, to: 38, duration: 0.22, peak: 0.20, attack: 0.006 });
-    tone({ type: "sine", from: 620, to: 170, duration: 0.11, peak: 0.045, attack: 0.004 });
+    const input = spatialInput(options, 12);
+    if (!input) return;
+    if (playSample("sword-impact", input, 0.65, options.delay)) return;
+    count("fallback:sword-impact");
+    noiseBurst({ duration: 0.16, peak: 0.22, from: 880, to: 130, destination: input, delay: options.delay || 0 });
+    tone({ type: "triangle", from: 110, to: 38, duration: 0.22, peak: 0.20, attack: 0.006, destination: input, delay: options.delay || 0 });
+    tone({ type: "sine", from: 620, to: 170, duration: 0.11, peak: 0.045, attack: 0.004, destination: input, delay: options.delay || 0 });
   }
 
-  function playRodeurAlert() {
+  function playRodeurAlert(options = {}) {
     if (!ensure()) return;
     count("rodeurAlert");
-    tone({ type: "sawtooth", from: 72, to: 46, duration: 0.55, peak: 0.10, attack: 0.04 });
-    noiseBurst({ duration: 0.48, peak: 0.08, from: 340, to: 120, attack: 0.04 });
+    const input = spatialInput(options, 14);
+    if (!input) return;
+    if (playSample("rodeur-alert", input, 0.60, options.delay)) return;
+    count("fallback:rodeur-alert");
+    tone({ type: "sawtooth", from: 72, to: 46, duration: 0.55, peak: 0.10, attack: 0.04, destination: input, delay: options.delay || 0 });
+    noiseBurst({ duration: 0.48, peak: 0.08, from: 340, to: 120, attack: 0.04, destination: input, delay: options.delay || 0 });
   }
 
-  function playRodeurTelegraph() {
+  function playRodeurTelegraph(options = {}) {
     if (!ensure()) return;
     count("rodeurTelegraph");
-    tone({ type: "sawtooth", from: 58, to: 92, duration: 0.76, peak: 0.09, attack: 0.06 });
-    noiseBurst({ duration: 0.72, peak: 0.07, filterType: "bandpass", from: 260, to: 520, attack: 0.05 });
+    const input = spatialInput(options, 14);
+    if (!input) return;
+    if (playSample("rodeur-telegraph", input, 0.60, options.delay)) return;
+    count("fallback:rodeur-telegraph");
+    tone({ type: "sawtooth", from: 58, to: 92, duration: 0.76, peak: 0.09, attack: 0.06, destination: input, delay: options.delay || 0 });
+    noiseBurst({ duration: 0.72, peak: 0.07, filterType: "bandpass", from: 260, to: 520, attack: 0.05, destination: input, delay: options.delay || 0 });
   }
 
-  function playRodeurAttack() {
+  function playRodeurAttack(options = {}) {
     if (!ensure()) return;
     count("rodeurAttack");
-    noiseBurst({ duration: 0.18, peak: 0.18, filterType: "bandpass", from: 760, to: 180, attack: 0.006 });
-    tone({ type: "triangle", from: 82, to: 40, duration: 0.20, peak: 0.12 });
+    const input = spatialInput(options, 14);
+    if (!input) return;
+    if (playSample("rodeur-attack", input, 0.62, options.delay)) return;
+    count("fallback:rodeur-attack");
+    noiseBurst({ duration: 0.18, peak: 0.18, filterType: "bandpass", from: 760, to: 180, attack: 0.006, destination: input, delay: options.delay || 0 });
+    tone({ type: "triangle", from: 82, to: 40, duration: 0.20, peak: 0.12, destination: input, delay: options.delay || 0 });
+  }
+
+  function playRodeurBreath(options = {}) {
+    if (!ensure()) return;
+    count("rodeurBreath");
+    const input = spatialInput(options, 7);
+    if (!input) return;
+    if (playSample("rodeur-breath", input, 0.55, options.delay)) return;
+    count("fallback:rodeur-breath");
+    noiseBurst({ duration: 0.42, peak: 0.035, filterType: "bandpass", from: 620, to: 280, attack: 0.16, destination: input, delay: options.delay || 0 });
+    noiseBurst({ duration: 0.52, peak: 0.045, filterType: "bandpass", from: 420, to: 190, attack: 0.12, destination: input, delay: (options.delay || 0) + 0.58 });
+  }
+
+  function playVillagerCry(variant = 0, options = {}) {
+    if (variant && typeof variant === "object") {
+      options = variant;
+      variant = options.variant || 0;
+    }
+    if (!ensure()) return;
+    count("villagerCry");
+    const index = Math.max(0, Math.min(2, Math.floor(Number(variant) || 0)));
+    const input = spatialInput(options, 18);
+    if (!input) return;
+    const key = `villager-cry-${index}`;
+    if (playSample(key, input, 0.50, options.delay)) return;
+    count(`fallback:${key}`);
+    const delay = options.delay || 0;
+    const base = 210 + index * 32;
+    tone({ type: "sawtooth", from: base * 1.25, to: base * 0.82, duration: 0.62 + index * 0.08, peak: 0.035, attack: 0.035, destination: input, delay });
+    tone({ type: "triangle", from: base * 2.1, to: base * 1.35, duration: 0.46 + index * 0.06, peak: 0.022, attack: 0.025, destination: input, delay: delay + 0.035 });
+    noiseBurst({ duration: 0.50, peak: 0.018, filterType: "bandpass", from: 1800, to: 900, attack: 0.04, destination: input, delay });
   }
 
   function playHurt() {
@@ -252,24 +500,51 @@ function createAudioSystem() {
     tone({ type: "triangle", from: 98, to: 41, duration: 1.1, peak: 0.08, delay: 0.08 });
   }
 
-  function update(time, mode, nearestFireDistance = 99, danger = 0) {
+  function setLoopLevels(key, proceduralGain, level, time) {
+    const sample = loopSamples.get(key);
+    const sampleLevel = sample ? level : 0.0001;
+    const proceduralLevel = sample ? 0.0001 : level;
+    proceduralGain.gain.setTargetAtTime(Math.max(0.0001, proceduralLevel), time, 0.12);
+    if (sample) sample.gain.gain.setTargetAtTime(Math.max(0.0001, sampleLevel), time, 0.12);
+  }
+
+  function update(time, mode, nearestFireDistance = 99, danger = 0, environment = {}) {
     if (!context || !enabled || time - lastUpdate < 0.08) return;
     lastUpdate = time;
     const droneLevel = mode === "prologue" ? 0.30
       : mode === "menu" ? 0.15
-        : mode === "playing" ? 0.075 + clampNumber(danger, 0, 1) * 0.09
+        : mode === "playing" ? 0.075 + Math.max(0, Math.min(1, danger)) * 0.09
           : mode === "blackout" ? 0.025 : 0.04;
     currentDroneLevel = droneLevel;
     droneGain.gain.setTargetAtTime(droneLevel, context.currentTime, 0.15);
-    const proximity = clampNumber(1 - nearestFireDistance / 9, 0, 1);
-    currentFireLevel = mode === "playing" ? Math.max(0.0001, proximity * 0.30) : mode === "menu" ? 0.035 : 0.0001;
-    fireGain.gain.setTargetAtTime(currentFireLevel, context.currentTime, 0.12);
+
+    const proximity = Math.max(0, Math.min(1, 1 - nearestFireDistance / 9));
+    const fireVolume = Number.isFinite(environment.fireVolume) ? Math.max(0, environment.fireVolume) : 1;
+    currentFireLevel = mode === "playing" ? Math.max(0.0001, proximity * 0.30 * fireVolume) : mode === "menu" ? 0.035 : 0.0001;
+    setLoopLevels("fire-loop", fireGain, currentFireLevel, context.currentTime);
     fireFilter.frequency.setTargetAtTime(720 + proximity * 620, context.currentTime, 0.10);
+
+    const outdoor = Boolean(environment.outdoor);
+    currentWindLevel = mode === "playing" ? (outdoor ? 0.18 : 0.0001)
+      : mode === "menu" ? 0.055
+        : mode === "paused" && outdoor ? 0.055 : 0.0001;
+    setLoopLevels("wind-outdoor", windGain, currentWindLevel, context.currentTime);
+
     if (mode === "playing" && nearestFireDistance < 6 && time >= nextCrackle) {
-      const strength = clampNumber(1 - nearestFireDistance / 6, 0, 1);
-      noiseBurst({ duration: 0.035 + strength * 0.025, peak: 0.025 + strength * 0.055, filterType: "highpass", from: 1500 + strength * 1800, to: 900, offset: noise(Math.floor(time * 13) + 91) });
+      count("fireCrackle");
+      const strength = Math.max(0, Math.min(1, 1 - nearestFireDistance / 6));
+      const input = spatialInput({ distance: nearestFireDistance, pan: environment.firePan || 0, maxDistance: 6 }, 6);
+      if (input && !playSample("fire-crackle", input, 0.20 + strength * 0.16)) {
+        count("fallback:fire-crackle");
+        noiseBurst({ duration: 0.035 + strength * 0.025, peak: 0.025 + strength * 0.055, filterType: "highpass", from: 1500 + strength * 1800, to: 900, offset: noise(Math.floor(time * 13) + 91), destination: input });
+      }
       nextCrackle = time + 0.08 + noise(Math.floor(time * 17) + 37) * 0.24;
     }
+  }
+
+  function whenReady() {
+    if (!loadPromise) return Promise.resolve(false);
+    return loadPromise.then(() => assetLoadState === "ready", () => false);
   }
 
   function getState() {
@@ -279,6 +554,19 @@ function createAudioSystem() {
       contextState: context ? context.state : "absent",
       fireLevel: currentFireLevel,
       droneLevel: currentDroneLevel,
+      windLevel: currentWindLevel,
+      lastSurface,
+      assets: {
+        state: assetLoadState,
+        revision: manifestRevision,
+        ready: buffers.size,
+        failed: assetErrors.length,
+        hashVerified,
+        hashSkipped,
+        keys: Array.from(buffers.keys()).sort(),
+        errors: assetErrors.map((error) => ({ ...error })),
+        loops: Array.from(loopSamples.keys()).sort()
+      },
       counts: { ...counts }
     };
   }
@@ -287,6 +575,7 @@ function createAudioSystem() {
     ensure,
     setEnabled,
     update,
+    whenReady,
     playBell,
     playChime,
     playHeartbeat,
@@ -298,6 +587,8 @@ function createAudioSystem() {
     playRodeurAlert,
     playRodeurTelegraph,
     playRodeurAttack,
+    playRodeurBreath,
+    playVillagerCry,
     playHurt,
     playDeath,
     getState,
