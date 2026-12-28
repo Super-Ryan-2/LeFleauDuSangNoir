@@ -1,0 +1,31 @@
+SOUND DESIGN GALIA / VALMIRE
+Révision : 2026-12-28-SOUND-DESIGN-1
+
+CONTENU
+19 WAV originaux, mono, PCM 16 bits, 44 100 Hz, synthétisés sans échantillon externe :
+- 10 pas : herbe, boue, pierre, bois et cendre, deux variantes chacun ;
+- vent extérieur en boucle ;
+- feu en boucle et crépitement ;
+- épée : whoosh et impact ;
+- Rôdeur non vocal : alerte, télégraphe, attaque et respiration.
+
+TRANSPORT GITHUB
+Le connecteur GitHub disponible ne préserve pas de manière fiable les binaires. Les fichiers .wav.base64 sont donc la source versionnée dans ce lot. Le navigateur supprime les espaces, décode le Base64, vérifie la taille et le SHA-256 du WAV si Web Crypto est disponible, puis appelle decodeAudioData. Le repli procédural existant reste actif si le chargement échoue.
+
+REGENÉRATION NATIVE
+Depuis ce dossier, avec Python, NumPy et SciPy :
+python generate_sfx.py --output-dir ./native
+
+Pour régénérer aussi les fichiers Base64 versionnés :
+python generate_sfx.py --output-dir ./native --base64-dir .
+
+Les WAV natifs sont destinés au portage Godot ou Unreal. Ne pas les confondre avec les fichiers .wav.base64. Le générateur est déterministe : graine 24122026, pas d'horloge et pas de hasard non initialisé.
+
+CONTROLES
+manifest.json déclare les fichiers, durées, tailles et empreintes.
+verification.json contient les contrôles PCM, Base64, SHA-256, durée, signal non silencieux, absence de saturation et raccords de boucle.
+Ces contrôles sont logiciels. Aucune écoute réelle, aucun mix sur appareil et aucun playtest humain n'ont été effectués.
+
+LIMITES
+Aucun pas de béton n'est ajouté : aucun sol béton visible n'est déclaré dans la mission. black-puddle est du Sang Noir, pas de l'eau, donc aucun pas d'eau n'est déclenché dessus.
+Les cris et voix de villageois ne sont pas inclus. Ils attendent une sélection explicite de sources et une autorisation de droits. Ne pas utiliser de faux cris synthétisés pour contourner ce blocage.
