@@ -4,6 +4,22 @@ const ARRIVAL_HIT_FLASH_SECONDS = 0.16;
 const ARRIVAL_HIT_RECOIL_TILT = 0.14;
 const EXTERIOR_DOOR_ENTRY_DURATION = 0.65;
 const EXTERIOR_DOOR_ENTRY_INSIDE_DISTANCE = 0.45;
+const VILLAGER_WALK_CYCLE_METERS = 1.6;
+const VILLAGER_REST_BREATH_METERS = 0.008;
+const WITNESS_HOUSE_INDEX = 10;
+const WITNESS_TRIGGER_RADIUS = 3.0;
+const WITNESS_OPEN_SECONDS = 0.75;
+const WITNESS_OBSERVE_SECONDS = 1.35;
+const WITNESS_MURMUR_SECONDS = 2.6;
+const WITNESS_CLOSE_SECONDS = 0.18;
+const WITNESS_REVEAL_SECONDS = 0.5;
+const WITNESS_OPEN_ANGLE = -0.48;
+const WITNESS_TEXTS = Object.freeze({
+  arrival: "Une porte s’ouvre légèrement. Une femme observe le joueur, puis murmure :",
+  murmur: "Éteins ta lumière... il verrait...",
+  close: "Elle referme brutalement la porte.",
+  corpse: "Sur le seuil git un corps dont les veines sont noires. Le joueur suppose naturellement qu’il s’agit d’une victime du fléau."
+});
 
 const VILLAGER_ARRIVAL = [
   { variant: 0, start: [-1.4, 0, 5.4], houseIndex: 0, delay: 0, speed: 3.2, phase: 0, interiorZone: "house1", interiorEntryPosition: [-80, 0, 10.5], interiorPosition: [-83.2, 0, 6.8] },
@@ -105,6 +121,8 @@ function createArrivalSystem(scene, camera, environment) {
       item: registry[registry.length - 1],
       hidden: false,
       progress: 0,
+      walkDistance: 0,
+      animationTime: 0,
       arrived: false,
       fear: 0,
       hp: PNJ_MAX_HP,
@@ -280,6 +298,301 @@ function createArrivalSystem(scene, camera, environment) {
     entry.item.lastFrame = frame;
   }
 
+  const witness = buildWitness();
+  let witnessLastActive = false;
+
+  function buildWitness() {
+    const house = environment.houses[WITNESS_HOUSE_INDEX];
+    if (!house) return { available: false, state: "dormant", elapsed: 0 };
+    const doorWidth = house.data.w * 0.19;
+    const doorHeight = house.height * 0.26;
+    const doorCenterY = house.height * 0.16;
+    const frontZ = house.depth / 2;
+    const outward = { x: Math.sin(house.yaw), z: Math.cos(house.yaw) };
+    const doorWorld = house.group.localToWorld(new THREE.Vector3(0, doorCenterY, frontZ + 0.075));
+    const accessWorld = house.group.localToWorld(new THREE.Vector3(0, 0, frontZ + 2.2));
+    const opening = new THREE.Mesh(
+      new THREE.PlaneGeometry(1, 1),
+      new THREE.MeshBasicMaterial({ map: openDoor, side: THREE.DoubleSide, toneMapped: false })
+    );
+    opening.name = "witness-door-opening";
+    opening.position.set(0, doorCenterY, frontZ + 0.055);
+    opening.scale.set(doorWidth, doorHeight, 1);
+    house.group.add(opening);
+    const pivot = new THREE.Group();
+    pivot.name = "witness-door-pivot";
+    pivot.position.set(-doorWidth / 2, doorCenterY, frontZ + 0.11);
+    house.group.add(pivot);
+    const slab = new THREE.Mesh(
+      new THREE.PlaneGeometry(1, 1),
+      new THREE.MeshBasicMaterial({ map: closedDoor, side: THREE.DoubleSide, toneMapped: false })
+    );
+    slab.name = "witness-door-slab";
+    slab.position.set(doorWidth / 2, 0, 0);
+    slab.scale.set(doorWidth, doorHeight, 1);
+    pivot.add(slab);
+
+    const views = {
+      front: getVillagerTextures(1, "front"),
+      back: getVillagerTextures(1, "back"),
+      side: getVillagerTextures(1, "side")
+    };
+    const womanHeight = Math.min(1.8, doorHeight * 0.90);
+    const womanWidth = womanHeight * 0.60;
+    const womanWorld = house.group.localToWorld(new THREE.Vector3(0, 0, frontZ + 0.078));
+    const baseY = doorCenterY - doorHeight / 2;
+    const registry = [];
+    const womanMesh = createBillboard(scene, registry, {
+      frames: views.front,
+      position: [womanWorld.x, baseY, womanWorld.z],
+      width: womanWidth,
+      height: womanHeight,
+      tint: "#b7adb9",
+      animation: false,
+      billboard: true,
+      alphaTest: 0.25,
+      name: "witness-woman"
+    });
+    womanMesh.material.transparent = true;
+    womanMesh.material.needsUpdate = true;
+    womanMesh.material.opacity = 0;
+    womanMesh.visible = false;
+    const woman = {
+      mesh: womanMesh,
+      item: registry[registry.length - 1],
+      views,
+      width: womanWidth,
+      height: womanHeight,
+      baseX: womanWorld.x,
+      baseY,
+      baseZ: womanWorld.z,
+      forward: { x: outward.x, z: outward.z },
+      config: { phase: 1 },
+      walkDistance: 0,
+      currentView: "front",
+      mirrored: false,
+      lastMirrored: false,
+      lastFrameKey: ""
+    };
+    const corpse = createGroundDecal(scene, {
+      texture: getCorpseTexture(1),
+      position: [doorWorld.x + outward.x * 0.58, doorWorld.z + outward.z * 0.58],
+      width: 1.70,
+      height: 0.90,
+      rotation: house.yaw + 0.08,
+      tint: "#d0d0d0"
+    });
+    corpse.name = "witness-threshold-corpse";
+    corpse.visible = false;
+    corpse.material.opacity = 0;
+    return {
+      available: true,
+      state: "dormant",
+      elapsed: 0,
+      visualTime: 0,
+      houseIndex: WITNESS_HOUSE_INDEX,
+      doorPosition: { x: doorWorld.x, z: doorWorld.z },
+      accessPosition: { x: accessWorld.x, z: accessWorld.z },
+      outward,
+      opening,
+      pivot,
+      slab,
+      woman,
+      corpse
+    };
+  }
+
+  function witnessText() {
+    if (witness.state === "opening" || witness.state === "observe") return WITNESS_TEXTS.arrival;
+    if (witness.state === "murmur") return WITNESS_TEXTS.murmur;
+    if (witness.state === "closing") return WITNESS_TEXTS.close;
+    return "";
+  }
+
+  function resetWitness() {
+    witnessLastActive = false;
+    if (!witness.available) return;
+    witness.state = "dormant";
+    witness.elapsed = 0;
+    witness.visualTime = 0;
+    witness.pivot.rotation.y = 0;
+    witness.woman.mesh.visible = false;
+    witness.woman.mesh.material.opacity = 0;
+    witness.woman.mesh.position.set(witness.woman.baseX, witness.woman.baseY + witness.woman.height / 2, witness.woman.baseZ);
+    witness.woman.mesh.rotation.set(0, 0, 0);
+    witness.woman.mesh.scale.set(witness.woman.width, witness.woman.height, 1);
+    witness.woman.lastFrameKey = "";
+    witness.woman.lastMirrored = false;
+    witness.corpse.visible = false;
+    witness.corpse.material.opacity = 0;
+  }
+
+  function advanceWitness(step, events) {
+    let remaining = step;
+    let transitions = 0;
+    while (remaining > 0 && transitions < 8) {
+      const durations = {
+        opening: WITNESS_OPEN_SECONDS,
+        observe: WITNESS_OBSERVE_SECONDS,
+        murmur: WITNESS_MURMUR_SECONDS,
+        closing: WITNESS_CLOSE_SECONDS,
+        reveal: WITNESS_REVEAL_SECONDS
+      };
+      const duration = durations[witness.state];
+      if (!duration) break;
+      const left = duration - witness.elapsed;
+      if (remaining < left) {
+        witness.elapsed += remaining;
+        break;
+      }
+      remaining -= left;
+      witness.elapsed = 0;
+      transitions += 1;
+      if (witness.state === "opening") {
+        witness.state = "observe";
+      } else if (witness.state === "observe") {
+        witness.state = "murmur";
+        events.push({ type: "witnessSubtitle", text: WITNESS_TEXTS.murmur, duration: 3.2 });
+      } else if (witness.state === "murmur") {
+        witness.state = "closing";
+        events.push({ type: "witnessSubtitle", text: WITNESS_TEXTS.close, duration: 1.4 });
+      } else if (witness.state === "closing") {
+        witness.state = "reveal";
+        events.push({ type: "witnessSlam" });
+        events.push({ type: "witnessSubtitle", text: WITNESS_TEXTS.corpse, duration: 5.4 });
+      } else if (witness.state === "reveal") {
+        witness.state = "done";
+      }
+    }
+  }
+
+  function updateWitness(step, time, enabled, exteriorVisible = true, animationEnabled = true) {
+    const events = [];
+    if (!witness.available) return events;
+    const active = Boolean(enabled && exteriorVisible);
+    if (witness.state !== "dormant" && witnessLastActive && !active) {
+      events.push({ type: "witnessSubtitle", text: "", duration: 0 });
+    }
+    if (witness.state !== "dormant" && !witnessLastActive && active) {
+      const text = witnessText();
+      if (text) events.push({ type: "witnessSubtitle", text, duration: 4 });
+    }
+    witnessLastActive = active;
+    if (active && witness.state === "dormant") {
+      const distance = Math.hypot(camera.position.x - witness.accessPosition.x, camera.position.z - witness.accessPosition.z);
+      const frontDistance = (camera.position.x - witness.doorPosition.x) * witness.outward.x
+        + (camera.position.z - witness.doorPosition.z) * witness.outward.z;
+      if (distance <= WITNESS_TRIGGER_RADIUS && frontDistance > 0.35) {
+        witness.state = "opening";
+        witness.elapsed = 0;
+        events.push({ type: "witnessSubtitle", text: WITNESS_TEXTS.arrival, duration: 3.0 });
+      }
+    }
+    if (active && step > 0) {
+      witness.visualTime += step;
+      if (witness.state !== "dormant") advanceWitness(step, events);
+    }
+
+    let angle = 0;
+    let womanVisible = false;
+    let womanOpacity = 0;
+    let closeProgress = 0;
+    let corpseOpacity = 0;
+    if (witness.state === "opening") {
+      const progress = clampNumber(witness.elapsed / WITNESS_OPEN_SECONDS, 0, 1);
+      const eased = progress * progress * (3 - 2 * progress);
+      angle = WITNESS_OPEN_ANGLE * eased;
+      womanVisible = progress > 0.12;
+      womanOpacity = clampNumber((progress - 0.12) / 0.30, 0, 1);
+    } else if (witness.state === "observe" || witness.state === "murmur") {
+      angle = WITNESS_OPEN_ANGLE;
+      womanVisible = true;
+      womanOpacity = 1;
+    } else if (witness.state === "closing") {
+      closeProgress = clampNumber(witness.elapsed / WITNESS_CLOSE_SECONDS, 0, 1);
+      angle = WITNESS_OPEN_ANGLE * (1 - closeProgress * closeProgress);
+      womanVisible = true;
+      womanOpacity = 1 - closeProgress;
+    } else if (witness.state === "reveal") {
+      corpseOpacity = clampNumber(witness.elapsed / WITNESS_REVEAL_SECONDS, 0, 1);
+    } else if (witness.state === "done") {
+      corpseOpacity = 1;
+    }
+    witness.pivot.rotation.y = angle;
+    const woman = witness.woman;
+    woman.mesh.visible = exteriorVisible && womanVisible;
+    woman.mesh.material.opacity = womanOpacity;
+    witness.corpse.visible = exteriorVisible && (witness.state === "reveal" || witness.state === "done");
+    witness.corpse.material.opacity = corpseOpacity;
+    if (woman.mesh.visible) {
+      const breath = animationEnabled ? Math.sin(witness.visualTime * 2.2) * 0.008 : 0;
+      const murmurLean = animationEnabled && witness.state === "murmur"
+        ? Math.sin(clampNumber(witness.elapsed / WITNESS_MURMUR_SECONDS, 0, 1) * Math.PI) * 0.018
+        : 0;
+      woman.mesh.position.set(
+        woman.baseX - witness.outward.x * closeProgress * 0.16,
+        woman.baseY + woman.height / 2 + breath - murmurLean,
+        woman.baseZ - witness.outward.z * closeProgress * 0.16
+      );
+      woman.mesh.rotation.y = billboardYaw(camera.position, woman.mesh.position.x, woman.mesh.position.z);
+      woman.mesh.rotation.z = animationEnabled && witness.state === "observe" ? Math.sin(witness.visualTime * 1.4) * 0.008 : 0;
+      const view = selectView(woman, woman.mesh.position, woman.forward);
+      setFrame(woman, view, 0, woman.forward);
+      woman.item.x = woman.mesh.position.x;
+      woman.item.z = woman.mesh.position.z;
+    } else {
+      woman.mesh.rotation.z = 0;
+    }
+    return events;
+  }
+
+  function getWitnessState() {
+    if (!witness.available) return { available: false, state: "dormant" };
+    return {
+      available: true,
+      state: witness.state,
+      elapsed: witness.elapsed,
+      visualTime: witness.visualTime,
+      houseIndex: witness.houseIndex,
+      doorPosition: { ...witness.doorPosition },
+      accessPosition: { ...witness.accessPosition },
+      doorAngle: witness.pivot.rotation.y,
+      womanVisible: witness.woman.mesh.visible,
+      womanOpacity: witness.woman.mesh.material.opacity,
+      corpseVisible: witness.corpse.visible,
+      corpseOpacity: witness.corpse.material.opacity
+    };
+  }
+
+  function advanceVillagerWalk(actor, previousX, previousZ, moving) {
+    if (!moving) return 0;
+    const traveled = Math.hypot(actor.mesh.position.x - previousX, actor.mesh.position.z - previousZ);
+    if (traveled > 0.000001 && traveled < 0.5) actor.walkDistance += traveled;
+    return traveled;
+  }
+
+  function advanceInteriorWalk(actor, entry, previousX, previousZ, moving) {
+    if (!moving) return 0;
+    const traveled = Math.hypot(entry.x - previousX, entry.z - previousZ);
+    if (traveled > 0.000001 && traveled < 0.5) actor.walkDistance += traveled;
+    return traveled;
+  }
+
+  function villagerWalkFrame(actor, view, moving, animationEnabled) {
+    if (!moving || !animationEnabled) return 0;
+    const frames = actor.views[view];
+    return (Math.floor(actor.walkDistance / VILLAGER_WALK_CYCLE_METERS * frames.length) + actor.config.phase) % frames.length;
+  }
+
+  function villagerBob(actor, moving, time, animationEnabled) {
+    if (!animationEnabled) return 0;
+    if (moving) {
+      const cycle = actor.walkDistance / VILLAGER_WALK_CYCLE_METERS * Math.PI * 2 + actor.config.phase * Math.PI / 2;
+      return Math.abs(Math.sin(cycle)) * 0.035;
+    }
+    return Math.sin(time * 1.7 + actor.config.phase) * VILLAGER_REST_BREATH_METERS;
+  }
+
   function reset() {
     mode = "waiting";
     elapsed = 0;
@@ -287,6 +600,8 @@ function createArrivalSystem(scene, camera, environment) {
       const start = actor.config.start;
       actor.hidden = false;
       actor.progress = 0;
+      actor.walkDistance = 0;
+      actor.animationTime = 0;
       actor.arrived = false;
       actor.doorEntryElapsed = 0;
       actor.doorEntryStart = null;
@@ -339,6 +654,7 @@ function createArrivalSystem(scene, camera, environment) {
       door.material.map = openDoor;
       door.material.needsUpdate = true;
     });
+    resetWitness();
   }
 
   function trigger() {
@@ -481,6 +797,9 @@ function createArrivalSystem(scene, camera, environment) {
       if (!actor.hidden) return;
       // Une frame de pause ne change ni la position, ni la frame de fuite.
       if (step <= 0 && entry.presenceState === "fleeing") return;
+      const previousX = entry.x;
+      const previousZ = entry.z;
+      const entering = entry.presenceState === "entering";
       if (entry.presenceState === "idle") entry.presenceState = "inside";
       const [finalX, , finalZ] = actor.config.interiorPosition;
       const [entryX, , entryZ] = actor.config.interiorEntryPosition;
@@ -489,6 +808,9 @@ function createArrivalSystem(scene, camera, environment) {
         const eased = progress * progress * (3 - 2 * progress);
         entry.x = entryX + (finalX - entryX) * eased;
         entry.z = entryZ + (finalZ - entryZ) * eased;
+        const entryDistance = Math.hypot(finalX - entryX, finalZ - entryZ) || 1;
+        entry.forward.x = (finalX - entryX) / entryDistance;
+        entry.forward.z = (finalZ - entryZ) / entryDistance;
         if (progress >= 1) entry.presenceState = "inside";
       }
       const playerHere = activeZone === entry.interiorZone && step > 0;
@@ -511,17 +833,17 @@ function createArrivalSystem(scene, camera, environment) {
         entry.forward.z = dz / length;
         moveInteriorActor(entry, entry.forward.x * INTERIOR_FLEE_SPEED * step, entry.forward.z * INTERIOR_FLEE_SPEED * step, interiorGeometry(entry, activeZone));
       }
-      const bob = animationEnabled && entry.presenceState === "inside"
-        ? Math.sin(time * 1.7 + actor.config.phase) * 0.012
-        : 0;
+      const walking = moving || entering;
+      advanceInteriorWalk(actor, entry, previousX, previousZ, walking && step > 0);
+      const bob = villagerBob(actor, walking, actor.animationTime, animationEnabled);
       mesh.position.set(entry.x, actor.height / 2 + bob, entry.z);
       mesh.rotation.x = -ARRIVAL_HIT_RECOIL_TILT * (actor.recoil / ARRIVAL_HIT_FLASH_SECONDS);
       mesh.rotation.z = 0;
       mesh.rotation.y = billboardYaw(camera.position, entry.x, entry.z);
       item.x = entry.x;
       item.z = entry.z;
-      const view = moving ? selectView(actor, mesh.position, entry.forward) : "front";
-      const frame = moving && animationEnabled ? Math.floor(time * 10 + actor.config.phase) % actor.views[view].length : 0;
+      const view = walking ? selectView(actor, mesh.position, entry.forward) : "front";
+      const frame = villagerWalkFrame(actor, view, walking, animationEnabled);
       setInteriorFrame(entry, view, frame);
       mesh.material.color.set(actor.flash > 0 ? "#d2d0d0" : villagerTint(actor));
     });
@@ -574,7 +896,7 @@ function createArrivalSystem(scene, camera, environment) {
     actor.mesh.material.color.set(actor.flash > 0 ? "#d2d0d0" : villagerTint(actor));
   }
 
-  function update(step, time, proximityEnabled = false, exteriorVisible = true, activeZone = null) {
+  function update(step, time, proximityEnabled = false, exteriorVisible = true, activeZone = null, animationEnabled = true) {
     // La fuite continue hors écran pour qu’une entrée anticipée du joueur ne
     // fige jamais un fuyard entre l’extérieur et sa présence intérieure.
     // exteriorVisible évite seulement de réactiver ses sprites dans une autre zone.
@@ -589,6 +911,7 @@ function createArrivalSystem(scene, camera, environment) {
     if (mode === "fleeing") elapsed += step;
 
     actors.forEach((actor, index) => {
+      actor.animationTime += Math.max(0, step);
       actor.flash = Math.max(0, actor.flash - step);
       actor.recoil = Math.max(0, actor.recoil - step);
       if (!living(actor)) {
@@ -608,9 +931,11 @@ function createArrivalSystem(scene, camera, environment) {
         return;
       }
       if (actor.doorEntryStart) {
-        closedDoors += updateExteriorDoorEntry(actor, doors[index], step, time, exteriorVisible);
+        closedDoors += updateExteriorDoorEntry(actor, doors[index], step, actor.animationTime, exteriorVisible);
         return;
       }
+      const previousX = actor.mesh.position.x;
+      const previousZ = actor.mesh.position.z;
       const config = actor.config;
       let running = false;
       if (mode === "fleeing") {
@@ -630,6 +955,7 @@ function createArrivalSystem(scene, camera, environment) {
       }
 
       constrainActorPosition(actor);
+      advanceVillagerWalk(actor, previousX, previousZ, running && step > 0);
       const interiorEntry = interiorActors.find((entry) => entry.actor === actor);
       const remainingDistance = actor.distance * (1 - actor.progress);
       if (running && step > 0 && interiorEntry && activeZone === interiorEntry.interiorZone
@@ -648,9 +974,10 @@ function createArrivalSystem(scene, camera, environment) {
       actor.mesh.rotation.x = -ARRIVAL_HIT_RECOIL_TILT * (actor.recoil / ARRIVAL_HIT_FLASH_SECONDS);
       actor.mesh.rotation.z = 0;
       actor.mesh.rotation.y = billboardYaw(camera.position, actor.item.x, actor.item.z);
-      actor.mesh.position.y = actor.height / 2 + (running ? Math.abs(Math.sin(time * 12 + config.phase)) * 0.045 : 0);
-      const view = running ? selectView(actor) : "front";
-      const frame = running ? Math.floor(time * 10 + config.phase) % actor.views[view].length : 0;
+      const walking = running;
+      actor.mesh.position.y = actor.height / 2 + villagerBob(actor, walking, actor.animationTime, animationEnabled);
+      const view = walking ? selectView(actor) : "front";
+      const frame = villagerWalkFrame(actor, view, walking, animationEnabled);
       setFrame(actor, view, frame);
       actor.mesh.material.color.set(actor.flash > 0 ? "#d2d0d0" : villagerTint(actor));
 
@@ -683,12 +1010,15 @@ function createArrivalSystem(scene, camera, environment) {
   return {
     update,
     updateInteriors,
+    updateWitness,
+    getWitnessState,
     attachInteriors,
     getAttackTargets,
     trigger,
     reset,
     actors,
     doors,
+    witness,
     getInteriorActors: () => interiorActors,
     getMode: () => mode,
     getElapsed: () => elapsed

@@ -661,7 +661,7 @@ Les **Rôdeurs sont d’anciens villageois infectés**, avec une allure de mort-
 
 ### Variantes par mission
 
-- **Mission 1 :** cinq Rôdeurs principaux rencontrés séparément, avec 45 points de vie pour le tutoriel : un en zone 2, un en zone 3, un en zone 4 et deux en zone 6. La Mère des Cendres invoque ensuite deux Rôdeurs affaiblis, une seule fois en phase 2 ; ces invocations sont supplémentaires aux cinq rencontres principales.
+- **Mission 1 :** cinq Rôdeurs principaux de 45 points de vie : trois sur le chemin du moulin, puis deux à l’extérieur du moulin. Aucun Rôdeur n’occupe les maisons ou la rue du village. Le premier aggro sur le chemin propose l’apprentissage facultatif de l’épée, sans kill requis ; l’apprentissage de la lanterne reste dans la première maison. La Mère des Cendres invoque ensuite deux Rôdeurs affaiblis, une seule fois en phase 2 ; ces invocations sont supplémentaires aux cinq rencontres principales.
 
 - **Mission 2 :** Rôdeurs calcinés, Traqueurs des combles, Choristes et Veines rampantes. Les Choristes doivent être éliminés en priorité pour éviter que le groupe ne se reforme.
 - **Mission 3 :** Sentinelles de basalte, Traqueurs, Choristes et Veines rampantes. Les Sentinelles protègent les approches du sanctuaire et enseignent le contournement vertical.
@@ -818,11 +818,11 @@ Pour les boss 4 et 5, les compteurs de contres se réinitialisent après chaque 
 | Zone                         | Contenu et objectif                                  | Rencontre ou interaction                                                   | Checkpoint                |
 | ---------------------------- | ---------------------------------------------------- | -------------------------------------------------------------------------- | ------------------------- |
 | 1. Palissade                 | Apprendre la caméra et le déplacement                | Porte à ouvrir, premier corps                                              | Entrée du village         |
-| 2. Première maison           | Apprendre l’attaque et la lanterne                   | Un Rôdeur affaibli et une lettre optionnelle                               | Après la maison           |
-| 3. Rue des portes            | Comprendre la peur des habitants                     | Dialogues derrière trois portes et un Rôdeur isolé, sans combat groupé     | Entrée de la place        |
-| 4. Place de la chapelle      | Enquêter sur l’attaque                               | Un Rôdeur isolé, indices environnementaux et témoignage optionnel          | Entrée de la place        |
+| 2. Première maison           | Apprendre la lanterne et la cachette                 | Lampe, lettre optionnelle et cachette, sans Rôdeur                         | Après la maison           |
+| 3. Rue des portes            | Comprendre la peur des habitants                     | Dialogues derrière trois portes et scène de la témoin, sans Rôdeur         | Entrée de la place        |
+| 4. Place de la chapelle      | Enquêter sur l’attaque                               | Indices environnementaux et témoignage optionnel, sans Rôdeur              | Entrée de la place        |
 | 5. Chapelle                  | Lire la fresque et le registre                       | Énigme de lecture, reflet scripté dans le puits                            | Après le registre         |
-| 6. Moulin, extérieur         | Atteindre les vannes                                 | Deux Rôdeurs séparés par un couloir                                        | Porte du moulin           |
+| 6. Chemin et extérieur du moulin | Atteindre les vannes                             | Trois Rôdeurs sur le chemin, puis deux séparés par un couloir              | Porte du moulin           |
 | 7. Moulin, intérieur         | Résoudre œil, main, cœur                             | Poursuite en cas d’erreur, retour possible au registre                     | Après le bon enchaînement |
 | 8. Arène du boss             | Tuer la Mère des Cendres                             | Combat en deux phases                                                      | Porte de l’arène          |
 | 9. Retour au puits et sortie | Accomplir le rite, tester le dash et quitter Valmire | Récompense, trou de 5 mètres, ligne de flammes et dialogues des villageois | Fin de mission            |

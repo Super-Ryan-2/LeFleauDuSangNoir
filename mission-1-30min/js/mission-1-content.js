@@ -138,10 +138,7 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
         lockedMessage: "Approche de la façade du moulin : le chemin commence automatiquement."
       })
     ]),
-    enemies: Object.freeze([
-      m1Enemy("rodeur-street", "village", -1.5, -8.5, { phase: 1 }),
-      m1Enemy("rodeur-place", "village", -2.0, -15.5, { phase: 2 })
-    ])
+    enemies: Object.freeze([])
   }),
 
   house1: Object.freeze({
@@ -171,7 +168,7 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
         flag: "house1Lamp", required: true, yaw: -Math.PI / 2,
         pages: [
           m1Page("Lampe grésillante", "[ le verre est chaud. La flamme se couche lorsque tu approches, comme si elle attendait ton souffle ]"),
-          m1Page("Apprentissage", "Approche du Rôdeur et touche-le avec l’épée [Clic]. Il n’est pas nécessaire de le tuer. Éteins ensuite ta lanterne avec [F].")
+          m1Page("Apprentissage", "Éteins ta lanterne avec [F] pour observer le réflexe de la flamme. L’apprentissage facultatif de l’épée attendra le chemin du moulin.")
         ]
       }),
       m1Target("house1-letter", "LIRE LA LETTRE OPTIONNELLE", -89.285, 3, "letter", {
@@ -179,18 +176,18 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
         pages: [m1Page("Lettre sans signature", "Les cloches sonnent seules depuis trois nuits. Je n’ose plus ouvrir après la deuxième. Le moulin n’était pas silencieux hier.")]
       }),
       m1Target("house1-hide", "SE CACHER SOUS LE LIT", -71.63, 4, "hatch", {
-        action: "hide", required: true, requires: ["house1Hit", "lanternTutorial"], yaw: Math.PI / 2, radius: 2.8,
-        lockedMessage: "Touche le Rôdeur avec l’épée et éteins la lanterne avant d’utiliser ta cachette."
+        action: "hide", required: true, requires: ["lanternTutorial"], yaw: Math.PI / 2, radius: 2.8,
+        lockedMessage: "Examine la lampe et éteins ta lanterne avant d’utiliser ta cachette."
       }),
       m1Target("house1-exit", "SORTIR DE LA MAISON", -80, 10.5, "exit", {
         action: "transition", to: "village", required: true, completeFlag: "house1Complete",
         data: { doorScale: 0.5 },
-        requires: ["house1Hearth", "house1Lamp", "house1Hit", "lanternTutorial", "house1Hidden"],
+        requires: ["house1Hearth", "house1Lamp", "lanternTutorial", "house1Hidden"],
         spawn: { x: -3.0, z: 4.8, yaw: 0 },
-        lockedMessage: "Examine le foyer et la lampe, touche le Rôdeur sans obligation de le tuer, éteins la lanterne et utilise la cachette."
+        lockedMessage: "Examine le foyer et la lampe, éteins la lanterne et utilise la cachette."
       })
     ]),
-    enemies: Object.freeze([m1Enemy("rodeur-house", "house1", -80, -1, { phase: 0 })])
+    enemies: Object.freeze([])
   }),
 
   house2: Object.freeze({
@@ -447,7 +444,11 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
         lockedMessage: "La barrière de fin du chemin déclenche la transition automatiquement."
       })
     ]),
-    enemies: Object.freeze([])
+    enemies: Object.freeze([
+      m1Enemy("rodeur-path-1", "millPath", 38, 64, { phase: 1 }),
+      m1Enemy("rodeur-path-2", "millPath", 38, -2, { phase: 2 }),
+      m1Enemy("rodeur-path-3", "millPath", 38, -120, { phase: 0 })
+    ])
   }),
 
   millExterior: Object.freeze({

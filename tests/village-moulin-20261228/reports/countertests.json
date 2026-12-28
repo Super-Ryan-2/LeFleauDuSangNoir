@@ -1,0 +1,115 @@
+{
+  "status": "PASS",
+  "candidate": {
+    "status": "PASS",
+    "exitCode": 0,
+    "checks": 45,
+    "passed": 45,
+    "failed": 0
+  },
+  "mutantsDetected": 9,
+  "mutantsTotal": 9,
+  "mutants": [
+    {
+      "name": "distribution-village-restauree",
+      "status": "DETECTED",
+      "expectedFailure": "aucun Rôdeur dans le village",
+      "failedChecks": [
+        "aucun Rôdeur dans le village",
+        "cinq rencontres principales et deux invocations",
+        "anciens identifiants retires du runtime"
+      ],
+      "exitCode": 1,
+      "reportStatus": "FAIL"
+    },
+    {
+      "name": "murmure-modifie",
+      "status": "DETECTED",
+      "expectedFailure": "murmure exact et sans voix",
+      "failedChecks": [
+        "murmure exact et sans voix",
+        "reprise du sous-titre courant après le retour"
+      ],
+      "exitCode": 1,
+      "reportStatus": "FAIL"
+    },
+    {
+      "name": "claquement-timeline-supprime",
+      "status": "DETECTED",
+      "expectedFailure": "un seul claquement après la fermeture",
+      "failedChecks": [
+        "un seul claquement après la fermeture"
+      ],
+      "exitCode": 1,
+      "reportStatus": "FAIL"
+    },
+    {
+      "name": "claquement-menu-deconnecte",
+      "status": "DETECTED",
+      "expectedFailure": "claquement relié à la timeline",
+      "failedChecks": [
+        "claquement relié à la timeline"
+      ],
+      "exitCode": 1,
+      "reportStatus": "FAIL"
+    },
+    {
+      "name": "marche-exterieure-par-le-temps",
+      "status": "DETECTED",
+      "expectedFailure": "frame synchronisée avec la distance",
+      "failedChecks": [
+        "frame synchronisée avec la distance",
+        "marche intérieure synchronisée avec le déplacement réel"
+      ],
+      "exitCode": 1,
+      "reportStatus": "FAIL"
+    },
+    {
+      "name": "distance-interieure-supprimee",
+      "status": "DETECTED",
+      "expectedFailure": "marche intérieure synchronisée avec le déplacement réel",
+      "failedChecks": [
+        "marche intérieure synchronisée avec le déplacement réel"
+      ],
+      "exitCode": 1,
+      "reportStatus": "FAIL"
+    },
+    {
+      "name": "corps-non-reinitialise",
+      "status": "DETECTED",
+      "expectedFailure": "reset initial sans femme ni corps visible",
+      "failedChecks": [
+        "reset initial sans femme ni corps visible",
+        "reset rejouable"
+      ],
+      "exitCode": 1,
+      "reportStatus": "FAIL"
+    },
+    {
+      "name": "tutoriel-sans-garde-fou",
+      "status": "DETECTED",
+      "expectedFailure": "le message de tutoriel ne se répète pas lors d’un nouvel aggro dans la même partie",
+      "failedChecks": [
+        "le message de tutoriel ne se répète pas lors d’un nouvel aggro dans la même partie"
+      ],
+      "exitCode": 1,
+      "reportStatus": "FAIL"
+    },
+    {
+      "name": "pause-de-la-témoin-ignoree",
+      "status": "DETECTED",
+      "expectedFailure": "pause pendant le murmure",
+      "failedChecks": [
+        "pause pendant le murmure"
+      ],
+      "exitCode": 1,
+      "reportStatus": "FAIL"
+    }
+  ],
+  "counter": "Le témoin candidat et les mutants sont comptés séparément ; ces résultats ne sont pas additionnés aux 45 contrôles fonctionnels.",
+  "limits": [
+    "Copies jetables modifiées une seule fois par mutant, candidat source jamais modifié par les injections.",
+    "Un mutant est détecté seulement si le contrôle attendu échoue dans un rapport FAIL, pas sur une simple erreur d’exécution.",
+    "Simulation Node seulement : ni navigateur réel, ni WebGL, ni rendu perçu, ni playtest humain."
+  ]
+}

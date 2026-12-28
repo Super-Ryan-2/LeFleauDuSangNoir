@@ -88,13 +88,15 @@ La première personne commence dehors de Valmire au point `[0, 1.6, 38]`. Les li
 
 En R2, chacune des 10 maisons ordinaires possède deux vrais pans 3D qui partagent exactement les deux sommets de leur faîtage, soit 20 pans. Les murs latéraux montent jusqu’aux égouts et les pignons avant/arrière sont conservés. Cela relie les deux pans d’une même maison ; cela ne crée pas de passerelle entre des maisons différentes. Chapelle, moulin et ruines sont inchangés.
 
-Quatre villageois génériques fuient vers des maisons à l’entrée, disparaissent puis referment les portes avec un impact procédural. Leur fuite accélère quand le joueur approche. L’objectif passe de `ENTRER DANS VALMIRE` à `ENQUÊTER SUR VALMIRE`. La pause fige la fuite ; le démarrage, la réinitialisation et le retour au menu restaurent les villageois et les portes.
+Quatre villageois génériques fuient vers des maisons à l’entrée, disparaissent puis referment les portes avec un impact procédural. Leur fuite accélère quand le joueur approche. Leur marche est synchronisée avec la distance réellement parcourue, avec une respiration discrète au repos et une pose figée pendant la pause. L’objectif passe de `ENTRER DANS VALMIRE` à `ENQUÊTER SUR VALMIRE`. La pause fige la fuite ; le démarrage, la réinitialisation et le retour au menu restaurent les villageois et les portes.
+
+La scène canonique de la témoin est intégrée sur une façade existante : ouverture, observation, murmure « Éteins ta lumière... il verrait... », fermeture brutale avec le claquement existant, puis corps aux veines noires sur le seuil. Les sous-titres restent non modaux sur PC et tactile. Le corps n’ajoute ni cible ni examen obligatoire, et `door-shadow` ainsi que son texte sont inchangés.
 
 Cette expansion agrandit le jeu sans changer la structure canonique très linéaire de la mission. Elle ne prétend pas implémenter toute la mission, la Mère des Cendres, les reliques ou la progression canonique.
 
 ### Rôdeurs et combat
 
-Cinq Rôdeurs provisoires sont placés dans la carte. Ce sont d’anciens villageois infectés, avec une allure de mort-vivant, des yeux rouges sur les frames avant et de profil, aucun œil rouge au dos et du Sang Noir strictement noir. Ils attaquent au corps à corps et sont distincts du Porteur, sans son armure.
+Cinq Rôdeurs provisoires sont placés dans la carte : trois sur le chemin du moulin, puis deux à l’extérieur du moulin. Aucun n’occupe les maisons ou la rue du village. Le premier aggro sur le chemin affiche un tutoriel d’épée facultatif, sans kill requis. Ce sont d’anciens villageois infectés, avec une allure de mort-vivant, des yeux rouges sur les frames avant et de profil, aucun œil rouge au dos et du Sang Noir strictement noir. Ils attaquent au corps à corps et sont distincts du Porteur, sans son armure.
 
 En R2, les iris sont replacés d’après les repères mesurés sur la source : pixels front `[23,9]` et `[26,9]`, side `[30,9]`, iris `#b52a2d`, orbite `#6f1518` au-dessus. L’ancien highlight `#f05a44` est supprimé. Les 15 frames restent une proposition, pas un design figé.
 

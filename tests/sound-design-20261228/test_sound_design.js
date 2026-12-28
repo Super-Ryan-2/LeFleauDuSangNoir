@@ -431,7 +431,7 @@ function testMissionMapping() {
     physicalFlameTotal += physicalFlames;
   }
   check('21 sources pour les 23 meshes de flammes intérieures', logicalFlameTotal === 21 && physicalFlameTotal === 23, { logicalFlameTotal, physicalFlameTotal, note: 'Les deux bougies de l’autel ont chacune un cône intérieur et extérieur, regroupés en une source.' });
-  check('sept acteurs Rôdeur préservés', mission.getEnemyViews().size === 7 && ['rodeur-street', 'rodeur-place', 'rodeur-house'].every((id) => mission.getEnemyViews().get(id).maxHp === 45) && mission.getState().boss.maxHp === 450, { actors: mission.getEnemyViews().size, bossHp: mission.getState().boss.maxHp });
+  check('sept acteurs Rôdeur préservés', mission.getEnemyViews().size === 7 && ['rodeur-path-1', 'rodeur-path-2', 'rodeur-path-3'].every((id) => mission.getEnemyViews().get(id).maxHp === 45) && mission.getState().boss.maxHp === 450, { actors: mission.getEnemyViews().size, bossHp: mission.getState().boss.maxHp });
 }
 
 function testStaticIntegration() {

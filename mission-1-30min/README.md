@@ -24,6 +24,20 @@ Le runtime `fc11a1f` concerne seulement la candidate de la mission 1. Les cinq P
 
 Les yeux R3 sont recalés à la demande de Ryan. Le saignement utilise 45 variantes noires ajoutées aux 15 frames de base, soit 60 rasters RLE partagés, sans changer les PV ni les dégâts. Les 33 frames gelées, les 100 couleurs, le Sang Noir `#000000`, les 12 scripts, les cinq Rôdeurs de 45 PV, les deux invocations et le boss de 450 PV sont préservés. Le design global des Rôdeurs, les aplats très massifs du stage 3 et le rendu navigateur restent en attente de validation.
 
+## Révision du village, de la témoin et du chemin du moulin
+
+- **Distribution arbitrée par Ryan :** `village`, `house1`, `house2` et `house3` ne contiennent plus aucun Rôdeur. Trois rencontres de 45 PV sont placées dans `millPath` : `rodeur-path-1` à `(38, 64)`, `rodeur-path-2` à `(38, -2)` et `rodeur-path-3` à `(38, -120)`. Les deux Rôdeurs de `millExterior` sont conservés, soit cinq rencontres principales et deux invocations. Aucun kill ne devient requis.
+- **Progression :** l’ancien prérequis `house1Hit` est supprimé. La lanterne et la cachette de `house1` restent utilisables sans combattre. Le premier aggro d’un Rôdeur de `millPath` affiche une fois par partie le tutoriel facultatif de l’épée, adapté au clic PC ou au bouton tactile. Le message ne se répète pas lors d’un nouvel aggro dans la même partie.
+- **Scène de la témoin :** la façade existante de la maison d’indice `10`, variante `2`, porte une vraie porte animée. La porte mesurée est à `(-15.829, -7.5)` et son accès à `(-13.704, -7.5)`. L’ouverture dure `0,75 s`, l’observation `1,35 s`, le murmure `2,6 s`, la fermeture `0,18 s` et la révélation du corps `0,5 s`. Les textes immersifs reprennent exactement la scène arbitrée, sans voix et sans afficher la phrase analytique sur le « il ». Le claquement réutilise `playDoorSlam(1)`.
+- **Corps et dialogues préservés :** le corps utilise le cadavre existant de variante `1`, dont les pixels de Sang Noir restent `#000000`. Il n’ajoute ni cible, ni prompt, ni examen obligatoire. `door-shadow` reste à `(-3, -11)` avec son texte intact. Les sous-titres de la témoin sont non modaux et prévus pour PC, tactile, petits écrans et grandes subtilités.
+- **Animations procédurales :** la frame de marche des villageois extérieurs et intérieurs suit la distance réellement parcourue, avec un cycle de `1,6 m`, au lieu du seul temps écoulé. Le bobbing suit le même cycle. La respiration au repos est limitée à `0,008 m`. Une frame à `step = 0` fige position, frame, bobbing et distance, et l’option d’animation est appliquée à ces marches et à la respiration. Aucune frame native n’est redessinée.
+
+### Preuves logicielles de cette révision
+
+La suite ciblée passe **45/45** et ses **9/9 mutants** sont détectés par le contrôle attendu. La syntaxe passe **12/12**, le sound design **97/97** et l’entrée des fuyards **28/28**. La comparaison à la baseline préserve **36/36 assets communs**, les noyaux de frames et d’audio, les quatre blocs souris/dialogue, l’ordre des 12 scripts et **445 couleurs uniques avant comme après**. Sur les **52 blocs de cibles**, **49** sont strictement identiques et seuls `house1-lamp`, `house1-hide` et `house1-exit` changent, comme autorisé par le déplacement du tutoriel. Ces compteurs mesurent des périmètres distincts et ne sont pas additionnés.
+
+Les commandes et les rapports sont dans [le guide de test](../tests/village-moulin-20261228/README.md). Il s’agit de simulations Node et de comparaisons de fichiers, pas d’un vrai navigateur, de WebGL, d’une inspection visuelle réelle, de performances ou d’un playtest humain. Les anciens harnais R3/R4/R5 et `tests/test-mere-assets.js` ne sont pas réécrits ni présentés comme rejoués.
+
 ## Commandes tactiles
 
 - Joystick à gauche : se déplacer.
@@ -44,7 +58,7 @@ Vérifier le bouton **Mobile tactile**, le démarrage direct, le joystick, la ca
 3. **Mère vivante** : vérifier que sa tête ne touche plus le plafond et observer les deux mains qui frappent le sol. L’arène passe à 7 m, le boss reste à 4 × 5 m. `groundSlam` possède deux télégraphes, inflige 25 dégâts même pendant un saut, avec pose de 0,22 s et rayon de 0,88 m.
 4. **Mort et relique** : vérifier que le cadavre reste au sol, sans halo thoracique, et que `#heart-relic` est colorée et distincte du cadavre. La relique `digitizedRelic` fait 17 × 27 pixels, avec 222 pixels opaques et sept couleurs existantes.
 5. **Mode développement F3** : saisir une valeur de PV, quitter le champ puis cliquer **Appliquer**. Vérifier aussi Entrée, une valeur vide ou invalide sans effet, le bornage à `mission.getMaxHp()` et la mort à 0 PV. Le HTML conserve `max="125"`.
-6. **Fin du rite** : après la récompense, vérifier le fondu de 2,4 s, le maintien noir de 0,8 s et le retour au menu. La zone `exit`, `exit-path`/`exit-finish` et l’ancien tutoriel sont supprimés dans cette candidate. Ne pas tester une sortie du village ni un nouveau tutoriel.
+6. **Fin du rite** : après la récompense, vérifier le fondu de 2,4 s, le maintien noir de 0,8 s et le retour au menu. La zone `exit` et les zones `exit-path`/`exit-finish` restent supprimées dans cette candidate. Ne pas tester une sortie du village ; le tutoriel facultatif du chemin est décrit plus haut.
 
 **Aucun kill n’est requis pour les objectifs, clefs ou récompenses.** Les cinq PNJ de cette candidate peuvent néanmoins être tués, sans généraliser ce mécanisme aux autres missions. L’ancien fichier `LeFléauDuSangNoir.html` est une version partielle conservée séparément ; ne pas l’utiliser pour tester cette candidate.
 

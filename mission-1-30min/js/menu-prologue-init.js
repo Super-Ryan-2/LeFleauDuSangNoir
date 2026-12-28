@@ -10,6 +10,7 @@ function init() {
   const lanternStatus = byId("lantern-status");
   const attackWarning = byId("attack-warning");
   const combatMessage = byId("combat-message");
+  const witnessSubtitle = byId("witness-subtitle");
   const dialogueElement = byId("dialogue");
   const dialogueTitle = byId("dialogue-title");
   const dialogueText = byId("dialogue-text");
@@ -159,6 +160,7 @@ function init() {
   let playerHealth = 100;
   let stepDistance = 0;
   let combatMessageRemaining = 0;
+  let witnessSubtitleRemaining = 0;
   let lanternOn = true;
   let animationEnabled = true;
   let retroEnabled = true;
@@ -948,6 +950,25 @@ function init() {
     combatMessageRemaining = text ? duration : 0;
   }
 
+  function showWitnessSubtitle(text, duration = 0) {
+    witnessSubtitle.textContent = text;
+    witnessSubtitleRemaining = text ? duration : 0;
+    witnessSubtitle.classList.toggle("hidden", !text);
+  }
+
+  function updateWitnessSubtitle(step) {
+    if (witnessSubtitleRemaining <= 0) return;
+    witnessSubtitleRemaining = Math.max(0, witnessSubtitleRemaining - Math.max(0, step));
+    if (witnessSubtitleRemaining === 0) showWitnessSubtitle("");
+  }
+
+  function handleWitnessEvents(events) {
+    events.forEach((event) => {
+      if (event.type === "witnessSubtitle") showWitnessSubtitle(event.text, event.duration);
+      else if (event.type === "witnessSlam") playDoorSlam(1);
+    });
+  }
+
   function triggerDeath() {
     if (mode !== "playing") return;
     clearDevModeState();
@@ -960,6 +981,8 @@ function init() {
     clearInput();
     exitPointerLock();
     showCombatMessage("");
+    arrival.updateWitness(0, worldTime, false, false, animationEnabled);
+    showWitnessSubtitle("");
     syncScreens();
   }
 
@@ -996,7 +1019,11 @@ function init() {
     let confirmedHitDistance = Infinity;
     events.forEach((event) => {
       if (event.type === "alert" || event.type === "bossPhase") audio.playRodeurAlert(spatialAudioOptions(eventAudioPosition(event), 14));
-      else if (event.type === "telegraph" || event.type === "bossTelegraph") audio.playRodeurTelegraph(spatialAudioOptions(eventAudioPosition(event), 14));
+      else if (event.type === "pathRodeurTutorial") {
+        showCombatMessage(mobileMode
+          ? "FACULTATIF · TOUCHE LE RÔDEUR AVEC LE BOUTON ÉPÉE · AUCUN KILL REQUIS"
+          : "FACULTATIF · TOUCHE LE RÔDEUR AVEC L’ÉPÉE [CLIC] · AUCUN KILL REQUIS", 4.2);
+      } else if (event.type === "telegraph" || event.type === "bossTelegraph") audio.playRodeurTelegraph(spatialAudioOptions(eventAudioPosition(event), 14));
       else if (event.type === "attack") audio.playRodeurAttack(spatialAudioOptions(eventAudioPosition(event), 14));
       else if (event.type === "bossStrike") {
         audio.playRodeurAttack(spatialAudioOptions(eventAudioPosition(event), 14));
@@ -1061,7 +1088,7 @@ function init() {
       } else if (event.type === "dash") {
         audio.playStep(currentSurface);
       } else if (event.type === "hidden") {
-        showCombatMessage("CACHÉ · LES CRÉATURES PERDENT TA TRACE", 1.2);
+        showCombatMessage("CACHÉ · TA RESPIRATION SE CALME", 1.2);
       } else if (event.type === "unhidden") {
         showCombatMessage("TU SORS DE TA CACHETTE", 0.8);
       } else if (event.type === "chime") {
@@ -1270,6 +1297,7 @@ function init() {
     rodeurs.reset();
     attackWarning.classList.add("hidden");
     combatMessage.textContent = "";
+    showWitnessSubtitle("");
     updateHealthView();
   }
 
@@ -1342,7 +1370,7 @@ function init() {
     view.weaponRoot.visible = true;
     view.lanternMesh.visible = lanternOn;
     updatePlayer(0, 0);
-    arrival.update(0, 0);
+    arrival.update(0, 0, false, true, null, animationEnabled);
     arrival.updateInteriors(0, animationEnabled);
     interactions.update(0, animationEnabled);
     updateReticle(getCurrentInteraction());
@@ -1375,6 +1403,8 @@ function init() {
     clearInput();
     exitPointerLock();
     if (pauseReturnMode === "playing") started = false;
+    handleWitnessEvents(arrival.updateWitness(0, worldTime, false, false, animationEnabled));
+    showWitnessSubtitle("");
     pauseKicker.textContent = pauseReturnMode === "prologue" ? "Prologue interrompu" : "Pause";
     updateMissionHud();
     syncScreens();
@@ -2016,7 +2046,7 @@ function init() {
     const time = clock.elapsedTime;
     if (mode === "menu" || (mode === "options" && optionsReturnMode === "menu")) {
       updateMenuCamera(time);
-      arrival.update(step, time);
+      arrival.update(step, time, false, true, null, animationEnabled);
       interactions.update(time, animationEnabled);
       mission.update(0, time, { active: false, mode: "menu", timerActive: false, lanternOn, animationEnabled });
       mission.drainEvents();
@@ -2065,9 +2095,12 @@ function init() {
         worldTime,
         inVillage && worldRunning,
         inVillage,
-        worldRunning ? mission.getState().zone : null
+        worldRunning ? mission.getState().zone : null,
+        animationEnabled
       );
       if (inVillage && closedDoors > 0) playDoorSlam(closedDoors);
+      handleWitnessEvents(arrival.updateWitness(worldStep, worldTime, inVillage && timerActive, inVillage, animationEnabled));
+      updateWitnessSubtitle(timerActive ? worldStep : 0);
       arrival.updateInteriors(worldTime, animationEnabled, worldStep, worldRunning ? mission.getState().zone : null);
       if (inVillage) interactions.update(worldTime, animationEnabled, worldStep);
       updateReticle(getCurrentInteraction());

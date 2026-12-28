@@ -145,7 +145,7 @@ function createMission1System(scene, camera, options = {}) {
     const names = new Set([
       ...MISSION1_REQUIRED_FLAGS,
       ...MISSION1_OPTIONAL_FLAGS,
-      "arrived", "house1Hearth", "house1Lamp", "house1Hit", "lanternTutorial", "house1Hidden",
+      "arrived", "house1Hearth", "house1Lamp", "pathRodeurTutorialSeen", "lanternTutorial", "house1Hidden",
       "house2Table", "house2Window", "house2Door", "house2Barricade", "dollPicked",
       "house3Bed", "house3PoolApproach", "house3Pool", "house3Mark",
       "frescoRead", "registryRead", "chapelPews", "wellReflection",
@@ -1814,6 +1814,10 @@ function createMission1System(scene, camera, options = {}) {
         actor.state = "chase";
         facePlayer(actor);
         emit("alert", { id: actor.id });
+        if (actor.zone === "millPath" && actor.id.startsWith("rodeur-path-") && !flag("pathRodeurTutorialSeen")) {
+          setFlag("pathRodeurTutorialSeen");
+          emit("pathRodeurTutorial", { id: actor.id });
+        }
       }
     }
     if (actor.state === "chase") {
@@ -1942,7 +1946,6 @@ function createMission1System(scene, camera, options = {}) {
         onPurge: () => { actor.flash = 0; actor.recoil = 0; actor.mesh.rotation.x = 0; }
       });
       hit = true;
-      if (actor.id === "rodeur-house") setFlag("house1Hit");
       emit("hit", { id: actor.id, damage: PLAYER_SWORD_DAMAGE, hp: actor.hp, bloodStage: actor.bloodStage });
       if (actor.hp <= 0) {
         actor.state = "dead";
@@ -2152,7 +2155,7 @@ function createMission1System(scene, camera, options = {}) {
       emit("hidden", { id: target.id });
       return {
         id: `${target.id}-enter`,
-        pages: [m1Page("Cachette", "[ sous le lit, le Rôdeur perd ta trace. Ressors avec E lorsque tu es prêt ]")]
+        pages: [m1Page("Cachette", "[ sous le lit, ta respiration se calme. Ressors avec E lorsque tu es prêt ]")]
       };
     }
 

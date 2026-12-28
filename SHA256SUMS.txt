@@ -1,8 +1,8 @@
-965b3b0e189b3e4ab7a4ab23bba1a82f943e2cc89150202a69dbbde169330e2b  ./AGENTS.md
-7e36b295c2da7a3ea575b366fbf42e18512937a1ad870b9ed44a182bd49302da  ./LeFleauDuSangNoir-Mission1-30min.html
+8c66fdc854fd22cbe97258ad75d395c25ec169b1e3c92c8c1b21f9faa72a7628  ./AGENTS.md
+50f0b805929b33e539a33ee7eb4400ca76ee2b8431d9d85bf28fb5160246082c  ./LeFleauDuSangNoir-Mission1-30min.html
 77b61510496ee0e326ea46e6a16cdeb4507a1a17f6dc377b8e430ad5fb359247  ./LeFléauDuSangNoir.html
 1a042e1a271e3f16f2b82cb8add50264fddf49c9e95c68a605913f03bf6f5c4c  ./Mission 1/dialogue-villageois-aveugle.md
-19bee83ade0321fc4cdc04829615c0010a295b9c221829ed5f40ed0f0d058d32  ./README.md
+4c072a5f714428001f5f1a1acd5c7d1db1099384e2c6afaf70741fa2a0068d34  ./README.md
 b7de081fb281e2a689508e80cf7c4aa6908502e3773fb8a01fa63ced4da218c7  ./assets/audio/Gallia_Valmire_Music/GAL_M01_Valmire_Boss.wav
 4de7bdef76466387164db55f91c5015e6765609fdef61b7ee6ee0b24fed6f1d9  ./assets/audio/Gallia_Valmire_Music/GAL_M01_Valmire_Combat.wav
 201beb1a53d88dbe43859d5ca628eb0b3815acf78d51e582d862e3b68c4c5324  ./assets/audio/Gallia_Valmire_Music/GAL_M01_Valmire_Exploration.wav
@@ -54,23 +54,23 @@ f7a5c18e8305b2a649c3e1b4b340ee8bd74c5ec9b61095a2f0c7879a1a014268  ./assets/image
 61002fc09038f370a3c2f0fcc8b88a5fa3107df3a980f8b4da80bfc3969889fa  ./assets/images/References/04 - Sir Lucian - design validé.jpg
 61d2546d7edc0356117fbba7e3abdd9310e7352020b65d7f4b58a3caec5eea73  ./assets/images/References/mere-poses-ciblees-validees-20261227.svg
 73cd6f1b68284cb0158f1a5b01cf7cf6268eb9b8927cdf8ff1a48b0ad9265fc7  ./docs/DA-PIPELINE.md
-7b08e72bdeda4add46529dc828edd960bb2d41d084852fe44fd20d5b2bbdfb2c  ./docs/audit-synchronisation.md
-44994d8679ea0c42da120e477b8b961d8b6329010ac58b11e13120ed7dcb4a02  ./docs/bible-canonique.md
+ccfc52ddf59d37865240ac4f106c3666e4d496f01b2c6388ce7a8f3075468409  ./docs/audit-synchronisation.md
+1fe9d4d9490586e6d8f5dbc60af21e3775953b150df31043070afc366368c4de  ./docs/bible-canonique.md
 dddd9d7efac818bdcdb4412961dee71002fb87787dd3d230aac506311e6990f5  ./docs/da-manifest.json
 4c2ca584f9f266059c9a0a282e18d06f68003021225ed2700764014547c6c98a  ./docs/index-references-DA.md
 0152515ae10750bace0841ff0d4e39565135fd50f6d411f0d621cdd4800cddcc  ./docs/mission-1-30min-audit.md
 deebff2f72e57c76287c9d82a07007224bf82a44f6f26ac30c06df981fa4efc6  ./docs/mission-1-30min-validation.json
 bd1819d7e9860e94613cc3c1c0cd16f398675d9ef9a30b7620b4bb7a6f7cf147  ./docs/projet-gallia.md
 a0071e959736be4094e0bbfbed05fb03c390cad01280f351e5a8369aa41c66ca  ./docs/sources-images.md
-ce95b39361fb55a0db3248bd5cb75b65080de0cef3369e01c86e7e74a0d93b66  ./mission-1-30min/README.md
+d116f218a9e0813f69205e8b5bae3f43217521143ceaaf29262ff920b63b48ba  ./mission-1-30min/README.md
 7dddf7c5b8fd10ee654db8857d75d104b5557889aa5a91fc4ca545ea7c07062f  ./mission-1-30min/THREE-LICENSE.txt
-9d238f72d0ca6cc50112119a0c117a006360d39726674ed926bbaa8b456a19ad  ./mission-1-30min/css/menu-prologue-style.css
+b047e29cbd99e1d6939a865dad5a6cf149e7c4fa09d82da6fda828dd756eab48  ./mission-1-30min/css/menu-prologue-style.css
 a9d3ca4097413f1713de7958af7a2095c16271d9ea82cb1cd5dc24270bac59d8  ./mission-1-30min/css/pixel-font.css
-c09e197bebe17b64c50baee9cb9829fc0ab7146ba72322f54d31bb8e8c5174fb  ./mission-1-30min/js/arrival-system.js
+eb17fb8c35872e1dd9be16ead92fbd1daa23158522b7bf9071f1ac410a9b7a44  ./mission-1-30min/js/arrival-system.js
 22fe2353a718b8daff5a0fa06148f24e6df194e8a67edc0da826367466ad9103  ./mission-1-30min/js/audio-system.js
-bf8d8eb37fafc1a4761b7c0a116f7c1bce7b4173ce9b5e01c712af00c0a7fce3  ./mission-1-30min/js/menu-prologue-init.js
-f7199dfd5e242390e09f1261014c4118a4501af3ae65d2fb4ca1eda8a1819ccf  ./mission-1-30min/js/mission-1-content.js
-28004586f5ab2056a6764c869ec04eee931aabbc8a703bb3e910bc88de3cb158  ./mission-1-30min/js/mission-1-system.js
+c35aa887899d5c1b5c4b4240259436c11079e38a2217d923a6dbe8f162ebc6ca  ./mission-1-30min/js/menu-prologue-init.js
+0007398ba42f80d3a74862f4a01bc96518fc7fe649d3d3720786d6bf088ea6f7  ./mission-1-30min/js/mission-1-content.js
+25c55b8b498e5c3115cf82348b148c6848a7c1cc00dc75ec836e87bdb51ddfb7  ./mission-1-30min/js/mission-1-system.js
 aa3ff3f248c439b88eab8b82c47accd27d1e451085d00df38611526a7dc852db  ./mission-1-30min/js/prologue-draw.js
 934d0d5e43a8aa6246a057690f24bb9b799d794f688abc14e0344f4ef5fa0f00  ./mission-1-30min/js/prologue-frames.js
 f41f727dcfc81b1b225e6a5bcd93a6596be7a8d53c43f09c04298cfbaed434e0  ./mission-1-30min/js/rodeur-system.js
@@ -163,7 +163,7 @@ a46f630ca10c57c7ac311162b8b24a3bfc9a7bc180044dee03511429933fa95e  ./tests/r5/rep
 995eb0e446ccfb447030f5ac711721a0b7a12603d53649b4311f231e9da77700  ./tests/r5/test_assets.py
 a9aa41d785ef647b3d0ba76557f50f65fe94e8440f2e423bc8ad20ea5aa65f4d  ./tests/r5/test_hit_feedback.js
 5d148b0ea3f239674ad656e419d585d02de012d6023365bf55e1842b5ba5cbb8  ./tests/r5/test_runtime.js
-02174b01fe638ca59ab33e55859492858cd3c861c1fbf5f5f7f54dead3e999e6  ./tests/sound-design-20261228/test_sound_design.js
+b289e306e0e01e9e205f3ec0d3553034d10557c04bd4b5e4ef1c940a04214d87  ./tests/sound-design-20261228/test_sound_design.js
 8baaac5b93c637904c9b3bcf409f3b4f221c5457e2d5e03eab3d156a5aedbe2c  ./mission-4-cite-noire/js/world.js
 e19a872f8bcbbc7159bbc8fca6eb98386041b14c64da859952b004ed113ae044  ./mission-4-cite-noire/js/app.js
 e5d0ef93b7ae12843786af751edad0e1d38bcad6050b8135d1a29cef5f480fb9  ./mission-4-cite-noire/docs/da-manifest.json
@@ -199,3 +199,13 @@ c04bb5712ede8192b6b86ab6905653a1d8139101d30b4e61256c18d9a99272a9  ./tests/missio
 a27ed7240735c4f48ef1a8bdaee83b7b380bd69ad816ee4f872533ae8d0fa7d4  ./tests/mission-4/reports/current/test-shell.js.log
 b31134f2b001ccdd4a98b796c57da08c40d3dcdaefd18328e85cbe1e7a756cc8  ./tests/mission-4/reports/current/test-world.js.log
 a7cb2d72ad156cc657502ef9720b8449d7d6f63742d6fa0a88633ecc2217b927  ./docs/mission-4-cite-noire-validation.md
+372b9aea4f62b9f485455859754bd22b077d8a8410e0d205751b10c6bba180eb  ./tests/village-moulin-20261228/README.md
+3b3fccbce60e32ec4833ce892eeada709403c38a116959423406a5e18fd7c880  ./tests/village-moulin-20261228/countertests.py
+923f5822aa92c59d48668b13a20e846db41e878607736080cdefdc0af090ecd6  ./tests/village-moulin-20261228/preservation.py
+d68fa9f7f67e45253c25bf6ed50a65af24cd03350a44d8cff739e3d9ce6bd095  ./tests/village-moulin-20261228/reports/countertests.json
+6614886a44c241a7e5ea5feb7556c7a60f6051c6ab15d0446bf3586de90d19ca  ./tests/village-moulin-20261228/reports/door-entry.json
+053dbbf3785cf2b1a35abec19d20695fc3bc1e24b255b1d13e2dedb02c99758e  ./tests/village-moulin-20261228/reports/preservation.json
+5aeb7f9e5a06735a03366f6bb91d191c70bc7fcbc15ffc90103672dd1d419635  ./tests/village-moulin-20261228/reports/sound-design.json
+d4b1567ea268a7cb90928b2ffebbd8a9d8d6cd3f4cd2301f6f95983806b63c57  ./tests/village-moulin-20261228/reports/syntax.json
+7a35b887556f950496b2b9a8c113ce6b06ba34d70669bb35add3c384a4750af5  ./tests/village-moulin-20261228/reports/village-moulin.json
+f756b9e99de66dabc8bff6e43ce4e6f1bf7016bb60c1e7c5bf00aa0b036ea2a2  ./tests/village-moulin-20261228/test_village_moulin.js
