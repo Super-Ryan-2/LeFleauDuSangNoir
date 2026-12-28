@@ -311,15 +311,23 @@ test("le balayage de chaîne touche dans son arc et peut être contré", () => {
   assert.equal(state.player.hp, Core.PLAYER.maxHp);
 });
 
-test("le hachoir fait 30 dégâts au sol et le double saut l’évite", () => {
+test("le hachoir fait 30 dégâts au sol et seul le double saut suffisamment haut l’évite", () => {
   [1.05, 1.2].forEach((height) => {
-    const { boss } = activeBossController();
-    const position = Core.vec(0, height, -46);
-    const attack = boss.startAttack("cleaver", 0, Core.vec(0, 0, -46)).attack;
-    const impact = boss.impactEvent(attack, 1.1, position);
-    assert.equal(impact.hit, height <= 1.1, `hauteur ${height}`);
-    assert.equal(impact.attack.damage, 30);
+    [0, 1, 2].forEach((jumpsUsed) => {
+      const { boss } = activeBossController();
+      const position = Core.vec(0, height, -46);
+      const attack = boss.startAttack("cleaver", 0, Core.vec(0, 0, -46)).attack;
+      const impact = boss.impactEvent(attack, 1.1, position, null, { jumpsUsed });
+      const avoided = height > 1.1 && jumpsUsed >= 2;
+      assert.equal(impact.hit, !avoided, `hauteur ${height}, sauts ${jumpsUsed}`);
+      assert.equal(impact.attack.damage, 30);
+    });
   });
+  const { boss } = activeBossController();
+  const position = Core.vec(0, 1.2, -46);
+  boss.startAttack("cleaver", 0, position);
+  const single = boss.update(1.11, 1 / 60, position, { jumpsUsed: 1 }).find((event) => event.type === "boss-impact");
+  assert.equal(single.hit, true, "le runtime ne doit pas confondre hauteur et double saut");
 });
 
 test("une attaque impossible à contrer traverse une fenêtre de contre et inflige ses dégâts", () => {
@@ -335,15 +343,17 @@ test("une attaque impossible à contrer traverse une fenêtre de contre et infli
   assert.equal(state.player.hp, Core.PLAYER.maxHp - 30);
 });
 
-test("la charge suit une ligne et exige le double saut", () => {
+test("la charge suit une ligne et exige le double saut ou une esquive latérale", () => {
   const { boss } = activeBossController();
   const attack = boss.startAttack("charge", 0, Core.vec(0, 0, -40)).attack;
-  const ground = boss.impactEvent(attack, 0.8, Core.vec(0, 0, -44));
+  const ground = boss.impactEvent(attack, 0.8, Core.vec(0, 0, -44), null, { jumpsUsed: 0 });
   assert.equal(ground.hit, true);
   assert.equal(ground.attack.damage, 25);
-  const jumped = boss.impactEvent(attack, 0.8, Core.vec(0, 1.2, -44));
-  assert.equal(jumped.hit, false);
-  const side = boss.impactEvent(attack, 0.8, Core.vec(4, 0, -44));
+  const single = boss.impactEvent(attack, 0.8, Core.vec(0, 1.2, -44), null, { jumpsUsed: 1 });
+  assert.equal(single.hit, true, "un simple saut ne neutralise pas la charge");
+  const double = boss.impactEvent(attack, 0.8, Core.vec(0, 1.2, -44), null, { jumpsUsed: 2 });
+  assert.equal(double.hit, false);
+  const side = boss.impactEvent(attack, 0.8, Core.vec(4, 0, -44), null, { jumpsUsed: 0 });
   assert.equal(side.hit, false);
 });
 

@@ -90,6 +90,16 @@
     };
   }
 
+  function doubleJumpAvoids(attack, playerPosition, playerState) {
+    return Boolean(
+      attack.doubleJumpAvoid &&
+      playerPosition.y - attack.start.y > 1.1 &&
+      playerState &&
+      Number.isInteger(playerState.jumpsUsed) &&
+      playerState.jumpsUsed >= 2
+    );
+  }
+
   function isFrontal(enemy, origin) {
     const forward = Core.flatDirection(enemy.facing);
     const distance = Core.distance2D(enemy.position, origin);
@@ -185,19 +195,19 @@
       return this.startAttack(type, time, playerPosition);
     }
 
-    impactEvent(attack, time, playerPosition, forcedHit = null) {
+    impactEvent(attack, time, playerPosition, forcedHit = null, playerState = null) {
       let hit = false;
       let blockedByCover = false;
       if (forcedHit !== null) {
         hit = forcedHit;
       } else if (attack.shape === "ring") {
-        const verticalAvoid = attack.doubleJumpAvoid && playerPosition.y - attack.start.y > 1.1;
+        const verticalAvoid = doubleJumpAvoids(attack, playerPosition, playerState);
         hit = !verticalAvoid && Core.distance2D(playerPosition, attack.target) <= attack.radius;
       } else if (attack.shape === "arc") {
         hit = Core.inMeleeArc(attack.start, Core.yawTo(attack.start, attack.target), playerPosition, attack.range, attack.arc);
       } else if (attack.shape === "line") {
         blockedByCover = attack.cover && Core.lineBlockedByCover(attack.lineStart, attack.lineEnd, Content.ARENA.tables);
-        const verticalAvoid = attack.doubleJumpAvoid && playerPosition.y - attack.start.y > 1.1;
+        const verticalAvoid = doubleJumpAvoids(attack, playerPosition, playerState);
         hit = !blockedByCover && !verticalAvoid && pointSegmentDistance(playerPosition, attack.lineStart, attack.lineEnd) <= attack.width / 2 + 0.35;
       }
       attack.hitDone = true;
@@ -214,7 +224,7 @@
       };
     }
 
-    update(time, dt, playerPosition) {
+    update(time, dt, playerPosition, playerState = null) {
       const events = [];
       const boss = this.state.boss;
       if (!boss.active || boss.dead) return events;
@@ -238,7 +248,7 @@
           this.stateName = "active";
           events.push({ type: "boss-active", attack, time });
           if (attack.shape !== "line" || !attack.doubleJumpAvoid) {
-            events.push(this.impactEvent(attack, time, playerPosition));
+            events.push(this.impactEvent(attack, time, playerPosition, null, playerState));
           }
         }
         if (attack.stage === "active") {
@@ -254,9 +264,9 @@
             this.position.x = attack.lineStart.x + (attack.lineEnd.x - attack.lineStart.x) * progress;
             this.position.z = attack.lineStart.z + (attack.lineEnd.z - attack.lineStart.z) * progress;
             if (!attack.hitDone) {
-              const verticalAvoid = playerPosition.y - attack.start.y > 1.1;
+              const verticalAvoid = doubleJumpAvoids(attack, playerPosition, playerState);
               const hit = !verticalAvoid && pointSegmentDistance(playerPosition, previous, this.position) <= attack.width / 2 + 0.35;
-              if (hit) events.push(this.impactEvent(attack, time, playerPosition, true));
+              if (hit) events.push(this.impactEvent(attack, time, playerPosition, true, playerState));
             }
           }
           if (time >= attack.activeUntil) {
@@ -631,9 +641,9 @@
       return events;
     }
 
-    update(time, dt, playerPosition) {
+    update(time, dt, playerPosition, playerState = null) {
       const events = this.updateEnemies(time, dt, playerPosition);
-      events.push(...this.boss.update(time, dt, playerPosition));
+      events.push(...this.boss.update(time, dt, playerPosition, playerState));
       const fire = this.boss.updateFire(time, playerPosition);
       if (fire) events.push(fire);
       return events;
@@ -794,6 +804,7 @@
     createEnemy,
     pointSegmentDistance,
     extendedLine,
+    doubleJumpAvoids,
     isFrontal,
     BossController,
     Mission4Combat
