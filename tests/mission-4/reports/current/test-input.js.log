@@ -1,0 +1,98 @@
+PASS les commandes canoniques PC et les libellés français sont stables
+PASS un stockage absent, corrompu ou invalide retombe sur des commandes sûres
+PASS W est maintenu pour avancer mais ne produit pas d’à-coup d’action
+PASS une diagonale clavier est normalisée et les directions opposées s’annulent
+PASS saut, dash et soin sont des fronts : pas de répétition tant que la touche reste enfoncée
+PASS le premier clic capture le pointeur sans attaquer, puis les clics attaquent et parent
+PASS la souris ne tourne la caméra que pendant le gameplay avec pointer lock
+PASS le remappage clavier persiste et l’ancienne touche cesse d’agir
+PASS attribuer une touche déjà utilisée échange les deux commandes sans doublon
+PASS Échap annule un remappage et le clic droit peut être réassigné par échange
+PASS une erreur d’écriture du stockage ne casse jamais la saisie
+PASS la manette applique deadzone, mouvement normalisé et caméra proportionnelle au temps
+PASS les boutons manette sont des fronts et B reste utilisable comme retour hors gameplay
+PASS la croix et le stick navigent sans déclencher la lanterne ; le stick ne répète pas
+PASS une déconnexion puis reconnexion ne perd pas le premier front de bouton
+PASS le tactile ne demande jamais de pointer lock et ignore les boutons hors gameplay
+PASS le joystick est borné, normalisé et revient exactement au centre au relâchement
+PASS quatre contacts simultanés déplacent, regardent, attaquent et parent sans se voler la capture
+PASS un second pointeur caméra est ignoré puis accepté après annulation du premier
+PASS pause, dialogue et reset libèrent touches, joystick, caméra et boutons sans entrée fantôme
+PASS une perte de focus fenêtre efface les touches maintenues
+PASS passer au tactile sort du pointer lock et notifie le changement de mode
+PASS les codes non assignés restent disponibles pour les menus et les raccourcis de diagnostic
+PASS detach supprime tous les écouteurs et libère les captures sans fuite
+PASS aucune dépendance réseau ou aléatoire dans le module de saisie
+{
+  "suite": "mission-4-input",
+  "passed": 25,
+  "failed": 0,
+  "total": 25,
+  "mode": "PASS_SOFTWARE_ONLY",
+  "proof": {
+    "checks": {
+      "defaults": {
+        "forward": [
+          "KeyW"
+        ],
+        "back": [
+          "KeyS"
+        ],
+        "left": [
+          "KeyA"
+        ],
+        "right": [
+          "KeyD"
+        ],
+        "attack": [
+          "Mouse0"
+        ],
+        "parry": [
+          "Mouse2"
+        ],
+        "dash": [
+          "ShiftLeft"
+        ],
+        "jump": [
+          "Space"
+        ],
+        "heal": [
+          "KeyR"
+        ],
+        "interact": [
+          "KeyE"
+        ],
+        "lantern": [
+          "KeyF"
+        ],
+        "pause": [
+          "Escape"
+        ],
+        "journal": [
+          "KeyJ"
+        ]
+      },
+      "normalizedDiagonal": {
+        "forward": 0.7071067811865475,
+        "right": 0.7071067811865475,
+        "length": 1
+      },
+      "remapPersistence": [
+        "KeyQ"
+      ],
+      "multiTouch": {
+        "forward": 1,
+        "lookDX": 35,
+        "lookDY": -25,
+        "captures": 4,
+        "actions": [
+          "attack",
+          "parry"
+        ]
+      }
+    },
+    "bindingsKey": "lefleau.mission4.bindings.v1"
+  }
+}
+(node:11606) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)

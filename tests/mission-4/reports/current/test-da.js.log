@@ -1,0 +1,25 @@
+PASS la planche et le manifeste sont générés depuis les textures instanciées
+PASS les 24 familles de textures sont déclarées et instanciées
+PASS les géométries sont déclarées séparément des 24 textures avec leurs sources
+PASS chaque texture utilise NearestFilter, aucun mipmap et son raster natif
+PASS chaque pixel opaque appartient à la palette de sa famille
+PASS le Sang Noir des flaques et particules est strictement #000000
+PASS aucune couleur de palette mission 4 n’est nouvelle par rapport au manifeste commun
+PASS Bayer 4×4 produit un motif ordonné périodique et non aléatoire
+PASS deux builds indépendants produisent des pixels strictement identiques
+PASS le cache mutualise les textures sans redessiner
+PASS les fabriques ne contournent ni px ni le déterminisme
+PASS le manifeste publié porte les empreintes des sources exactes
+PASS Three.js r128 et sa licence MIT sont présents localement
+{
+  "suite": "mission-4-da",
+  "passed": 13,
+  "failed": 0,
+  "total": 13,
+  "textures": 24,
+  "geometryAssets": 10,
+  "operations": 19644,
+  "mode": "PASS_SOFTWARE_ONLY"
+}
+(node:11567) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)

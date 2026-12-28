@@ -1,0 +1,32 @@
+(node:11645) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS l’initialisation affiche le menu sans activer le gameplay ni l’audio
+PASS une frame de menu échantillonne une seule saisie et anime seulement la caméra
+PASS une nouvelle partie démarre, sauvegarde, capture la souris et purge les actions de menu
+PASS une sauvegarde existante impose une confirmation avant écrasement
+PASS continuer recharge les valeurs valides et refuse une sauvegarde corrompue
+PASS Échap met en pause, fige le temps et reprend sans double toggle
+PASS une perte inattendue du pointer lock pause et avale le prochain Échap
+PASS une sortie volontaire du pointer lock ne pause pas une seconde fois
+PASS le journal s’ouvre, relit une entrée et rend au gameplay
+PASS les dialogues avancent, navigent parmi les choix et appliquent le choix
+PASS la mort affiche l’écran dédié et le respawn réinitialise la session visuelle
+PASS la fin affiche les statistiques puis retourne au menu
+PASS les options sont bornées, appliquées à la caméra et persistées
+PASS le remappage capture une vraie touche, résout les conflits et persiste les commandes
+PASS le mode tactile persiste, affiche les contrôles et transmet attaque et pause
+PASS le déblocage audio est unique et applique les réglages et l’état musical
+PASS le rite audio n’est joué qu’une fois et les événements sont consommés une fois
+PASS F3, visibilité et perte de contexte ont des comportements distincts
+PASS une erreur de rendu arrête la boucle et affiche une erreur sans la masquer
+PASS resetVisualSession ne resynchronise pas aveuglément à chaque frame
+PASS createBrowserApplication borne le pixel ratio et attache la caméra à la scène
+PASS le respawn réinitialise le vrai monde Three.js, Rovan, les particules et la vue première personne
+PASS DomInterface active les boutons dont le handler est une fonction
+{
+  "suite": "mission-4-application",
+  "passed": 23,
+  "failed": 0,
+  "total": 23,
+  "mode": "PASS_SOFTWARE_ONLY"
+}

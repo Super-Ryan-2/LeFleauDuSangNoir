@@ -1,0 +1,27 @@
+(node:11619) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS le transport à 143 BPM partage une boucle de 64 pas et des fondus de 1,8 s
+PASS aucun contexte ni nœud n’est créé avant le geste utilisateur
+PASS le graphe sépare musique, effets, ambiance, compression et mode mono
+PASS les réglages invalides sont ignorés et les curseurs bornés
+PASS le séquenceur avance, boucle après 64 pas et reste déterministe
+PASS une transition ne réinitialise ni le pas ni l’horloge et n’est pas dupliquée
+PASS exploration, combat et boss ont des patterns distincts sur le même motif
+PASS le rite est une pièce unique de huit secondes sans voix puis rend le transport
+PASS les pas sont espacés de 1,45 m avec deux variantes par surface
+PASS une surface inconnue utilise la pierre sans introduire de béton implicite
+PASS les cues monde sont spatialisés et le listener suit position et yaw
+PASS un coup manqué ne produit aucun impact, un coup confirmé en produit un
+PASS chaque télégraphe possède un double signal distinct pour contrer ou esquiver
+PASS l’ambiance coupe le vent intérieur et attenue le feu avec la distance
+PASS deux contextes produisent le même bruit et le même séquencement
+PASS couper puis rétablir le son ne réinitialise pas la boucle
+PASS le module ne contient ni voix, ni réseau, ni hasard non déterministe
+PASS dispose arrête les sources et ferme seulement le contexte possédé
+{
+  "suite": "mission-4-audio",
+  "passed": 18,
+  "failed": 0,
+  "total": 18,
+  "mode": "PASS_SOFTWARE_ONLY"
+}

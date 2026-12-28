@@ -1,0 +1,80 @@
+{
+  "suites": [
+    {
+      "suite": "mission-4-core-content",
+      "passed": 35,
+      "failed": 0,
+      "total": 35,
+      "mode": "PASS_SOFTWARE_ONLY"
+    },
+    {
+      "suite": "mission-4-combat",
+      "passed": 29,
+      "failed": 0,
+      "total": 29,
+      "mode": "PASS_SOFTWARE_ONLY"
+    },
+    {
+      "suite": "mission-4-da",
+      "passed": 13,
+      "failed": 0,
+      "total": 13,
+      "mode": "PASS_SOFTWARE_ONLY"
+    },
+    {
+      "suite": "mission-4-entities",
+      "passed": 21,
+      "failed": 0,
+      "total": 21,
+      "mode": "PASS_SOFTWARE_ONLY"
+    },
+    {
+      "suite": "mission-4-game",
+      "passed": 24,
+      "failed": 0,
+      "total": 24,
+      "mode": "PASS_SOFTWARE_ONLY"
+    },
+    {
+      "suite": "mission-4-input",
+      "passed": 25,
+      "failed": 0,
+      "total": 25,
+      "mode": "PASS_SOFTWARE_ONLY"
+    },
+    {
+      "suite": "mission-4-audio",
+      "passed": 18,
+      "failed": 0,
+      "total": 18,
+      "mode": "PASS_SOFTWARE_ONLY"
+    },
+    {
+      "suite": "mission-4-world",
+      "passed": 20,
+      "failed": 0,
+      "total": 20,
+      "mode": "PASS_SOFTWARE_ONLY"
+    },
+    {
+      "suite": "mission-4-application",
+      "passed": 23,
+      "failed": 0,
+      "total": 23,
+      "mode": "PASS_SOFTWARE_ONLY"
+    },
+    {
+      "suite": "mission-4-shell",
+      "passed": 11,
+      "failed": 0,
+      "total": 11,
+      "mode": "PASS_SOFTWARE_ONLY"
+    }
+  ],
+  "totals": {
+    "passed": 219,
+    "failed": 0,
+    "total": 219
+  },
+  "allSoftwareOnly": true
+}

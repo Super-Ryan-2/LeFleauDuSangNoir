@@ -1,0 +1,58 @@
+Campaign: bash tests/mission-4/run-all.sh
+PASS syntax mission-4-cite-noire/js/app.js
+PASS syntax mission-4-cite-noire/js/audio.js
+PASS syntax mission-4-cite-noire/js/bootstrap.js
+PASS syntax mission-4-cite-noire/js/combat.js
+PASS syntax mission-4-cite-noire/js/content.js
+PASS syntax mission-4-cite-noire/js/core.js
+PASS syntax mission-4-cite-noire/js/da.js
+PASS syntax mission-4-cite-noire/js/entities.js
+PASS syntax mission-4-cite-noire/js/game.js
+PASS syntax mission-4-cite-noire/js/input.js
+PASS syntax mission-4-cite-noire/js/textures.js
+PASS syntax mission-4-cite-noire/js/world.js
+PASS syntax tests/mission-4/helpers/fake-canvas.js
+PASS syntax tests/mission-4/helpers/fake-input-dom.js
+PASS syntax tests/mission-4/helpers/fake-web-audio.js
+PASS syntax tests/mission-4/test-app.js
+PASS syntax tests/mission-4/test-audio.js
+PASS syntax tests/mission-4/test-combat.js
+PASS syntax tests/mission-4/test-core-content.js
+PASS syntax tests/mission-4/test-da.js
+PASS syntax tests/mission-4/test-entities.js
+PASS syntax tests/mission-4/test-game.js
+PASS syntax tests/mission-4/test-input.js
+PASS syntax tests/mission-4/test-shell.js
+PASS syntax tests/mission-4/test-world.js
+
+===== node tests/mission-4/test-core-content.js =====
+PASS suite test-core-content.js
+
+===== node tests/mission-4/test-combat.js =====
+PASS suite test-combat.js
+
+===== node tests/mission-4/test-da.js =====
+PASS suite test-da.js
+
+===== node tests/mission-4/test-entities.js =====
+PASS suite test-entities.js
+
+===== node tests/mission-4/test-game.js =====
+PASS suite test-game.js
+
+===== node tests/mission-4/test-input.js =====
+PASS suite test-input.js
+
+===== node tests/mission-4/test-audio.js =====
+PASS suite test-audio.js
+
+===== node tests/mission-4/test-world.js =====
+PASS suite test-world.js
+
+===== node tests/mission-4/test-app.js =====
+PASS suite test-app.js
+
+===== node tests/mission-4/test-shell.js =====
+PASS suite test-shell.js
+
+Campaign status: 0

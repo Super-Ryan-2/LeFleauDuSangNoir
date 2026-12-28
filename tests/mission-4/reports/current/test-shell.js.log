@@ -1,0 +1,27 @@
+PASS le document français a une CSP locale qui interdit toute connexion réseau
+PASS les treize scripts classiques sont locaux, dans le bon ordre et sans script inline
+PASS chaque script, y compris Three.js et le bootstrap, compile comme JavaScript classique
+PASS tous les identifiants requis par le contrôleur existent une seule fois
+PASS les ressources CSS et les labels sont locaux et cohérents
+PASS les boutons ont un type explicite et les écrans secondaires sont masqués au départ
+PASS les neuf actions tactiles correspondent exactement aux saisies et au journal
+PASS les quatre quartiers et leurs états sont présents sans objectif supplémentaire
+PASS la palette CSS reutilise uniquement les couleurs du monde et le Sang Noir reste #000000
+PASS le CSS est structurellement équilibré et couvre mobile, safe-areas et confort
+PASS le contrôleur et le bootstrap n’introduisent ni réseau ni confirmation native
+{
+  "suite": "mission-4-shell",
+  "passed": 11,
+  "failed": 0,
+  "total": 11,
+  "mode": "PASS_SOFTWARE_ONLY",
+  "proof": {
+    "scripts": 13,
+    "ids": 99,
+    "requiredIds": 91,
+    "touchActions": 9,
+    "paletteColors": 19
+  }
+}
+(node:11658) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)

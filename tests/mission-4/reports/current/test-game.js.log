@@ -1,0 +1,85 @@
+PASS nouvelle partie, pas fixe et accumulator ne font pas avancer le menu
+PASS déplacement diagonal normalisé et regard borné
+PASS le rayon joueur de 0,35 m bloque les bâtiments sans traversée
+PASS dash de exactement 7 m, sans attaque pendant le dash et invulnérabilité canonique
+PASS saut, double saut, absence de triple saut et atterrissage
+PASS coyote time et buffer de saut restent jouables
+PASS le dernier toit à +3 m est atteignable par le vrai double saut
+PASS soin unique, puis soin interrompu sans consommer de fiole
+PASS parade ennemie, étourdissement du contrôleur et contre à 40 dégâts
+PASS les crocs rouvrent le Nœud après expiration et étourdissent aussi le Boucher
+PASS les quatre objectifs sont jouables dans plusieurs ordres libres avec sauvegarde
+PASS Rovan utilise le dialogue verbatim à choix, fuit et ne devient jamais une cible
+PASS porte de l’abattoir : verrous explicites puis entrée et checkpoint
+PASS mort hors boss, mort pendant le boss et chute sous le monde
+PASS pause, journal et dialogues figent le monde et restaurent le bon mode
+PASS lecture facultative sans sauvegarde sauvage et rejeu depuis le journal
+PASS chargement invalide, options persistantes et spawns conservés après reset
+PASS rite canonique avant récompense, Combo de Sang et checkpoint de la citerne
+PASS trois pantins sûrs enregistrent les trois temps sans dégâts ni kill
+PASS sortie déverrouillée par les toits puis fin sans kill normal et rechargement complet
+PASS HUD, surfaces et consommation du mouvement alimentent l’interface et l’audio
+PASS vues injectées : caméra first-person, options de confort et session-reset sans doublon
+PASS intégration Three.js réelle : monde, entités, caméra et runtime synchronisés sous Node
+PASS aucune dépendance réseau ni hasard non déterministe dans le runtime
+{
+  "suite": "mission-4-game",
+  "passed": 24,
+  "failed": 0,
+  "total": 24,
+  "mode": "PASS_SOFTWARE_ONLY",
+  "proof": {
+    "orders": [
+      "caserne>aqueduc>marche>cathedrale",
+      "cathedrale>marche>aqueduc>caserne",
+      "aqueduc>cathedrale>caserne>marche",
+      "marche>caserne>cathedrale>aqueduc"
+    ],
+    "checks": {
+      "dashDistance": 7.000000000000057,
+      "finalJump": {
+        "maxY": 9,
+        "doubled": true,
+        "position": {
+          "x": -0.48666666666666636,
+          "y": 9,
+          "z": 18
+        },
+        "grounded": true,
+        "ground": {
+          "y": 9,
+          "type": "roof",
+          "id": "sortie-double-saut"
+        }
+      },
+      "three": {
+        "world": {
+          "meshes": 429,
+          "triangles": 155496,
+          "points": 2,
+          "instances": 836,
+          "logicalIds": 147,
+          "textures": 24,
+          "batches": 27,
+          "hiddenBatchSources": 4919
+        },
+        "entities": {
+          "actors": 36,
+          "meshes": 997,
+          "triangles": 30126,
+          "points": 2,
+          "telegraphs": 36,
+          "protectedActors": 10,
+          "firstPersonMeshes": 23
+        },
+        "camera": [
+          19,
+          1.62,
+          -19
+        ]
+      }
+    }
+  }
+}
+(node:11593) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)

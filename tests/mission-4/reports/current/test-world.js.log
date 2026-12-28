@@ -1,0 +1,39 @@
+PASS la scène réelle Three.js s’instancie avec les 24 textures et des géométries finies
+PASS tous les identifiants spatiaux critiques ont une représentation logique
+PASS chaque plateforme visible est à la hauteur de sa surface logique
+PASS chaque rampe visible épouse la fonction de hauteur logique
+PASS les toits accessibles n’ont pas de pignon traversant et les autres ont deux pans
+PASS le batching statique préserve les bounds world-space de chaque matériau
+PASS aucun objet dynamique n’a été figé dans un batch statique
+PASS l’état initial masque les récompenses et ferme les passages
+PASS les objectifs ouvrent exactement les états visibles et physiques associés
+PASS la phase 2 abaisse les crocs sans détacher leurs chaînes et allume six zones
+PASS les gouttes du Sang Noir descendent puis recommencent cycliquement en haut
+PASS le rite retire toutes les flaques et ouvre la sortie sans éteindre le feu du marché
+PASS les grilles sont ajourées et ne contiennent pas leur ancien bloc plein
+PASS les affiches, la clef, la page, les fioles et la relique ont des contacts cohérents
+PASS le Sang Noir utilise uniquement la texture stricte et la couleur noire du canonical
+PASS les 77 animations ajoutées restent finies et les étoiles sont instanciées
+PASS les étagères, bougies, rouleaux, flux et enseignes ont des supports explicites
+PASS les détails décoratifs ajoutés ont des contacts physiques explicites
+PASS deux constructions et synchronisations produisent le même état logique
+PASS le monde ne charge aucun réseau et n’utilise aucun hasard non déterministe
+{
+  "suite": "mission-4-world",
+  "passed": 20,
+  "failed": 0,
+  "total": 20,
+  "stats": {
+    "meshes": 411,
+    "triangles": 155122,
+    "points": 2,
+    "instances": 836,
+    "logicalIds": 147,
+    "textures": 24,
+    "batches": 27,
+    "hiddenBatchSources": 4919
+  },
+  "mode": "PASS_SOFTWARE_ONLY"
+}
+(node:11632) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
