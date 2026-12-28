@@ -1,5 +1,18 @@
 Ce dossier contient le jeu LeFléauDuSangNoir et ses documents de développement dans l’univers de Gallia. Commence par `AGENTS.md`, puis lis `docs/projet-gallia.md`, `docs/bible-canonique.md` et `docs/audit-synchronisation.md`. Pour tout travail sur un asset, lis aussi `docs/DA-PIPELINE.md` et `docs/da-manifest.json`.
 
+## Mission 4 : La Cité-Noire
+
+- [Ouvrir la mission 4 sur GitHub Pages](https://super-ryan-2.github.io/LeFleauDuSangNoir/LeFleauDuSangNoir-Mission4-Cite-Noire.html).
+- Runtime du décor et contrôleur applicatif : [`d26b106`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/d26b1066a294735d0336f3ef23b503fa0d2bf856).
+- Coquille jouable PC, manette et tactile : [`0bdd27b`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/0bdd27b2add9f0c531e9b702b5056bdb7dbf3df9).
+- [Rapport de preuve et audit des 19 contrôles](docs/mission-4-cite-noire-validation.md).
+
+La page assemble les quatre quartiers, les objectifs libres, Rovan, le Boucher de la Cité-Noire, le Nœud de chair, le rite, le Combo de Sang, la sortie par les toits, les sauvegardes et les commandes PC, manette et tactiles. Le décor Three.js ajoute notamment des colombages, descentes de gouttière, chaînes, enseignes, étagères, bougies, rouleaux, grilles ajourées, flaques et débris immersés, avec contacts logiciels contrôlés.
+
+À la construction, le monde compte **429 meshes**, **155 496 triangles**, **836 instances**, **147 identifiants logiques**, **24 textures procédurales** et **27 batches** ; après synchronisation, il compte **411 meshes** et **155 122 triangles**. Les entités comptent **36 acteurs**, **997 meshes** et **30 126 triangles**. Ces mesures décrivent la géométrie instanciée sous Node, pas les performances GPU.
+
+La campagne `bash tests/mission-4/run-all.sh` passe **25/25 vérifications syntaxiques** et **219/219 contrôles logiciels** dans dix suites, sans échec. Ces compteurs sont distincts des **19 méta-contrôles** du rapport d’audit. DOM, Canvas, WebGL et Web Audio sont simulés : aucun vrai navigateur, rendu GPU, pointer lock physique, tactile réel, écoute réelle ou playtest humain n’est revendiqué. Le statut de déploiement Pages et les comparaisons des fichiers servis sont consignés dans le rapport.
+
 ## État courant au 24 décembre 2026
 
 Les six commits runtime de cette passe sont :
