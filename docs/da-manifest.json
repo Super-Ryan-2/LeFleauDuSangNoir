@@ -5886,6 +5886,34 @@
           "mission-1-30min/js/mission-1-system.js"
         ],
         "footsteps": "Un pas tous les 1,45 m, deux variantes alternées et surface fournie par mission.getAudioSurface(next). Le mapping est contrôlé par raycasting descendant sur 19 points de la scène complète : road-cobbles correspond à stone et ground-mud à mud, sans modification des textures.",
+        "stepMix": {
+          "schema": "gallia-step-mix-analysis-v1",
+          "method": "Moyenne arithmétique du RMS des deux variantes, alignement sur la pierre, calcul logiciel sans écoute",
+          "referenceSurface": "stone",
+          "previousSampleGain": 0.72,
+          "sampleBaseGain": 0.36,
+          "surfaceTrim": {
+            "grass": 0.965,
+            "mud": 0.724,
+            "stone": 1,
+            "wood": 1.04,
+            "ash": 1.158
+          },
+          "finalSampleGain": {
+            "grass": 0.3474,
+            "mud": 0.26064,
+            "stone": 0.36,
+            "wood": 0.3744,
+            "ash": 0.41688
+          },
+          "fallbackMultiplier": 0.5,
+          "fallbackNoisePeak": 0.055,
+          "fallbackTonePeak": 0.045,
+          "otherEffectGainsChanged": false,
+          "busGainsChanged": false,
+          "audioAssetsChanged": false,
+          "realListening": false
+        },
         "ambience": "Vent coupé dans les intérieurs ; feu et crépitements attenués par distance, avec panoramique et niveau réduit pour les bougies.",
         "events": "Épée, impact confirmé, alerte, télégraphe, attaque et respiration des Rôdeurs spatialisés ; trois cris au déclencheur unique d’arrivée dans le village.",
         "fireSources": {

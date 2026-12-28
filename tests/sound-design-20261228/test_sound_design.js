@@ -8,6 +8,7 @@ const { createHarness } = require('../r5/runtime-harness.js');
 
 const ROOT = path.resolve(__dirname, '../..');
 const AUDIO_SOURCE = fs.readFileSync(path.join(ROOT, 'mission-1-30min/js/audio-system.js'), 'utf8');
+const STEP_MIX = { grass: 0.3474, mud: 0.26064, stone: 0.36, wood: 0.3744, ash: 0.41688 };
 const checks = [];
 let currentGroup = 'general';
 
@@ -178,6 +179,12 @@ function latestPlaybackChain(harness) {
   return { source, sampleGain, spatialGain, panner };
 }
 
+function proceduralRampPeaks(harness) {
+  return harness.sandbox.context.nodes
+    .filter((node) => node.kind === 'gain')
+    .flatMap((node) => node.gain.events.filter((event) => event[0] === 'ramp').map((event) => event[1]));
+}
+
 async function testReadyPack() {
   group('chargement et gesture');
   const h = createAudioHarness();
@@ -205,6 +212,8 @@ async function testOneShots(h) {
     h.audio.playStep(surface);
     const state = h.audio.getState();
     check(`deux variantes ${surface}`, (state.counts[`sample:step-${surface}-1`] || 0) === 1 && (state.counts[`sample:step-${surface}-0`] || 0) === 1 && state.lastSurface === surface, state.counts);
+    const chain = latestPlaybackChain(h);
+    check(`gain réduit et équilibré ${surface}`, chain && near(chain.sampleGain.gain.value, STEP_MIX[surface]), { expected: STEP_MIX[surface], actual: chain && chain.sampleGain.gain.value });
   }
   h.audio.playStep('unknown');
   check('surface inconnue repli boue', (h.audio.getState().counts['sample:step-mud-1'] || 0) === 2, h.audio.getState().counts);
@@ -212,9 +221,12 @@ async function testOneShots(h) {
   group('épée et spatialisation');
   h.audio.playSword();
   check('whoosh sample', (h.audio.getState().counts['sample:sword-whoosh'] || 0) === 1, h.audio.getState().counts);
+  const swordChain = latestPlaybackChain(h);
+  check('gain épée hors pas inchangé', swordChain && near(swordChain.sampleGain.gain.value, 0.55), swordChain && swordChain.sampleGain.gain.value);
   h.audio.playImpact({ distance: 6, pan: 0.5, maxDistance: 12 });
   const chain = latestPlaybackChain(h);
   check('impact sample', (h.audio.getState().counts['sample:sword-impact'] || 0) === 1, h.audio.getState().counts);
+  check('gain impact hors pas inchangé', chain && near(chain.sampleGain.gain.value, 0.65), chain && chain.sampleGain.gain.value);
   check('atténuation quadratique et panoramique', chain && near(chain.spatialGain.gain.value, 0.25) && chain.panner.kind === 'stereo-panner' && near(chain.panner.pan.value, 0.5), chain && { gain: chain.spatialGain.gain.value, pan: chain.panner.pan.value });
   const sourcesBeforeSilence = decodedSources(h).length;
   h.audio.playImpact({ distance: 12, maxDistance: 12 });
@@ -275,6 +287,8 @@ async function testFallbacks() {
   corrupted.audio.playStep('grass');
   corrupted.audio.playStep('grass');
   check('asset corrompu utilise le repli procédural', (corrupted.audio.getState().counts['fallback:step-grass-0'] || 0) === 1 && !corrupted.audio.getState().counts['sample:step-grass-0'], corrupted.audio.getState().counts);
+  const fallbackPeaks = proceduralRampPeaks(corrupted);
+  check('repli des pas réduit de moitié', fallbackPeaks.includes(0.055) && fallbackPeaks.includes(0.045) && !fallbackPeaks.includes(0.11) && !fallbackPeaks.includes(0.09), fallbackPeaks);
 
   const manifestFailure = createAudioHarness({ manifestFailure: true });
   manifestFailure.audio.ensure();
@@ -450,7 +464,7 @@ async function main() {
   const passed = checks.filter((entry) => entry.status === 'PASS').length;
   const failed = checks.length - passed;
   const report = {
-    schema: 'gallia-sound-design-test-v2',
+    schema: 'gallia-sound-design-test-v3',
     revision: '2026-12-28-SOUND-DESIGN-2',
     softwareOnly: true,
     realBrowser: false,

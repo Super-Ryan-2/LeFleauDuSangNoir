@@ -4,6 +4,12 @@
 function createAudioSystem() {
   const SFX_BASE = "assets/audio/Gallia_Valmire_SFX/";
   const SURFACES = ["grass", "mud", "stone", "wood", "ash"];
+  // Mix logiciel calculé sur le RMS moyen des deux variantes, avec la pierre
+  // comme référence. Les samples et les autres effets restent inchangés ;
+  // l’équilibre perceptuel doit encore être validé par une écoute réelle.
+  const STEP_SAMPLE_GAIN = 0.36;
+  const STEP_FALLBACK_MULTIPLIER = 0.5;
+  const STEP_SURFACE_TRIM = Object.freeze({ grass: 0.965, mud: 0.724, stone: 1, wood: 1.04, ash: 1.158 });
   let context = null;
   let masterGain = null;
   let effectsGain = null;
@@ -393,10 +399,11 @@ function createAudioSystem() {
     const key = `step-${normalized}-${stepFlip}`;
     const input = spatialInput(settings, 0);
     if (!input) return;
-    if (playSample(key, input, 0.72, settings.delay)) return;
+    const sampleGain = STEP_SAMPLE_GAIN * STEP_SURFACE_TRIM[normalized];
+    if (playSample(key, input, sampleGain, settings.delay)) return;
     count(`fallback:${key}`);
-    noiseBurst({ duration: 0.11, peak: 0.11, from: stepFlip ? 430 : 360, to: 110, offset: stepFlip ? 0.31 : 0.77, destination: input, delay: settings.delay || 0 });
-    tone({ type: "sine", from: stepFlip ? 88 : 76, to: 42, duration: 0.12, peak: 0.09, destination: input, delay: settings.delay || 0 });
+    noiseBurst({ duration: 0.11, peak: 0.11 * STEP_FALLBACK_MULTIPLIER, from: stepFlip ? 430 : 360, to: 110, offset: stepFlip ? 0.31 : 0.77, destination: input, delay: settings.delay || 0 });
+    tone({ type: "sine", from: stepFlip ? 88 : 76, to: 42, duration: 0.12, peak: 0.09 * STEP_FALLBACK_MULTIPLIER, destination: input, delay: settings.delay || 0 });
   }
 
   function playSword(options = {}) {
