@@ -8,7 +8,10 @@ const THREE = require("../../mission-4-cite-noire/vendor/three.r128.min.js");
 const DA = require("../../mission-4-cite-noire/js/da.js");
 const Textures = require("../../mission-4-cite-noire/js/textures.js");
 const World = require("../../mission-4-cite-noire/js/world.js");
+const Entities = require("../../mission-4-cite-noire/js/entities.js");
 const { FakeCanvas, createFakeDocument, encodePNG, hexPixel, parseColor } = require("./helpers/fake-canvas.js");
+
+const GEOMETRY_ASSETS = [...World.GEOMETRY_ASSETS, ...Entities.GEOMETRY_ASSETS];
 
 const ROOT = path.join(__dirname, "../..");
 const MODULE = path.join(ROOT, "mission-4-cite-noire");
@@ -144,6 +147,7 @@ test("la planche et le manifeste sont générés depuis les textures instanciée
     "js/da.js": fileSHA("js/da.js"),
     "js/textures.js": fileSHA("js/textures.js"),
     "js/world.js": fileSHA("js/world.js"),
+    "js/entities.js": fileSHA("js/entities.js"),
     "vendor/three.r128.min.js": fileSHA("vendor/three.r128.min.js"),
     "vendor/THREE-LICENSE.txt": fileSHA("vendor/THREE-LICENSE.txt")
   };
@@ -181,14 +185,16 @@ test("les géométries sont déclarées séparément des 24 textures avec leurs 
   const manifest = JSON.parse(fs.readFileSync(path.join(MODULE, "docs/da-manifest.json"), "utf8"));
   assert.equal(manifest.assets.length, 24);
   assert.equal(Textures.DEFINITIONS.length, 24);
-  assert.ok(World.GEOMETRY_ASSETS.length >= 4);
-  assert.equal(manifest.geometryAssets.length, World.GEOMETRY_ASSETS.length);
+  assert.equal(World.GEOMETRY_ASSETS.length, 4);
+  assert.equal(Entities.GEOMETRY_ASSETS.length, 6);
+  assert.equal(GEOMETRY_ASSETS.length, 10);
+  assert.equal(manifest.geometryAssets.length, GEOMETRY_ASSETS.length);
   const keys = new Set();
-  World.GEOMETRY_ASSETS.forEach((asset) => {
+  GEOMETRY_ASSETS.forEach((asset) => {
     assert.equal(keys.has(asset.key), false, asset.key);
     keys.add(asset.key);
     assert.equal(asset.raster, null);
-    assert.equal(asset.sourceFile, "js/world.js");
+    assert.ok(["js/world.js", "js/entities.js"].includes(asset.sourceFile));
     assert.ok(asset.source.length > 20);
     assert.ok(asset.nativeResolution.length > 20);
     assert.match(asset.status, /ATTENTE DE VALIDATION/);
@@ -323,7 +329,7 @@ const report = {
   mode: "PASS_SOFTWARE_ONLY",
   manifestVersion: DA.MANIFEST.version,
   textureCount: Textures.DEFINITIONS.length,
-  geometryAssetCount: World.GEOMETRY_ASSETS.length,
+  geometryAssetCount: GEOMETRY_ASSETS.length,
   operations: pipeline.getStats().operations,
   textures: textureProofs,
   planche: {

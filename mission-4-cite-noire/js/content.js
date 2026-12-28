@@ -25,7 +25,7 @@
       center: V(-32, 0, -28),
       bounds: { minX: -48, maxX: -15, minZ: -49, maxZ: -11 },
       checkpoint: { id: "caserne-termine", position: V(-17, 0, -12), yaw: Math.PI * 0.5 },
-      rovan: V(-19, 0, -20),
+      rovan: V(-17, 0, -19),
       objective: "Désactiver les trois cloches d’alarme",
       shortcut: "Passage caserne-fontaine"
     },
@@ -45,7 +45,7 @@
       center: V(-32, 0, 29),
       bounds: { minX: -48, maxX: -14, maxZ: 45, minZ: 13 },
       checkpoint: { id: "marche-termine", position: V(-17, 0, 18), yaw: -Math.PI * 0.5 },
-      rovan: V(-19, 0, 19),
+      rovan: V(-18, 0, 19),
       objective: "Briser la barricade de la grande rue",
       shortcut: "Grande rue vers l’abattoir"
     },
@@ -55,7 +55,7 @@
       center: V(31, 0, 29),
       bounds: { minX: 14, maxX: 48, minZ: 13, maxZ: 45 },
       checkpoint: { id: "cathedrale-termine", position: V(30, 0, 38), yaw: Math.PI },
-      rovan: V(19, 0, 19),
+      rovan: V(18, 0, 18),
       objective: "Récupérer la clef de l’abattoir",
       shortcut: "Toits cathédrale-citerne"
     }
@@ -192,7 +192,7 @@
   ]);
 
   const SURVIVORS = Object.freeze([
-    V(-5, 0, 5), V(6, 0, 4), V(-18, 0, 7), V(18, 0, 7), V(-7, 0, -9), V(8, 0, -10)
+    V(-5, 0, 5), V(6, 0, 4), V(-18, 0, 7), V(18, 0, 7), V(-5, 0, -5), V(5, 0, -5)
   ]);
 
   // Les bâtiments pleins bloquent le déplacement. Les nefs et archives sont des pièces séparées.

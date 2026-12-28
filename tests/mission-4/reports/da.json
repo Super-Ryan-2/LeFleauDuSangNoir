@@ -6,7 +6,7 @@
   "mode": "PASS_SOFTWARE_ONLY",
   "manifestVersion": "1.0.0-m4-da1",
   "textureCount": 24,
-  "geometryAssetCount": 4,
+  "geometryAssetCount": 10,
   "operations": 19644,
   "textures": [
     {

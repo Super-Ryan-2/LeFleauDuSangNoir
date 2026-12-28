@@ -1,0 +1,27 @@
+{
+  "suite": "mission-4-entities",
+  "passed": 21,
+  "failed": 0,
+  "total": 21,
+  "mode": "PASS_SOFTWARE_ONLY",
+  "threeRevision": "128",
+  "evidence": {
+    "stats": {
+      "actors": 36,
+      "meshes": 997,
+      "triangles": 30126,
+      "points": 2,
+      "telegraphs": 36,
+      "protectedActors": 10,
+      "firstPersonMeshes": 23
+    },
+    "deterministicActors": 36
+  },
+  "limits": [
+    "Géométries, matrices, animation et collisions simulées sous Node avec Three.js r128",
+    "Aucun renderer WebGL, GPU, vrai navigateur, capture ou mesure de performance",
+    "Les silhouettes procédurales et leur lisibilité restent en attente de validation visuelle par Ryan",
+    "Aucune écoute, aucun playtest humain et aucune validation sur appareil tactile"
+  ],
+  "failures": []
+}

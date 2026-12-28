@@ -503,12 +503,85 @@
       "status": "PROPOSITION DE GÉOMÉTRIE M4 EN ATTENTE DE VALIDATION VISUELLE PAR RYAN",
       "encoding": "Three.js r128, géométries partagées, nearest-neighbor sur les textures, aucune ressource réseau",
       "sourceSha256": "f19d56bf615f328eae43afe85ffbf5e939b7c9fee87f2f20d37a7e5cbd336187"
+    },
+    {
+      "key": "m4-geometry-porteur-premiere-personne",
+      "family": "surface",
+      "palette": "surface",
+      "sourceFile": "js/entities.js",
+      "source": "Géométries low-poly procédurales originales dans mission-4-cite-noire/js/entities.js",
+      "nativeResolution": "Aucun raster. Silhouettes en unités monde, pièces animées et textures natives déclarées séparément.",
+      "raster": null,
+      "status": "PROPOSITION DE PERSONNAGES M4 EN ATTENTE DE VALIDATION VISUELLE PAR RYAN",
+      "encoding": "Three.js r128, géométries partagées, animations déterministes, aucune ressource réseau",
+      "sourceSha256": "8bbf7f77be863e3256b4236e914ce1ee8641f8305ff78176c1423f00d1a17504"
+    },
+    {
+      "key": "m4-geometry-sentinelle-traqueur",
+      "family": "surface",
+      "palette": "surface",
+      "sourceFile": "js/entities.js",
+      "source": "Géométries low-poly procédurales originales dans mission-4-cite-noire/js/entities.js",
+      "nativeResolution": "Aucun raster. Silhouettes en unités monde, pièces animées et textures natives déclarées séparément.",
+      "raster": null,
+      "status": "PROPOSITION DE PERSONNAGES M4 EN ATTENTE DE VALIDATION VISUELLE PAR RYAN",
+      "encoding": "Three.js r128, géométries partagées, animations déterministes, aucune ressource réseau",
+      "sourceSha256": "8bbf7f77be863e3256b4236e914ce1ee8641f8305ff78176c1423f00d1a17504"
+    },
+    {
+      "key": "m4-geometry-choriste-veine-colosse",
+      "family": "surface",
+      "palette": "surface",
+      "sourceFile": "js/entities.js",
+      "source": "Géométries low-poly procédurales originales dans mission-4-cite-noire/js/entities.js",
+      "nativeResolution": "Aucun raster. Silhouettes en unités monde, pièces animées et textures natives déclarées séparément.",
+      "raster": null,
+      "status": "PROPOSITION DE PERSONNAGES M4 EN ATTENTE DE VALIDATION VISUELLE PAR RYAN",
+      "encoding": "Three.js r128, géométries partagées, animations déterministes, aucune ressource réseau",
+      "sourceSha256": "8bbf7f77be863e3256b4236e914ce1ee8641f8305ff78176c1423f00d1a17504"
+    },
+    {
+      "key": "m4-geometry-rovan-boucher-pantins",
+      "family": "surface",
+      "palette": "surface",
+      "sourceFile": "js/entities.js",
+      "source": "Géométries low-poly procédurales originales dans mission-4-cite-noire/js/entities.js",
+      "nativeResolution": "Aucun raster. Silhouettes en unités monde, pièces animées et textures natives déclarées séparément.",
+      "raster": null,
+      "status": "PROPOSITION DE PERSONNAGES M4 EN ATTENTE DE VALIDATION VISUELLE PAR RYAN",
+      "encoding": "Three.js r128, géométries partagées, animations déterministes, aucune ressource réseau",
+      "sourceSha256": "8bbf7f77be863e3256b4236e914ce1ee8641f8305ff78176c1423f00d1a17504"
+    },
+    {
+      "key": "m4-geometry-survivants-particules",
+      "family": "surface",
+      "palette": "surface",
+      "sourceFile": "js/entities.js",
+      "source": "Géométries low-poly procédurales originales dans mission-4-cite-noire/js/entities.js",
+      "nativeResolution": "Aucun raster. Silhouettes en unités monde, pièces animées et textures natives déclarées séparément.",
+      "raster": null,
+      "status": "PROPOSITION DE PERSONNAGES M4 EN ATTENTE DE VALIDATION VISUELLE PAR RYAN",
+      "encoding": "Three.js r128, géométries partagées, animations déterministes, aucune ressource réseau",
+      "sourceSha256": "8bbf7f77be863e3256b4236e914ce1ee8641f8305ff78176c1423f00d1a17504"
+    },
+    {
+      "key": "m4-geometry-telegraphes-lanterne",
+      "family": "fire",
+      "palette": "fire",
+      "sourceFile": "js/entities.js",
+      "source": "Géométries low-poly procédurales originales dans mission-4-cite-noire/js/entities.js",
+      "nativeResolution": "Aucun raster. Silhouettes en unités monde, pièces animées et textures natives déclarées séparément.",
+      "raster": null,
+      "status": "PROPOSITION DE PERSONNAGES M4 EN ATTENTE DE VALIDATION VISUELLE PAR RYAN",
+      "encoding": "Three.js r128, géométries partagées, animations déterministes, aucune ressource réseau",
+      "sourceSha256": "8bbf7f77be863e3256b4236e914ce1ee8641f8305ff78176c1423f00d1a17504"
     }
   ],
   "sourceFiles": {
     "js/da.js": "a9213a6fdd8083ab7c688f58a390c97a1a2f9f568ae2a41fe3c539defba9a974",
     "js/textures.js": "a807edbf62c07bf669b0cf7e1fbadbd1817818bda0193bc028e809ee0752c057",
     "js/world.js": "f19d56bf615f328eae43afe85ffbf5e939b7c9fee87f2f20d37a7e5cbd336187",
+    "js/entities.js": "8bbf7f77be863e3256b4236e914ce1ee8641f8305ff78176c1423f00d1a17504",
     "vendor/three.r128.min.js": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2",
     "vendor/THREE-LICENSE.txt": "7dddf7c5b8fd10ee654db8857d75d104b5557889aa5a91fc4ca545ea7c07062f"
   },
