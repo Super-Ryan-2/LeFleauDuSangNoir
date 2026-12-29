@@ -36,6 +36,14 @@ Ce socle n'est pas jouable. Il ne contient encore ni HTML unifié, ni scène Thr
 
 La mission 1, les 33 frames gelées, les palettes, les assets et les documents canoniques ne sont pas modifiés. Voir le [README de mission 2](mission-2-40min/README.md) et le [guide de tests complet](tests/mission-2-full-20261229/README.md) pour les commandes, les preuves et les limites.
 
+## Missions 3 et 4 : prototypes autonomes de travail
+
+`LeFleauDuSangNoir-Mission3.html` et `mission-3-45min/`, puis `LeFleauDuSangNoir-Mission4.html` et `mission-4-50min/`, forment deux prototypes Three.js séparés. Leur périmètre, leurs choix réversibles et leurs écarts sont documentés dans les README de [mission 3](mission-3-45min/README.md) et [mission 4](mission-4-50min/README.md). Ce lot ne modifie ni les fichiers des missions 1 et 2, ni la page campagne racine.
+
+Les corrections de rasters et leurs contre-tests sont dans le commit [`1cf6adc`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/1cf6adc2f09b6b88fb18d32bd59ebd4c5d3b32fa). Les rapports natifs et la planche logicielle sont dans le commit [`57221d7`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/57221d75f10f88a90b2b46ef6bb4f68ba5c373d0). La suite consigne SYNTAX 21/21, LOGIC 45/45, CONTENT 1452/1452, STATIC 1150/1150 et UI 27/27. Les exports totalisent 220 instances, 91 rasters distincts, 11 757 opérations et 326 contrôles natifs. Ces compteurs mesurent des tests Node et des exports Python, pas un rendu navigateur.
+
+Le [rapport de validation](docs/mission-3-4-20261229-validation.md) détaille les 19 contrôles et leurs blocages. L'audit DA reste `ECHEC_NON_ARBITRE` : 17 couleurs actives, 13 couleurs déclarées et 8 couleurs raster sont absentes du manifeste racine, sans couleur inédite par rapport à la baseline M1 élargie. L'Emprise du Gardien ne vérifie encore ni l'ancrage ni le type léger des deux coups. Les deux pages M3/M4 répondent avec leurs titres et libellés attendus, mais les fichiers servis et le runtime ne sont pas comparés au commit. Le WebGL réel, les captures GPU, l'écoute, les performances et le playtest humain restent non validés.
+
 ## Contenu
 
 - `mission-2-40min/` : monde et simulation logiques non jouables de la mission 2, avec dix zones, ennemis, boss et tests.

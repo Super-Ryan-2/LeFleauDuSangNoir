@@ -68,12 +68,16 @@ Ces valeurs implémentent une base jouable. Elles ne deviennent pas du canon par
 ## DA et arbitrages encore ouverts
 
 - Les textures sont procédurales et passent par `pixelTexture()` et `px()`, en nearest-neighbor sans mipmaps. Le Sang Noir reste strictement `#000000`.
-- Les groupes procéduraux M3/M4 et leurs couleurs sont une proposition de travail en attente de validation par Ryan. L'addendum DA séparé ne modifie pas le manifeste racine tant que la comparaison de palette et les couleurs nouvelles ne sont pas arbitrées.
+- La correction logicielle porte l'affiche `PORTEUR` à 48 × 60 pour afficher ses sept lettres, ajoute un cou et supprime les lignes transparentes entre torse, jambes et chaussures sur les rasters contrôlés. Les exports M3/M4 totalisent 220 instances, 91 rasters distincts, 11 757 opérations et 326 contrôles natifs.
+- Les cinq PNG intégrés à `tests/mission-3-4-20261229/reports/m34-native-sheet.svg` ont été ouverts et inspectés comme rendus logiciels. Les boss restent schématiques, avec de grands torses rectangulaires et des jambes courtes ; la fresque reste abstraite et peu narrative. Ces réserves ne sont pas une validation artistique.
+- L'addendum `tests/mission-3-4-20261229/reports/mission-3-4-da-addendum.json` ne modifie pas le manifeste racine. La baseline M1 élargie compte 444 couleurs et aucune couleur active, DA ou raster M3/M4 n'en est absente. En revanche, 17 couleurs actives et 8 couleurs raster sont absentes du manifeste racine. Le statut reste `ECHEC_NON_ARBITRE` et les nouveaux assets procéduraux attendent l'arbitrage de Ryan.
 - Les visages aléatoires du Gardien, le tempo audio, la géométrie extérieure et les valeurs de combat ne sont pas validés artistiquement ou par playtest.
 - Aucun texte canonique manquant n'est inventé pour les catacombes ou les fresques.
 
 ## Validation et limites
 
-Les tests Node couvrent la logique pure, le monde réel sans renderer, la progression, les sauvegardes, le DOM simulé, le Canvas simulé et les contrôles statiques. Les helpers de test peuvent court-circuiter la distance, le regard ou une partie du runtime.
+Au 2026-12-29, la suite donne SYNTAX 21/21, LOGIC 45/45, CONTENT 1452/1452, STATIC 1150/1150 et UI 27/27. Les exports natifs donnent 74 instances M3, 5 361 opérations et 103 contrôles, puis 146 instances M4, 6 396 opérations et 223 contrôles. Les commandes et les rapports sont dans `tests/mission-3-4-20261229/`.
 
-Ces tests ne valident ni WebGL dans un vrai navigateur, ni le rendu GPU, ni le tactile physique, ni l'audio perçu, ni les performances, ni la durée cible de 45 minutes, ni le ressenti des combats. Aucun playtest humain n'a été réalisé.
+Les tests Node couvrent la logique pure, le monde réel sans renderer, la progression, les sauvegardes, le DOM simulé, le Canvas simulé et les contrôles statiques. Les helpers de test peuvent court-circuiter la distance, le regard ou une partie du runtime. Le test UI force `THREE` à `undefined` et exerce le repli sans WebGL.
+
+Ces tests ne valident ni WebGL dans un vrai navigateur, ni le graphe Three.js avec seul le renderer simulé, ni le rendu GPU, ni le tactile physique, ni l'audio perçu, ni les performances, ni la durée cible de 45 minutes, ni le ressenti des combats. Aucun playtest humain n'a été réalisé.
