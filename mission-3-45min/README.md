@@ -1,83 +1,107 @@
-# Mission 3 : Les Ruines Anciennes
+# Mission 3 : Les Ruines Anciennes — slice 3 greybox
 
-Prototype Three.js autonome de travail. La page racine `LeFleauDuSangNoir-Mission3.html` charge uniquement les fichiers de `mission-3-45min/`. Aucun fichier des missions 1 et 2 n'est requis ni modifié.
+## Statut
 
-## Exécution et sauvegarde
+Première version **jouable Three.js** du chantier missions 3 et 4, limitée à la
+**slice 3 de la bible** (« map ouverte, contre et combo »). C'est une greybox de
+travail réversible, pas la mission complète de 45 minutes et pas une validation
+artistique, audio ou d'équilibrage. Le runtime n'a pas été exécuté dans un vrai
+navigateur au moment de sa rédaction : seuls le noyau logique et les données sont
+testés sous Node.
 
-Ouvrir la page racine depuis GitHub Pages ou depuis un serveur local. Le dossier `mission-3-45min/` doit rester à côté de la page. Il n'y a ni build, ni téléchargement de ressource, ni service distant.
+Page : `LeFleauDuSangNoir-Mission3.html` à la racine, servie par GitHub Pages sous
+`/LeFleauDuSangNoir/LeFleauDuSangNoir-Mission3.html`. La page mission 4 est
+`LeFleauDuSangNoir-Mission4.html` à la racine. Seules ces deux pages et les
+dossiers des missions 3 et 4 sont modifiés par ce chantier : aucun fichier des
+chantiers missions 1 et 2 n'est touché (point d'entrée unifié
+`LeFleauDuSangNoir.html`, candidate mission 1, mission 2).
 
-La sauvegarde locale utilise la clé `gallia.mission3.save.v1`. Les options utilisent un stockage séparé. Les approches sont validées à la fin de leur vision, pas au seul déclenchement de celle-ci.
+## Contenu jouable
 
-## Choix de travail réversibles
+- Départ avec les acquis des missions 1 et 2 : 125 PV, deux fioles, dash de 7 m,
+  course automatique, double saut, Cœur de cendre et Poumon de cire dans
+  l'inventaire. Contre et Combo verrouillés.
+- Hub des ruines avec le sanctuaire central visible. **Deux approches libres** sur
+  les trois canoniques : galerie inondée (plateformes avec course, dash et double
+  saut) et archive effondrée (deux Sentinelles et un Choriste, contournables).
+  Chaque fresque ouvre un verrou et donne son fragment narratif canonique.
+- Sanctuaire ouvert après les deux approches, **Gardien aux Deux Visages** (950 PV,
+  deux chaînes, visage rouge et visage métallique, phases à 65 % et 30 %). Aucune
+  de ses attaques n'est contrable : le contre n'est pas encore acquis.
+- Rite du Regard sur l'autel : « Que le regard brise la chaîne. », Œil de basalte
+  conservé dans l'inventaire, **contre parfait** débloqué (clic droit).
+- Sortie par la porte est, ouverte après le rite : **Sentinelle de tutoriel** à
+  signal blanc, vie plancher à 1 PV tant que le contre n'est pas réussi, puis
+  inscription « Ce que le Porteur récupère, Gallia le perd. » et objectif
+  « Traverser la Cité-Noire ».
+- Sauvegarde locale partagée avec la page mission 4 (clé `gallia.slice3.save.v1`,
+  options dans une clé distincte). « Continuer » important les capacités, reliques
+  et rites d'une sauvegarde de l'autre mission.
 
-Ces valeurs implémentent une base jouable. Elles ne deviennent pas du canon par leur présence dans le code et restent soumises à playtest.
+## Fichiers
 
-### W3-01 : trois approches et trois verrous
+- `js/slice3-core.js` : noyau pur partagé par les missions 3 et 4 (déplacement,
+  dash normalisé, sauts, épée, contre, Combo, ennemis, deux boss, objectifs,
+  interactions, règles de mission, sauvegardes). Exécutable sous Node.
+- `js/mission-3-world.js` : données du monde, dialogues canoniques, handlers et
+  règles de la mission 3.
+- `js/slice3-render.js` : runtime Three.js r128 partagé (rendu 480 × 270 agrandi
+  en nearest-neighbor, caméra première personne, télégraphes au sol avec forme,
+  couleur et son, HUD provisoire, audio procédural sans voix). Réutilise
+  `../mission-1-30min/js/three.r128.min.js` sans le modifier.
+- `js/slice3-boot.js`, `css/slice3.css`, la page HTML et `tests/`.
 
-- Ordre libre entre `galerie`, `archive` et `chaussee`.
-- Les trois approches ouvrent le sanctuaire après la dernière ligne de leur vision. Aucun kill n'est requis.
-- Les verrous sont des boîtes non solides de 1,2 × 1,2 × 2,4 m aux positions `(-18,14)`, `(18,14)` et `(-22,6)`. Leur état est lisible avec l'interaction `Examiner le verrou`.
-- Les checkpoints d'approche sont `(-26,14)`, `(26,14)` et `(-26,-20)`.
+## Tests exécutés sous Node (logiciels uniquement)
 
-### W3-02 : galerie inondée
+- `node mission-3-45min/tests/slice3-tests.js` : **286 contrôles, 0 échec**.
+  Dash à 7 m avec entrée partielle et diagonale, sauts, arc et cooldown de l'épée,
+  Combo 18/18/32 à 0,38 s avec mémoire et annulation, contre réussi/échec/rouge,
+  option d'accessibilité, plancher de 1 PV du tutoriel, deux attaquants maximum,
+  interruption du Choriste, bonds des Traqueurs espacés, chaînes et phases du
+  Gardien, progression complète des missions 3 et 4 **sans aucun kill**, Rovan
+  jamais ciblatable, reliques conservées, sauvegardes valides et refus des données
+  invalides, intégrité des positions et des dialogues, palette.
+- `node mission-3-45min/tests/slice3-counter-tests.js` : **36 contrôles, 0 échec**.
+  Mutations volontaires détectées (distance de dash, fenêtre de contre, plancher
+  du tutoriel, nombre d'attaquants, couleur hors palette, sauvegarde corrompue) et
+  reachabilité analytique des plateformes et des portes conditionnées.
+- `node --check` sur chaque fichier JavaScript : syntaxe valide.
 
-- Plateformes en unités monde : `(-38,14)` hauteur 0,4 ; `(-43,14)` 0,8 ; `(-47.5,14)` 0,8 ; `(-52,14)` 1,2 ; `(-52,10)` 1,8.
-- La fresque est sur une plateforme de 12 × 10 m à `(-52,3)`, hauteur 1,8.
-- Course, dash et double saut sont déjà acquis. Les largeurs de 3 à 4 m et les écarts sont des valeurs de level design provisoires.
+Ces compteurs mesurent le noyau et les données, pas le rendu. Ils ne sont pas
+additifs avec les compteurs des autres chantiers.
 
-### W3-03 : chaussée extérieure
+## Choix de travail réversibles (pas du canon)
 
-- Trois Traqueurs en `(-26,-8)`, `(-26,-16)`, `(-26,-24)` et une Veine en `(-24,-28)`.
-- Le couloir de 6 m de large monte par paliers de 0,4 m : hauteurs 0,4, 0,8 puis 1,2.
-- La fresque de sortie est à `(-26,-52)`. Les placements et la densité de rencontre sont réversibles.
+- Chaînes du Gardien : 60 PV chacune (le canon ne fixe pas leur santé).
+- Emprise du Gardien : immobilisation de 1,5 s, deux frappes pour briser l'ancrage.
+- Bouclier de la Sentinelle : coups frontaux réduits de 80 % tant qu'elle n'est
+  pas étourdie ; contourner ou contrer reste la solution.
+- Balayage de chaîne du Boucher : télégraphe de 0,8 s ; crochet : 0,7 s.
+- Slice réduite : deux approches au lieu de trois, deux quartiers au lieu de
+  quatre, porte de l'abattoir sans la clef de la cathédrale.
+- HUD provisoire (vie, fioles, capacités, reliques, objectifs) en attendant
+  l'arbitrage d'interface.
 
-### W3-04 : Emprise du Gardien
+## Limites et points à arbitrer par Ryan
 
-- Annonce actuelle : 0,8 s. Dégât initial : 15. Ligne de largeur 0,9. Attaque non contrable.
-- Pendant la prise, deux entrées `attackPressed` libèrent le joueur. Une sortie automatique existe après 4 s.
-- Écart connu : le canon demande deux attaques légères sur l'ancrage. Le code actuel ne vérifie encore ni la position de l'ancrage ni le type léger des coups. Cette simplification n'est pas validée et doit être corrigée ou arbitrée séparément.
-
-### W3-05 : catacombes optionnelles
-
-- Zone à `(-34,37)`, plancher à -3 m, sans inscription ni texte de lore inventé.
-- La fiole ajoute temporairement 1 au maximum et 1 au stock courant pour cette mission.
-- Au rechargement, l'objectif `catacombes-fiole` réapplique le maximum et remplit les fioles. Ce choix de restauration est réversible.
-
-### W3-06 : tutoriel du contre
-
-- Sentinelle isolée à `(34,-30)` derrière la barrière `tutorial-barrier` à `x=30`.
-- Valeurs spécifiques : annonce 1,2 s, cooldown 1,8 s, dégât 22, aggro 7.
-- Elle est invulnérable tant que le contre n'est pas réussi. Pendant le tutoriel, la vie du joueur ne descend pas sous 1 PV.
-- Un `counterSuccess` ouvre la barrière et rend la Sentinelle vulnérable. Le tutoriel est requis pour lire l'inscription finale, pas pour vaincre le Gardien.
-
-### W3-07 : visages et déplacement du Gardien
-
-- En phase 1, le visage peut changer après une récupération avec une probabilité de 0,5. À partir de la phase 2, il alterne systématiquement.
-- Ce choix aléatoire de phase 1 est une proposition de travail en attente d'arbitrage, pas une règle canonique validée.
-- Déplacement hors introduction et hors étourdissement : 1,2 en phase 2 et 1,8 en phase 3, avec arrêt à 3,2 m du joueur et limitation de l'arène à x ±11 et z ±11.
-- En phase 3, deux attaques sont mises en file et la récupération est de 1 s.
-
-## Valeurs communes réversibles
-
-- Joueur : 125 PV, marche 2,4, course 4,6, gravité 12, saut 4,4, double saut 5,8.
-- Épée : 20 dégâts, intervalle 0,65 s, portée 2,2, arc 100°, impact 0,18 s, durée 0,42 s.
-- Dash : 7 m en 0,22 s, i-frames 0,16 s, récupération 0,75 s.
-- Gardien : 950 PV, seuils de phase à 65 % et 30 %, chaînes de 100 PV chacune, exposition de l'Œil persistante et dégâts doublés pendant 6 s.
-- Audio procédural temporaire : 120 BPM, croches, boucle de 32 pas, sans voix. Le tempo et le mix ne sont pas validés par écoute.
-
-## DA et arbitrages encore ouverts
-
-- Les textures sont procédurales et passent par `pixelTexture()` et `px()`, en nearest-neighbor sans mipmaps. Le Sang Noir reste strictement `#000000`.
-- La correction logicielle porte l'affiche `PORTEUR` à 48 × 60 pour afficher ses sept lettres, ajoute un cou et supprime les lignes transparentes entre torse, jambes et chaussures sur les rasters contrôlés. Les exports M3/M4 totalisent 220 instances, 91 rasters distincts, 11 757 opérations et 326 contrôles natifs.
-- Les cinq PNG intégrés à `tests/mission-3-4-20261229/reports/m34-native-sheet.svg` ont été ouverts et inspectés comme rendus logiciels. Les boss restent schématiques, avec de grands torses rectangulaires et des jambes courtes ; la fresque reste abstraite et peu narrative. Ces réserves ne sont pas une validation artistique.
-- L'addendum `tests/mission-3-4-20261229/reports/mission-3-4-da-addendum.json` ne modifie pas le manifeste racine. La baseline M1 élargie compte 444 couleurs et aucune couleur active, DA ou raster M3/M4 n'en est absente. En revanche, 17 couleurs actives et 8 couleurs raster sont absentes du manifeste racine. Le statut reste `ECHEC_NON_ARBITRE` et les nouveaux assets procéduraux attendent l'arbitrage de Ryan.
-- Les visages aléatoires du Gardien, le tempo audio, la géométrie extérieure et les valeurs de combat ne sont pas validés artistiquement ou par playtest.
-- Aucun texte canonique manquant n'est inventé pour les catacombes ou les fresques.
-
-## Validation et limites
-
-Au 2026-12-29, la suite donne SYNTAX 21/21, LOGIC 45/45, CONTENT 1452/1452, STATIC 1150/1150 et UI 27/27. Les exports natifs donnent 74 instances M3, 5 361 opérations et 103 contrôles, puis 146 instances M4, 6 396 opérations et 223 contrôles. Les commandes et les rapports sont dans `tests/mission-3-4-20261229/`.
-
-Les tests Node couvrent la logique pure, le monde réel sans renderer, la progression, les sauvegardes, le DOM simulé, le Canvas simulé et les contrôles statiques. Les helpers de test peuvent court-circuiter la distance, le regard ou une partie du runtime. Le test UI force `THREE` à `undefined` et exerce le repli sans WebGL.
-
-Ces tests ne valident ni WebGL dans un vrai navigateur, ni le graphe Three.js avec seul le renderer simulé, ni le rendu GPU, ni le tactile physique, ni l'audio perçu, ni les performances, ni la durée cible de 45 minutes, ni le ressenti des combats. Aucun playtest humain n'a été réalisé.
+- **Aucun vrai navigateur, WebGL, capture, écoute réelle, mesure de performance ou
+  playtest humain** n'a été réalisé. Le runtime peut contenir des défauts que les
+  tests Node ne voient pas.
+- Mode **PC clavier/souris uniquement** dans cette slice. Le mode tactile durable
+  de la candidate mission 1 n'est pas repris ici ; son ajout est un chantier
+  séparé.
+- Troisième approche (chaussée extérieure), catacombes optionnelles, aqueduc,
+  cathédrale, clef de l'abattoir, Colosse optionnel, Veines rampantes et zones de
+  feu actives en phase 2 du Boucher : **non implémentés** dans cette slice. Les
+  zones de feu de la phase 2 sont seulement visibles.
+- La rencontre de Rovan est déclenchée près de la fontaine après deux objectifs,
+  mais **n'est pas obligatoire** pour ouvrir l'abattoir. À arbitrer.
+- Aucun asset raster ni nouvelle couleur : les volumes greybox utilisent
+  exclusivement les couleurs des familles `surface` et `fire` de
+  `docs/da-manifest.json` et les rouges de signaux déjà existants. Le manifeste
+  partagé n'est pas modifié depuis ce chantier ; si tu veux y déclarer la greybox,
+  ce sera un commit coordonné séparé.
+- La règle « pas de nouveaux modèles 3D extérieurs » est appliquée à la candidate
+  mission 1. La présente greybox 3D est un nouveau travail provisoire qui attend
+  ta validation visuelle.
+- L'ancien prototype `mission-4-cite-noire` n'est **pas** restauré.
