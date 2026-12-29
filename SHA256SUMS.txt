@@ -2,7 +2,7 @@
 50f0b805929b33e539a33ee7eb4400ca76ee2b8431d9d85bf28fb5160246082c  ./LeFleauDuSangNoir-Mission1-30min.html
 77b61510496ee0e326ea46e6a16cdeb4507a1a17f6dc377b8e430ad5fb359247  ./LeFléauDuSangNoir.html
 1a042e1a271e3f16f2b82cb8add50264fddf49c9e95c68a605913f03bf6f5c4c  ./Mission 1/dialogue-villageois-aveugle.md
-6eec90ee26d25a020bc85403f804dacc31c90ff1b490528b6b95a0b3c2f8c89e  ./README.md
+da38109fd2cd6c6da7955646e00e70d326191029a329d13a55ba8b35143d145b  ./README.md
 b7de081fb281e2a689508e80cf7c4aa6908502e3773fb8a01fa63ced4da218c7  ./assets/audio/Gallia_Valmire_Music/GAL_M01_Valmire_Boss.wav
 4de7bdef76466387164db55f91c5015e6765609fdef61b7ee6ee0b24fed6f1d9  ./assets/audio/Gallia_Valmire_Music/GAL_M01_Valmire_Combat.wav
 201beb1a53d88dbe43859d5ca628eb0b3815acf78d51e582d862e3b68c4c5324  ./assets/audio/Gallia_Valmire_Music/GAL_M01_Valmire_Exploration.wav
@@ -78,6 +78,9 @@ f41f727dcfc81b1b225e6a5bcd93a6596be7a8d53c43f09c04298cfbaed434e0  ./mission-1-30
 96cbe45deb7fb7e0202e7f3cb80e9b4a77caaa30856364e79eb8758d934fa714  ./mission-1-30min/js/standalone-helpers.js
 9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2  ./mission-1-30min/js/three.r128.min.js
 25a16610a9e8ac76553fc5f5b7f8be74bbf6e169748c8cda1d482c847a5c5c00  ./mission-1-30min/js/village-interactions.js
+f6dbbc2c5d3f594595f2d4d60ff826e81c7fe9664c1ead1d66e0313ea6397277  ./mission-2-40min/README.md
+180519a3157dd32d841f3a8bab51601d60502ec9354503ab72fb3f788b972bab  ./mission-2-40min/js/mission-2-content.js
+d9000d74bf373791a8fee65c1ee1e573afcb1c3761628bc73e40e32f44f6ee62  ./mission-2-40min/js/mission-2-core.js
 995a176034e9a7c75a4288316dbfa14cef29dbde38bce577981acc7c10c1b9bc  ./tests/boss-carcasse-20261227/README.md
 4f54d2f7d106b6b42e5083299e88a07fc3115235ab3907c56ae97388563376af  ./tests/boss-carcasse-20261227/reports/countertests.json
 4c0beb790f9e37afafcfa118a7df21ff23dd77d83c718379afc29af51b518afd  ./tests/boss-carcasse-20261227/reports/dead-rotation.json
@@ -106,6 +109,12 @@ d33730b2d35fd5b1e7b74bae717c90c8054734acacafb7816b1c6de444787688  ./tests/mere-a
 d0d4c5fb6b8a46bcaa5d4c789a80d99bceb61e6468d3a996a1557637cca72dbb  ./tests/mere-animation-20261227/run_countertests.py
 92c942b427a7fe7583eb3a0d7f43abaff4bcbb4d3b9ba36d11f1808080f966d0  ./tests/mere-animation-20261227/test_assets_and_render.py
 c699358aac133939cf2b39e4dd08c9b8cf8a50d01e5b0cd6271fa501644f3ce8  ./tests/mere-animation-20261227/test_mere_animation.js
+9f8ff23bafc5b3366626b72a37dc1a5cb020a78ab4a975fe200650f908ec4a15  ./tests/mission-2-20261229/README.md
+616214a92c5a26378049c11f09c9ca1f8a0b9d92b102deedd03e9203457c4a37  ./tests/mission-2-20261229/compare_nonreg.js
+2b2cea39ee3e2a2783989ab1f172f059cc75a395b5a575937b7b51332a838280  ./tests/mission-2-20261229/countertests.js
+5a5d1a9edd220f4090c896f5070964a1fac73ccd0874aa2999f9100e0a69a830  ./tests/mission-2-20261229/preservation.js
+bc99cf600ee82b16b7813efd1451f728cc4036f49e2253672f1442d8e7cf5fdd  ./tests/mission-2-20261229/run_syntax.js
+e83bb376d2d91bf40f4cad1ee022263a0a366bb48f9bf5efec819e40c00e05b1  ./tests/mission-2-20261229/test_core.js
 d5355e074000121fa92a0082dbce5b0421a46c549affcfe3fd706276a4965b6c  ./tests/pnj-fuyard-20261227/README.md
 466fa58ca997f6f66a70d29722a7043bdb7c1705d5ad51fe791baf736d204fe8  ./tests/pnj-fuyard-20261227/reports/countertests.json
 3a63aab84cf1d3cb3a7c0c3ddb32688e32da832cf3448b32592ac11a919f35d6  ./tests/pnj-fuyard-20261227/reports/dead-rotation.json

@@ -1,0 +1,331 @@
+{
+  "suite": "mission-2-core-20261229",
+  "mode": "PASS_SOFTWARE_ONLY",
+  "status": "PASS",
+  "node": "v22.23.5",
+  "testsTotal": 43,
+  "testsPassed": 43,
+  "testsFailed": 0,
+  "checksTotal": 168,
+  "checksPassed": 168,
+  "checksFailed": 0,
+  "failures": [],
+  "results": [
+    {
+      "name": "contenu canonique et valeurs non arbitrées",
+      "checks": 18,
+      "failedChecks": 0,
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "entrée directionnelle normalisée",
+      "checks": 5,
+      "failedChecks": 0,
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "entrées neutres ou invalides sans déplacement",
+      "checks": 2,
+      "failedChecks": 0,
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "marche canonique avant la récompense",
+      "checks": 3,
+      "failedChecks": 0,
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "course automatique après la récompense",
+      "checks": 3,
+      "failedChecks": 0,
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "entrée analogique bornée sans nouveau modificateur",
+      "checks": 3,
+      "failedChecks": 0,
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "saut simple annoncé sans impulsion inventée",
+      "checks": 7,
+      "failedChecks": 0,
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "priorité du saut simple pendant le coyote time",
+      "checks": 4,
+      "failedChecks": 0,
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "coyote time expiré sans double saut débloqué",
+      "checks": 2,
+      "failedChecks": 0,
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "mémoire d'entrée de 0,15 s sur l'atterrissage",
+      "checks": 3,
+      "failedChecks": 0,
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "mémoire d'entrée expirée",
+      "checks": 2,
+      "failedChecks": 0,
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "double saut verrouillé avant la récompense",
+      "checks": 3,
+      "failedChecks": 0,
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "double saut canonique après la récompense",
+      "checks": 5,
+      "failedChecks": 0,
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "aucun triple saut",
+      "checks": 2,
+      "failedChecks": 0,
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "le sol recharge le double saut",
+      "checks": 3,
+      "failedChecks": 0,
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "un mur ne recharge pas le double saut",
+      "checks": 3,
+      "failedChecks": 0,
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "dash verrouillé et direction obligatoire",
+      "checks": 2,
+      "failedChecks": 0,
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "dash initialisé avec les valeurs canoniques",
+      "checks": 6,
+      "failedChecks": 0,
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "distance de dash plafonnée à sept mètres",
+      "checks": 7,
+      "failedChecks": 0,
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "dash analogique conserve la distance canonique",
+      "checks": 8,
+      "failedChecks": 0,
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "direction du dash verrouillée pendant la ruée",
+      "checks": 4,
+      "failedChecks": 0,
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "invulnérabilité limitée à 0,16 s",
+      "checks": 3,
+      "failedChecks": 0,
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "récupération du dash avant réutilisation",
+      "checks": 3,
+      "failedChecks": 0,
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "grand pas de temps sans surdistance",
+      "checks": 5,
+      "failedChecks": 0,
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "progression initiale conforme à l'entrée de mission",
+      "checks": 7,
+      "failedChecks": 0,
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "rite refusé sans le Poumon",
+      "checks": 1,
+      "failedChecks": 0,
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "rite refusé sans activation du reliquaire",
+      "checks": 1,
+      "failedChecks": 0,
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "récompense refusée avant le rite",
+      "checks": 2,
+      "failedChecks": 0,
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "chaîne relique, reliquaire, rite et récompense",
+      "checks": 13,
+      "failedChecks": 0,
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "checkpoints canoniques et refus des identifiants inconnus",
+      "checks": 4,
+      "failedChecks": 0,
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "temps de jeu et morts bornés",
+      "checks": 4,
+      "failedChecks": 0,
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "sauvegarde complète et paramètres séparés",
+      "checks": 9,
+      "failedChecks": 0,
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "JSON invalide refusé",
+      "checks": 2,
+      "failedChecks": 0,
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "mission et checkpoint invalides refusés",
+      "checks": 2,
+      "failedChecks": 0,
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "paramètres injectés dans la progression refusés",
+      "checks": 1,
+      "failedChecks": 0,
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "récompense sauvegardée avant le rite refusée",
+      "checks": 1,
+      "failedChecks": 0,
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "checkpoint de récompense sans capacités refusé",
+      "checks": 5,
+      "failedChecks": 0,
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "couple de capacités incohérent refusé",
+      "checks": 1,
+      "failedChecks": 0,
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "dash d'entrée obligatoire dans la sauvegarde",
+      "checks": 1,
+      "failedChecks": 0,
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "rite de Souffle obligatoire à l'étape deux",
+      "checks": 1,
+      "failedChecks": 0,
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "reliquaire actif sans Poumon refusé",
+      "checks": 1,
+      "failedChecks": 0,
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "étape deux sans reliquaire actif refusée",
+      "checks": 4,
+      "failedChecks": 0,
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "name": "temps et morts invalides refusés",
+      "checks": 2,
+      "failedChecks": 0,
+      "status": "PASS",
+      "error": null
+    }
+  ],
+  "sources": {
+    "content": {
+      "path": "mission-2-40min/js/mission-2-content.js",
+      "sha256": "180519a3157dd32d841f3a8bab51601d60502ec9354503ab72fb3f788b972bab"
+    },
+    "core": {
+      "path": "mission-2-40min/js/mission-2-core.js",
+      "sha256": "d9000d74bf373791a8fee65c1ee1e573afcb1c3761628bc73e40e32f44f6ee62"
+    },
+    "tests": {
+      "path": "tests/mission-2-20261229/test_core.js",
+      "sha256": "e83bb376d2d91bf40f4cad1ee022263a0a366bb48f9bf5efec819e40c00e05b1"
+    }
+  },
+  "limits": "Tests Node du noyau pur. Aucun navigateur, WebGL, niveau, collision, ennemi, boss, audio ou playtest humain."
+}

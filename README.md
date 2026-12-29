@@ -28,8 +28,17 @@ Preuves logicielles et dépôt seulement. Aucun vrai navigateur, WebGL interacti
 
 Le lot documentaire est séparé, limité à dix fichiers, sans JavaScript, HTML ou asset. Il référence le runtime `fc11a1f` et ne contient pas le SHA de son propre commit. Le HEAD de `main` fait foi. Aucun playtest humain n'est demandé tant que l'échec du harnais local n'est pas traité ou explicitement arbitré.
 
+## Mission 2 : socle logique initial
+
+Le dossier `mission-2-40min/` contient un premier noyau logique testé pour Le Monastère des Veines. Il reprend uniquement les valeurs acquises du canon pour le déplacement, le dash, le double saut, la progression du rite et la validation des sauvegardes. La direction analogique du dash est normalisée pour conserver les 7 m canoniques.
+
+Ce socle n'est pas jouable. Il ne contient ni HTML, ni scène Three.js, ni niveau, ni collisions, ni ennemis, ni Chœur Écorché, ni dialogues, ni assets, ni audio. La gravité, le saut simple, les plateformes, les placements, les règles du boss et les dix arbitrages M2-01 à M2-10 restent ouverts. Les reliques y sont un historique de progression, pas une règle de transport ou de convocation.
+
+La mission 1, les 33 frames gelées, les palettes, les assets et les documents canoniques ne sont pas modifiés. Voir le [README du socle de mission 2](mission-2-40min/README.md) et le [guide de tests](tests/mission-2-20261229/README.md) pour les contrats d'intégration, les commandes et les limites.
+
 ## Contenu
 
+- `mission-2-40min/` : premier socle logique non jouable de la mission 2, avec ses constantes canoniques et ses contrats d'intégration.
 - `LeFleauDuSangNoir-Mission1-30min.html` et `mission-1-30min/` : candidate de la mission 1 déployée sur GitHub Pages, avec sources JavaScript et CSS directement modifiables.
 - `LeFléauDuSangNoir.html` : ancienne version Three.js autonome et partielle, conservée à la racine du projet.
 - `assets/images/Jeu` : 5 planches PNG du jeu, avec leurs statuts détaillés dans `docs/index-references-DA.md`.
