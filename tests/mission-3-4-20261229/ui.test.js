@@ -178,5 +178,5 @@ if (failed) {
   console.error("UI " + passed + "/" + (passed + failed) + " · " + failed + " échec(s)");
   process.exitCode = 1;
 } else {
-  console.log("UI " + passed + "/" + (passed + failed) + " · DOM/Canvas/WebGL/Web Audio simulés");
+  console.log("UI " + passed + "/" + (passed + failed) + " · DOM/Canvas/Web Audio simulés · THREE absent · repli sans WebGL");
 }

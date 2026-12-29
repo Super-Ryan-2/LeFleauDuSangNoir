@@ -219,14 +219,16 @@ function daTextures() {
         }
       }
     }),
-    poster: pixelTexture("m34-poster-porteur", 40, 48, (context) => {
-      px(context, DA.boneDark, 0, 0, 40, 48);
-      px(context, DA.woodDark, 2, 2, 36, 44);
-      px(context, DA.black, 14, 6, 12, 16);
-      px(context, DA.black, 10, 22, 20, 10);
-      px(context, DA.signalRedDark, 17, 10, 2, 2);
-      px(context, DA.signalRedDark, 22, 10, 2, 2);
-      daText(context, "PORTEUR", 4, 36, DA.bone, 1);
+    // Le ratio 48/60 correspond à la sprite monde de 1,6 × 2 m. La largeur
+    // laisse tenir les sept lettres de PORTEUR sans rogner le dernier R.
+    poster: pixelTexture("m34-poster-porteur", 48, 60, (context) => {
+      px(context, DA.boneDark, 0, 0, 48, 60);
+      px(context, DA.woodDark, 2, 2, 44, 56);
+      px(context, DA.black, 18, 6, 12, 16);
+      px(context, DA.black, 14, 22, 20, 10);
+      px(context, DA.signalRedDark, 21, 10, 2, 2);
+      px(context, DA.signalRedDark, 26, 10, 2, 2);
+      daText(context, "PORTEUR", 4, 44, DA.bone, 1);
     }),
     sign: (key, label) => pixelTexture(key, Math.max(16, label.length * 6 + 4), 12, (context) => {
       px(context, DA.woodDark, 0, 0, Math.max(16, label.length * 6 + 4), 12);
@@ -260,21 +262,26 @@ function daHumanoidTexture(key, options) {
       const top = 2 + bob;
       // Jambes.
       const stride = frame === "walk" ? 2 : 0;
-      px(context, o.clothDark, cx - 5 - stride, h - 12, 4, 11);
-      px(context, o.clothDark, cx + 1 + stride, h - 12, 4, 11);
+      const legY = h - 12;
+      px(context, o.clothDark, cx - 5 - stride, legY, 4, 11);
+      px(context, o.clothDark, cx + 1 + stride, legY, 4, 11);
       px(context, DA.black, cx - 6 - stride, h - 2, 5, 2);
       px(context, DA.black, cx + 1 + stride, h - 2, 5, 2);
-      // Torse.
+      // Torse. Sur les grands sprites, il rejoint les jambes au lieu de laisser
+      // une bande transparente. Les frames natives 24 × 40 sont inchangées ici.
       const torsoW = Math.round(12 * o.bulk);
-      px(context, o.cloth, cx - torsoW / 2 + lean, top + 12, torsoW, 14);
-      px(context, o.clothDark, cx - torsoW / 2 + lean, top + 22, torsoW, 4);
-      if (o.metal) px(context, o.metal, cx - torsoW / 2 + lean, top + 12, torsoW, 3);
+      const torsoY = top + 12;
+      const torsoH = Math.max(14, legY - torsoY);
+      px(context, o.cloth, cx - torsoW / 2 + lean, torsoY, torsoW, torsoH);
+      px(context, o.clothDark, cx - torsoW / 2 + lean, torsoY + torsoH - 4, torsoW, 4);
+      if (o.metal) px(context, o.metal, cx - torsoW / 2 + lean, torsoY, torsoW, 3);
       // Bras.
       const armY = frame === "announce" ? top + 2 : frame === "attack" ? top + 10 : top + 14;
       px(context, o.skin, cx - torsoW / 2 - 3 + lean, armY, 3, 10);
       px(context, o.skin, cx + torsoW / 2 + lean, frame === "attack" ? top + 8 : armY, 3, 10);
-      // Tête.
+      // Tête et cou. Le cou supprime la ligne transparente entre la tête et le torse.
       px(context, o.skin, cx - 4 + lean, top + 3, 8, 8);
+      px(context, o.skin, cx - 2 + lean, top + 11, 4, 1);
       if (o.hood) px(context, o.clothDark, cx - 5 + lean, top + 1, 10, 5);
       if (o.eyes) {
         px(context, o.eyes, cx - 3 + lean, top + 6, 2, 2);
