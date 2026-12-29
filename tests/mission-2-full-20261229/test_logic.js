@@ -965,17 +965,17 @@ test("Les interactions utilisent la portée, le regard et les verrous narratifs"
   check(WORLD.getTargetLockReason(arenaDoor, state).includes("ELIANOR"));
 });
 
-test("Les objectifs suivent le scénario et la fin de candidate reste honnête", () => {
+test("Les objectifs suivent le scénario canonique sans ouvrir la mission 3", () => {
   const state = newCampaign();
   equal(WORLD.getObjective(state, "entrance"), "OUVRIR LA PORTE DU MONASTÈRE");
   expectOk(CORE.setDoor(state, "monasteryGate", true));
   equal(WORLD.getObjective(state, "entrance"), "FRANCHIR LA PASSERELLE EFFONDRÉE AVEC LE DASH");
   const complete = completeProgress();
-  equal(WORLD.getObjective(complete, "exitGallery"), "FIN DE LA CANDIDATE · MISSION 3 NON INTÉGRÉE");
+  equal(WORLD.getObjective(complete, "exitGallery"), "MISSION 2 TERMINÉE · PROCHAINE ÉTAPE : LES RUINES ANCIENNES");
   equal(complete.world.doors.ruinsRoad, false, "La route vers la mission 3 ne doit pas être ouverte");
   const again = CORE.completeMission(complete);
   equal(again.ok, true, "La fin reste idempotente après validation");
-  equal(again.ending, "candidate-end");
+  equal(again.ending, "ruins-road");
 });
 
 function run() {

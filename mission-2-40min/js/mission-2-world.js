@@ -347,7 +347,7 @@
           dialogueId: "elianor-after-rite", requiresFlag: "rewardTutorialComplete", aimY: CONTENT.physics.finalPlatformHeight + 1.25, radius: 0.45
         }),
         target("ruins-road", "ATTEINDRE LES RUINES ANCIENNES", 0, CONTENT.physics.finalPlatformHeight, EXIT_LANDING_FRONT_Z + 0.7, "completeMission", {
-          requiresFlag: "elianorFinalSeen", aimY: CONTENT.physics.finalPlatformHeight + 1.2
+          requiresFlag: "elianorFinalSeen", hiddenIfFlag: "missionComplete", aimY: CONTENT.physics.finalPlatformHeight + 1.2
         })
       ],
       enemies: [],
@@ -468,7 +468,7 @@
 
   function getObjective(progression, zoneId, bossState) {
     const flags = progression.flags;
-    if (flags.missionComplete) return "FIN DE LA CANDIDATE · MISSION 3 NON INTÉGRÉE";
+    if (flags.missionComplete) return "MISSION 2 TERMINÉE · PROCHAINE ÉTAPE : LES RUINES ANCIENNES";
     if (zoneId === "entrance") {
       if (!progression.world.doors.monasteryGate) return "OUVRIR LA PORTE DU MONASTÈRE";
       if (!flags.entranceCrossed) return "FRANCHIR LA PASSERELLE EFFONDRÉE AVEC LE DASH";

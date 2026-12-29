@@ -65,11 +65,12 @@
     return { x: -Math.sin(yaw), z: -Math.cos(yaw), inputLength: 0, usedFallback: true };
   }
 
-  function getMoveVelocity(capabilities, x, z) {
+  function getMoveVelocity(capabilities, x, z, speedMultiplier = 1) {
     const move = normalizeMoveInput(x, z);
     if (!move.active) return { x: 0, z: 0, speed: 0, active: false };
     const baseSpeed = capabilities && capabilities.run ? CONTENT.player.runSpeed : CONTENT.player.walkSpeed;
-    const speed = baseSpeed * move.length;
+    const multiplier = finite(speedMultiplier) && speedMultiplier >= 0 ? speedMultiplier : 1;
+    const speed = baseSpeed * move.length * multiplier;
     const scale = speed / move.rawLength;
     return {
       x: (finite(x) ? x : 0) * scale,
@@ -136,7 +137,35 @@
     return createCampaignHandoff(campaign);
   }
 
+  function normalizeCampaignHandoff(campaign) {
+    if (!isPlainObject(campaign)) throw new Error("Relais de campagne absent.");
+    const enveloped = hasOwn(campaign, "progression") || hasOwn(campaign, "runtime");
+    if (!enveloped) {
+      return {
+        progression: createFlatCampaignHandoff(campaign),
+        runtime: defaultRuntimeSave()
+      };
+    }
+    const allowed = ["progression", "runtime"];
+    Object.keys(campaign).forEach((key) => {
+      if (!allowed.includes(key)) throw new Error("Clé de relais enveloppé inconnue : " + key);
+    });
+    allowed.forEach((key) => {
+      if (!hasOwn(campaign, key)) throw new Error("Relais enveloppé incomplet : " + key);
+    });
+    const runtimeErrors = validateRuntimeSave(campaign.runtime);
+    if (runtimeErrors.length) throw new Error("Runtime de relais invalide : " + runtimeErrors.join(", "));
+    return {
+      progression: createFlatCampaignHandoff(campaign.progression),
+      runtime: clone(campaign.runtime)
+    };
+  }
+
   function createCampaignHandoff(campaign) {
+    return normalizeCampaignHandoff(campaign).progression;
+  }
+
+  function createFlatCampaignHandoff(campaign) {
     if (!isPlainObject(campaign)) throw new Error("Relais de campagne absent.");
     const allowed = ["version", "mission1Complete", "riteDone", "dashUnlocked", "waxKey", "maxHp", "recoveredRelics", "completedRites", "monasteryGateOpen"];
     Object.keys(campaign).forEach((key) => {
@@ -492,7 +521,7 @@
       if (!candidate.flags.elianorFinalSeen) return { ok: false, reason: "final-scene-required" };
       candidate.flags.missionComplete = true;
       candidate.world.doors.ruinsRoad = false;
-      return { ok: true, ending: "candidate-end", nextObjective: "FIN DE LA CANDIDATE · MISSION 3 NON INTÉGRÉE" };
+      return { ok: true, ending: "ruins-road", nextObjective: "MISSION 2 TERMINÉE · PROCHAINE ÉTAPE : LES RUINES ANCIENNES" };
     });
   }
 
@@ -518,6 +547,76 @@
 
   function serializeProgression(state) {
     return JSON.stringify(toSaveData(state));
+  }
+
+  function defaultRuntimeSave() {
+    return {
+      version: 1,
+      hp: CONTENT.entry.maxHp,
+      maxHp: CONTENT.entry.maxHp,
+      flasks: CONTENT.entry.flasks
+    };
+  }
+
+  function validateRuntimeSave(data) {
+    const errors = [];
+    const keys = ["version", "hp", "maxHp", "flasks"];
+    if (!isPlainObject(data)) return ["runtime"];
+    Object.keys(data).forEach((key) => { if (!keys.includes(key)) errors.push("runtime.unknown." + key); });
+    keys.forEach((key) => { if (!hasOwn(data, key)) errors.push("runtime.missing." + key); });
+    if (errors.length) return errors;
+    if (data.version !== 1) errors.push("runtime.version");
+    if (data.maxHp !== CONTENT.entry.maxHp) errors.push("runtime.maxHp");
+    if (!Number.isInteger(data.hp) || data.hp < 1 || data.hp > CONTENT.entry.maxHp) errors.push("runtime.hp");
+    if (!Number.isInteger(data.flasks) || data.flasks < 0 || data.flasks > CONTENT.entry.flasks) errors.push("runtime.flasks");
+    return errors;
+  }
+
+  function serializeSession(state, runtime) {
+    const errors = validateRuntimeSave(runtime);
+    if (errors.length) throw new TypeError("Runtime de sauvegarde invalide : " + errors.join(", "));
+    return JSON.stringify({
+      version: CONTENT.saveVersion,
+      missionId: CONTENT.id,
+      progression: toSaveData(state),
+      runtime: clone(runtime)
+    });
+  }
+
+  function deserializeSession(text, campaign) {
+    let data;
+    try {
+      data = JSON.parse(text);
+    } catch (error) {
+      return { ok: false, errors: ["invalid-json"] };
+    }
+    const enveloped = isPlainObject(data) && (hasOwn(data, "progression") || hasOwn(data, "runtime"));
+    if (!enveloped) {
+      const legacy = deserializeProgression(text, campaign);
+      if (!legacy.ok) return legacy;
+      return Object.assign({}, legacy, {
+        runtime: defaultRuntimeSave(),
+        runtimeMigrated: true,
+        runtimeMigration: "defaults-v1"
+      });
+    }
+
+    const keys = ["version", "missionId", "progression", "runtime"];
+    const errors = [];
+    Object.keys(data).forEach((key) => { if (!keys.includes(key)) errors.push("unknown." + key); });
+    keys.forEach((key) => { if (!hasOwn(data, key)) errors.push("missing." + key); });
+    if (data.version !== CONTENT.saveVersion) errors.push("version");
+    if (data.missionId !== CONTENT.id) errors.push("missionId");
+    const runtimeErrors = validateRuntimeSave(data.runtime);
+    errors.push(...runtimeErrors);
+    if (errors.length) return { ok: false, errors };
+
+    const progression = deserializeProgression(JSON.stringify(data.progression), campaign);
+    if (!progression.ok) return progression;
+    return Object.assign({}, progression, {
+      runtime: clone(data.runtime),
+      runtimeMigrated: false
+    });
   }
 
   function validateLegacyV1(data) {
@@ -746,6 +845,7 @@
       yaw: point.yaw || 0,
       verticalVelocity: 0,
       grounded: true,
+      lastSupportFloorId: null,
       wallContact: false,
       coyoteRemaining: CONTENT.jump.coyoteTime,
       jumpBufferRemaining: 0,
@@ -824,6 +924,12 @@
     const events = [];
     const capabilities = progression.capabilities;
     const wasGrounded = player.grounded;
+    if (player.grounded) {
+      const currentSupport = getFloorHeight(zone, player.position.x, player.position.z, progression, player.position.y + CONTENT.player.stepHeight);
+      if (currentSupport && Math.abs(currentSupport.height - player.position.y) <= CONTENT.player.stepHeight + EPSILON) {
+        player.lastSupportFloorId = currentSupport.floor.id;
+      }
+    }
     player.dash.cooldown = Math.max(0, player.dash.cooldown - delta);
     player.dash.invulnerabilityRemaining = Math.max(0, player.dash.invulnerabilityRemaining - delta);
     player.invulnerabilityRemaining = Math.max(0, player.invulnerabilityRemaining - delta);
@@ -882,7 +988,7 @@
         player.jumpBufferRemaining = 0;
         player.airJumpsUsed = 0;
         player.position.y += 0.001;
-        events.push({ type: "jump", kind: "simple", impulse: CONTENT.jump.simpleImpulse });
+        events.push({ type: "jump", kind: "simple", impulse: CONTENT.jump.simpleImpulse, floorId: player.lastSupportFloorId });
       } else if (capabilities.doubleJump && player.airJumpsUsed < CONTENT.jump.maxAirJumps) {
         jumpStarted = true;
         player.verticalVelocity = CONTENT.jump.doubleImpulse;
@@ -918,7 +1024,7 @@
         moveX = finite(moveX) ? moveX : 0;
         moveZ = finite(moveZ) ? moveZ : 0;
       }
-      const velocity = getMoveVelocity(capabilities, moveX, moveZ);
+      const velocity = getMoveVelocity(capabilities, moveX, moveZ, input.speedMultiplier);
       let multiplier = 1;
       if (player.healing.active) multiplier *= 0.35;
       if (input.attacking) multiplier *= 0.55;
@@ -952,6 +1058,7 @@
         player.grounded = true;
         player.coyoteRemaining = CONTENT.jump.coyoteTime;
         player.airJumpsUsed = 0;
+        player.lastSupportFloorId = support.floor.id;
         if (!wasGrounded) events.push({ type: "landed", y: support.height, floorId: support.floor.id });
       } else if (wasGrounded && player.verticalVelocity <= 0 && support && Math.abs(support.height - oldY) <= CONTENT.player.stepHeight + EPSILON) {
         player.position.y = support.height;
@@ -959,6 +1066,7 @@
         player.grounded = true;
         player.coyoteRemaining = CONTENT.jump.coyoteTime;
         player.airJumpsUsed = 0;
+        player.lastSupportFloorId = support.floor.id;
       } else {
         player.position.y = nextY;
         player.grounded = false;
@@ -998,6 +1106,7 @@
     getDefaultPosition,
     createInitialProgression,
     createCampaignHandoff,
+    normalizeCampaignHandoff,
     validateSaveData,
     validateLegacyV1,
     assertValidProgression,
@@ -1021,6 +1130,10 @@
     toSaveData,
     serializeProgression,
     deserializeProgression,
+    defaultRuntimeSave,
+    validateRuntimeSave,
+    serializeSession,
+    deserializeSession,
     isActive,
     floorHeightAt,
     getFloorHeight,

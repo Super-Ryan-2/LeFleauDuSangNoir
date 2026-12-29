@@ -187,7 +187,7 @@
       "checks": 4
     },
     {
-      "name": "Les objectifs suivent le scénario et la fin de candidate reste honnête",
+      "name": "Les objectifs suivent le scénario canonique sans ouvrir la mission 3",
       "ok": true,
       "checks": 34
     }

@@ -1,0 +1,61 @@
+{
+  "schema": "gallia.mission-2.campaign-tests.v1",
+  "status": "PASS",
+  "mode": "PASS_SOFTWARE_ONLY",
+  "tests": 9,
+  "passed": 9,
+  "failed": 0,
+  "checks": 644,
+  "results": [
+    {
+      "name": "Le relais incomplet est refusé et le relais complet active seulement la mission 2",
+      "ok": true,
+      "checks": 17
+    },
+    {
+      "name": "Les choix d’Elianor restent répétables dans les deux ordres",
+      "ok": true,
+      "checks": 56
+    },
+    {
+      "name": "La session conserve PV et fioles et migre une ancienne sauvegarde nue",
+      "ok": true,
+      "checks": 68
+    },
+    {
+      "name": "Les chutes récupèrent le checkpoint sans dégât ni mort et sautent les triggers",
+      "ok": true,
+      "checks": 48
+    },
+    {
+      "name": "La façade transmet une seule hauteur yeux et le caractère extérieur à l’audio",
+      "ok": true,
+      "checks": 40
+    },
+    {
+      "name": "Le parcours rite, récompense, double saut, Elianor et fin reste ordonné",
+      "ok": true,
+      "checks": 347
+    },
+    {
+      "name": "La campagne recharge les PV autoritaires et refuse une session invalide sans écrasement",
+      "ok": true,
+      "checks": 15
+    },
+    {
+      "name": "La campagne mappe la mort une fois et expose les PV déjà appliqués par le runtime",
+      "ok": true,
+      "checks": 26
+    },
+    {
+      "name": "Les actions retournent toujours un message et le soin expose les PV finaux",
+      "ok": true,
+      "checks": 27
+    }
+  ],
+  "limits": [
+    "Tests logiciels sous Node avec runtime, campagne, collisions et simulation réels.",
+    "Assets et Web Audio sont des espions ou des modes headless, pas un rendu ou une écoute réelle.",
+    "Aucun navigateur, WebGL, DOM réel, périphérique physique, mesure de performance ou playtest humain."
+  ]
+}
