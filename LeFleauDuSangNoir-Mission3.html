@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Le Fléau du Sang Noir : Les Ruines Anciennes</title>
+  <!--
+  Three.js r128, projet mrdoob/three.js, tag r128.
+  Licence MIT reproduite intégralement :
+
+The MIT License
+
+Copyright © 2010-2021 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+  -->
+  <link rel="stylesheet" href="mission-3-45min/css/pixel-font.css">
+  <link rel="stylesheet" href="mission-3-45min/css/mission.css">
+</head>
+<body class="mode-menu" data-mode="menu">
+  <main class="shell">
+    <section id="game" class="game" aria-label="Le Fléau du Sang Noir, Les Ruines Anciennes, prototype jouable">
+      <div class="overlay vignette"></div>
+
+      <div id="hud" class="hud hidden">
+        <div id="objective" class="objective">EXPLORER LES RUINES · TROIS APPROCHES, TROIS VERROUS</div>
+        <div id="mission-timer" class="mission-timer">ACTIF 00:00 · MORTS 0</div>
+        <div id="mission-progress" class="mission-progress">PROGRESSION 0</div>
+        <div id="zone-banner" class="zone-banner hidden" aria-live="polite"></div>
+        <div id="reticle" class="reticle hidden" aria-hidden="true"><span id="interaction-prompt" class="interaction-prompt"></span></div>
+        <div class="health-track" aria-label="Points de vie"><span id="health-fill"></span></div>
+        <div class="mission-resources"><span id="fiole-status">R · FIOLES 2/2</span><span id="dash-status">CAPACITÉS</span></div>
+        <div id="boss-hud" class="boss-hud hidden"><div id="boss-phase"></div><span class="boss-health-track"><span id="boss-health-fill"></span></span></div>
+        <div id="attack-warning" class="attack-warning hidden" aria-live="assertive"></div>
+        <div id="combat-message" class="combat-message hidden" aria-live="polite"></div>
+        <div id="witness-subtitle" class="witness-subtitle hidden" aria-live="polite"></div>
+      </div>
+
+      <div id="touch-controls" class="touch-controls hidden" aria-label="Commandes tactiles">
+        <div id="touch-camera-zone" aria-label="Glisser pour regarder"></div>
+        <div id="touch-move-zone" aria-label="Joystick de déplacement"><div id="touch-move-stick"></div></div>
+        <div class="touch-actions" aria-label="Actions">
+          <button id="touch-attack" class="touch-button touch-attack" type="button" aria-label="Épée">Épée</button>
+          <button id="touch-counter" class="touch-button" type="button" aria-label="Contre">Contre</button>
+          <button id="touch-interact" class="touch-button" type="button" aria-label="Interagir">E</button>
+          <button id="touch-jump" class="touch-button" type="button" aria-label="Sauter">Saut</button>
+          <button id="touch-dash" class="touch-button" type="button" aria-label="Pas de cendre">Dash</button>
+          <button id="touch-heal" class="touch-button" type="button" aria-label="Soin">Soin</button>
+          <button id="touch-lantern" class="touch-button" type="button" aria-label="Lanterne">Lampe</button>
+          <button id="touch-pause" class="touch-button" type="button" aria-label="Pause">II</button>
+        </div>
+      </div>
+
+      <div id="start-overlay" class="overlay start hidden">
+        <div class="start-card">
+          Clique pour prendre ou reprendre le contrôle<br>
+          <span>WASD · Souris · Clic épée · Clic droit contre après le rite · E interagir · F lanterne · R soin · Espace saut · Maj dash · Échap pause<br>Aucun kill n’est requis pour progresser. Les dialogues se lisent avec E, Entrée ou Espace.</span>
+        </div>
+      </div>
+
+      <div id="dialogue" class="dialogue hidden" role="dialog" aria-live="polite" aria-labelledby="dialogue-title">
+        <h2 id="dialogue-title"></h2>
+        <p id="dialogue-speaker"></p>
+        <p id="dialogue-text"></p>
+        <div id="dialogue-choices"></div>
+        <button id="close-dialogue" class="text-button" type="button">Suite [E]</button>
+      </div>
+
+      <section id="vision-screen" class="screen hidden" aria-label="Souvenir en images et sous-titres">
+        <div class="vision-card">
+          <canvas id="vision-canvas" width="384" height="216" aria-label="Fresque digitisée en pixel art"></canvas>
+          <p id="vision-text" aria-live="polite"></p>
+          <button id="vision-next" class="text-button" type="button">Continuer [E]</button>
+        </div>
+      </section>
+
+      <section id="menu-screen" class="screen menu-screen" aria-labelledby="game-title">
+        <div class="menu-shade"></div>
+        <div class="menu-ink"></div>
+        <div class="menu-index">GALLIA<br>MISSION 03 · PROTOTYPE INDÉPENDANT</div>
+        <div class="menu-content">
+          <p class="kicker">Mission 03 · Les Ruines Anciennes</p>
+          <h1 id="game-title" class="game-title"><span>Le Fléau</span><span>du Sang Noir</span></h1>
+          <div class="title-rule"></div>
+          <p class="menu-subtitle">Première map ouverte · Trois approches, fresques et Gardien aux Deux Visages · cible de conception 45 min</p>
+          <nav class="menu-nav" aria-label="Menu principal">
+            <button id="new-game" class="menu-button primary" type="button"><span>Nouvelle partie PC</span><small>Commencer depuis l’entrée · souris et clavier</small></button>
+            <button id="continue-game" class="menu-button" type="button" disabled><span>Continuer sur PC</span><small>Aucune sauvegarde</small></button>
+            <button id="explore-mission" class="menu-button" type="button"><span>Recommencer la mission</span><small>Remplace la sauvegarde locale par une nouvelle progression</small></button>
+            <button id="mobile-game" class="menu-button mobile-game" type="button"><span>Mobile tactile</span><small>Nouvelle partie · joystick et boutons à l’écran</small></button>
+            <button id="mobile-continue-game" class="menu-button" type="button" disabled><span>Continuer en tactile</span><small>Aucune sauvegarde</small></button>
+            <button id="menu-options" class="menu-button" type="button"><span>Options</span><small>Son, image, confort et remappage</small></button>
+          </nav>
+        </div>
+        <div class="menu-footer"><span>Casque recommandé · Aucun dialogue parlé</span><span>Prototype procédural en attente de validation</span></div>
+      </section>
+
+      <div id="blackout" class="screen blackout hidden" aria-label="Cut au noir"></div>
+
+      <section id="pause-screen" class="screen panel-screen hidden" aria-labelledby="pause-title">
+        <div class="panel">
+          <p class="kicker">Pause</p>
+          <h2 id="pause-title">Le jeu attend</h2>
+          <nav class="panel-nav" aria-label="Menu pause">
+            <button id="resume-game" class="menu-button primary" type="button"><span>Reprendre</span><small>Retour au jeu</small></button>
+            <button id="pause-options" class="menu-button" type="button"><span>Options</span><small>Son, image, confort et remappage</small></button>
+            <button id="reset-position" class="menu-button" type="button"><span>Retour au checkpoint</span><small>Restaure vie et fioles sans compter une mort</small></button>
+            <button id="return-menu" class="menu-button" type="button"><span>Retour au menu</span><small>La dernière sauvegarde est conservée</small></button>
+          </nav>
+          <p id="pause-stats" class="pause-stats"></p>
+          <p class="panel-note">Les géométries, sprites, musiques et effets sont des propositions procédurales de travail. Leur rendu, leur équilibrage et la durée réelle restent à valider. Aucun kill n’est requis.</p>
+        </div>
+      </section>
+
+      <section id="options-screen" class="screen panel-screen hidden" aria-labelledby="options-title">
+        <div class="panel options-panel">
+          <p class="kicker">Confort et présentation</p>
+          <h2 id="options-title">Options</h2>
+          <div class="options-grid">
+            <button id="toggle-sound" class="toggle" type="button" aria-pressed="true"><span>Musique et effets, sans parole</span><span class="state">OUI</span></button>
+            <button id="toggle-lantern" class="toggle" type="button" aria-pressed="true"><span>Lanterne</span><span class="state">OUI</span></button>
+            <button id="toggle-shake" class="toggle" type="button" aria-pressed="true"><span>Tremblements de caméra</span><span class="state">OUI</span></button>
+            <button id="toggle-flicker" class="toggle" type="button" aria-pressed="false"><span>Réduire les clignotements</span><span class="state">NON</span></button>
+            <button id="toggle-counter-assist" class="toggle" type="button" aria-pressed="false"><span>Fenêtre de contre élargie à 0,25 s</span><span class="state">NON</span></button>
+            <button id="toggle-damage-reduction" class="toggle" type="button" aria-pressed="false"><span>Réduire les dégâts ennemis de 20 %</span><span class="state">NON</span></button>
+          </div>
+          <label class="range-row" for="fov-range"><span>Champ de vision · <output id="fov-value">68</output>°</span><span class="range-line"><input id="fov-range" type="range" min="60" max="90" step="1" value="68"></span></label>
+          <label class="select-row" for="subtitle-size"><span>Taille des textes et sous-titres</span><select id="subtitle-size"><option value="normal">Normale</option><option value="large">Grande</option></select></label>
+          <p class="kicker">Remappage clavier et souris</p>
+          <div id="remap-list" class="remap-list"></div>
+          <div class="options-actions"><button id="close-options" class="text-button" type="button">Retour</button></div>
+          <p class="panel-note">Audio procédural temporaire, sans voix ni écoute validée. Les pas ne distinguent pas encore les surfaces. Les réglages sont stockés séparément de la progression.</p>
+        </div>
+      </section>
+
+      <section id="death-screen" class="screen hidden" aria-labelledby="death-title">
+        <div class="death-card">
+          <h2 id="death-title">Le Porteur tombe</h2>
+          <p>Retour au dernier checkpoint. Les objets narratifs déjà acquis sont conservés.</p>
+          <button id="respawn-button" class="menu-button primary" type="button"><span>Revenir au checkpoint</span><small>Entrée, Espace ou E</small></button>
+        </div>
+      </section>
+
+      <section id="end-screen" class="screen hidden" aria-labelledby="end-title">
+        <div class="end-card">
+          <h2 id="end-title">Mission terminée</h2>
+          <p id="end-text"></p>
+          <button id="end-return-menu" class="menu-button primary" type="button"><span>Retour au menu</span><small>La progression terminée est conservée</small></button>
+        </div>
+      </section>
+
+      <div id="fatal" class="fatal hidden" role="alert"></div>
+    </section>
+  </main>
+  <noscript>JavaScript est nécessaire pour lancer ce prototype sur GitHub Pages.</noscript>
+
+  <script id="three-r128" src="mission-3-45min/js/three.r128.min.js"></script>
+  <script id="gallia-da" src="mission-3-45min/js/da.js"></script>
+  <script id="gallia-logic" src="mission-3-45min/js/logic.js"></script>
+  <script id="gallia-audio" src="mission-3-45min/js/audio.js"></script>
+  <script id="gallia-engine" src="mission-3-45min/js/engine.js"></script>
+  <script id="gallia-runtime" src="mission-3-45min/js/runtime.js"></script>
+  <script id="gallia-ui" src="mission-3-45min/js/ui.js"></script>
+  <script id="gallia-mission-content" src="mission-3-45min/js/mission-3-content.js"></script>
+  <script id="gallia-boot" src="mission-3-45min/js/boot.js"></script>
+</body>
+</html>
