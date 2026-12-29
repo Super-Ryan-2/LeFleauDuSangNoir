@@ -44,6 +44,8 @@ Cette version remplace complètement le prototype M3/M4 précédent (commits `f7
 
 Tests exécutés sous Node, logiciels uniquement : `node mission-3-45min/tests/slice3-tests.js` (286 contrôles, 0 échec) et `node mission-3-45min/tests/slice3-counter-tests.js` (36 contrôles, 0 échec), plus `node --check` sur chaque fichier JavaScript. Ces compteurs mesurent le noyau et les données, pas le rendu, et ne sont pas additifs avec les autres chantiers. Aucun vrai navigateur, WebGL, capture GPU, écoute réelle, mesure de performance ou playtest humain n'a été réalisé. Non implémenté dans cette slice : troisième approche, catacombes, aqueduc, cathédrale et clef de l'abattoir, Colosse optionnel, Veines rampantes ; les zones de feu de la phase 2 du Boucher sont visibles sans dégâts et la rencontre de Rovan n'est pas obligatoire pour ouvrir l'abattoir.
 
+Le [rapport d'audit post-travail](docs/mission-3-4-slice3-audit.md) consigne les 19 contrôles, les preuves, les blocages et le correctif de la liste de palette du test.
+
 ## Contenu
 
 - `LeFleauDuSangNoir-Mission3.html` et `mission-3-45min/`, puis `LeFleauDuSangNoir-Mission4.html` et `mission-4-50min/` : slice 3 greybox jouable des missions 3 et 4, avec noyau, runtime et tests Node partagés.

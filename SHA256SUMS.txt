@@ -4,7 +4,7 @@
 07316bf1891cad490f087d28390a7b812f8df71190b783918ca6caed097ff814  ./LeFleauDuSangNoir-Mission4.html
 77b61510496ee0e326ea46e6a16cdeb4507a1a17f6dc377b8e430ad5fb359247  ./LeFléauDuSangNoir.html
 1a042e1a271e3f16f2b82cb8add50264fddf49c9e95c68a605913f03bf6f5c4c  ./Mission 1/dialogue-villageois-aveugle.md
-328b12072a0982e2dfa4ae6842c9c3cfb9a93ac1719896f7b08dbb81069d9439  ./README.md
+f6bfc73538a038652a2399bddd42d910fd0777741c663738a945604d8a6b46dd  ./README.md
 b7de081fb281e2a689508e80cf7c4aa6908502e3773fb8a01fa63ced4da218c7  ./assets/audio/Gallia_Valmire_Music/GAL_M01_Valmire_Boss.wav
 4de7bdef76466387164db55f91c5015e6765609fdef61b7ee6ee0b24fed6f1d9  ./assets/audio/Gallia_Valmire_Music/GAL_M01_Valmire_Combat.wav
 201beb1a53d88dbe43859d5ca628eb0b3815acf78d51e582d862e3b68c4c5324  ./assets/audio/Gallia_Valmire_Music/GAL_M01_Valmire_Exploration.wav
@@ -62,6 +62,7 @@ dddd9d7efac818bdcdb4412961dee71002fb87787dd3d230aac506311e6990f5  ./docs/da-mani
 4c2ca584f9f266059c9a0a282e18d06f68003021225ed2700764014547c6c98a  ./docs/index-references-DA.md
 0152515ae10750bace0841ff0d4e39565135fd50f6d411f0d621cdd4800cddcc  ./docs/mission-1-30min-audit.md
 deebff2f72e57c76287c9d82a07007224bf82a44f6f26ac30c06df981fa4efc6  ./docs/mission-1-30min-validation.json
+bbff1d0edbeacd8f2210dab1d38da304eef205e8c8ebc2cb659a4d6ca3004cac  ./docs/mission-3-4-slice3-audit.md
 bd1819d7e9860e94613cc3c1c0cd16f398675d9ef9a30b7620b4bb7a6f7cf147  ./docs/projet-gallia.md
 a0071e959736be4094e0bbfbed05fb03c390cad01280f351e5a8369aa41c66ca  ./docs/sources-images.md
 d116f218a9e0813f69205e8b5bae3f43217521143ceaaf29262ff920b63b48ba  ./mission-1-30min/README.md
@@ -92,7 +93,7 @@ b916b6afc0ed9800755e5b9b7e58abf7f4e6b82b350fd876f8499adb3fc82638  ./mission-3-45
 423601e875ceb33519a62a3aa7ab901ee54e8966bac39b67ba0cf871468fdc35  ./mission-3-45min/js/slice3-core.js
 bb4af74988d44f089b5bb26b2bf74ff834a2fcfa61b3abbf44eb0db1eff597f8  ./mission-3-45min/js/slice3-render.js
 4b7d1a5ae2513f389b6c09b37e463af17043ed937995699566d8806a12eef0a5  ./mission-3-45min/tests/slice3-counter-tests.js
-0faeaa67de13d0f8918bcd87c05daeed93c248c04c7dc1bc22f11b8ce7f71ade  ./mission-3-45min/tests/slice3-tests.js
+b54d31f6a9c08433a55af96330f4b2052f55539adbc9d64bdb4370830c236632  ./mission-3-45min/tests/slice3-tests.js
 b7dbc5263ca4835d45c3bd7ec7b10ff5b844c0babd6f33f8e696f05e2bca3e3d  ./mission-4-50min/README.md
 1238da303052bde61a0d4797ca5e667d2a267084a45bd61fddd831ce2dcefdab  ./mission-4-50min/js/mission-4-world.js
 9f318c5e6ae05eff7d5190ae4a8a2d041eb19ec48ade44c6138a99e37c0fbf9a  ./mission-4-50min/js/slice3-boot.js

@@ -513,7 +513,7 @@ function stepPlayer(p, input, world, seconds, events, dt) {
     }
     ok(allText.indexOf('vous êtes Sir Lucian') === -1, world.id + ' : jamais « vous êtes Sir Lucian »');
     /* Palette : aucune couleur hors manifestes et signaux existants. */
-    const allowed = new Set(S.PALETTE.surface.concat(S.PALETTE.fire, ['#b52a2d', '#6f1518', '#f05a44']));
+    const allowed = new Set(S.PALETTE.surface.concat(S.PALETTE.fire, ['#b52a2d', '#6f1518']));
     const colors = [];
     (world.colliders || []).forEach(c => colors.push(c.color));
     (world.props || []).forEach(p => colors.push(p.color));
