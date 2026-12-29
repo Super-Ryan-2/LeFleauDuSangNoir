@@ -6,34 +6,47 @@
     "before": "--before",
     "after": "--after"
   },
-  "baselineFiles": 162,
-  "candidateFiles": 171,
-  "commonFiles": 162,
-  "unchangedCommonFiles": 160,
+  "baselineFiles": 174,
+  "candidateFiles": 178,
+  "commonFiles": 174,
+  "unchangedCommonFiles": 162,
   "changedCommonFiles": [
     "README.md",
-    "SHA256SUMS.txt"
+    "SHA256SUMS.txt",
+    "mission-2-40min/README.md",
+    "mission-2-40min/js/mission-2-content.js",
+    "mission-2-40min/js/mission-2-core.js",
+    "mission-2-40min/js/mission-2-simulation.js",
+    "mission-2-40min/js/mission-2-world.js",
+    "tests/mission-2-20261229/README.md",
+    "tests/mission-2-20261229/countertests.js",
+    "tests/mission-2-20261229/preservation.js",
+    "tests/mission-2-20261229/test_core.js",
+    "tests/mission-2-full-20261229/test_logic.js"
   ],
   "allowedChangedFiles": [
     "README.md",
     "SHA256SUMS.txt"
   ],
+  "allowedMission2Prefixes": [
+    "mission-2-40min/",
+    "tests/mission-2-20261229/",
+    "tests/mission-2-full-20261229/"
+  ],
   "newFiles": [
-    "mission-2-40min/README.md",
-    "mission-2-40min/js/mission-2-content.js",
-    "mission-2-40min/js/mission-2-core.js",
-    "tests/mission-2-20261229/README.md",
-    "tests/mission-2-20261229/compare_nonreg.js",
-    "tests/mission-2-20261229/countertests.js",
-    "tests/mission-2-20261229/preservation.js",
-    "tests/mission-2-20261229/run_syntax.js",
-    "tests/mission-2-20261229/test_core.js"
+    "tests/mission-2-full-20261229/README.md",
+    "tests/mission-2-full-20261229/countertests.js",
+    "tests/mission-2-full-20261229/run_syntax.js",
+    "tests/mission-2-full-20261229/verify_sha256sums.js"
   ],
   "deletedFiles": [],
   "protectedCommonFiles": 160,
   "protectedChanges": [],
   "unexpectedChanges": [],
-  "generatedReportsExcludedFromComparison": "tests/mission-2-20261229/reports/",
+  "generatedReportsExcludedFromComparison": [
+    "tests/mission-2-20261229/reports/",
+    "tests/mission-2-full-20261229/reports/"
+  ],
   "missingFromBothCopies": [
     "LeFléauDuSangNoir.html",
     "assets/audio/Gallia_Valmire_Music/GAL_M01_Valmire_Boss.wav",

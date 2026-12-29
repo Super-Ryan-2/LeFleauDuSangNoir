@@ -1,192 +1,185 @@
 {
-  "suite": "mission-2-countertests-20261229",
+  "suite": "mission-2-full-countertests-20261229",
   "mode": "PASS_SOFTWARE_ONLY",
   "status": "PASS",
   "candidate": {
     "status": 0,
     "reportStatus": "PASS",
-    "tests": "43/43",
-    "checks": "168/168",
-    "stderr": "(node:3576) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+    "tests": "37/37",
+    "checks": 1569,
+    "stderr": "(node:8948) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
   },
   "mutantsTotal": 14,
   "mutantsDetected": 14,
   "mutants": [
     {
-      "name": "course-revenue-a-la-marche",
-      "expected": "course automatique après la récompense",
+      "name": "double-saut-non-canonique",
+      "expected": "constantes de travail",
       "detected": true,
       "exitCode": 1,
       "failureNames": [
-        "contenu canonique et valeurs non arbitrées",
-        "course automatique après la récompense",
-        "entrée analogique bornée sans nouveau modificateur"
+        "Les dix zones et les constantes de travail du saut final sont présentes"
       ],
-      "stderr": "(node:3584) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      "stderr": "(node:8956) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
     },
     {
-      "name": "double-saut-a-4-4",
-      "expected": "double saut canonique après la récompense",
+      "name": "gap-final-modifie",
+      "expected": "constantes de travail",
       "detected": true,
       "exitCode": 1,
       "failureNames": [
-        "contenu canonique et valeurs non arbitrées",
-        "double saut canonique après la récompense"
+        "Les dix zones et les constantes de travail du saut final sont présentes",
+        "Le double saut canonique à 5,8 m/s franchit le gap final de 4,5 m avec une marge utile"
       ],
-      "stderr": "(node:3592) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      "stderr": "(node:8964) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
     },
     {
-      "name": "memoire-entree-supprimee",
-      "expected": "saut simple annoncé sans impulsion inventée",
+      "name": "plateforme-secrete-modifiee",
+      "expected": "constantes de travail",
       "detected": true,
       "exitCode": 1,
       "failureNames": [
-        "contenu canonique et valeurs non arbitrées",
-        "saut simple annoncé sans impulsion inventée",
-        "priorité du saut simple pendant le coyote time",
-        "mémoire d'entrée de 0,15 s sur l'atterrissage",
-        "double saut canonique après la récompense",
-        "aucun triple saut",
-        "le sol recharge le double saut",
-        "un mur ne recharge pas le double saut"
+        "Les dix zones et les constantes de travail du saut final sont présentes",
+        "La plateforme secrète à 1,8 m exige et permet le double saut canonique avec une marge utile"
       ],
-      "stderr": "(node:3600) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      "stderr": "(node:8972) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
     },
     {
-      "name": "dash-six-metres",
-      "expected": "distance de dash plafonnée à sept mètres",
+      "name": "horloge-traqueur-assouplie",
+      "expected": "horloge collective",
       "detected": true,
       "exitCode": 1,
       "failureNames": [
-        "contenu canonique et valeurs non arbitrées",
-        "distance de dash plafonnée à sept mètres",
-        "dash analogique conserve la distance canonique",
-        "grand pas de temps sans surdistance"
+        "Le Traqueur effectue un vrai bond et respecte l’horloge collective de 0,8 s"
       ],
-      "stderr": "(node:3608) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      "stderr": "(node:8980) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
     },
     {
-      "name": "cooldown-dash-supprime",
-      "expected": "récupération du dash avant réutilisation",
+      "name": "bond-traqueur-sans-hauteur",
+      "expected": "horloge collective",
       "detected": true,
       "exitCode": 1,
       "failureNames": [
-        "contenu canonique et valeurs non arbitrées",
-        "dash initialisé avec les valeurs canoniques",
-        "distance de dash plafonnée à sept mètres",
-        "récupération du dash avant réutilisation"
+        "Le Traqueur effectue un vrai bond et respecte l’horloge collective de 0,8 s"
       ],
-      "stderr": "(node:3616) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      "stderr": "(node:8988) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
     },
     {
-      "name": "triple-saut-autorise",
-      "expected": "aucun triple saut",
+      "name": "interruption-choriste-supprimee",
+      "expected": "Choriste ne peut pas soigner",
       "detected": true,
       "exitCode": 1,
       "failureNames": [
-        "aucun triple saut",
-        "un mur ne recharge pas le double saut"
+        "Le Choriste ne peut pas soigner pendant les 3 s qui suivent une interruption"
       ],
-      "stderr": "(node:3624) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      "stderr": "(node:8996) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
     },
     {
-      "name": "mur-recharge-le-double-saut",
-      "expected": "un mur ne recharge pas le double saut",
+      "name": "resonateurs-reprennent-pendant-exposition",
+      "expected": "résonateurs restent brisés",
       "detected": true,
       "exitCode": 1,
       "failureNames": [
-        "un mur ne recharge pas le double saut"
+        "Les résonateurs restent brisés pendant les 8 s puis attendent 2,5 s après la fenêtre"
       ],
-      "stderr": "(node:3632) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      "stderr": "(node:9004) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
     },
     {
-      "name": "sol-ne-recharge-plus",
-      "expected": "le sol recharge le double saut",
+      "name": "exposition-deux-fois-plus-courte",
+      "expected": "résonateurs restent brisés",
       "detected": true,
       "exitCode": 1,
       "failureNames": [
-        "le sol recharge le double saut"
+        "Quatorze coups exposés sont nécessaires et les résonateurs permettent une seconde fenêtre",
+        "Les résonateurs restent brisés pendant les 8 s puis attendent 2,5 s après la fenêtre"
       ],
-      "stderr": "(node:3640) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      "stderr": "(node:9012) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
     },
     {
-      "name": "direction-dash-analogique-non-normalisee",
-      "expected": "dash analogique conserve la distance canonique",
+      "name": "respiration-resonateurs-trop-courte",
+      "expected": "résonateurs restent brisés",
       "detected": true,
       "exitCode": 1,
       "failureNames": [
-        "dash analogique conserve la distance canonique"
+        "Les dix zones et les constantes de travail du saut final sont présentes",
+        "Les résonateurs restent brisés pendant les 8 s puis attendent 2,5 s après la fenêtre"
       ],
-      "stderr": "(node:3648) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      "stderr": "(node:9020) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
     },
     {
-      "name": "direction-dash-perdue",
-      "expected": "direction du dash verrouillée pendant la ruée",
+      "name": "borne-inspiration-boss-supprimee",
+      "expected": "minuteurs franchissent",
       "detected": true,
       "exitCode": 1,
       "failureNames": [
-        "direction du dash verrouillée pendant la ruée"
+        "Les minuteurs franchissent leur borne exacte sans image supplémentaire"
       ],
-      "stderr": "(node:3656) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      "stderr": "(node:9028) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
     },
     {
-      "name": "rite-sans-reliquaire",
-      "expected": "rite refusé sans activation du reliquaire",
+      "name": "borne-recuperation-boss-supprimee",
+      "expected": "minuteurs franchissent",
       "detected": true,
       "exitCode": 1,
       "failureNames": [
-        "rite refusé sans activation du reliquaire"
+        "Les minuteurs franchissent leur borne exacte sans image supplémentaire"
       ],
-      "stderr": "(node:3664) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      "stderr": "(node:9036) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
     },
     {
-      "name": "recompense-sans-rite",
-      "expected": "récompense refusée avant le rite",
+      "name": "borne-respiration-resonateur-supprimee",
+      "expected": "minuteurs franchissent",
       "detected": true,
       "exitCode": 1,
       "failureNames": [
-        "récompense refusée avant le rite"
+        "Les résonateurs restent brisés pendant les 8 s puis attendent 2,5 s après la fenêtre",
+        "Les minuteurs franchissent leur borne exacte sans image supplémentaire"
       ],
-      "stderr": "(node:3672) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      "stderr": "(node:9044) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
     },
     {
-      "name": "validation-ordre-recompense-supprimee",
-      "expected": "récompense sauvegardée avant le rite refusée",
+      "name": "borne-attaque-ennemie-supprimee",
+      "expected": "minuteurs franchissent",
       "detected": true,
       "exitCode": 1,
       "failureNames": [
-        "récompense sauvegardée avant le rite refusée"
+        "Le Traqueur effectue un vrai bond et respecte l’horloge collective de 0,8 s",
+        "Les minuteurs franchissent leur borne exacte sans image supplémentaire"
       ],
-      "stderr": "(node:3680) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      "stderr": "(node:9052) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
     },
     {
-      "name": "normalisation-diagonale-supprimee",
-      "expected": "entrée directionnelle normalisée",
+      "name": "borne-reprise-soin-supprimee",
+      "expected": "minuteurs franchissent",
       "detected": true,
       "exitCode": 1,
       "failureNames": [
-        "entrée directionnelle normalisée"
+        "Le Choriste ne peut pas soigner pendant les 3 s qui suivent une interruption",
+        "Les minuteurs franchissent leur borne exacte sans image supplémentaire",
+        "Les Choristes du boss soignent le boss, sauf interruption"
       ],
-      "stderr": "(node:3688) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      "stderr": "(node:9060) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
     }
   ],
   "sources": {
-    "content": {
-      "path": "mission-2-40min/js/mission-2-content.js",
-      "sha256": "180519a3157dd32d841f3a8bab51601d60502ec9354503ab72fb3f788b972bab"
+    "mission-2-40min/js/mission-2-content.js": {
+      "sha256": "df3e620c50ab9ddb5b5e01719947579ac54517ad4fb49fa46b9b99646998c5ed"
     },
-    "core": {
-      "path": "mission-2-40min/js/mission-2-core.js",
-      "sha256": "d9000d74bf373791a8fee65c1ee1e573afcb1c3761628bc73e40e32f44f6ee62"
+    "mission-2-40min/js/mission-2-core.js": {
+      "sha256": "2f9fd5370ff7cd04f85f4e4c5a7152671cc9eaf3092aa93cc33835d832dedd98"
     },
-    "tests": {
-      "path": "tests/mission-2-20261229/test_core.js",
-      "sha256": "e83bb376d2d91bf40f4cad1ee022263a0a366bb48f9bf5efec819e40c00e05b1"
+    "mission-2-40min/js/mission-2-world.js": {
+      "sha256": "0086adcf80e997735ad95d1fbf3a9fecfa42cb51b2e5941746e84adc9fd1ed7c"
     },
-    "countertests": {
-      "path": "tests/mission-2-20261229/countertests.js",
-      "sha256": "2b2cea39ee3e2a2783989ab1f172f059cc75a395b5a575937b7b51332a838280"
+    "mission-2-40min/js/mission-2-simulation.js": {
+      "sha256": "c9ee96352799fb542eb8d6d5e00a7625245bc87c969deab3272e616cb5172b5e"
+    },
+    "tests/mission-2-full-20261229/test_logic.js": {
+      "sha256": "6c2485f0c88ab63e0197e6a9bb260bfa7ed803bf72a509b59b2bf185678bfdfa"
+    },
+    "tests/mission-2-full-20261229/countertests.js": {
+      "sha256": "c932d7219d2a57bf69829ce4801d1d1a4ccb35b4ade76f3df81b96b758d16b13"
     }
   },
-  "limits": "Mutants jetables exécutés sous Node. Aucun mutant n'est écrit dans le candidat. Ces contrôles ne valent pas navigateur ou playtest."
+  "limits": "Mutants jetables exécutés sous Node dans des copies temporaires. Aucun mutant n'est écrit dans le candidat. Ces contrôles ne valent ni navigateur, ni WebGL, ni playtest humain."
 }

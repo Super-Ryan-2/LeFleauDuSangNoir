@@ -28,19 +28,18 @@ Preuves logicielles et dépôt seulement. Aucun vrai navigateur, WebGL interacti
 
 Le lot documentaire est séparé, limité à dix fichiers, sans JavaScript, HTML ou asset. Il référence le runtime `fc11a1f` et ne contient pas le SHA de son propre commit. Le HEAD de `main` fait foi. Aucun playtest humain n'est demandé tant que l'échec du harnais local n'est pas traité ou explicitement arbitré.
 
-## Mission 2 : socle logique initial
+## Mission 2 : monde et simulation logiques, non jouables
 
-Le dossier `mission-2-40min/` contient un premier noyau logique testé pour Le Monastère des Veines. Il reprend uniquement les valeurs acquises du canon pour le déplacement, le dash, le double saut, la progression du rite et la validation des sauvegardes. La direction analogique du dash est normalisée pour conserver les 7 m canoniques.
+Le dossier `mission-2-40min/` contient le noyau de progression, dix zones avec collisions, les rencontres et la machine à états du Chœur Écorché. Le double saut canonique reste à 5,8 m/s, le dash conserve 7 m avec une entrée analogique normalisée et les reliques restent dans l'inventaire réel malgré leur dépôt visuel.
 
-Ce socle n'est pas jouable. Il ne contient ni HTML, ni scène Three.js, ni niveau, ni collisions, ni ennemis, ni Chœur Écorché, ni dialogues, ni assets, ni audio. La gravité, le saut simple, les plateformes, les placements, les règles du boss et les dix arbitrages M2-01 à M2-10 restent ouverts. Les reliques y sont un historique de progression, pas une règle de transport ou de convocation.
+Ce socle n'est pas jouable. Il ne contient encore ni HTML unifié, ni scène Three.js, ni runtime, ni assets, ni audio, ni transition depuis la mission 1. Les choix réversibles de gravité, plateformes, placements, boucle de boss et checkpoints restent à valider en jeu. Les dialogues repris dans le contenu sont ceux de la bible, sans voix.
 
-La mission 1, les 33 frames gelées, les palettes, les assets et les documents canoniques ne sont pas modifiés. Voir le [README du socle de mission 2](mission-2-40min/README.md) et le [guide de tests](tests/mission-2-20261229/README.md) pour les contrats d'intégration, les commandes et les limites.
+La mission 1, les 33 frames gelées, les palettes, les assets et les documents canoniques ne sont pas modifiés. Voir le [README de mission 2](mission-2-40min/README.md) et le [guide de tests complet](tests/mission-2-full-20261229/README.md) pour les commandes, les preuves et les limites.
 
 ## Contenu
 
-- `mission-2-40min/` : premier socle logique non jouable de la mission 2, avec ses constantes canoniques et ses contrats d'intégration.
+- `mission-2-40min/` : monde et simulation logiques non jouables de la mission 2, avec dix zones, ennemis, boss et tests.
 - `LeFleauDuSangNoir-Mission1-30min.html` et `mission-1-30min/` : candidate de la mission 1 déployée sur GitHub Pages, avec sources JavaScript et CSS directement modifiables.
-- `LeFléauDuSangNoir.html` : ancienne version Three.js autonome et partielle, conservée à la racine du projet.
 - `assets/images/Jeu` : 5 planches PNG du jeu, avec leurs statuts détaillés dans `docs/index-references-DA.md`.
 - `assets/images/References` : 4 designs Drive validés. Les propositions 16 bits n’ont plus de copie JPG locale, mais leurs liens Drive restent documentés.
 - `Mission 1` : dialogue de l’Aveugle à réécrire, puis notes, scénario exact et gameplay de la mission.

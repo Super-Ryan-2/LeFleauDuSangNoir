@@ -1,0 +1,30 @@
+{
+  "suite": "mission-2-full-sha256sums-20261229",
+  "mode": "SOFTWARE_ONLY",
+  "status": "PASS_PARTIAL_SOFTWARE_ONLY",
+  "entriesTotal": 192,
+  "verifiedPresentEntries": 177,
+  "mission2SourceEntries": 16,
+  "missingLocalEntries": [
+    "LeFléauDuSangNoir.html",
+    "assets/audio/Gallia_Valmire_Music/GAL_M01_Valmire_Boss.wav",
+    "assets/audio/Gallia_Valmire_Music/GAL_M01_Valmire_Combat.wav",
+    "assets/audio/Gallia_Valmire_Music/GAL_M01_Valmire_Exploration.wav",
+    "assets/audio/Gallia_Valmire_Music/GAL_M01_Valmire_Rite.wav",
+    "assets/audio/Gallia_Valmire_Music/GAL_Prologue_Sous_Titres.wav",
+    "assets/images/Jeu/apercu-prologue-digitise.png",
+    "assets/images/Jeu/apercu-rodeurs-proposition.png",
+    "assets/images/Jeu/apercu-villageois-aveugle.png",
+    "assets/images/Jeu/assets-natifs-build-r2.png",
+    "assets/images/Jeu/corrections-natives-r2.png",
+    "assets/images/References/01 - Mère des Cendres - design validé.jpg",
+    "assets/images/References/02 - Valmire nocturne - design validé.jpg",
+    "assets/images/References/03 - Porteur du Fléau - design validé.jpg",
+    "assets/images/References/04 - Sir Lucian - design validé.jpg"
+  ],
+  "mismatchedEntries": [],
+  "selfReferences": [],
+  "generatedReportEntries": [],
+  "generatedMission2ReportsExcluded": true,
+  "limits": "Les empreintes des fichiers présents sont recalculées. Les fichiers absents de la copie locale ne sont pas déclarés vérifiés ; leurs arbres et blobs distants doivent être contrôlés séparément. Aucun navigateur, WebGL, audio réel ou playtest humain."
+}

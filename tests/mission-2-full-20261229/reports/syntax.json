@@ -1,0 +1,208 @@
+{
+  "suite": "mission-2-full-syntax-and-mission-1-order-20261229",
+  "mode": "SOFTWARE_ONLY",
+  "status": "PASS",
+  "mission2": {
+    "passed": 8,
+    "total": 8,
+    "results": [
+      {
+        "path": "mission-2-40min/js/mission-2-content.js",
+        "status": "PASS",
+        "exitCode": 0,
+        "sha256": "df3e620c50ab9ddb5b5e01719947579ac54517ad4fb49fa46b9b99646998c5ed",
+        "stderr": "(node:10351) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)",
+        "error": null
+      },
+      {
+        "path": "mission-2-40min/js/mission-2-core.js",
+        "status": "PASS",
+        "exitCode": 0,
+        "sha256": "2f9fd5370ff7cd04f85f4e4c5a7152671cc9eaf3092aa93cc33835d832dedd98",
+        "stderr": "(node:10359) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)",
+        "error": null
+      },
+      {
+        "path": "mission-2-40min/js/mission-2-world.js",
+        "status": "PASS",
+        "exitCode": 0,
+        "sha256": "0086adcf80e997735ad95d1fbf3a9fecfa42cb51b2e5941746e84adc9fd1ed7c",
+        "stderr": "(node:10367) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)",
+        "error": null
+      },
+      {
+        "path": "mission-2-40min/js/mission-2-simulation.js",
+        "status": "PASS",
+        "exitCode": 0,
+        "sha256": "c9ee96352799fb542eb8d6d5e00a7625245bc87c969deab3272e616cb5172b5e",
+        "stderr": "(node:10375) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)",
+        "error": null
+      },
+      {
+        "path": "tests/mission-2-full-20261229/test_logic.js",
+        "status": "PASS",
+        "exitCode": 0,
+        "sha256": "6c2485f0c88ab63e0197e6a9bb260bfa7ed803bf72a509b59b2bf185678bfdfa",
+        "stderr": "(node:10383) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)",
+        "error": null
+      },
+      {
+        "path": "tests/mission-2-full-20261229/countertests.js",
+        "status": "PASS",
+        "exitCode": 0,
+        "sha256": "c932d7219d2a57bf69829ce4801d1d1a4ccb35b4ade76f3df81b96b758d16b13",
+        "stderr": "(node:10391) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)",
+        "error": null
+      },
+      {
+        "path": "tests/mission-2-full-20261229/run_syntax.js",
+        "status": "PASS",
+        "exitCode": 0,
+        "sha256": "c959ef3b44f401c7ff3166041201af5e2531822efe3e025eb5a237205c8860cd",
+        "stderr": "(node:10399) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)",
+        "error": null
+      },
+      {
+        "path": "tests/mission-2-full-20261229/verify_sha256sums.js",
+        "status": "PASS",
+        "exitCode": 0,
+        "sha256": "a6070806d86958bc42114281b7e5323ae983d935c8a49eb46409064c202c7fb1",
+        "stderr": "(node:10407) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)",
+        "error": null
+      }
+    ]
+  },
+  "mission1": {
+    "passed": 12,
+    "total": 12,
+    "scriptOrderPreserved": true,
+    "actualScriptOrder": [
+      "mission-1-30min/js/three.r128.min.js",
+      "mission-1-30min/js/standalone-helpers.js",
+      "mission-1-30min/js/prologue-frames.js",
+      "mission-1-30min/js/standalone-app-prefix.js",
+      "mission-1-30min/js/audio-system.js",
+      "mission-1-30min/js/rodeur-system.js",
+      "mission-1-30min/js/arrival-system.js",
+      "mission-1-30min/js/village-interactions.js",
+      "mission-1-30min/js/prologue-draw.js",
+      "mission-1-30min/js/mission-1-content.js",
+      "mission-1-30min/js/mission-1-system.js",
+      "mission-1-30min/js/menu-prologue-init.js"
+    ],
+    "expectedScriptOrder": [
+      "mission-1-30min/js/three.r128.min.js",
+      "mission-1-30min/js/standalone-helpers.js",
+      "mission-1-30min/js/prologue-frames.js",
+      "mission-1-30min/js/standalone-app-prefix.js",
+      "mission-1-30min/js/audio-system.js",
+      "mission-1-30min/js/rodeur-system.js",
+      "mission-1-30min/js/arrival-system.js",
+      "mission-1-30min/js/village-interactions.js",
+      "mission-1-30min/js/prologue-draw.js",
+      "mission-1-30min/js/mission-1-content.js",
+      "mission-1-30min/js/mission-1-system.js",
+      "mission-1-30min/js/menu-prologue-init.js"
+    ],
+    "results": [
+      {
+        "path": "mission-1-30min/js/three.r128.min.js",
+        "status": "PASS",
+        "exitCode": 0,
+        "sha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2",
+        "stderr": "(node:10415) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)",
+        "error": null
+      },
+      {
+        "path": "mission-1-30min/js/standalone-helpers.js",
+        "status": "PASS",
+        "exitCode": 0,
+        "sha256": "96cbe45deb7fb7e0202e7f3cb80e9b4a77caaa30856364e79eb8758d934fa714",
+        "stderr": "(node:10423) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)",
+        "error": null
+      },
+      {
+        "path": "mission-1-30min/js/prologue-frames.js",
+        "status": "PASS",
+        "exitCode": 0,
+        "sha256": "934d0d5e43a8aa6246a057690f24bb9b799d794f688abc14e0344f4ef5fa0f00",
+        "stderr": "(node:10431) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)",
+        "error": null
+      },
+      {
+        "path": "mission-1-30min/js/standalone-app-prefix.js",
+        "status": "PASS",
+        "exitCode": 0,
+        "sha256": "36c351d3a3e99c40d3a861acb8cc503bcc3fd510f9e8c60c61944e788796c0d9",
+        "stderr": "(node:10439) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)",
+        "error": null
+      },
+      {
+        "path": "mission-1-30min/js/audio-system.js",
+        "status": "PASS",
+        "exitCode": 0,
+        "sha256": "22fe2353a718b8daff5a0fa06148f24e6df194e8a67edc0da826367466ad9103",
+        "stderr": "(node:10447) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)",
+        "error": null
+      },
+      {
+        "path": "mission-1-30min/js/rodeur-system.js",
+        "status": "PASS",
+        "exitCode": 0,
+        "sha256": "f41f727dcfc81b1b225e6a5bcd93a6596be7a8d53c43f09c04298cfbaed434e0",
+        "stderr": "(node:10455) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)",
+        "error": null
+      },
+      {
+        "path": "mission-1-30min/js/arrival-system.js",
+        "status": "PASS",
+        "exitCode": 0,
+        "sha256": "eb17fb8c35872e1dd9be16ead92fbd1daa23158522b7bf9071f1ac410a9b7a44",
+        "stderr": "(node:10463) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)",
+        "error": null
+      },
+      {
+        "path": "mission-1-30min/js/village-interactions.js",
+        "status": "PASS",
+        "exitCode": 0,
+        "sha256": "25a16610a9e8ac76553fc5f5b7f8be74bbf6e169748c8cda1d482c847a5c5c00",
+        "stderr": "(node:10471) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)",
+        "error": null
+      },
+      {
+        "path": "mission-1-30min/js/prologue-draw.js",
+        "status": "PASS",
+        "exitCode": 0,
+        "sha256": "aa3ff3f248c439b88eab8b82c47accd27d1e451085d00df38611526a7dc852db",
+        "stderr": "(node:10479) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)",
+        "error": null
+      },
+      {
+        "path": "mission-1-30min/js/mission-1-content.js",
+        "status": "PASS",
+        "exitCode": 0,
+        "sha256": "0007398ba42f80d3a74862f4a01bc96518fc7fe649d3d3720786d6bf088ea6f7",
+        "stderr": "(node:10487) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)",
+        "error": null
+      },
+      {
+        "path": "mission-1-30min/js/mission-1-system.js",
+        "status": "PASS",
+        "exitCode": 0,
+        "sha256": "25c55b8b498e5c3115cf82348b148c6848a7c1cc00dc75ec836e87bdb51ddfb7",
+        "stderr": "(node:10495) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)",
+        "error": null
+      },
+      {
+        "path": "mission-1-30min/js/menu-prologue-init.js",
+        "status": "PASS",
+        "exitCode": 0,
+        "sha256": "c35aa887899d5c1b5c4b4240259436c11079e38a2217d923a6dbe8f162ebc6ca",
+        "stderr": "(node:10503) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)",
+        "error": null
+      }
+    ]
+  },
+  "countersAdditive": false,
+  "limits": "Validation syntaxique Node et ordre statique des scripts. Aucun navigateur, WebGL, rendu, audio réel, performance ou playtest humain."
+}

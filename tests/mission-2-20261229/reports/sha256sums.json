@@ -1,9 +1,10 @@
 {
-  "suite": "mission-2-sha256sums-20261229",
+  "suite": "mission-2-full-sha256sums-20261229",
   "mode": "SOFTWARE_ONLY",
   "status": "PASS_PARTIAL_SOFTWARE_ONLY",
-  "entriesTotal": 185,
-  "verifiedPresentEntries": 170,
+  "entriesTotal": 192,
+  "verifiedPresentEntries": 177,
+  "mission2SourceEntries": 16,
   "missingLocalEntries": [
     "LeFléauDuSangNoir.html",
     "assets/audio/Gallia_Valmire_Music/GAL_M01_Valmire_Boss.wav",
@@ -24,7 +25,6 @@
   "mismatchedEntries": [],
   "selfReferences": [],
   "generatedReportEntries": [],
-  "newSourceEntries": 9,
   "generatedMission2ReportsExcluded": true,
-  "limits": "Les empreintes des fichiers présents sont recalculées. Les fichiers absents de la copie locale ne sont pas déclarés vérifiés ; le diff et les blobs distants doivent les couvrir. Aucun navigateur ou playtest humain."
+  "limits": "Les empreintes des fichiers présents sont recalculées. Les fichiers absents de la copie locale ne sont pas déclarés vérifiés ; leurs arbres et blobs distants doivent être contrôlés séparément. Aucun navigateur, WebGL, audio réel ou playtest humain."
 }

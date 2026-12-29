@@ -2,55 +2,92 @@
 
 ## Statut
 
-Ce dossier contient le premier socle logique de la mission 2 pour la version Three.js. Il n'est pas jouable. Aucune page HTML, scène Three.js, collision, plateforme, rencontre, machine à états de boss, animation, asset ou piste audio n'a été créée.
+Socle logique et simulation de la mission 2, testé sous Node mais pas encore jouable. Le runtime Three.js, l'audio, la campagne unifiée et la transition depuis la mission 1 ne sont pas encore intégrés dans cette version. Les choix M2-01 à M2-10 ci-dessous sont des choix de travail réversibles autorisés pour cette implémentation. Ils ne constituent ni une validation artistique, ni une validation audio, ni un équilibrage validé par Ryan.
 
-La base de travail est le commit `9a24c125b3614168f5d605355d7c1f4ad7bd6979`. Le HEAD de `main` fait foi pour la version publiée. Ce socle ne modifie ni la mission 1, ni le port Unreal Engine 5.9 confié à Vibe Code, ni les documents canoniques.
+La bible canonique n'est pas réécrite. Les dialogues canoniques sont repris dans `js/mission-2-content.js`. Les textes entre crochets décrivent des actions ou des signaux, sans ajouter de voix. Le port Unreal Engine 5.9 reste séparé.
 
 ## Acquis du canon représentés
 
-- Entrée dans le monastère après le premier rite : 125 PV, deux fioles, clef de cire acquise, dash disponible, course et double saut verrouillés.
-- Marche à 2,4 m/s et course à 4,6 m/s après la récompense, sans bouton ni durée de maintien supplémentaire inventée.
-- Épée de base : 20 dégâts, intervalle de 0,65 s, portée de 2,2 m et arc de 100 degrés. Ces constantes sont déclarées, mais le combat n'est pas implémenté.
-- Soin de base : deux fioles, 45 PV en 1 s. Le soin n'est pas implémenté.
-- Dash : 7 m en 0,22 s, invulnérabilité initiale de 0,16 s, récupération de 0,75 s et cooldown total de 0,97 s. La direction reste verrouillée pendant la ruée et une entrée analogique partielle ne réduit pas les 7 m.
-- Double saut : impulsion de 5,8 m/s, un seul saut aérien, coyote time de 0,12 s et mémoire d'entrée de 0,15 s. Le sol recharge le double saut, pas un mur.
-- Progression : récupération du Poumon de cire, activation du reliquaire, rite du Souffle, puis déblocage conjoint de la course et du double saut.
+- Entrée après le premier rite : 125 PV, deux fioles, clef de cire, dash acquis, course et double saut verrouillés.
+- Marche à 2,4 m/s, puis course automatique à 4,6 m/s après la récompense.
+- Épée : 20 dégâts, intervalle de 0,65 s, portée de 2,2 m et arc de 100 degrés.
+- Soin : deux fioles de 45 PV en 1 s, interruptible et vulnérable pendant la séquence.
+- Dash : 7 m en 0,22 s, invulnérabilité initiale de 0,16 s, récupération de 0,75 s. La direction est verrouillée et une entrée analogique partielle conserve les 7 m.
+- Double saut : impulsion de 5,8 m/s, un seul saut aérien, coyote time de 0,12 s et mémoire d'entrée de 0,15 s.
+- Progression : Poumon de cire, reliquaire de la chapelle, rite du Souffle, puis course et double saut conjoints.
 - Formule exacte : « Que le souffle franchisse les murs. »
-- Checkpoints techniques : entrée, scriptorium, sortie des catacombes, pied du clocher, porte de l'arène, après rite et après récompense. Les deux derniers identifiants représentent les sauvegardes automatiques canoniques, pas de nouveaux placements de niveau.
-- Sauvegarde version 1 avec validation stricte, temps de jeu, morts, portes, raccourcis, lore et dialogues vus. Les clés de stockage de la progression et des paramètres sont distinctes.
+- Boss : Chœur Écorché, 700 PV, phase 2 à 60 %, trois résonateurs, Poumon exposé 8 s avec dégâts ×2,5, ondes de 15 dégâts, lances de 20 et deux Choristes par phase.
+- Aucun FPS, aucune arme à feu, aucune voix et aucun kill normal requis pour ouvrir les routes.
 
-Les tableaux `recoveredRelics` et `completedRites` conservent l'historique de progression. Ils ne décident ni du transport physique des reliques, ni de leur récupération, ni de leur convocation jusqu'à la mission 6.
+Les tableaux `recoveredRelics` et `completedRites` représentent l'inventaire réel et les rites accomplis. Un dépôt visuel dans un puits ou un reliquaire ne retire jamais une relique de l'inventaire. Aucun mécanisme de convocation jusqu'à la mission 6 n'est implémenté.
+
+## Choix de travail réversibles M2-01 à M2-10
+
+### M2-01 : clef, entrée, sauvegarde et transition
+
+La clef de cire se trouve dans la chapelle de Valmire, près du registre. Elle se découvre par exploration, sans dialogue indicateur. Le Cœur de cendre reste dans l'inventaire malgré son dépôt visuel au puits. Après le tutoriel de sortie de la mission 1, les murmures et le dernier reflet, un fondu doit conduire au monastère ; cette transition n'est pas encore implémentée dans ce socle.
+
+La sauvegarde du noyau passe en version 2. Elle contient le checkpoint, la zone et la position, les capacités, les reliques, les rites, les portes, les raccourcis, les lectures, les dialogues, le temps de jeu et les morts. Les paramètres utilisent une clé distincte. La vie, les fioles, les ennemis, les résonateurs et le boss seront couverts par le runtime, pas par ce noyau. Une sauvegarde version 1 du socle non jouable peut être migrée explicitement avec un relais de campagne valide ; une donnée invalide est refusée sans écraser la sauvegarde existante.
+
+### M2-02 : continuité physique des reliques
+
+Le Cœur de cendre et le Poumon de cire restent conservés dans l'inventaire réel. Le Poumon est porté du Chœur Écorché jusqu'au reliquaire de la chapelle basse, où son dépôt visuel n'entraîne aucune perte d'inventaire. Aucun mécanisme de convocation jusqu'à la mission 6 n'est implémenté.
+
+### M2-03 : boucle du Chœur Écorché
+
+Chaque résonateur possède 60 PV. Tant qu'un résonateur est actif, le Poumon est protégé et les coups sur le corps ne retirent pas de PV au boss. Briser les trois résonateurs expose le Poumon pendant 8 s. Les coups pendant cette fenêtre infligent 50 dégâts, soit 20 × 2,5.
+
+À la fin de la fenêtre, les résonateurs se reforment après 2,5 s et une nouvelle ouverture peut commencer. Les PV du boss sont conservés. Cette boucle répétable corrige le défaut d'une ouverture unique : le temps de 8 s ne permet pas d'infliger les 700 PV avec la cadence canonique de l'épée. Aucune réduction arbitraire des PV ou augmentation des dégâts n'est ajoutée.
+
+### M2-04 : gravité, sauts et plateformes
+
+La gravité de 12 m/s² et l'impulsion du saut simple de 4,4 m/s reprennent les valeurs de la mission 1. Le saut simple atteint environ 0,81 m. Les marches critiques font au plus 0,45 m et les sauts simples requis restent sous 0,70 m. Le double saut permet les plateformes de 1,80 m et le secret.
+
+Le trou d'entrée fait 5 m et se franchit avec le dash. La galerie finale propose une course courte puis un trou de 4,5 m vers une plateforme large de 6 m située à 1,8 m, qui exige le double saut canonique à 5,8 m/s. La plateforme secrète est également à 1,8 m. Une chute replace le joueur au début du court passage ou au checkpoint, sans dégât ni perte de récompense ou de progression.
+
+### M2-05 : Elianor et les choix
+
+Elianor est vivante, non combattante et ne peut pas être tuée. Elle reste dans le scriptorium pendant la première rencontre, utilise les raccourcis pour apparaître devant le grand clocher, puis attend dans la galerie finale après le rite. Aucun dialogue important ne démarre pendant une attaque.
+
+Les deux questions, « Comment le blesser ? » et « Comment te protéger ? », restent disponibles dans les deux ordres. Les entendre ne ferme aucune route et ne modifie aucun dialogue canonique.
+
+### M2-06 : ennemis et rencontres
+
+Valeurs de travail : Rôdeur calciné 60 PV, Traqueur 45 PV, Choriste 55 PV et Veine rampante 70 PV. Deux ennemis normaux au maximum attaquent simultanément. Une interruption empêche un Choriste de soigner pendant 3 s. Deux bonds de Traqueurs sont espacés d'au moins 0,8 s.
+
+Les rencontres sont placées dans les catacombes, la tour ouest et la galerie est optionnelle. Les leviers et les lectures ouvrent les routes : tuer ces ennemis n'est jamais requis. Le scriptorium, les archives et les dialogues d'Elianor sont des espaces sûrs.
+
+### M2-07 : signaux et timings du boss
+
+L'onde sonore conserve une inspiration et trois notes pendant 1 s, puis inflige 15 dégâts dans son rayon ou derrière aucun résonateur. Les lances conservent une ligne visible et une note courte pendant 0,8 s, puis infligent 20 dégâts. En phase 2, les récupérations passent de 1,4 à 1,0 s après une onde et de 1,2 à 0,85 s après une lance.
+
+Les cloches de phase 2 sont une proposition de travail : annonce de 1,1 s, anneau de 2,2 m et 25 dégâts. L'effondrement ne touche qu'une passerelle latérale facultative. La route critique reste praticable. Deux Choristes apparaissent une fois par phase. Leur sort de soin de 25 PV prend 1 s, est interruptible et ne peut pas être relancé pendant les 3 s suivant une interruption.
+
+### M2-08 : connaissance d'Elianor et dernière scène
+
+Elianor ne connaît pas l'identité du Porteur. Elle découvre la veine noire seulement lorsqu'elle touche la main du joueur après le rite. Sa dernière scène attend la fin du tutoriel de la galerie, puis donne l'objectif vers les Ruines Anciennes. La mission 3 n'est pas débloquée ni simulée.
+
+### M2-09 : objectifs, checkpoints et ventilation
+
+Checkpoints : entrée, scriptorium, sortie des catacombes, pied du grand clocher, porte de l'arène, après rite et après récompense. Les lectures des deux livres ouvrent les catacombes. Le levier de sortie ouvre la tour ouest. La porte de l'arène enregistre le checkpoint avant le combat.
+
+La ventilation visée est de 24 à 30 minutes pour un premier parcours critique avec observation et erreurs, 6 à 8 minutes pour le boss et 8 à 10 minutes pour les zones optionnelles et les retours. Ces estimations ne sont pas une mesure humaine des 40 minutes.
+
+### M2-10 : équilibrage
+
+Les PV, placements, dégâts de cloche et temps de récupération ajoutés sont des valeurs de travail. Les checkpoints réapprovisionnent les fioles et la vie. La mort conserve les lectures et les raccourcis, replace le joueur au checkpoint et réinitialise les ennemis non définitivement vaincus ainsi que le boss non vaincu. Le rendu, la difficulté, les performances et la durée doivent être playtestés.
 
 ## Contrats d'intégration
 
-`js/mission-2-content.js` contient les constantes acquises. `js/mission-2-core.js` contient des fonctions pures utilisables par Node ou par des scripts classiques dans le navigateur. Dans le navigateur, charger le contenu avant le noyau, qui expose `GalliaMission2Content` et `GalliaMission2Core`.
+- `js/mission-2-content.js` : constantes canoniques, choix de travail et dialogues exacts.
+- `js/mission-2-core.js` : mouvement normalisé, dash, sauts, progression et validation stricte des sauvegardes.
+- `js/mission-2-world.js` : zones, plateformes, collisions, interactions, rencontres et checkpoints.
+- `js/mission-2-simulation.js` : IA et machine à états du boss sans dépendance au rendu.
+- `js/mission-2-runtime.js` : adaptateur Three.js prévu, pas encore créé dans ce socle.
+- `js/mission-2-audio.js` : musique instrumentale et signaux procéduraux prévus, pas encore créés dans ce socle.
 
-Le futur adaptateur Three.js devra respecter ces limites :
-
-- `updateJumpState` annonce un saut simple avec `impulse: null` et `physicsValueRequired: true`. La gravité et l'impulsion du saut simple attendent l'arbitrage M2-04.
-- Le double saut fixe `verticalVelocity`, mais le noyau n'intègre ni gravité ni position verticale.
-- `updateDash` retourne un déplacement `dx`/`dz`. L'adaptateur devra appliquer les collisions, le rayon du joueur et les limites du niveau.
-- `recoverRelic` devra être appelé par la future résolution du boss. Le Chœur Écorché et ses résonateurs ne sont pas implémentés.
-- `serializeProgression` et `deserializeProgression` ne touchent pas à `localStorage`. La persistance réelle et la transition depuis Valmire restent à intégrer après M2-01.
-- Aucune règle de conservation des reliques n'est déduite de l'historique de progression. M2-02 reste ouvert.
-
-## Arbitrages toujours ouverts
-
-- M2-01 : clef de cire, état d'entrée, sauvegarde et transition depuis Valmire.
-- M2-02 : conservation, récupération ou convocation des reliques jusqu'à la mission 6.
-- M2-03 : résonateurs, exposition du Poumon, dégâts hors fenêtre, réinitialisations et phase du boss.
-- M2-04 : gravité, saut simple, plateformes, route critique et reprises après chute.
-- M2-05 : statut d'Elianor, solutions de repli et disponibilité des choix de dialogue.
-- M2-06 : placements et statistiques des ennemis, nom des Traqueurs et interruption des Choristes.
-- M2-07 : signaux, dégâts et timings du boss, notamment en phase 2.
-- M2-08 : connaissances d'Elianor et continuité de sa dernière scène.
-- M2-09 : objectifs, déclencheurs, checkpoints précis et ventilation des 40 minutes.
-- M2-10 : équilibrage et durées à valider par playtests.
-
-Aucun de ces points n'est tranché par ce socle. Aucun dialogue n'a été réécrit et aucune valeur de monstre ou de boss n'a été ajoutée.
+Dans le navigateur, les scripts classiques devront être chargés dans cet ordre avant `menu-prologue-init.js` : contenu, noyau, monde, simulation, assets, audio, runtime, campagne. Seuls les quatre premiers existent dans cette version non jouable. Aucun script de mission 2 n'est encore référencé par le HTML.
 
 ## Tests et preuves
 
-Les commandes, les rapports et les limites sont documentés dans `tests/mission-2-20261229/README.md`. Les rapports JSON générés dans `tests/mission-2-20261229/reports/` sont exclus de `SHA256SUMS.txt` pour éviter les références circulaires. Leur contenu publié est vérifié par les blobs Git du commit.
-
-Ces tests logiciels ne prouvent ni un parcours jouable, ni un rendu WebGL, ni une écoute réelle, ni les performances, ni l'équilibrage. Ils ne remplacent pas les arbitrages de Ryan ni les playtests humains ultérieurs.
+Les commandes, rapports et limites du socle initial sont documentés dans `tests/mission-2-20261229/README.md`. Les tests du monde et de la simulation sont dans `tests/mission-2-full-20261229/`. Les tests logiciels et les parcours simulés ne prouvent ni un rendu WebGL, ni une écoute réelle, ni les performances, ni l'équilibrage. Les rapports JSON générés sont exclus de `SHA256SUMS.txt` pour éviter les références circulaires.

@@ -7,8 +7,13 @@ const path = require("path");
 const ROOT = path.resolve(__dirname, "../..");
 const REPORT_PATH = process.env.MISSION2_PRESERVATION_REPORT || path.join(__dirname, "reports", "preservation.json");
 const ALLOWED_CHANGED = new Set(["README.md", "SHA256SUMS.txt"]);
-const ALLOWED_NEW_PREFIXES = ["mission-2-40min/", "tests/mission-2-20261229/"];
-const EXCLUDED_NEW_PREFIX = "tests/mission-2-20261229/reports/";
+const ALLOWED_MISSION2_PREFIXES = ["mission-2-40min/", "tests/mission-2-20261229/", "tests/mission-2-full-20261229/"];
+const ALLOWED_NEW_PREFIXES = ALLOWED_MISSION2_PREFIXES;
+const EXCLUDED_NEW_PREFIXES = ["tests/mission-2-20261229/reports/", "tests/mission-2-full-20261229/reports/"];
+
+function isAllowedMission2Change(relativePath) {
+  return ALLOWED_CHANGED.has(relativePath) || ALLOWED_MISSION2_PREFIXES.some((prefix) => relativePath.startsWith(prefix));
+}
 
 function parseArgs(argv) {
   const args = { before: process.env.LEFLEAU_BASELINE_DIR || "", after: ROOT };
@@ -42,7 +47,7 @@ function walk(root) {
       if (entry.name === ".git" || entry.name === "__pycache__" || entry.name.endsWith(".pyc")) continue;
       const absolutePath = path.join(directory, entry.name);
       const relativePath = relativeName(root, absolutePath);
-      if (relativePath.startsWith(EXCLUDED_NEW_PREFIX)) continue;
+      if (EXCLUDED_NEW_PREFIXES.some((prefix) => relativePath.startsWith(prefix))) continue;
       if (entry.isDirectory()) visit(absolutePath);
       else files.set(relativePath, absolutePath);
     }
@@ -82,7 +87,7 @@ try {
   const deletedFiles = beforePaths.filter((filePath) => !after.has(filePath));
   const unexpectedChanges = [];
   changedCommonFiles.forEach((filePath) => {
-    if (!ALLOWED_CHANGED.has(filePath)) unexpectedChanges.push({ type: "modified", path: filePath });
+    if (!isAllowedMission2Change(filePath)) unexpectedChanges.push({ type: "modified", path: filePath });
   });
   newFiles.forEach((filePath) => {
     if (!ALLOWED_NEW_PREFIXES.some((prefix) => filePath.startsWith(prefix))) {
@@ -90,8 +95,8 @@ try {
     }
   });
   deletedFiles.forEach((filePath) => unexpectedChanges.push({ type: "deleted", path: filePath }));
-  const protectedCommonFiles = commonPaths.filter((filePath) => !ALLOWED_CHANGED.has(filePath));
-  const protectedChanges = changedCommonFiles.filter((filePath) => !ALLOWED_CHANGED.has(filePath));
+  const protectedCommonFiles = commonPaths.filter((filePath) => !isAllowedMission2Change(filePath));
+  const protectedChanges = changedCommonFiles.filter((filePath) => !isAllowedMission2Change(filePath));
   const missingFromBothCopies = listedFilesMissingFromBoth(args.before, args.after);
   const preserved = unexpectedChanges.length === 0 && protectedChanges.length === 0;
   report = {
@@ -105,12 +110,13 @@ try {
     unchangedCommonFiles: commonPaths.length - changedCommonFiles.length,
     changedCommonFiles,
     allowedChangedFiles: Array.from(ALLOWED_CHANGED),
+    allowedMission2Prefixes: ALLOWED_MISSION2_PREFIXES,
     newFiles,
     deletedFiles,
     protectedCommonFiles: protectedCommonFiles.length,
     protectedChanges,
     unexpectedChanges,
-    generatedReportsExcludedFromComparison: EXCLUDED_NEW_PREFIX,
+    generatedReportsExcludedFromComparison: EXCLUDED_NEW_PREFIXES,
     missingFromBothCopies,
     limits: [
       "Comparaison octet par octet des fichiers présents dans les deux copies, hors rapports générés de mission 2, .git et __pycache__.",
