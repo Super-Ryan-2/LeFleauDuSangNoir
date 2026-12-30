@@ -1,5 +1,5 @@
 {
-  "version": "1.5.0",
+  "version": "1.6.0",
   "status": "Règle de production du jeu en développement, application aux assets actuels et futurs obligatoire",
   "pipeline": [
     "Source originale conservée et empreinte SHA-256 enregistrée",
@@ -82,7 +82,7 @@
     "fire": {
       "saturation": 0.9,
       "contrast": 1.05,
-      "brightness": 1.0,
+      "brightness": 1,
       "palette": [
         "#000000",
         "#1b1d24",
@@ -138,7 +138,7 @@
     ],
     "saturation": 0.76,
     "contrast": 1.08,
-    "brightness": 1.0,
+    "brightness": 1,
     "gamma": 0.92,
     "ditherStrength": 12,
     "blackThreshold": 24,
@@ -193,7 +193,7 @@
     "animation": "Recadrage lent et braises seulement ; aucun grain, tracking ou réseau de lignes noires ajouté."
   },
   "futureAssetRule": "Tout nouvel asset doit déclarer sa source, sa résolution, sa famille de palette et son statut de validation ici avant intégration. Toute nouvelle couleur impose une révision explicite du manifeste et des tests ; les clés préservées ne peuvent pas être modifiées par le post-traitement global.",
-  "visualRevision": "2026-12-27-R6-MERE",
+  "visualRevision": "2026-12-29-M2-PROVISOIRE",
   "assets": {
     "first-person-sword": {
       "source": "Dessin procédural original dans patch_visual_corrections.py",
@@ -604,8 +604,8 @@
         }
       },
       "billboard": {
-        "width": 4.0,
-        "height": 5.0
+        "width": 4,
+        "height": 5
       },
       "mechanicsChanged": true,
       "mechanics": {
@@ -3887,6 +3887,170 @@
       "pixelHashAlgorithm": "SHA-256 du JSON compact trié par clé, contenant width, height et pixelSha256 ; pixelSha256 porte sur les octets RGBA décodés, transparence (0,0,0,0).",
       "verification": "tests/r5/test_assets.py et tests/r5/test_runtime.js",
       "status": "MASQUES R3 PRÉSERVÉS · STAGE 3 ET RENDU NAVIGATEUR EN ATTENTE DE VALIDATION ARTISTIQUE"
+    },
+    "mission-2-surfaces": {
+      "source": "mission-2-40min/js/mission-2-assets.js · Textures procédurales mission-2-assets.js",
+      "sourceSha256": "2da2cf629ac0e185b0de348203b5aba57da71a71bf50cd865a52443c462bc383",
+      "raster": [
+        64,
+        64
+      ],
+      "family": "surface",
+      "paletteFamilies": [
+        "surface"
+      ],
+      "palette": [
+        "#000000",
+        "#050811",
+        "#090d12",
+        "#11141b",
+        "#1c1d25",
+        "#293039",
+        "#383d46",
+        "#565c60",
+        "#747875",
+        "#90827e",
+        "#afafb5",
+        "#d2d0d0",
+        "#1c1816",
+        "#302822",
+        "#58483a",
+        "#6f5040",
+        "#ac8368",
+        "#d3bdae",
+        "#1d2424",
+        "#4b5848"
+      ],
+      "encoding": "Dessin procédural exclusif via pixelTexture/px",
+      "nearestNeighbor": true,
+      "mipmaps": false,
+      "newColors": [],
+      "status": "PROVISOIRE AUTORISÉ · PALETTES EXISTANTES · RENDU NAVIGATEUR ET VALIDATION ARTISTIQUE REQUIS"
+    },
+    "mission-2-fire": {
+      "source": "mission-2-40min/js/mission-2-assets.js · Textures procédurales mission-2-assets.js",
+      "sourceSha256": "2da2cf629ac0e185b0de348203b5aba57da71a71bf50cd865a52443c462bc383",
+      "raster": [
+        32,
+        32
+      ],
+      "family": "fire",
+      "paletteFamilies": [
+        "fire"
+      ],
+      "palette": [
+        "#000000",
+        "#7e2d18",
+        "#c84c1d",
+        "#ffb34d",
+        "#ffe0a0"
+      ],
+      "encoding": "Dessin procédural exclusif via pixelTexture/px",
+      "nearestNeighbor": true,
+      "mipmaps": false,
+      "newColors": [],
+      "status": "PROVISOIRE AUTORISÉ · PALETTES EXISTANTES · RENDU NAVIGATEUR ET VALIDATION ARTISTIQUE REQUIS"
+    },
+    "mission-2-sang-noir": {
+      "source": "mission-2-40min/js/mission-2-assets.js · Calques procéduraux mission-2-assets.js",
+      "sourceSha256": "2da2cf629ac0e185b0de348203b5aba57da71a71bf50cd865a52443c462bc383",
+      "raster": [
+        16,
+        16
+      ],
+      "family": "strict-black",
+      "paletteFamilies": [
+        "surface"
+      ],
+      "palette": [
+        "#000000"
+      ],
+      "encoding": "Dessin procédural exclusif via pixelTexture/px",
+      "nearestNeighbor": true,
+      "mipmaps": false,
+      "newColors": [],
+      "strictBlack": true,
+      "status": "PROVISOIRE AUTORISÉ · PALETTES EXISTANTES · RENDU NAVIGATEUR ET VALIDATION ARTISTIQUE REQUIS"
+    },
+    "mission-2-zone-geometry": {
+      "source": "mission-2-40min/js/mission-2-assets.js · Géométries procédurales mission-2-assets.js",
+      "sourceSha256": "2da2cf629ac0e185b0de348203b5aba57da71a71bf50cd865a52443c462bc383",
+      "raster": null,
+      "family": "surface+fire",
+      "paletteFamilies": [
+        "surface",
+        "fire"
+      ],
+      "palette": [
+        "#000000",
+        "#050811",
+        "#090d12",
+        "#11141b",
+        "#1c1d25",
+        "#293039",
+        "#383d46",
+        "#565c60",
+        "#747875",
+        "#90827e",
+        "#afafb5",
+        "#d2d0d0",
+        "#1c1816",
+        "#302822",
+        "#58483a",
+        "#6f5040",
+        "#ac8368",
+        "#d3bdae",
+        "#1d2424",
+        "#4b5848",
+        "#7e2d18",
+        "#c84c1d",
+        "#ffb34d",
+        "#ffe0a0"
+      ],
+      "encoding": "Géométrie Three.js procédurale ; textures associées exclusivement via pixelTexture/px",
+      "nearestNeighbor": true,
+      "mipmaps": false,
+      "newColors": [],
+      "status": "PROVISOIRE AUTORISÉ · PALETTES EXISTANTES · RENDU NAVIGATEUR ET VALIDATION ARTISTIQUE REQUIS"
+    },
+    "mission-2-props-pages": {
+      "source": "mission-2-40min/js/mission-2-assets.js · Pages et props procéduraux mission-2-assets.js",
+      "sourceSha256": "2da2cf629ac0e185b0de348203b5aba57da71a71bf50cd865a52443c462bc383",
+      "raster": [
+        16,
+        16
+      ],
+      "family": "surface",
+      "paletteFamilies": [
+        "surface"
+      ],
+      "palette": [
+        "#000000",
+        "#050811",
+        "#090d12",
+        "#11141b",
+        "#1c1d25",
+        "#293039",
+        "#383d46",
+        "#565c60",
+        "#747875",
+        "#90827e",
+        "#afafb5",
+        "#d2d0d0",
+        "#1c1816",
+        "#302822",
+        "#58483a",
+        "#6f5040",
+        "#ac8368",
+        "#d3bdae",
+        "#1d2424",
+        "#4b5848"
+      ],
+      "encoding": "Dessin procédural exclusif via pixelTexture/px",
+      "nearestNeighbor": true,
+      "mipmaps": false,
+      "newColors": [],
+      "status": "PROVISOIRE AUTORISÉ · PALETTES EXISTANTES · RENDU NAVIGATEUR ET VALIDATION ARTISTIQUE REQUIS"
     }
   },
   "mission1Candidate": {
@@ -5225,8 +5389,8 @@
           31
         ],
         "billboard": {
-          "width": 4.0,
-          "height": 5.0
+          "width": 4,
+          "height": 5
         },
         "mechanicsChanged": true,
         "mechanics": {
@@ -5590,7 +5754,7 @@
           "key": "wind-outdoor",
           "nativeFile": "wind-outdoor.wav",
           "category": "ambience",
-          "durationSeconds": 4.0,
+          "durationSeconds": 4,
           "loop": true,
           "trigger": "boucle seulement en extérieur",
           "maxDistance": 0,
@@ -5614,7 +5778,7 @@
           "key": "fire-loop",
           "nativeFile": "fire-loop.wav",
           "category": "ambience",
-          "durationSeconds": 3.0,
+          "durationSeconds": 3,
           "loop": true,
           "trigger": "boucle attenuée par distance au feu le plus proche",
           "maxDistance": 9,
@@ -5948,5 +6112,45 @@
         "note": "Les contrôles logiciel et leurs compteurs sont liés au commit dans le rapport d’audit de la passe ; ils ne valent ni rendu WebGL, ni sortie audio réelle, ni écoute, ni playtest humain."
       }
     }
+  },
+  "mission2Candidate": {
+    "status": "INTÉGRATION PROVISOIRE · DECLARATIONS SURFACE/FEU/NOIR SYNCHRONISÉES · ACTEURS ET CHŒUR BLOQUÉS POUR ARBITRAGE DA",
+    "source": "mission-2-40min/js/mission-2-assets.js",
+    "sourceSha256": "2da2cf629ac0e185b0de348203b5aba57da71a71bf50cd865a52443c462bc383",
+    "declaredAssets": [
+      "mission-2-surfaces",
+      "mission-2-fire",
+      "mission-2-sang-noir",
+      "mission-2-zone-geometry",
+      "mission-2-props-pages"
+    ],
+    "blockedDeclarations": [
+      {
+        "key": "mission-2-actors",
+        "raster": [
+          48,
+          80
+        ],
+        "family": "surface+existing-character-eyes",
+        "reason": "Les deux rouges de la baseline personnages utilisés par ces assets restent à déclarer seulement après arbitrage explicite de Ryan. Aucune de ces couleurs est ajoutée au présent manifeste."
+      },
+      {
+        "key": "mission-2-choeur-ecorche",
+        "raster": [
+          64,
+          80
+        ],
+        "family": "surface+fire+existing-character-eyes",
+        "reason": "Les deux rouges de la baseline personnages utilisés par ces assets restent à déclarer seulement après arbitrage explicite de Ryan. Aucune de ces couleurs est ajoutée au présent manifeste."
+      }
+    ],
+    "newColors": [],
+    "preservedAssetsChanged": false,
+    "embeddedScope": "Le bloc docs/da-manifest.json hors mission1Candidate doit être identique au DA_MANIFEST de standalone-helpers.js.",
+    "validationLimits": [
+      "Assets et audio procéduraux provisoires, pas du canon validé.",
+      "Tests Node et canvas simulé seulement ; aucun vrai navigateur, WebGL, rendu GPU, écoute réelle ou playtest humain.",
+      "Les textes intégraux absents de la page du couronnement et de la lettre de la galerie est ne sont pas inventés."
+    ]
   }
 }

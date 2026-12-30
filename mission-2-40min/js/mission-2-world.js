@@ -353,8 +353,7 @@
       enemies: [],
       props: [
         { id: "cracked-bell-prop", type: "crackedBell", x: 6, y: CONTENT.physics.secretPlatformHeight, z: -2, interactive: false },
-        { id: "coronation-page-prop", type: "page", x: 6.8, y: CONTENT.physics.secretPlatformHeight, z: -2.4, interactive: false,
-          note: "Texte intégral de la page sur le couronnement non fourni ; prop non interactif." }
+        { id: "coronation-page-prop", type: "page", x: 6.8, y: CONTENT.physics.secretPlatformHeight, z: -2.4, interactive: false }
       ],
       triggers: [
         trigger("secret-found", { minX: 4.2, maxX: 7.8, minZ: -3.8, maxZ: -0.2, minY: CONTENT.physics.secretPlatformHeight - 0.2, maxY: CONTENT.physics.secretPlatformHeight + 0.8 }, "setFlag", {
@@ -400,8 +399,7 @@
         })
       ],
       props: [
-        { id: "east-gallery-letter-prop", type: "letter", x: -3, y: 4, z: -8, interactive: false,
-          note: "Texte intégral de la lettre non fourni ; prop non interactif." }
+        { id: "east-gallery-letter-prop", type: "letter", x: -3, y: 4, z: -8, interactive: false }
       ],
       enemies: [
         enemy("east-gallery-vein", "vein", 3, 4, -5),

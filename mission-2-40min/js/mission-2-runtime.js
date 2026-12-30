@@ -25,12 +25,12 @@
   const POSITION_REJECTION_DISTANCE = 0.75;
   const LORE_EXCERPTS = Object.freeze({
     royalBook: Object.freeze({
-      title: "Version royale · extrait limité",
-      text: "« purification ». Le texte intégral du livre n’a pas été fourni ; cet extrait ne le remplace pas."
+      title: "Version royale",
+      text: "« purification »"
     }),
     originalBook: Object.freeze({
-      title: "Version originale · extrait limité",
-      text: "« couronnement ». Le texte intégral du livre n’a pas été fourni ; cet extrait ne le remplace pas."
+      title: "Version originale",
+      text: "« couronnement »"
     })
   });
 
@@ -822,8 +822,9 @@
       if (target.action === "completeMission") {
         const result = mutate((state) => CORE.completeMission(state));
         if (!result.ok) return { id: target.id, locked: true, message: "LA ROUTE RESTE FERMÉE" };
-        emit("complete", Object.assign(getStats(), { message: "MISSION 2 TERMINÉE · MISSION 3 NON INTÉGRÉE" }));
-        return { id: "mission-2-complete", pages: [page("Fin de la candidate", "MISSION 2 TERMINÉE · MISSION 3 NON INTÉGRÉE")] };
+        const message = result.nextObjective || WORLD.getObjective(progression, "exitGallery");
+        emit("complete", Object.assign(getStats(), { message, ending: result.ending }));
+        return { id: "mission-2-complete", pages: [page("Fin de la candidate", message)] };
       }
       return { id: target.id, locked: true, message: "ACTION NON DISPONIBLE" };
     }
@@ -1016,7 +1017,10 @@
     function getHudState(yaw = 0) {
       if (!initialized) return null;
       const requiredFlags = ["entranceCrossed", "elianorMet", "archivesSolved", "catacombsCrossed", "westTowerCrossed", "bossDefeated", "lungCarried", "riteCompleted", "rewardReceived", "rewardTutorialComplete", "elianorFinalSeen", "missionComplete"];
-      const optionalFlags = ["secretFound", "eastGalleryLetterRead", "eastGalleryShortcut"];
+      // La lettre est conservée dans le format de sauvegarde pour compatibilité,
+      // mais son texte canonique n’est pas fourni et sa prop n’est pas interactive.
+      // Elle ne doit donc pas rendre le compteur HUD impossible à compléter.
+      const optionalFlags = ["secretFound", "eastGalleryShortcut"];
       const required = requiredFlags.filter((flag) => progression.flags[flag]).length;
       const optional = optionalFlags.filter((flag) => progression.flags[flag]).length;
       const bossVisible = zoneId === "arena" && boss && !boss.dead && boss.state !== "dormant";

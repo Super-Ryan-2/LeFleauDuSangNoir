@@ -32,6 +32,7 @@
     let runtime = null;
     let assets = null;
     let audio = null;
+    let retainedHandoff = null;
 
     function getStorage() {
       if (storageProvided) return storage;
@@ -72,6 +73,11 @@
       return activeId === "mission2";
     }
 
+    function ensureAudio() {
+      if (!isMission2()) return false;
+      return ensureRuntime().ensureAudio();
+    }
+
     function active() {
       return isMission2() ? ensureRuntime() : mission1;
     }
@@ -93,11 +99,96 @@
       return { version: 1, hp, maxHp, flasks };
     }
 
+    function cloneHandoff(handoff) {
+      CORE.normalizeCampaignHandoff(handoff);
+      return JSON.parse(JSON.stringify(handoff));
+    }
+
+    function rememberHandoff(handoff) {
+      const copy = cloneHandoff(handoff);
+      retainedHandoff = copy;
+      const target = getStorage();
+      if (target) {
+        try {
+          target.setItem(CONTENT.storageKeys.campaign, JSON.stringify(copy));
+        } catch (error) {
+          // Le relais en mémoire reste utilisable si le stockage est indisponible.
+        }
+      }
+      return cloneHandoff(copy);
+    }
+
+    function readRememberedHandoff() {
+      if (retainedHandoff) return cloneHandoff(retainedHandoff);
+      const target = getStorage();
+      if (!target) return null;
+      try {
+        const text = target.getItem(CONTENT.storageKeys.campaign);
+        if (!text) return null;
+        retainedHandoff = cloneHandoff(JSON.parse(text));
+        return cloneHandoff(retainedHandoff);
+      } catch (error) {
+        retainedHandoff = null;
+        return null;
+      }
+    }
+
+    function currentMission1Handoff() {
+      if (!mission1 || typeof mission1.getCampaignHandoff !== "function") return null;
+      try {
+        return cloneHandoff(mission1.getCampaignHandoff(currentMission1Runtime()));
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function entryHandoff() {
+      return cloneHandoff({
+        progression: {
+          version: 2,
+          mission1Complete: true,
+          riteDone: CONTENT.entry.completedRites.includes("sang"),
+          dashUnlocked: CONTENT.entry.capabilities.dash === true,
+          waxKey: CONTENT.entry.waxKey === true,
+          maxHp: CONTENT.entry.maxHp,
+          recoveredRelics: [...CONTENT.entry.recoveredRelics],
+          completedRites: [...CONTENT.entry.completedRites],
+          monasteryGateOpen: false
+        },
+        runtime: CORE.defaultRuntimeSave()
+      });
+    }
+
+    function handoffForRestart(allowEntryFallback) {
+      const remembered = readRememberedHandoff();
+      if (remembered) return remembered;
+      const current = currentMission1Handoff();
+      if (current) {
+        retainedHandoff = current;
+        return cloneHandoff(current);
+      }
+      return allowEntryFallback ? entryHandoff() : null;
+    }
+
+    function restartEnvelope(handoff) {
+      const enveloped = handoff && typeof handoff === "object" && (
+        Object.prototype.hasOwnProperty.call(handoff, "progression") ||
+        Object.prototype.hasOwnProperty.call(handoff, "runtime")
+      );
+      const progression = enveloped ? handoff.progression : handoff;
+      const maxHp = progression.maxHp;
+      return {
+        progression: JSON.parse(JSON.stringify(progression)),
+        runtime: { version: 1, hp: maxHp, maxHp, flasks: CONTENT.entry.flasks }
+      };
+    }
+
     function startMission2(runtimeSave = null) {
       const instance = ensureRuntime();
       if (typeof mission1.getCampaignHandoff !== "function") throw new Error("Le relais de la mission 1 n’est pas disponible.");
-      const handoff = mission1.getCampaignHandoff(runtimeSave || currentMission1Runtime());
+      const handoff = cloneHandoff(mission1.getCampaignHandoff(runtimeSave || currentMission1Runtime()));
       const spawn = instance.reset(handoff);
+      rememberHandoff(handoff);
       if (typeof mission1.setActive === "function") mission1.setActive(false);
       activeId = "mission2";
       instance.setActive(true);
@@ -107,14 +198,10 @@
 
     function restartMission2() {
       const instance = ensureRuntime();
-      if (typeof mission1.getCampaignHandoff !== "function") throw new Error("Le relais de la mission 1 n’est pas disponible.");
-      const handoff = mission1.getCampaignHandoff(currentMission1Runtime());
-      if (!handoff || !handoff.progression) throw new Error("Le relais enveloppé de la mission 1 est requis.");
-      const maxHp = handoff.progression.maxHp;
-      const spawn = instance.reset({
-        progression: handoff.progression,
-        runtime: { version: 1, hp: maxHp, maxHp, flasks: CONTENT.entry.flasks }
-      });
+      const handoff = handoffForRestart(isMission2());
+      if (!handoff) throw new Error("Le relais de la mission 1 est requis avant le premier démarrage de la mission 2.");
+      const spawn = instance.reset(restartEnvelope(handoff));
+      rememberHandoff(handoff);
       if (typeof mission1.setActive === "function") mission1.setActive(false);
       activeId = "mission2";
       instance.setActive(true);
@@ -141,6 +228,7 @@
       const instance = ensureRuntime();
       const result = instance.load(text, null);
       if (!result.ok) return result;
+      rememberHandoff(handoffForRestart(true));
       if (typeof mission1.setActive === "function") mission1.setActive(false);
       activeId = "mission2";
       instance.setActive(true);
@@ -345,7 +433,7 @@
       isOutdoorZone: (...args) => forward("isOutdoorZone", args, false),
       getFireSources: (...args) => isMission2() ? [] : forward("getFireSources", args, []),
       onLanternChanged: (...args) => forward("onLanternChanged", args, undefined),
-      ensureAudio: () => isMission2() ? forward("ensureAudio", [], false) : false,
+      ensureAudio: () => ensureAudio(),
       setSoundEnabled: (...args) => runtime && typeof runtime.setSoundEnabled === "function" ? runtime.setSoundEnabled(...args) : undefined,
       getTargetViews: () => forward("getTargetViews", [], new Map()),
       getEnemyViews: () => forward("getEnemyViews", [], new Map()),
