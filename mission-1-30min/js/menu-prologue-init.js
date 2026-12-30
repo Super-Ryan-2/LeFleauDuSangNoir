@@ -1305,19 +1305,11 @@ function init() {
         if (event.type === "bossHit" && event.heart) heartHits += 1;
       } else if (event.type === "kill") confirmedKills += 1;
       else if (event.type === "pnjKill") confirmedPnjKills += 1;
-      else if (event.type === "waxKey") {
-        showCombatMessage("CLEF DE CIRE ACQUISE", 1.8);
-        audio.playTransition();
-      } else if (event.type === "pursuit") {
+      else if (event.type === "pursuit") {
         showCombatMessage("FLUX DE SANG NOIR · ETEINS LA LANTERNE ET CACHE-TOI", 2.4);
         audio.playRodeurAlert({ maxDistance: 14 });
       } else if (event.type === "pursuitEnd") {
         showCombatMessage("LE FLUX PASSE SANS TE VOIR · VANNES RÉINITIALISÉES", 2);
-      } else if (event.type === "tutorialReset") {
-        showCombatMessage(event.message, 2.2);
-      } else if (event.type === "tutorialCrossed") {
-        showCombatMessage(event.kind === "hole" ? "TROU FRANCHI · PAS DE CENDRE" : "FLAMMES FRANCHIES · PAS DE CENDRE", 1.4);
-        audio.playTransition();
       } else if (event.type === "healStart") showCombatMessage("SOIN EN COURS · 1 SECONDE VULNÉRABLE", 1);
       else if (event.type === "healInterrupt") showCombatMessage("SOIN INTERROMPU · FIOLE PERDUE", 1.2);
       else if (event.type === "healEnd") {
@@ -1523,7 +1515,7 @@ function init() {
     }
     if (returnToChoices && isMission2Active() && mode === "playing") setDialogue(returnToChoices);
     updateMissionHud();
-    if (completed && completedId === "ending" && mission.getState().flags.endingSeen) {
+    if (completed && completedId === "rite-formula" && !isMission2Active() && mission.getState().flags.riteDone) {
       startRiteFade();
     }
   }
@@ -1796,8 +1788,9 @@ function init() {
   }
 
   function finishRiteFade() {
-    if (campaignAvailable()) startMission2FromCampaign();
-    else returnToMenu();
+    if (mode !== "rite-fade") return;
+    if (campaignAvailable() && startMission2FromCampaign()) return;
+    returnToMenu();
   }
 
   function finishPrologue() {

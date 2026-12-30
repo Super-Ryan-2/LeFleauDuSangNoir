@@ -9,6 +9,7 @@
       require("./mission-2-simulation.js"),
       null,
       null,
+      null,
       null
     );
   } else {
@@ -18,10 +19,11 @@
       root.GalliaMission2Simulation,
       root.THREE,
       root.pixelTexture,
-      root.px
+      root.px,
+      root.noise
     );
   }
-})(typeof globalThis !== "undefined" ? globalThis : this, function (CONTENT, WORLD, SIM, THREE, pixelTexture, px) {
+})(typeof globalThis !== "undefined" ? globalThis : this, function (CONTENT, WORLD, SIM, THREE, pixelTexture, px, noise) {
   "use strict";
 
   const COLOURS = Object.freeze({
@@ -36,7 +38,8 @@
     stoneLight: "#747875",
     ash: "#90827e",
     pale: "#afafb5",
-    white: "#d2d0d0",
+    white: "#ffffff",
+    walkable: "#d2d0d0",
     earth: "#1c1816",
     woodDark: "#302822",
     wood: "#58483a",
@@ -50,15 +53,21 @@
     fireDark: "#7e2d18",
     fire: "#c84c1d",
     fireLight: "#ffb34d",
-    firePale: "#ffe0a0"
+    firePale: "#ffe0a0",
+    groundDark: "#303741",
+    groundMid: "#454c52",
+    woodMid: "#44382e",
+    woodLight: "#886a58"
   });
 
   const SURFACE_PALETTE = Object.freeze([
     COLOURS.black, COLOURS.night, COLOURS.dark, COLOURS.deep, COLOURS.charcoal,
     COLOURS.stoneDark, COLOURS.stone, COLOURS.stoneMid, COLOURS.stoneLight,
-    COLOURS.ash, COLOURS.pale, COLOURS.white, COLOURS.earth, COLOURS.woodDark,
+    // white et walkable sont des multiplicateurs de matériau, jamais des pixels.
+    COLOURS.ash, COLOURS.pale, COLOURS.earth, COLOURS.woodDark,
     COLOURS.wood, COLOURS.leather, COLOURS.skin, COLOURS.skinLight,
-    COLOURS.greenDark, COLOURS.green
+    COLOURS.greenDark, COLOURS.green, COLOURS.groundDark, COLOURS.groundMid,
+    COLOURS.woodMid, COLOURS.woodLight
   ]);
   const FIRE_PALETTE = Object.freeze([
     COLOURS.black, COLOURS.fireDark, COLOURS.fire, COLOURS.fireLight, COLOURS.firePale
@@ -90,6 +99,8 @@
     const T = options.THREE || THREE;
     const textureFactory = options.pixelTexture || pixelTexture;
     const pixel = options.px || px;
+    const floorNoise = options.noise || noise;
+    const floorBayer = options.bayer4x4 || (typeof DA_MANIFEST !== "undefined" ? DA_MANIFEST.bayer4x4 : null);
     if (!T || !scene || !camera || typeof textureFactory !== "function" || typeof pixel !== "function" || typeof document === "undefined") {
       return headlessAssets();
     }
@@ -130,9 +141,41 @@
       });
     }
 
-    function surfaceTexture(kind) {
-      const key = "m2-" + kind;
+    function surfaceTexture(kind, walkable = false) {
+      const key = "m2-" + kind + (walkable ? "-floor" : "");
       return makeTexture(key, 64, 64, (context) => {
+        if (walkable) {
+          if (typeof floorNoise !== "function" || !Array.isArray(floorBayer)) {
+            throw new Error("Bruit ou Bayer absent pour les planchers de mission 2");
+          }
+          if (kind === "wood") {
+            for (let y = 0; y < 64; y += 1) {
+              for (let x = 0; x < 64; x += 1) {
+                const bayer = floorBayer[y & 3][x & 3];
+                const value = floorNoise(x * 17 + y * 31 + x * y * 0.07 + 11);
+                let color = COLOURS.leather;
+                if (value < 0.30 && bayer < 6) color = COLOURS.wood;
+                if (value > 0.70 && bayer > 9) color = COLOURS.woodLight;
+                if ((x * 13 + y * 7) % 37 === 0 && bayer > 11) color = COLOURS.woodLight;
+                pixel(context, color, x, y);
+              }
+            }
+            for (let x = 0; x < 64; x += 16) pixel(context, COLOURS.woodMid, x, 0, 1, 64);
+            return;
+          }
+          for (let y = 0; y < 64; y += 1) {
+            for (let x = 0; x < 64; x += 1) {
+              const bayer = floorBayer[y & 3][x & 3];
+              const value = floorNoise(x * 17 + y * 31 + x * y * 0.07 + 11);
+              let color = COLOURS.stone;
+              if (value < 0.30 && bayer < 6) color = COLOURS.groundDark;
+              if (value > 0.70 && bayer > 9) color = COLOURS.groundMid;
+              if ((x * 13 + y * 7) % 37 === 0 && bayer > 11) color = COLOURS.stoneMid;
+              pixel(context, color, x, y);
+            }
+          }
+          return;
+        }
         const base = kind === "wood" ? COLOURS.woodDark : kind === "mud" ? COLOURS.earth : kind === "metal" ? COLOURS.stoneDark : COLOURS.stone;
         const detail = kind === "wood" ? COLOURS.wood : kind === "mud" ? COLOURS.woodDark : kind === "metal" ? COLOURS.stoneMid : COLOURS.stoneMid;
         pixel(context, base, 0, 0, 64, 64);
@@ -214,10 +257,15 @@
     }
 
     function buildFloor(parent, floor) {
-      const texture = surfaceTexture(WORLD.getZone(parent.userData.zoneId).surface || "stone");
+      const texture = surfaceTexture(WORLD.getZone(parent.userData.zoneId).surface || "stone", true);
       const mesh = box(parent, floor.w, 0.18, floor.d, floor.x, floor.y - 0.1, floor.z, COLOURS.white, texture);
+      // Seul le plancher marchable est éclairci. Les murs et les props
+      // texturés conservent leur multiplicateur neutre et leurs textures.
+      mesh.material.color.set(COLOURS.walkable);
       mesh.userData.floorId = floor.id;
       mesh.userData.optionalBridge = Boolean(floor.optionalBridge);
+      mesh.userData.walkableSurface = true;
+      mesh.userData.floorMaterial = COLOURS.walkable;
       if (floor.ramp) {
         const ramp = floor.ramp;
         const axis = ramp.axis || "z";
@@ -432,7 +480,7 @@
       const zoneRoot = zoneRoots.get(zoneId);
       zoneRoot.add(group);
       const view = { zoneId, target, group, panel: null, actor: null, kind: "prop" };
-      const door = target.door || (target.action === "openGate" ? "monasteryGate" : target.action === "enterArena" ? "arenaDoor" : null);
+      const door = target.door || (target.action === "enterArena" ? "arenaDoor" : null);
       view.door = door;
       if (door || target.action === "transition" || target.action === "enterArena" || target.action === "completeMission") {
         view.kind = "door";

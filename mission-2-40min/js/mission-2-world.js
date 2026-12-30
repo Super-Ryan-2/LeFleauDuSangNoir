@@ -65,10 +65,11 @@
         wall("entrance-west-far", -5.2, -8.5, 0.4, 7.4, 0),
         wall("entrance-east-far", 5.2, -8.5, 0.4, 7.4, 0),
         wall("entrance-front", 0, -12.2, 10.8, 0.4, 0),
-        wall("monastery-gate-collider", 0, 6, 10, 0.35, 0, 4, { hiddenIfDoor: "monasteryGate" })
+        wall("monastery-gate-left", -4.65, 6, 0.7, 0.35, 0, 4),
+        wall("monastery-gate-right", 4.65, 6, 0.7, 0.35, 0, 4),
+        wall("monastery-gate-lintel", 0, 6, 10, 0.35, 3.6, 0.4)
       ],
       targets: [
-        target("monastery-gate", "OUVRIR AVEC LA CLEF DE CIRE", 0, 0, 6.8, "openGate", { aimY: 1.2 }),
         target("scriptorium-door", "ENTRER DANS LE SCRIPTORIUM", 0, 0, -10.5, "transition", {
           zone: "scriptorium", requiresFlag: "entranceCrossed", door: "scriptoriumDoor", aimY: 1.2
         }),
@@ -468,7 +469,6 @@
     const flags = progression.flags;
     if (flags.missionComplete) return "MISSION 2 TERMINÉE · PROCHAINE ÉTAPE : LES RUINES ANCIENNES";
     if (zoneId === "entrance") {
-      if (!progression.world.doors.monasteryGate) return "OUVRIR LA PORTE DU MONASTÈRE";
       if (!flags.entranceCrossed) return "FRANCHIR LA PASSERELLE EFFONDRÉE AVEC LE DASH";
       return "ATTEINDRE LE SCRIPTORIUM";
     }

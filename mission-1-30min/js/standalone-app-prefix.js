@@ -379,6 +379,20 @@ function proceduralCircle(group, name, radius, position, color, rotation = [-Mat
   return proceduralPart(group, new THREE.CircleGeometry(radius, 16), color, name, position, rotation, unlit);
 }
 
+function proceduralTexturePlane(group, name, texture, width, height, position, rotation = [0, 0, 0]) {
+  const interior = proceduralInteriorEnabled(group);
+  const material = new THREE.MeshBasicMaterial({ map: texture, color: "#ffffff", side: THREE.DoubleSide, toneMapped: false });
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(width, height), material);
+  mesh.name = `${group.name}-${name}`;
+  mesh.position.set(position[0], position[1], position[2]);
+  mesh.rotation.set(rotation[0], rotation[1], rotation[2]);
+  mesh.userData.digitizedSurface = true;
+  mesh.userData.interior = interior;
+  mesh.userData.baseColor = "#ffffff";
+  group.add(mesh);
+  return mesh;
+}
+
 function liftProceduralGroupToGround(group) {
   // Relève seulement le groupe incliné, dans les coordonnées de son parent.
   // Les murs ou meubles voisins ne sont jamais déplacés avec lui.
@@ -758,13 +772,6 @@ function createProceduralObjectModel(kind, options = {}) {
     proceduralColumn(group, 0, 0);
   } else if (kind === "rug") {
     proceduralRug(group, 0, 0, options.width || 3.2, options.depth || 4.2, options.color || "#4b5848");
-  } else if (kind === "candles") {
-    proceduralCylinder(group, "candle-stand", 0.10, 0.16, 1.10, 8, [0, 0.55, 0], metal);
-    proceduralBox(group, "candle-tray", [0.85, 0.10, 0.45], [0, 1.12, 0], lightMetal);
-    [-0.25, 0, 0.25].forEach((x, index) => {
-      proceduralCylinder(group, `stand-candle-${index}`, 0.055, 0.065, 0.34 + index * 0.08, 7, [x, 1.34, 0], bone);
-      proceduralCone(group, `stand-flame-${index}`, 0.07, 0.22, 7, [x, 1.60 + index * 0.04, 0], "#ffb34d", [0, 0, 0], true);
-    });
   } else if (kind === "fire" || kind === "flame") {
     proceduralCylinder(group, "fire-log-a", 0.12, 0.12, 1.25, 7, [0, 0.16, 0], darkWood, [Math.PI / 2, 0, 0.35]);
     proceduralCylinder(group, "fire-log-b", 0.12, 0.12, 1.25, 7, [0, 0.16, 0], wood, [Math.PI / 2, 0, -0.35]);
@@ -837,9 +844,7 @@ function createProceduralObjectModel(kind, options = {}) {
     proceduralBox(group, "fresco-slab", [1.85, 1.65, 0.22], [0, 1.10, 0], metal);
     proceduralBox(group, "fresco-foot-left", [0.30, 0.42, 0.65], [-0.65, 0.21, 0], lightMetal);
     proceduralBox(group, "fresco-foot-right", [0.30, 0.42, 0.65], [0.65, 0.21, 0], lightMetal);
-    proceduralTorus(group, "fresco-eye", 0.28, 0.055, [-0.38, 1.35, 0.14], bone, [0, 0, 0]);
-    proceduralSphere(group, "fresco-pupil", 0.10, [-0.38, 1.35, 0.20], black, [1, 1, 0.3], true);
-    proceduralBox(group, "fresco-figure", [0.18, 0.72, 0.08], [0.42, 1.10, 0.15], black, [0, 0, -0.18], true);
+    proceduralTexturePlane(group, "fresco-image", mission1FrescoPixelTexture(), 1.70, 1.4875, [0, 1.10, 0.111]);
   } else if (kind === "eye" || kind === "hand" || kind === "heart" || kind === "boss") {
     proceduralValve(group, kind === "boss" ? "heart" : kind);
   } else if (kind === "clue") {
@@ -855,11 +860,9 @@ function createProceduralObjectModel(kind, options = {}) {
       }
     } else if (id.includes("drawing")) {
       proceduralBox(group, "drawing-paper", [1.20, 0.035, 0.85], [0, 0.035, 0], bone, [0, 0.08, 0]);
-      [-0.28, 0.28].forEach((x, index) => {
-        proceduralBox(group, `drawing-body-${index}`, [0.08, 0.018, 0.38], [x, 0.060, 0.05], black, [0, index ? -0.18 : 0.18, 0], true);
-        proceduralSphere(group, `drawing-head-${index}`, 0.11, [x, 0.065, -0.20], black, [1, 0.10, 1], true);
-      });
-      proceduralBox(group, "drawing-bell", [0.42, 0.018, 0.08], [0, 0.062, 0.28], black, [0, 0, 0], true);
+      const drawingImage = proceduralTexturePlane(group, "drawing-image", mission1DrawingPixelTexture(), 1.12, 0.84, [0, 0.054, 0], [-Math.PI / 2, 0, 0]);
+      drawingImage.rotation.order = "YXZ";
+      drawingImage.rotation.y = 0.08;
     } else if (id.includes("corpse")) {
       proceduralCircle(group, "corpse-black-pool", 0.72, [0, 0.025, 0], black);
       proceduralSphere(group, "corpse-torso", 0.34, [0, 0.28, 0], "#454c52", [1.5, 0.55, 0.75]);
@@ -950,7 +953,7 @@ function buildEnvironment(scene) {
   groundTexture.repeat.set(10, 24);
   const ground = new THREE.Mesh(
     new THREE.PlaneGeometry(60, 100),
-    new THREE.MeshLambertMaterial({ map: groundTexture, color: "#777d8c" })
+    new THREE.MeshLambertMaterial({ map: groundTexture, color: "#d2d0d0" })
   );
   ground.rotation.x = -Math.PI / 2;
   ground.position.set(0, -0.06, -4);
@@ -962,7 +965,7 @@ function buildEnvironment(scene) {
   roadTexture.repeat.set(1, 14);
   const road = new THREE.Mesh(
     new THREE.PlaneGeometry(7.4, 96),
-    new THREE.MeshLambertMaterial({ map: roadTexture, color: "#9298a6" })
+    new THREE.MeshLambertMaterial({ map: roadTexture, color: "#d2d0d0" })
   );
   road.rotation.x = -Math.PI / 2;
   road.position.set(0, -0.03, -2);
@@ -974,28 +977,15 @@ function buildEnvironment(scene) {
   villageRoadTexture.needsUpdate = true;
   const villageSquare = new THREE.Mesh(
     new THREE.PlaneGeometry(14, 44),
-    new THREE.MeshLambertMaterial({ map: villageRoadTexture, color: "#9298a6" })
+    new THREE.MeshLambertMaterial({ map: villageRoadTexture, color: "#d2d0d0" })
   );
   villageSquare.name = "village-square-road";
   villageSquare.rotation.x = -Math.PI / 2;
   villageSquare.position.set(0, -0.025, -14);
   scene.add(villageSquare);
 
-  const approachShade = new THREE.Mesh(
-    new THREE.PlaneGeometry(7.4, 34),
-    new THREE.MeshBasicMaterial({
-      color: "#010208",
-      transparent: true,
-      opacity: 0.42,
-      depthWrite: false,
-      toneMapped: false
-    })
-  );
-  approachShade.name = "approach-shade";
-  approachShade.rotation.x = -Math.PI / 2;
-  approachShade.position.set(0, 0.005, 23);
-  approachShade.renderOrder = 1;
-  scene.add(approachShade);
+  // Aucun calque sombre global : les sols restent lisibles partout.
+  const approachShade = null;
 
   const bloodTexture = getBloodTexture();
   const puddleTexture = getPuddleTexture();

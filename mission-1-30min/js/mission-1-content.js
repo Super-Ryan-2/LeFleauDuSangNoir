@@ -7,16 +7,15 @@ const MISSION1_DURATION_TARGET_SECONDS = 30 * 60;
 
 const MISSION1_REQUIRED_FLAGS = Object.freeze([
   "millPathComplete", "millBarricade1", "millBarricade2", "millExteriorComplete",
-  "puzzleSolved", "bossDefeated", "heartCollected", "heartDeposited", "riteDone",
-  "waxKey", "holeCrossed", "flameCrossed", "endingSeen"
+  "puzzleSolved", "bossDefeated", "heartCollected", "heartDeposited", "riteDone"
 ]);
 
 // Seules ces cibles font avancer la mission. Les autres sont facultatives et
 // ne conservent pas les anciennes chaînes de prérequis de remplissage.
 const MISSION1_CORE_TARGET_IDS = Object.freeze([
-  "mill-door", "mill-path-exit", "mill-barricade-1", "mill-barricade-2",
-  "mill-exterior-door", "valve-eye", "valve-hand", "valve-heart", "mill-hide",
-  "arena-door", "heart-relic", "arena-return", "wax-key", "exit-path", "exit-finish"
+  "mill-door", "mill-path-exit", "mill-path-return", "mill-barricade-1", "mill-barricade-2",
+  "mill-exterior-door", "mill-exterior-return", "valve-eye", "valve-hand", "valve-heart", "mill-hide",
+  "mill-return", "arena-door", "heart-relic", "arena-return"
 ]);
 
 const MISSION1_OPTIONAL_FLAGS = Object.freeze([
@@ -138,13 +137,6 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
         spawn: { x: 40, z: 100, yaw: 0 },
         lockedMessage: "Approche de la façade du moulin : le chemin commence automatiquement."
       }),
-      m1Target("exit-path", "REJOINDRE LE CHEMIN DE SORTIE", 0, 8.3, "exit", {
-        action: "transition", to: "exit", required: true, visibleIf: ["riteDone"],
-        requires: ["riteDone", "waxKey"], presentation: "existingFacade", hideIcon: true,
-        data: { accessX: 0, accessZ: 6.4, interactionRadius: 2.2, aimY: 1.4 },
-        spawn: { x: 200, z: 18, yaw: 0 },
-        lockedMessage: "La clef de cire du monastère doit être récupérée avant de quitter Valmire."
-      })
     ]),
     enemies: Object.freeze([])
   }),
@@ -318,8 +310,7 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
       Object.freeze({ x: -190, z: 10, r: 0.80, kind: "column" }),
       Object.freeze({ x: -210, z: -12, r: 0.80, kind: "column" }),
       Object.freeze({ x: -190, z: -12, r: 0.80, kind: "column" }),
-      Object.freeze({ x: -211.34, z: 7, r: 0.70, kind: "crate", yaw: Math.PI / 2 }),
-      Object.freeze({ x: -191, z: 7, r: 0.49, kind: "candles" })
+      Object.freeze({ x: -211.34, z: 7, r: 0.70, kind: "crate", yaw: Math.PI / 2 })
     ]),
     targets: Object.freeze([
       m1Target("fresco", "EXAMINER LA FRESQUE ABÎMÉE", -211.425, -10, "fresco", {
@@ -349,11 +340,6 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
           m1Page("Dessin à la craie", "[ deux silhouettes se tenaient devant une cloche brisée. L’une a été effacée par une main d’enfant ]"),
           m1Page("Phrase au dos", "Maman dit qu’il ne faut pas regarder ses yeux.")
         ]
-      }),
-      m1Target("wax-key", "RECUPERER LA CLEF DE CIRE", -189.2, -8, "wax-key", {
-        action: "waxKey", flag: "waxKey", required: true, hiddenIf: ["waxKey"],
-        presentation: "procedural", y: 0.08, size: 0.8,
-        data: { accessX: -190.2, accessZ: -8, interactionRadius: 1.6, aimY: 0.18 }
       }),
       m1Target("chapel-exit", "REJOINDRE LE PUITS", -200, 13.5, "exit", {
         action: "transition", to: "village", required: true, completeFlag: "chapelComplete",
@@ -455,6 +441,12 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
         data: { automatic: true, automaticHalfWidth: 21.5, interactionRadius: 1.2, aimY: 1.0 },
         spawn: { x: 80, z: 16, yaw: 0 },
         lockedMessage: "La barrière de fin du chemin déclenche la transition automatiquement."
+      }),
+      m1Target("mill-path-return", "REVENIR À VALMIRE", 40, 108.4, "exit", {
+        action: "transition", to: "village", required: true,
+        presentation: "existingFacade", hideIcon: true,
+        data: { automatic: true, automaticHalfWidth: 21.5, accessX: 40, accessZ: 108.4, interactionRadius: 0.8, aimY: 1.0, preserveCheckpoint: true },
+        spawn: { x: 6.2, z: -26, yaw: Math.PI }
       })
     ]),
     enemies: Object.freeze([
@@ -539,6 +531,12 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
         data: { accessX: 89, accessZ: -5.2, aimY: 2.25 },
         spawn: { x: 120, z: 12, yaw: 0 },
         lockedMessage: "Déplace les deux barricades. La roue et les Rôdeurs ne conditionnent pas la porte."
+      }),
+      m1Target("mill-exterior-return", "REVENIR SUR LE CHEMIN DES CENDRES", 80, 17.2, "exit", {
+        action: "transition", to: "millPath", required: true,
+        presentation: "existingFacade", hideIcon: true,
+        data: { automatic: true, automaticHalfWidth: 2.4, accessX: 80, accessZ: 17.2, interactionRadius: 0.65, aimY: 1.0, preserveCheckpoint: true },
+        spawn: { x: 40, z: -142, yaw: Math.PI }
       })
     ]),
     enemies: Object.freeze([
@@ -582,10 +580,10 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
           m1Page("Correction du meunier", "« Si une vanne se trompe, les trois se réinitialisent. Reprends par l’œil, puis la main et le cœur. »")
         ]
       }),
-      m1Target("mill-return", "REVENIR À VALMIRE", 114, 14.55, "exit", {
-        action: "transition", to: "village", presentation: "fullDoor", staticDoor: true, yaw: Math.PI,
-        data: { doorScale: 0.5, accessX: 114, accessZ: 13.1, interactionRadius: 1.075, aimY: 1.2 },
-        spawn: { x: 6.2, z: -26, yaw: 0 }
+      m1Target("mill-return", "REVENIR À L’EXTÉRIEUR DU MOULIN", 120, 14.55, "exit", {
+        action: "transition", to: "millExterior", presentation: "fullDoor", staticDoor: true, yaw: Math.PI,
+        data: { doorScale: 0.5, accessX: 120, accessZ: 13.1, interactionRadius: 1.075, aimY: 1.2, preserveCheckpoint: true },
+        spawn: { x: 89, z: -5.2, yaw: Math.PI / 2 }
       }),
       m1Target("arena-door", "ENTRER DANS L’ARÈNE", 120, -14.55, "door", {
         action: "transition", to: "arena", required: true, requires: ["puzzleSolved"],
@@ -617,36 +615,12 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
         presentation: "digitizedRelic", y: 0.08, size: 0.8,
         data: { accessX: 160, accessZ: 2.4, interactionRadius: 1.8, aimY: 0.48 }
       }),
-      m1Target("arena-return", "RAPPORTER LE CŒUR AU PUITS", 160, 11.55, "exit", {
-        action: "transition", to: "village", required: true, requires: ["heartCollected"],
+      m1Target("arena-return", "REVENIR DANS LE MOULIN", 160, 11.55, "exit", {
+        action: "transition", to: "millInterior", required: true, requires: ["heartCollected"],
         visibleIf: ["heartCollected"], presentation: "fullDoor", yaw: Math.PI,
-        data: { doorScale: 0.5, accessX: 160, accessZ: 10.2, interactionRadius: 1.075, aimY: 1.2, openIf: ["heartCollected"] },
-        spawn: { x: 2.8, z: -20.5, yaw: 0 },
+        data: { doorScale: 0.5, accessX: 160, accessZ: 10.2, interactionRadius: 1.075, aimY: 1.2, openIf: ["heartCollected"], preserveCheckpoint: true },
+        spawn: { x: 120, z: -12.5, yaw: Math.PI },
         lockedMessage: "Récupère le Cœur de cendre avant de quitter l’arène."
-      })
-    ]),
-    enemies: Object.freeze([])
-  }),
-
-  exit: Object.freeze({
-    id: "exit", title: "Chemin de sortie", center: Object.freeze([200, 0]), width: 10, depth: 44,
-    spawn: Object.freeze({ x: 200, z: 18, yaw: 0 }), outdoor: true,
-    rects: Object.freeze([]), obstacles: Object.freeze([]),
-    structures: Object.freeze([]),
-    hazards: Object.freeze([
-      Object.freeze({ type: "hole", x: 200, z: -2.5, width: 10, depth: 5 }),
-      Object.freeze({ type: "flames", x: 200, z: -10, width: 10, depth: 1.1 })
-    ]),
-    targets: Object.freeze([
-      m1Target("exit-finish", "QUITTER VALMIRE", 200, -18, "exit", {
-        action: "finish", required: true, requires: ["holeCrossed", "flameCrossed", "waxKey"], presentation: "existingFacade", hideIcon: true,
-        data: { accessX: 200, accessZ: -16.5, interactionRadius: 2, aimY: 1.0 },
-        lockedMessage: "Franchis le trou de 5 mètres puis la ligne de flammes avec Pas de cendre [Maj gauche].",
-        pages: [
-          m1Page("Villageois 1", "Il est venu avant la cloche."),
-          m1Page("Villageois 2", "Alors il était déjà ici."),
-          m1Page("Dernière image", "dans une flaque, le reflet du joueur semble brièvement porter des yeux rouges. Cut sec.")
-        ]
       })
     ]),
     enemies: Object.freeze([])

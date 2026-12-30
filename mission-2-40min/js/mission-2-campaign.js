@@ -149,11 +149,10 @@
           mission1Complete: true,
           riteDone: CONTENT.entry.completedRites.includes("sang"),
           dashUnlocked: CONTENT.entry.capabilities.dash === true,
-          waxKey: CONTENT.entry.waxKey === true,
           maxHp: CONTENT.entry.maxHp,
           recoveredRelics: [...CONTENT.entry.recoveredRelics],
           completedRites: [...CONTENT.entry.completedRites],
-          monasteryGateOpen: false
+          monasteryGateOpen: true
         },
         runtime: CORE.defaultRuntimeSave()
       });

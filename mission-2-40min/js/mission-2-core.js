@@ -87,19 +87,19 @@
   }
 
   function createDefaultWorld() {
-    return {
+    const world = {
       doors: defaultBooleanDictionary(CONTENT.worldKeys.doors),
       lore: defaultBooleanDictionary(CONTENT.worldKeys.lore),
       dialoguesSeen: defaultBooleanDictionary(CONTENT.worldKeys.dialoguesSeen),
       shortcuts: defaultBooleanDictionary(CONTENT.worldKeys.shortcuts),
       world: defaultBooleanDictionary(CONTENT.worldKeys.world)
     };
+    world.doors.monasteryGate = true;
+    return world;
   }
 
   function createDefaultFlags() {
-    const flags = defaultBooleanDictionary(CONTENT.flags);
-    flags.waxKey = CONTENT.entry.waxKey;
-    return flags;
+    return defaultBooleanDictionary(CONTENT.flags);
   }
 
   function copySpawn(spawn) {
@@ -167,11 +167,13 @@
 
   function createFlatCampaignHandoff(campaign) {
     if (!isPlainObject(campaign)) throw new Error("Relais de campagne absent.");
+    // waxKey et monasteryGateOpen restent lisibles dans les anciens relais,
+    // mais ne conditionnent plus l’entrée : la porte du monastère est déjà ouverte.
     const allowed = ["version", "mission1Complete", "riteDone", "dashUnlocked", "waxKey", "maxHp", "recoveredRelics", "completedRites", "monasteryGateOpen"];
     Object.keys(campaign).forEach((key) => {
       if (!allowed.includes(key)) throw new Error("Clé de relais inconnue : " + key);
     });
-    const requiredTrue = ["mission1Complete", "riteDone", "dashUnlocked", "waxKey"];
+    const requiredTrue = ["mission1Complete", "riteDone", "dashUnlocked"];
     requiredTrue.forEach((key) => {
       if (campaign[key] !== true) throw new Error("Relais de mission 1 incomplet : " + key);
     });
@@ -184,12 +186,13 @@
     if (!Array.isArray(campaign.completedRites) || campaign.completedRites.length !== 1 || campaign.completedRites[0] !== "sang") {
       throw new Error("Le rite du Sang manque dans le relais.");
     }
+    if (hasOwn(campaign, "waxKey") && typeof campaign.waxKey !== "boolean") {
+      throw new Error("Ancienne clef de cire invalide.");
+    }
     if (campaign.monasteryGateOpen !== undefined && typeof campaign.monasteryGateOpen !== "boolean") {
       throw new Error("État de la porte du monastère invalide.");
     }
-    const state = buildInitialProgression();
-    state.world.doors.monasteryGate = campaign.monasteryGateOpen === true;
-    return state;
+    return buildInitialProgression();
   }
 
   function validateStringArray(value, path, allowed, errors) {
@@ -272,7 +275,6 @@
       errors.push("flags");
     } else {
       validateBooleanDictionary(data.flags, "flags", CONTENT.flags, errors);
-      if (data.flags.waxKey !== true) errors.push("flags.waxKeyRequired");
     }
 
     if (!isPlainObject(data.world)) {
@@ -284,6 +286,9 @@
         if (!hasOwn(data.world, key)) errors.push("world.missing." + key);
         else validateBooleanDictionary(data.world[key], "world." + key, CONTENT.worldKeys[key], errors);
       });
+      if (isPlainObject(data.world.doors) && data.world.doors.monasteryGate !== true) {
+        errors.push("world.monasteryGateClosed");
+      }
     }
 
     if (!finite(data.playTimeSeconds) || data.playTimeSeconds < 0) errors.push("playTimeSeconds");
@@ -661,7 +666,6 @@
     const souffle = data.completedRites.includes("souffle");
     const rewarded = data.capabilities.run || data.capabilities.doubleJump;
     if (!data.recoveredRelics.includes("coeur-de-cendre") || !data.completedRites.includes("sang")) errors.push("entryProgress");
-    if (data.flags.waxKey !== true) errors.push("waxKey");
     if (data.ritualStep === 2 && (!data.flags.chapelReliquaryActivated || !lung || !souffle)) errors.push("riteOrder");
     if (data.ritualStep === 1 && souffle) errors.push("riteOrder");
     if (rewarded && (data.ritualStep !== 2 || data.checkpoint !== "after-reward")) errors.push("rewardOrder");
@@ -690,11 +694,11 @@
     state.completedRites = clone(data.completedRites);
     state.playTimeSeconds = data.playTimeSeconds;
     state.deaths = data.deaths;
-    state.flags.waxKey = data.flags.waxKey;
     state.flags.chapelReliquaryActivated = data.flags.chapelReliquaryActivated;
     ["doors", "shortcuts", "lore", "dialoguesSeen"].forEach((key) => {
       Object.keys(data.world[key]).forEach((child) => { state.world[key][child] = data.world[key][child]; });
     });
+    state.world.doors.monasteryGate = true;
 
     const rank = {
       entrance: 0,
@@ -737,7 +741,26 @@
 
     const migratedErrors = validateSaveData(state);
     if (migratedErrors.length) return { ok: false, errors: migratedErrors.map((error) => "migration." + error) };
-    return { ok: true, state, migrated: true };
+    return { ok: true, state, migrated: true, requiresCampaign: true };
+  }
+
+  function migrateLegacyV2(data) {
+    if (!isPlainObject(data) || data.version !== CONTENT.saveVersion) {
+      return { ok: false, errors: validateSaveData(data) };
+    }
+    const state = clone(data);
+    if (isPlainObject(state.flags)) {
+      if (hasOwn(state.flags, "waxKey") && typeof state.flags.waxKey !== "boolean") {
+        return { ok: false, errors: ["flags.waxKey"] };
+      }
+      delete state.flags.waxKey;
+    }
+    if (isPlainObject(state.world) && isPlainObject(state.world.doors)) {
+      state.world.doors.monasteryGate = true;
+    }
+    const errors = validateSaveData(state);
+    if (errors.length) return { ok: false, errors: errors.map((error) => "migration." + error) };
+    return { ok: true, state, migrated: true, requiresCampaign: false, migration: "v2-sans-clef-porte-ouverte" };
   }
 
   function deserializeProgression(text, campaign) {
@@ -748,6 +771,11 @@
       return { ok: false, errors: ["invalid-json"] };
     }
     if (isPlainObject(data) && data.version === 1) return migrateLegacyV1(data, campaign);
+    const needsV2Migration = isPlainObject(data) && data.version === CONTENT.saveVersion && (
+      (isPlainObject(data.flags) && hasOwn(data.flags, "waxKey")) ||
+      (isPlainObject(data.world) && isPlainObject(data.world.doors) && data.world.doors.monasteryGate !== true)
+    );
+    if (needsV2Migration) return migrateLegacyV2(data);
     const errors = validateSaveData(data);
     if (errors.length) return { ok: false, errors };
     return { ok: true, state: clone(data), migrated: false };

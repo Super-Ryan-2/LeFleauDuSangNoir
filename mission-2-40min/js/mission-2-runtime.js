@@ -251,7 +251,7 @@
     function load(text, campaign = null) {
       const result = CORE.deserializeSession(text, campaign);
       if (!result.ok) return result;
-      if (result.migrated && !campaign) return { ok: false, errors: ["campaign-handoff-required"] };
+      if (result.requiresCampaign === true && !campaign) return { ok: false, errors: ["campaign-handoff-required"] };
       const spawn = CORE.getRespawn(result.state);
       result.state.position = Object.assign({}, spawn);
       initialize(result.state, spawn, result.runtime);
@@ -640,7 +640,6 @@
       if (!nearest) return null;
       const target = nearest.target;
       let lockedReason = nearest.lockedReason;
-      if (target.action === "openGate" && !progression.flags.waxKey) lockedReason = "LA ROUTE DU MONASTÈRE RESTE FERMÉE";
       return {
         target,
         id: target.id,
@@ -746,12 +745,6 @@
           emit("doorOpen", { id: target.door });
         }
         return transition(target);
-      }
-      if (target.action === "openGate") {
-        const result = mutate((state) => CORE.setDoor(state, "monasteryGate", true));
-        if (!result.ok) return { id: target.id, locked: true, message: "LA ROUTE DU MONASTÈRE RESTE FERMÉE" };
-        emit("gateOpen", { id: target.id });
-        return { id: "monastery-gate-message", pages: [page("Porte du monastère", "[ la clef de cire tourne. La porte s’ouvre ]")] };
       }
       if (target.action === "elianorScriptorium") {
         if (!progression.flags.elianorMet) return getDialogue("elianor-intro");

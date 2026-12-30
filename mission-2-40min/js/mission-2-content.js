@@ -105,7 +105,6 @@
       ritualStep: 1,
       maxHp: 125,
       flasks: 2,
-      waxKey: true,
       recoveredRelics: Object.freeze(["coeur-de-cendre"]),
       completedRites: Object.freeze(["sang"]),
       capabilities: Object.freeze({ dash: true, run: false, doubleJump: false })
@@ -168,7 +167,6 @@
     checkpoints: Object.freeze(Object.keys(CHECKPOINT_DEFINITIONS)),
     checkpointDefinitions: CHECKPOINT_DEFINITIONS,
     flags: Object.freeze([
-      "waxKey",
       "entranceCrossed",
       "bellsWarningSeen",
       "elianorMet",
