@@ -138,7 +138,7 @@
       { kind: 'altar', x: 0, z: -24, color: '#646b6a' },
       { kind: 'inscription', x: 28, z: -30, color: '#747875' },
       { kind: 'inscription', x: -22, z: -10, y: -3, color: '#747875' },
-      { kind: 'fiole', x: -28, z: -10, y: -3, color: '#ffe0a0' },
+      { kind: 'fiole', x: -28, z: -10, y: -3, color: '#ffe0a0', disabledByFlag: 'catacombFioleTaken' },
       { kind: 'fire', x: -8, z: -26, color: '#f07d28' },
       { kind: 'fire', x: 8, z: -26, color: '#f07d28' },
       { kind: 'statue', x: 0, z: 14, color: '#293039' }

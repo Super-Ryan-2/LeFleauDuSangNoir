@@ -807,7 +807,9 @@
       var required = g.objectives.filter(function (o) { return o.required !== false && (!o.requiresFlag || g.flags[o.requiresFlag]); });
       var done = required.filter(function (o) { return o.done; }).length;
       var remaining = required.filter(function (o) { return !o.done; }).slice(0, 3).map(function (o) { return o.label; });
-      text('objective-label', 'OBJECTIFS REQUIS ' + done + '/' + required.length + (remaining.length ? ' · ' + remaining.join(' · ') : ' · Sortie disponible'));
+      var completeFlag = 'mission' + world.mission + 'Complete';
+      var objectiveStatus = remaining.length ? ' · ' + remaining.join(' · ') : (g.flags[completeFlag] ? ' · Mission terminée' : ' · Sortie disponible');
+      text('objective-label', 'OBJECTIFS REQUIS ' + done + '/' + required.length + objectiveStatus);
       show(el('objective-label'), options.objective);
       var boss = g.bosses.filter(function (b) { return !b.dead && !b.dormant && S.dist(p.x, p.z, b.x, b.z) < 18; })[0];
       show(el('boss-hud'), !!boss);
@@ -1039,13 +1041,17 @@
       var bindings = options.bindings;
       var forwardInput = (keys[bindings.forward] ? 1 : 0) - (keys[bindings.back] ? 1 : 0);
       var strafe = (keys[bindings.right] ? 1 : 0) - (keys[bindings.left] ? 1 : 0);
+      /* Consommer les deux sources avant le OU évite qu'une pression clavier
+       * simultanée à la souris ressorte comme action fantôme à la frame suivante. */
+      var keyboardAttack = consumePressed(bindings.attack);
+      var keyboardCounter = consumePressed(bindings.counter);
       var input = {
         moveX: f.x * forwardInput + right.x * strafe,
         moveZ: f.z * forwardInput + right.z * strafe,
         jumpPressed: consumePressed(bindings.jump),
         dashPressed: consumePressed(bindings.dash),
-        attackPressed: mouseAttack || consumePressed(bindings.attack),
-        counterPressed: mouseCounter || consumePressed(bindings.counter),
+        attackPressed: mouseAttack || keyboardAttack,
+        counterPressed: mouseCounter || keyboardCounter,
         healPressed: consumePressed(bindings.heal),
         assist: options.assist
       };
@@ -1182,6 +1188,10 @@
     }
 
     root.addEventListener('keydown', function (event) {
+      if (event.repeat && (event.code === 'Escape' || event.code === 'KeyF' || event.code === 'KeyM')) {
+        event.preventDefault();
+        return;
+      }
       if (remappingAction) {
         event.preventDefault();
         event.stopPropagation();
@@ -1209,6 +1219,7 @@
         return;
       }
       if (journalOpen) {
+        if (event.repeat) return;
         if (event.code === 'Escape' || Settings.actionForCode(options, event.code) === 'journal') {
           event.preventDefault();
           closeJournal();
@@ -1216,6 +1227,7 @@
         return;
       }
       if (activeDialogue) {
+        if (event.repeat) return;
         var choiceBox = el('dialogue-choices');
         var focusedChoice = document.activeElement && choiceBox && document.activeElement.parentNode === choiceBox;
         if (focusedChoice && (event.code === 'Enter' || event.code === 'Space')) return;

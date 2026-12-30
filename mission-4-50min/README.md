@@ -48,10 +48,11 @@ Aucun vrai navigateur, WebGL, écoute réelle ou playtest humain n'a été réal
 - Sauvegardes version 2 : clé partagée `gallia.slice3.save.v2` et slots `.m3`/`.m4`.
   Options version 3 : `gallia.slice3.options.v3`. Les sauvegardes de jeu v1 ne sont
   pas migrées automatiquement.
-- Tests de la candidate : 59 contrôles principaux, 111 contre-tests, 41 contrôles
-  de traversal, 15 contrôles audio factices et smoke tests runtime M3/M4 de 35/40
-  frames factices, tous sans échec. Syntaxe valide pour les 15 JavaScript de la
-  candidate. Ces compteurs sont distincts, non additifs et logiciels uniquement.
+- Tests de la candidate : 74 contrôles principaux, dont 15 tests adversariaux
+  ajoutés, 111 contre-tests, 41 contrôles de traversal, 15 contrôles audio factices
+  et smoke tests runtime M3/M4 de 35/40 frames factices, tous sans échec. Syntaxe
+  valide pour les 15 JavaScript de la candidate. Ces compteurs sont distincts, non
+  additifs et logiciels uniquement. Le README M3 détaille les correctifs communs.
 
 ## Choix de travail réversibles, pas du canon
 
@@ -64,6 +65,11 @@ Aucun vrai navigateur, WebGL, écoute réelle ou playtest humain n'a été réal
 
 ## Limites et arbitrages restant nécessaires
 
+- Une reprise manuelle en cours de boss recrée le Boucher éveillé à ses 1 250 PV
+  tout en conservant les PV du joueur. Le diagnostic avec 777 PV source et 33 PV
+  joueur confirme ce comportement v2, également présent pour le Gardien à 950 PV.
+  Le format de sauvegarde n'a pas été changé sans arbitrage. La remise à pleine vie
+  canonique après une mort contre un boss ne tranche pas explicitement ce cas.
 - `requiresRovanForAbattoir` reste à `false`. Le canon impose quatre objectifs et
   la clef, et fait apparaître Rovan après deux objectifs, mais ne dit pas clairement
   que sa rencontre est un cinquième verrou. Cette interprétation est à arbitrer.

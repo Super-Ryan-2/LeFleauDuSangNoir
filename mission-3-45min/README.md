@@ -18,7 +18,8 @@ simulations, pas une preuve WebGL, une écoute ou un playtest humain.
 - Trois approches libres : galerie inondée avec plateformes, archive effondrée
   et chaussée extérieure. Leurs fresques ouvrent les trois verrous du sanctuaire.
 - Catacombes optionnelles accessibles par une rampe, avec mémoire provisoire et
-  fiole temporaire. Aucun kill d'ennemi normal n'est requis.
+  fiole temporaire. Son mesh est masqué après le ramassage et restauré au respawn.
+  Aucun kill d'ennemi normal n'est requis.
 - Gardien aux Deux Visages : 950 PV, deux chaînes de 60 PV, phases à 65 % et 30 %.
   Le contre n'est pas encore acquis pendant ce combat.
 - Rite du Regard : « Que le regard brise la chaîne. ». L'Œil de basalte reste dans
@@ -51,10 +52,34 @@ simulations, pas une preuve WebGL, une écoute ou un playtest humain.
 - La page M4 peut importer une sauvegarde M3 validée et terminée. Les capacités,
   reliques et rites sont conservés.
 - Les sauvegardes de jeu v1 ne sont pas migrées automatiquement vers v2.
+- Point à arbitrer : une reprise manuelle en cours de boss recrée ce boss éveillé à
+  pleine vie tout en conservant les PV du joueur. Le diagnostic reproductible donne
+  777 PV source contre 950 PV restaurés en M3 et 1 250 en M4, avec 33 PV joueur
+  conservés. Le format v2 n'a pas été redesigné silencieusement. La règle canonique
+  de remise à pleine vie concerne la mort contre un boss, pas explicitement ce cas.
+
+## Correctifs techniques avec régression
+
+- Les frappes du joueur exigent une ligne de visée 3D. Le collider propre de la
+  barricade reste franchissable pour la frapper, mais il bloque toujours les ennemis
+  placés derrière elle.
+- Le sol ennemi utilise les mêmes crossing, stepUp et snapDown bornés que le joueur :
+  plus de téléportation depuis dessous une plateforme, avec atterrissage et ressaut
+  conservés.
+- Une emprise acceptée pendant la fin vulnérable du dash interrompt ce dash pour
+  permettre les deux coups sur l'ancre. L'invulnérabilité du début du dash est préservée.
+- Un Choriste ne peut plus se choisir comme cible de soin, y compris si son dernier
+  allié disparaît. L'épée et les deux premiers coups du Combo interrompent son soin ;
+  le verrou canonique de 3 s et le troisième coup inchangé sont couverts par les tests.
+- Les entrées souris et clavier simultanées sont toutes deux consommées. Les répétitions
+  clavier de F, M, Échap, J et E ne basculent plus la lanterne, le son, la pause, le
+  journal ou les pages de dialogue. Le HUD distingue « Sortie disponible » et
+  « Mission terminée » après le drapeau de fin de chaque greybox.
 
 ## Tests exécutés sur la candidate
 
-- `node mission-3-45min/tests/slice3-tests.js` : 59 contrôles, 0 échec.
+- `node mission-3-45min/tests/slice3-tests.js` : 74 contrôles, 0 échec, dont
+  15 tests adversariaux ajoutés avec témoins de non-régression.
 - `node mission-3-45min/tests/slice3-counter-tests.js` : 111 contrôles de mutation,
   sauvegarde et reachabilité, 0 échec.
 - `node mission-3-45min/tests/slice3-traversal-tests.js` : 41 contrôles de

@@ -3,6 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const H = require('./slice3-test-helpers.js');
+const R = require('./slice3-runtime-smoke.js');
 const S = H.S;
 const M3 = H.M3;
 const M4 = H.M4;
@@ -49,6 +50,27 @@ function simulateFrames(g, seconds, inputForFrame, dt) {
     if (g.player.dead) break;
   }
   return events;
+}
+function createStartedRuntime(mission) {
+  const rt = R.createRuntime(mission || 3);
+  rt.elements['new-game'].click();
+  rt.frame();
+  return rt;
+}
+function mouseDown(rt, button) {
+  const canvas = rt.elements.viewport.children[0];
+  canvas.dispatch('mousedown', { button: button, preventDefault: function () {}, stopPropagation: function () {} });
+}
+function isolateRuntimeGame(rt) {
+  const g = rt.app.getGame();
+  g.world.enemySpawns = [];
+  g.world.rules = [];
+  g.world.hazards = [];
+  g.world.fireZones = [];
+  g.enemies = [];
+  g.bosses = [];
+  g.fireZones = [];
+  return g;
 }
 
 /* Structure, canon et ressources statiques. */
@@ -919,6 +941,277 @@ test('Bindings normalisés restent uniques même avec une entrée corrompue', fu
   eq(new Set(values).size, values.length);
   assert(bindings.jump !== 'KeyM');
   assert(Settings.allowedCode(bindings.jump));
+});
+
+/* Régressions adversariales confirmées sur la baseline, avec témoins de non-régression. */
+test('Entrée Combo simultanée souris et clavier : une seule attaque malgré une frame longue', function () {
+  const rt = createStartedRuntime(4);
+  const g = isolateRuntimeGame(rt);
+  const target = S.makeEnemy('rodeur', 0, -1.5, { id: 'cible-entree', hp: 1000 });
+  target.aggro = 0; target.speed = 0;
+  g.enemies = [target];
+  H.place(g, { x: 0, y: 0, z: 0 });
+  g.player.yaw = 0;
+  g.player.caps.combo = true;
+  mouseDown(rt, 0);
+  rt.keydown('KeyQ');
+  rt.frame(250);
+  rt.keyup('KeyQ');
+  for (let i = 0; i < 55; i += 1) rt.frame();
+  eq(target.hp, 982, 'Une pression combinée a produit une attaque Combo fantôme');
+});
+
+test('Fiole M3 : mesh visible, masqué après pickup puis restauré au respawn', function () {
+  const rt = createStartedRuntime(3);
+  const g = rt.app.getGame();
+  const world = rt.context.GalliaMission3World;
+  const index = world.props.findIndex(function (p) { return p.kind === 'fiole'; });
+  const scene = rt.instances.renderers[0].lastScene;
+  const mesh = scene.getObjectByName('prop-' + index);
+  const initial = mesh.visible;
+  g.flags.catacombFioleTaken = true;
+  rt.frame();
+  const taken = mesh.visible;
+  S.respawn(g, []);
+  rt.frame();
+  const respawned = mesh.visible;
+  eq(JSON.stringify([initial, taken, respawned]), JSON.stringify([true, false, true]), 'États du mesh fiole');
+});
+
+test('Épée : mur bloquant, témoin du même côté et barricade frappable', function () {
+  const world = H.flatWorld();
+  world.colliders.push({ x: 0, z: -1, w: 4, d: 0.2, y0: 0, y1: 3 });
+  const g = S.createGame(3, world, {});
+  const target = S.makeEnemy('rodeur', 0, -2, { id: 'cible-mur', hp: 500 });
+  g.enemies = [target];
+  H.place(g, { x: 0, y: 0, z: 0 });
+  g.player.yaw = 0;
+  g.player.caps.combo = false;
+  S.playerStrike(g, []);
+  eq(target.hp, 500, 'Coup à travers le mur');
+
+  const controlWorld = H.flatWorld();
+  const control = S.createGame(3, controlWorld, {});
+  const controlTarget = S.makeEnemy('rodeur', 0, -1.5, { id: 'cible-libre', hp: 500 });
+  control.enemies = [controlTarget];
+  H.place(control, { x: 0, y: 0, z: 0 });
+  control.player.yaw = 0;
+  control.player.caps.combo = false;
+  S.playerStrike(control, []);
+  eq(controlTarget.hp, 480, 'Témoin du même côté');
+
+  const m4 = H.create(H.M4);
+  H.breakBarricade(m4);
+  eq(m4.flags.barricadeBroken, true, 'Barricade impossible à briser');
+
+  const blockedM4 = H.create(H.M4);
+  H.place(blockedM4, { x: 18.4, y: 0, z: -18 });
+  blockedM4.player.yaw = -Math.PI / 2;
+  blockedM4.player.caps.combo = false;
+  const behind = S.makeEnemy('rodeur', 21, -18, { id: 'derriere-barricade', hp: 500 });
+  blockedM4.enemies = [behind];
+  S.playerStrike(blockedM4, []);
+  eq(behind.hp, 500, 'L’exception de la barricade laisse frapper un ennemi à travers elle');
+});
+
+test('Sol ennemi : pas de téléportation depuis dessous et atterrissage depuis dessus', function () {
+  const world = H.flatWorld();
+  world.defaultGroundY = -2;
+  world.platforms = [{ x: 0, z: 0, w: 4, d: 4, y: 0.4 }];
+  const g = S.createGame(3, world, {});
+  const below = S.makeEnemy('rodeur', 0, 0, { id: 'dessous' });
+  below.y = 0; below.vy = 0; below.grounded = false;
+  S.updateEnemyGround(g, below, 1 / 60, []);
+  assert(below.y < 0 && !below.grounded, 'Ennemi téléporté sur une plateforme depuis dessous : y=' + below.y);
+
+  const above = S.makeEnemy('rodeur', 0, 0, { id: 'dessus' });
+  above.y = 0.45; above.vy = -20; above.grounded = false;
+  S.updateEnemyGround(g, above, 0.05, []);
+  near(above.y, 0.4, 0.0001, 'Atterrissage depuis dessus');
+  eq(above.grounded, true, 'Ennemi non posé après crossing');
+
+  const stepWorld = H.flatWorld();
+  stepWorld.platforms = [{ x: 0, z: 0, w: 4, d: 4, y: 0.4 }];
+  const stepGame = S.createGame(3, stepWorld, {});
+  const step = S.makeEnemy('rodeur', 0, 0, { id: 'ressaut' });
+  step.y = 0; step.vy = 0; step.grounded = true;
+  S.updateEnemyGround(stepGame, step, 1 / 60, []);
+  near(step.y, 0.4, 0.0001, 'Ressaut au sol conservé');
+});
+
+test('Emprise pendant la fin du dash : dash interrompu et deux coups libèrent', function () {
+  const g = H.create(H.M3);
+  H.place(g, { x: 0, y: 0, z: 0 });
+  g.player.yaw = 0;
+  g.player.dashTime = 0.05;
+  g.player.dashInvuln = 0;
+  g.player.dashX = 0; g.player.dashZ = -1;
+  const source = { id: 'source-emprise', x: 0, y: 0, z: -1 };
+  const attack = { shape: 'melee', range: 2, damage: 0, grab: true, grabDuration: 1.5,
+    counterable: false, originX: 0, originY: 0, originZ: -1 };
+  eq(S.receiveAttack(g, source, attack, []), 'grabbed');
+  eq(g.player.dashTime, 0, 'Dash figé pendant emprise');
+  g.player.attackCooldown = 0;
+  S.playerStrike(g, []);
+  g.player.attackCooldown = 0;
+  S.playerStrike(g, []);
+  eq(g.anchors[0].hp, 0, 'Ancre non fracturée');
+  eq(g.player.grabbed, 0, 'Joueur toujours maintenu');
+
+  const control = H.create(H.M3);
+  H.place(control, { x: 0, y: 0, z: 0 });
+  control.player.dashTime = 0.05; control.player.dashInvuln = 0.05;
+  eq(S.receiveAttack(control, source, attack, []), 'dodged', 'Invulnérabilité de début de dash');
+  eq(control.player.grabbed, 0, 'Emprise acceptée pendant invulnérabilité');
+  near(control.player.dashTime, 0.05, 0.0001, 'Dash invulnérable interrompu');
+});
+
+test('Choriste : soin dirigé vers un autre ennemi, jamais vers lui-même', function () {
+  const world = H.flatWorld();
+  const g = S.createGame(3, world, {});
+  const singer = S.makeEnemy('choriste', 0, -5, { id: 'choriste' });
+  const ally = S.makeEnemy('rodeur', 1, -5, { id: 'allie' });
+  singer.hp = 40; ally.hp = 30;
+  singer.speed = 0; singer.healCooldown = 0; singer.interruptLock = 0; singer.state = 'chase';
+  ally.speed = 0; ally.aggro = 0;
+  g.enemies = [singer, ally];
+  H.place(g, { x: 0, y: 0, z: 0 });
+  const events = [];
+  S.updateEnemy(g, singer, 0.01, events);
+  eq(singer.state, 'heal', 'Soin non préparé');
+  singer.stateTime = 0.001;
+  S.updateEnemy(g, singer, 0.01, events);
+  eq(singer.hp, 40, 'Choriste soigné lui-même');
+  eq(ally.hp, 55, 'Allié non soigné');
+  const healed = events.filter(function (e) { return e.type === 'enemyHealed'; }).pop();
+  eq(healed && healed.target, 'allie', 'Cible du soin');
+});
+
+test('Choriste : si le seul allié disparaît, aucun auto-soin de secours', function () {
+  const world = H.flatWorld();
+  const g = S.createGame(3, world, {});
+  const singer = S.makeEnemy('choriste', 0, -5, { id: 'choriste-seul' });
+  const ally = S.makeEnemy('rodeur', 1, -5, { id: 'allie-disparu' });
+  singer.hp = 40; ally.hp = 30;
+  singer.speed = 0; singer.healCooldown = 0; singer.state = 'chase';
+  g.enemies = [singer, ally];
+  H.place(g, { x: 0, y: 0, z: 0 });
+  const events = [];
+  S.updateEnemy(g, singer, 0.01, events);
+  ally.dead = true;
+  singer.stateTime = 0.001;
+  S.updateEnemy(g, singer, 0.01, events);
+  eq(singer.hp, 40, 'Auto-soin après disparition de l’allié');
+  eq(events.some(function (e) { return e.type === 'enemyHealed'; }), false, 'Soin fantôme émis');
+});
+
+test('Choriste : épée et deux premiers coups du Combo interrompent', function () {
+  ['sword', 'combo1', 'combo2'].forEach(function (kind) {
+    const world = H.flatWorld();
+    const g = S.createGame(3, world, {});
+    const singer = S.makeEnemy('choriste', 0, -5, { id: 'choriste-' + kind, hp: 55 });
+    singer.state = 'heal'; singer.stateTime = 0.5;
+    g.enemies = [singer];
+    const events = [];
+    S.damageTarget(g, singer, 18, { kind: kind, events: events });
+    eq(singer.state, 'chase', 'Soin non interrompu par ' + kind);
+    near(singer.interruptLock, 3, 0.0001, 'Verrou absent pour ' + kind);
+    eq(events.some(function (e) { return e.type === 'healInterrupted'; }), true, 'Événement absent pour ' + kind);
+  });
+
+  const world = H.flatWorld();
+  const g = S.createGame(3, world, {});
+  const singer = S.makeEnemy('choriste', 0, -5, { id: 'choriste-combo3' });
+  singer.state = 'heal'; singer.stateTime = 0.5;
+  g.enemies = [singer];
+  const events = [];
+  S.damageTarget(g, singer, 32, { kind: 'combo3', events: events });
+  eq(singer.state, 'heal', 'Le troisième coup projeté change le comportement existant');
+  eq(singer.interruptLock, 0, 'Verrou ajouté sans arbitrage au troisième coup');
+  eq(events.some(function (e) { return e.type === 'healInterrupted'; }), false, 'Interruption combo3 inattendue');
+});
+
+test('Choriste : verrouillage de trois secondes après interruption', function () {
+  const world = H.flatWorld();
+  const g = S.createGame(3, world, {});
+  const singer = S.makeEnemy('choriste', 0, -5, { id: 'choriste-verrou', hp: 55 });
+  const ally = S.makeEnemy('rodeur', 1, -5, { id: 'allie-verrou' });
+  ally.hp = 30;
+  singer.speed = 0; singer.healCooldown = 0; singer.interruptLock = 3; singer.state = 'chase';
+  ally.speed = 0; ally.aggro = 0;
+  g.enemies = [singer, ally];
+  H.place(g, { x: 0, y: 0, z: 0 });
+  const events = [];
+  for (let i = 0; i < 179; i += 1) S.updateEnemy(g, singer, 1 / 60, events);
+  eq(singer.state === 'heal', false, 'Soin repris avant trois secondes');
+  S.updateEnemy(g, singer, 1 / 60, events);
+  S.updateEnemy(g, singer, 1 / 60, events);
+  eq(singer.state, 'heal', 'Soin ne reprend pas après trois secondes, tolérance de frame');
+});
+
+test('HUD : sortie disponible avant la fin, mission terminée après', function () {
+  [3, 4].forEach(function (mission) {
+    const rt = createStartedRuntime(mission);
+    const g = rt.app.getGame();
+    g.objectives.forEach(function (o) { o.done = true; });
+    const flag = mission === 3 ? 'mission3Complete' : 'mission4Complete';
+    g.flags[flag] = false;
+    rt.frame();
+    const before = rt.elements['objective-label'].textContent;
+    assert(before.indexOf('Sortie disponible') !== -1, 'Témoin avant fin absent M' + mission);
+    g.flags[flag] = true;
+    rt.frame();
+    const after = rt.elements['objective-label'].textContent;
+    assert(after.indexOf('Mission terminée') !== -1 && after.indexOf('Sortie disponible') === -1,
+      'HUD trompeur après fin M' + mission + ' : ' + after);
+  });
+});
+
+test('Répétition clavier F : la lanterne ne bascule qu’une fois', function () {
+  const rt = createStartedRuntime(3);
+  rt.key('keydown', 'KeyF', false);
+  rt.frame();
+  eq(rt.instances.pointLights[0].intensity, 0, 'Préparation lanterne');
+  rt.key('keydown', 'KeyF', true);
+  rt.frame();
+  eq(rt.instances.pointLights[0].intensity, 0, 'Répétition F rallume la lanterne');
+});
+
+test('Répétition clavier M : le son ne bascule qu’une fois', function () {
+  const rt = createStartedRuntime(3);
+  eq(rt.app.getOptions().sound, true, 'Son initial');
+  rt.key('keydown', 'KeyM', false);
+  eq(rt.app.getOptions().sound, false, 'Préparation son');
+  rt.key('keydown', 'KeyM', true);
+  eq(rt.app.getOptions().sound, false, 'Répétition M réactive le son');
+});
+
+test('Répétition clavier Échap : la pause ne bascule qu’une fois', function () {
+  const rt = createStartedRuntime(3);
+  rt.key('keydown', 'Escape', false);
+  eq(rt.visible('pause-screen'), true, 'Pause initiale');
+  rt.key('keydown', 'Escape', true);
+  eq(rt.visible('pause-screen'), true, 'Répétition Échap quitte la pause');
+});
+
+test('Répétition clavier J : le journal reste ouvert', function () {
+  const rt = createStartedRuntime(3);
+  rt.key('keydown', 'KeyJ', false);
+  eq(rt.visible('journal-screen'), true, 'Journal initial');
+  rt.key('keydown', 'KeyJ', true);
+  eq(rt.visible('journal-screen'), true, 'Répétition J referme le journal');
+});
+
+test('Répétition clavier E : une page de dialogue ne défile pas toute seule', function () {
+  const rt = createStartedRuntime(3);
+  const g = rt.app.getGame();
+  H.placeAtInteraction(g, 'archive-fresque');
+  rt.key('keydown', 'KeyE', false);
+  rt.frame();
+  eq(rt.visible('dialogue'), true, 'Dialogue initial');
+  const page = rt.elements['dialogue-text'].textContent;
+  rt.key('keydown', 'KeyE', true);
+  eq(rt.elements['dialogue-text'].textContent, page, 'Répétition E change la page');
 });
 
 const total = passed + failures.length;

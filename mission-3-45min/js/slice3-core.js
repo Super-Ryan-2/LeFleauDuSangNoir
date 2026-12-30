@@ -212,14 +212,14 @@
     return true;
   }
 
-  function hasLineOfSight(world, source, target) {
+  function hasLineOfSight(world, source, target, ignoreCollider) {
     /* Les points visibles sont les torses, pas les pieds. Les Veines restent
      * traitées séparément : leur attaque de zone canonique vient des murs et
      * des plafonds et ne doit pas hériter d'une règle générique de mêlée. */
     var a = { x: source.x, y: (source.y || 0) + 1, z: source.z };
     var b = { x: target.x, y: (target.y || 0) + 1, z: target.z };
     return !(world.colliders || []).some(function (c) {
-      return flagAllows(world, c) && segmentIntersectsCollider(a, b, c);
+      return flagAllows(world, c) && !(ignoreCollider && ignoreCollider(c)) && segmentIntersectsCollider(a, b, c);
     });
   }
 
@@ -436,6 +436,16 @@
     var targets = p.grabbed > 0 ? (g.anchors || []) : allTargets(g);
     targets.forEach(function (t) {
       if (!inSwordArc(p, t)) return;
+      var ignoreCollider = null;
+      if (t.isBreakable) {
+        /* Le collider de la barricade est sa propre cible, pas un mur entre
+         * le joueur et elle. Les autres colliders bloquent toujours le coup. */
+        ignoreCollider = function (c) {
+          return Math.abs(c.x - t.x) < 0.0001 && Math.abs(c.z - t.z) < 0.0001 &&
+            Math.abs(c.w - t.w) < 0.0001 && Math.abs(c.d - t.d) < 0.0001;
+        };
+      }
+      if (!hasLineOfSight(g.world, p, t, ignoreCollider)) return;
       var frontal = true;
       if (t.yaw !== undefined) {
         var tf = forward(t.yaw);
@@ -524,7 +534,7 @@
     }
     if (t.isEnemy) {
       if (t.dead) return 0;
-      if (t.state === 'heal' && (opts.kind === 'sword' || opts.kind === 'combo1')) {
+      if (t.state === 'heal' && (opts.kind === 'sword' || opts.kind === 'combo1' || opts.kind === 'combo2')) {
         t.state = 'chase';
         t.interruptLock = C.choristeHealLock;
         events.push({ type: 'healInterrupted', id: t.id });
@@ -618,6 +628,9 @@
       events.push({ type: 'healInterrupted', id: 'joueur' });
     }
     if (attack.grab) {
+      /* Une emprise acceptée pendant la fin vulnérable du dash l'interrompt.
+       * Sinon dashTime resterait figé et empêcherait les deux coups sur l'ancre. */
+      p.dashTime = 0;
       var pullNorm = norm(sx - p.x, sz - p.z);
       var pullDistance = Math.max(0, d - 1.8);
       moveWithCollisions(p, g.world, pullNorm.x * pullDistance, pullNorm.z * pullDistance);
@@ -703,11 +716,20 @@
   }
 
   function updateEnemyGround(g, e, dt, events) {
+    var wasGrounded = e.grounded;
+    var previousY = e.y || 0;
     e.vy = (e.vy || 0) - C.gravity * dt;
-    e.y = (e.y || 0) + e.vy * dt;
-    var ground = groundHeight(g.world, e.x, e.z, e.y);
+    e.y = previousY + e.vy * dt;
+    /* Mêmes franchissements bornés que le joueur : une plateforme ne téléporte
+     * jamais un ennemi qui passe dessous, mais une chute depuis dessus aboutit. */
+    var ground = groundHeight(g.world, e.x, e.z, previousY);
     var killY = g.world.killY === undefined ? -12 : g.world.killY;
-    if (ground > killY && e.y <= ground) {
+    var hasGround = ground > killY;
+    var crossing = hasGround && e.vy <= 0 && previousY >= ground - 0.000001 && e.y <= ground;
+    var stepUp = hasGround && wasGrounded && e.vy <= 0 && ground >= previousY &&
+      ground - previousY <= C.stepHeight + 0.000001 && e.y <= ground;
+    var snapDown = hasGround && wasGrounded && e.vy <= 0 && e.y >= ground && e.y - ground <= C.stepHeight;
+    if (crossing || stepUp || snapDown) {
       e.y = ground; e.vy = 0; e.grounded = true;
     } else e.grounded = false;
     if (e.y <= killY) {
@@ -739,7 +761,7 @@
     if (e.state === 'heal') {
       e.stateTime -= dt;
       if (e.stateTime <= 0) {
-        var ally = g.enemies.filter(function (a) { return !a.dead && a.hp < a.maxHp; })[0];
+        var ally = g.enemies.filter(function (a) { return !a.dead && a.id !== e.id && a.hp < a.maxHp; })[0];
         if (ally) {
           ally.hp = Math.min(ally.maxHp, ally.hp + 25);
           events.push({ type: 'enemyHealed', id: e.id, target: ally.id });
