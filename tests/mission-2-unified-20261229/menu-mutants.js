@@ -72,12 +72,12 @@ module.exports = [
     }
   },
   {
-    name: "checkpoint-clef-supprime",
+    name: "fondu-rite-m1-supprime",
     expectedTest: "Relais M1 réel",
     transforms: {
-      "mission-1-30min/js/mission-1-system.js": [[
-        "      setCheckpoint(\"clef-cire\", \"chapel\", { x: -190.5, z: -8 }, 0);\n      emit(\"waxKey\", { id: target.id });",
-        "      emit(\"waxKey\", { id: target.id });"
+      "mission-1-30min/js/menu-prologue-init.js": [[
+        "    if (completed && completedId === \"rite-formula\" && !isMission2Active() && mission.getState().flags.riteDone) {",
+        "    if (false) {"
       ]]
     }
   },

@@ -14,11 +14,10 @@ function validCampaign() {
     mission1Complete: true,
     riteDone: true,
     dashUnlocked: true,
-    waxKey: true,
     maxHp: CONTENT.entry.maxHp,
     recoveredRelics: ["coeur-de-cendre"],
     completedRites: ["sang"],
-    monasteryGateOpen: false
+    monasteryGateOpen: true
   };
 }
 
@@ -28,7 +27,6 @@ function newCampaign() {
 
 function fullProgress() {
   const state = newCampaign();
-  expectOk(CORE.setDoor(state, "monasteryGate", true), "porte");
   expectOk(CORE.setStoryFlag(state, "entranceCrossed"), "entrée");
   expectOk(CORE.completeDialogue(state, "bells-warning"), "avertissement");
   expectOk(CORE.completeDialogue(state, "elianor-intro"), "présentation");
@@ -48,7 +46,6 @@ function fullProgress() {
 
 function bellTowerProgress() {
   const state = newCampaign();
-  expectOk(CORE.setDoor(state, "monasteryGate", true), "porte");
   expectOk(CORE.setStoryFlag(state, "entranceCrossed"), "entrée");
   expectOk(CORE.completeDialogue(state, "bells-warning"), "avertissement");
   expectOk(CORE.completeDialogue(state, "elianor-intro"), "présentation");
@@ -71,7 +68,6 @@ function bossDefeatedProgress() {
 
 function scriptoriumProgress() {
   const state = newCampaign();
-  expectOk(CORE.setDoor(state, "monasteryGate", true), "porte");
   expectOk(CORE.setStoryFlag(state, "entranceCrossed"), "entrée");
   expectOk(CORE.completeDialogue(state, "bells-warning"), "avertissement");
   expectOk(CORE.completeDialogue(state, "elianor-intro"), "présentation");

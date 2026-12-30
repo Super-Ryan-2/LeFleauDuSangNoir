@@ -19,6 +19,8 @@ const sourceSha256 = crypto.createHash("sha256").update(assetsSource).digest("he
 const declarations = ASSETS.ASSET_DECLARATIONS;
 const allowed = ["mission-2-surfaces", "mission-2-fire", "mission-2-sang-noir", "mission-2-zone-geometry", "mission-2-props-pages"];
 const blocked = ["mission-2-actors", "mission-2-choeur-ecorche"];
+const NEUTRAL_WHITE = `#${"ffffff"}`;
+const WALKABLE_TINT = `#${"d2d0d0"}`;
 const existingPalette = new Set([
   ...manifest.families.surface.palette,
   ...manifest.families.fire.palette
@@ -38,13 +40,24 @@ function deepEqual(actual, expected, message) {
   check(JSON.stringify(actual) === JSON.stringify(expected), `${message || "Structures différentes"}: actual=${JSON.stringify(actual)}, expected=${JSON.stringify(expected)}`);
 }
 
+function readDeclaredBytes(relative, encoding) {
+  const bytes = fs.readFileSync(path.join(ROOT, relative));
+  if (!encoding) return bytes;
+  if (encoding !== "svg-xlink-png-base64") throw new Error(`Encodage déclaré non pris en charge: ${encoding}`);
+  const match = bytes.toString("utf8").match(/xlink:href="data:image\/png;base64,([A-Za-z0-9+/=]+)"/);
+  if (!match) throw new Error(`PNG Base64 absent du wrapper SVG: ${relative}`);
+  const decoded = Buffer.from(match[1], "base64");
+  if (decoded.toString("hex", 0, 8) !== "89504e470d0a1a0a") throw new Error(`Signature PNG décodée absente: ${relative}`);
+  return decoded;
+}
+
 const embeddedMatch = helper.match(/^const DA_MANIFEST = (.*);$/m);
 check(embeddedMatch, "DA_MANIFEST embarqué introuvable");
 const embedded = JSON.parse(embeddedMatch[1]);
 const comparable = Object.fromEntries(Object.entries(manifest).filter(([key]) => key !== "mission1Candidate"));
 deepEqual(embedded, comparable, "Le manifeste hors mission1Candidate doit égaler DA_MANIFEST");
-equal(manifest.version, "1.6.0", "Version du manifeste");
-equal(manifest.visualRevision, "2026-12-29-M2-PROVISOIRE", "Révision visuelle");
+equal(manifest.version, "1.7.0", "Version du manifeste");
+equal(manifest.visualRevision, "2026-12-30-M1-FEEDBACK", "Révision visuelle");
 equal(manifest.mission2Candidate.sourceSha256, sourceSha256, "SHA-256 de la source candidate");
 equal(manifest.mission2Candidate.preservedAssetsChanged, false, "Aucun asset préservé déclaré modifié");
 deepEqual(manifest.mission2Candidate.declaredAssets, allowed, "Déclarations M2 autorisées");
@@ -83,6 +96,56 @@ for (const key of blocked) {
   equal(manifest.assets[key], undefined, `Une déclaration bloquée ne doit pas être activée: ${key}`);
   const candidate = manifest.mission2Candidate.blockedDeclarations.find((entry) => entry.key === key);
   check(candidate && candidate.reason.includes("arbitrage explicite de Ryan"), `Arbitrage DA non documenté: ${key}`);
+}
+function checkNoFalseApproval(value, location) {
+  if (typeof value === "string") {
+    check(!/approuv|approved/i.test(value), `Approbation non fondée dans ${location}: ${value}`);
+  } else if (Array.isArray(value)) {
+    value.forEach((entry, index) => checkNoFalseApproval(entry, `${location}[${index}]`));
+  } else if (value && typeof value === "object") {
+    for (const [key, entry] of Object.entries(value)) checkNoFalseApproval(entry, `${location}.${key}`);
+  }
+}
+checkNoFalseApproval(manifest, "docs/da-manifest.json");
+checkNoFalseApproval(embedded, "DA_MANIFEST");
+const feedbackAllowed = ["mission1-chapel-drawing-v11", "mission1-chapel-fresco-a", "ground-mud", "road-cobbles", "m2-stone-floor", "m2-wood-floor"];
+deepEqual(manifest.mission1Feedback.declaredAssets, feedbackAllowed, "Assets du retour M1 déclarés");
+equal(manifest.mission1Feedback.requestedChanges.length, 7, "Les sept demandes de Ryan doivent être distinctes");
+equal(manifest.mission1Feedback.newColors.length, 0, "Le retour M1 ne déclare aucune nouvelle couleur");
+equal(manifest.mission1Feedback.preservedAssetsChanged, false, "Le retour M1 préserve les assets gelés");
+equal(manifest.mission1Feedback.artisticApproval, "REQUISE", "La validation artistique ne doit pas être présumée");
+deepEqual(manifest.mission2Candidate.derivedRasterAssets, ["m2-stone-floor", "m2-wood-floor"], "Planchers M2 dérivés déclarés");
+check(!manifest.families.surface.palette.some((color) => color.toLowerCase() === NEUTRAL_WHITE), "Le blanc neutre ne doit pas entrer dans la palette surface");
+check(!manifest.families.fire.palette.some((color) => color.toLowerCase() === NEUTRAL_WHITE), "Le blanc neutre ne doit pas entrer dans la palette feu");
+for (const key of feedbackAllowed) {
+  const entry = manifest.assets[key];
+  check(entry, `Asset feedback absent du manifeste: ${key}`);
+  equal(entry.family, "surface", `Famille feedback: ${key}`);
+  deepEqual(entry.newColors, [], `Nouvelles couleurs feedback: ${key}`);
+  equal(entry.nearestNeighbor, true, `Nearest-neighbor feedback: ${key}`);
+  equal(entry.mipmaps, false, `Mipmaps feedback: ${key}`);
+  check(entry.status.includes("VALIDATION ARTISTIQUE") && entry.status.includes("REQUIS"), `Statut de proposition absent: ${key}`);
+  check(entry.palette.every((color) => existingPalette.has(color.toLowerCase())), `Palette feedback hors baseline: ${key}`);
+  check(!entry.palette.some((color) => color.toLowerCase() === NEUTRAL_WHITE), `Blanc neutre injecté dans les pixels: ${key}`);
+  const nativePath = path.join(ROOT, entry.nativeSource);
+  check(fs.existsSync(nativePath), `Source native feedback absente: ${key}`);
+  if (fs.existsSync(nativePath)) equal(crypto.createHash("sha256").update(readDeclaredBytes(entry.nativeSource, entry.nativeEncoding)).digest("hex"), entry.nativeSha256, `SHA native feedback décodé: ${key}`);
+  if (entry.source.startsWith("docs/")) {
+    const sourcePath = path.join(ROOT, entry.source);
+    check(fs.existsSync(sourcePath), `Source feedback absente: ${key}`);
+    if (fs.existsSync(sourcePath)) equal(crypto.createHash("sha256").update(readDeclaredBytes(entry.source, entry.sourceEncoding)).digest("hex"), entry.sourceSha256, `SHA source feedback décodé: ${key}`);
+  } else {
+    equal(entry.sourceSha256, sourceSha256, `SHA source procédurale feedback: ${key}`);
+  }
+  if (["ground-mud", "road-cobbles", "m2-stone-floor", "m2-wood-floor"].includes(key)) {
+    equal(entry.walkableSurface, true, `Surface marchable déclarée: ${key}`);
+    equal(entry.blackPixels, 0, `Pixel noir dans une surface marchable: ${key}`);
+    equal(entry.transparentPixels, 0, `Transparence dans une surface marchable: ${key}`);
+    equal(entry.material, WALKABLE_TINT, `Teint walkable: ${key}`);
+  } else {
+    equal(entry.walkableSurface, false, `Props de chapelle hors surfaces marchables: ${key}`);
+    equal(entry.material, NEUTRAL_WHITE, `Multiplicateur neutre du prop: ${key}`);
+  }
 }
 check(!/\.fillRect\s*\(|\bdaRawFill\s*\(/.test(assetsSource), "La fabrique M2 doit passer par pixelTexture/px, sans fillRect direct");
 

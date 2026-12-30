@@ -1,0 +1,61 @@
+{
+  "allowedRemovals": {
+    "mission-1-30min/js/mission-1-system.js": [
+      "#777d8c"
+    ],
+    "mission-1-30min/js/standalone-app-prefix.js": [
+      "#010208",
+      "#777d8c"
+    ],
+    "mission-1-30min/js/standalone-helpers.js": [
+      "#0a0d12",
+      "#0c1016",
+      "#10151c",
+      "#11151c",
+      "#121820",
+      "#151a22",
+      "#1b2128",
+      "#20241f",
+      "#242b34",
+      "#292a2d",
+      "#454952"
+    ]
+  },
+  "allowedAdditions": {
+    "mission-2-40min/js/mission-2-assets.js": [
+      "#303741",
+      "#44382e",
+      "#454c52",
+      "#886a58",
+      "#ffffff"
+    ]
+  },
+  "allowedNewColorLines": {
+    "mission-1-30min/js/standalone-app-prefix.js": [
+      "const material = new THREE.MeshBasicMaterial({ map: texture, color: \"#ffffff\", side: THREE.DoubleSide, toneMapped: false });",
+      "mesh.userData.baseColor = \"#ffffff\";"
+    ],
+    "mission-2-40min/js/mission-2-assets.js": [
+      "white: \"#ffffff\",",
+      "groundDark: \"#303741\",",
+      "groundMid: \"#454c52\",",
+      "woodMid: \"#44382e\",",
+      "woodLight: \"#886a58\""
+    ]
+  },
+  "allowedGlobalRemovals": [
+    "#010208",
+    "#0a0d12",
+    "#0c1016",
+    "#10151c",
+    "#11151c",
+    "#121820",
+    "#151a22",
+    "#1b2128",
+    "#20241f",
+    "#242b34",
+    "#292a2d",
+    "#454952",
+    "#777d8c"
+  ]
+}

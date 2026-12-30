@@ -38,11 +38,10 @@ function validCampaign() {
     mission1Complete: true,
     riteDone: true,
     dashUnlocked: true,
-    waxKey: true,
     maxHp: CONTENT.entry.maxHp,
     recoveredRelics: ["coeur-de-cendre"],
     completedRites: ["sang"],
-    monasteryGateOpen: false
+    monasteryGateOpen: true
   };
 }
 
@@ -57,7 +56,6 @@ function validate(state, label) {
 
 function fullProgress() {
   const state = newCampaign();
-  expectOk(CORE.setDoor(state, "monasteryGate", true), "gate");
   expectOk(CORE.setStoryFlag(state, "entranceCrossed"), "entrance");
   expectOk(CORE.completeDialogue(state, "bells-warning"), "warning");
   expectOk(CORE.completeDialogue(state, "elianor-intro"), "intro");
@@ -218,14 +216,15 @@ test("Les dix zones et les constantes de travail du saut final sont présentes",
 });
 
 // Relais et sauvegardes.
-test("Le relais de campagne exige toutes les preuves de mission 1", () => {
+test("Le relais de campagne exige les preuves de mission 1 sans clef", () => {
   const state = newCampaign();
   equal(state.entrySource, "campaign");
-  equal(state.flags.waxKey, true);
+  equal(state.flags.waxKey, undefined);
+  equal(state.world.doors.monasteryGate, true);
   equal(state.capabilities.dash, true);
   check(state.recoveredRelics.includes("coeur-de-cendre"));
   check(state.completedRites.includes("sang"));
-  ["mission1Complete", "riteDone", "dashUnlocked", "waxKey"].forEach((key) => {
+  ["mission1Complete", "riteDone", "dashUnlocked"].forEach((key) => {
     const campaign = validCampaign();
     campaign[key] = false;
     let threw = false;
@@ -312,8 +311,8 @@ test("Les sauvegardes strictes rejettent les clés, ordres et paires incohérent
   briefing.world.dialoguesSeen["elianor-bell-door"] = false;
   check(CORE.validateSaveData(briefing).includes("flags.bossBriefingRequired"));
   const gate = newCampaign();
-  gate.flags.entranceCrossed = true;
-  check(CORE.validateSaveData(gate).includes("flags.gateBeforeCrossing"));
+  gate.world.doors.monasteryGate = false;
+  check(CORE.validateSaveData(gate).includes("world.monasteryGateClosed"));
   const capabilities = rewardedProgress();
   capabilities.capabilities.doubleJump = false;
   check(CORE.validateSaveData(capabilities).length > 0);
@@ -329,6 +328,9 @@ test("La migration v1 exige un relais et produit des sauvegardes v2 valides", ()
   equal(minimal.migrated, true);
   equal(minimal.state.version, 2);
   equal(minimal.state.entrySource, "campaign");
+  equal(minimal.state.flags.waxKey, undefined);
+  equal(minimal.state.world.doors.monasteryGate, true);
+  equal(minimal.requiresCampaign, true);
   validate(minimal.state, "migration minimale");
   const advanced = legacySave({
     checkpoint: "after-reward",
@@ -343,6 +345,8 @@ test("La migration v1 exige un relais et produit des sauvegardes v2 valides", ()
   equal(migrated.state.flags.rewardReceived, true);
   equal(migrated.state.flags.bossDefeated, true);
   equal(migrated.state.world.dialoguesSeen["elianor-bell-door"], true);
+  equal(migrated.state.flags.waxKey, undefined);
+  equal(migrated.state.world.doors.monasteryGate, true);
   validate(migrated.state, "migration avancée");
   const invalid = legacySave({ checkpoint: "after-reward" });
   equal(CORE.deserializeProgression(JSON.stringify(invalid), validCampaign()).ok, false);
@@ -446,7 +450,7 @@ test("Le saut simple, le double saut, le coyote time et le buffer répondent aux
   check(bufferEvents.some((event) => event.type === "jump" && event.kind === "simple"), "Le buffer doit déclencher le saut après l’atterrissage");
 });
 
-test("Les murs arrêtent le joueur et la porte du monastère devient inactive une fois ouverte", () => {
+test("Les murs arrêtent le joueur et le cadre du monastère reste ouvert", () => {
   const state = newCampaign();
   const zone = flatZone();
   zone.walls.push({ id: "wall", x: 0, z: -2, w: 8, d: 0.4, y: 0, h: 4 });
@@ -454,10 +458,17 @@ test("Les murs arrêtent le joueur et la porte du monastère devient inactive un
   stepFor(player, zone, state, 1, { moveZ: -1 }, 0.01);
   check(player.position.z >= -1.49, `Collision traversée: ${player.position.z}`);
   equal(player.wallContact, true);
-  const gate = WORLD.getZone("entrance").walls.find((wall) => wall.id === "monastery-gate-collider");
-  equal(CORE.isActive(gate, state), true);
-  expectOk(CORE.setDoor(state, "monasteryGate", true));
-  equal(CORE.isActive(gate, state), false);
+  const entrance = WORLD.getZone("entrance");
+  const frame = ["monastery-gate-left", "monastery-gate-right", "monastery-gate-lintel"].map((id) => entrance.walls.find((wall) => wall.id === id));
+  check(frame.every(Boolean), "Les trois éléments du cadre ouvert doivent exister");
+  frame.forEach((wall) => equal(CORE.isActive(wall, state), true));
+  equal(entrance.walls.some((wall) => wall.id === "monastery-gate-collider"), false);
+  equal(entrance.targets.some((target) => target.id === "monastery-gate" || target.action === "openGate"), false);
+  const before = JSON.stringify(state);
+  equal(CORE.setDoor(state, "monasteryGate", false).ok, false, "La porte d’entrée ne peut plus être refermée");
+  equal(JSON.stringify(state), before, "Un refus de fermeture ne modifie aucune donnée");
+  expectOk(CORE.setDoor(state, "scriptoriumDoor", true), "Une autre porte reste commandable");
+  expectOk(CORE.setDoor(state, "scriptoriumDoor", false), "Une autre porte reste refermable");
 });
 
 test("Les frappes ne confirment que les cibles dans l’arc et à portée", () => {
@@ -475,7 +486,6 @@ test("Les frappes ne confirment que les cibles dans l’arc et à portée", () =
 // Reachability de tous les chemins critiques et facultatifs.
 test("Le gap d’entrée de 5 m est franchissable avec le dash de mission 1", () => {
   const state = newCampaign();
-  expectOk(CORE.setDoor(state, "monasteryGate", true));
   const zone = WORLD.getZone("entrance");
   const player = playerAt(state, zone, 0, 0, 1);
   const events = stepFor(player, zone, state, 0.5, { moveZ: -1, dashPressed: true }, 0.01);
@@ -967,9 +977,9 @@ test("Les interactions utilisent la portée, le regard et les verrous narratifs"
 
 test("Les objectifs suivent le scénario canonique sans ouvrir la mission 3", () => {
   const state = newCampaign();
-  equal(WORLD.getObjective(state, "entrance"), "OUVRIR LA PORTE DU MONASTÈRE");
-  expectOk(CORE.setDoor(state, "monasteryGate", true));
   equal(WORLD.getObjective(state, "entrance"), "FRANCHIR LA PASSERELLE EFFONDRÉE AVEC LE DASH");
+  expectOk(CORE.setStoryFlag(state, "entranceCrossed"), "entrée franchie");
+  equal(WORLD.getObjective(state, "entrance"), "ATTEINDRE LE SCRIPTORIUM");
   const complete = completeProgress();
   equal(WORLD.getObjective(complete, "exitGallery"), "MISSION 2 TERMINÉE · PROCHAINE ÉTAPE : LES RUINES ANCIENNES");
   equal(complete.world.doors.ruinsRoad, false, "La route vers la mission 3 ne doit pas être ouverte");
