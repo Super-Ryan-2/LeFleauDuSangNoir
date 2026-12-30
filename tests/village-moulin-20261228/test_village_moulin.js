@@ -262,7 +262,8 @@ function main() {
     && arrivalSource.includes('getCorpseTexture(1)') && arrivalSource.includes('getDoorTexture'));
   const scripts = Array.from(html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"[^>]*><\/script>/g)).map((match) => match[1]);
   const expectedScripts = ['three.r128.min.js', 'standalone-helpers.js', 'prologue-frames.js', 'standalone-app-prefix.js', 'audio-system.js', 'rodeur-system.js', 'arrival-system.js', 'village-interactions.js', 'prologue-draw.js', 'mission-1-content.js', 'mission-1-system.js', 'menu-prologue-init.js'].map((name) => `mission-1-30min/js/${name}`);
-  check('ordre des 12 scripts classique préservé', JSON.stringify(scripts) === JSON.stringify(expectedScripts), scripts);
+  const classicScripts = scripts.filter((script) => expectedScripts.includes(script));
+  check('ordre relatif des 12 scripts classiques préservé avec les 8 scripts M2 insérés', classicScripts.length === 12 && JSON.stringify(classicScripts) === JSON.stringify(expectedScripts), { classicScripts, allScripts: scripts });
   check('sous-titre non modal PC et tactile', html.includes('id="witness-subtitle"') && !html.includes('id="witness-subtitle" class="witness-subtitle hidden" role="dialog"')
     && menu.includes('handleWitnessEvents(arrival.updateWitness') && menu.includes('updateWitnessSubtitle(timerActive ? worldStep : 0)')
     && menu.includes('handleWitnessEvents(arrival.updateWitness(0, worldTime, false, false, animationEnabled));')

@@ -15,7 +15,19 @@
 
 Pour la candidate Pages, les scripts sont les fichiers de `mission-1-30min/js/` et les styles ceux de `mission-1-30min/css/`. Extraire les preuves de ces fichiers externes, sans recompresser les assets gelés. **Faire un commit sur `main` après chaque modification logique**, puis attendre Pages, recharger avec Ctrl+F5 et tester dans un vrai navigateur. Ne pas utiliser le dossier Desktop historique comme source de publication.
 
-## Révisions du village, des portes et des intérieurs du 23 décembre 2026
+## Campagne unifiée et mission 2, révision provisoire du 29 décembre 2026
+
+Le point d’entrée `LeFleauDuSangNoir.html` et son alias `LeFleauDuSangNoir-Mission1-30min.html` chargent les 12 scripts classiques dans leur ordre relatif, puis les 8 scripts de mission 2 avant le menu. Les arbitrages courants restaurent la poursuite et la cachette, `mill-hide`, `embrace`, la sortie, le tutoriel du dash, les murmures et la réflexion finale ; la transition transmet ensuite les PV et les fioles à la mission 2. Les anciens paragraphes qui décrivent leur suppression ou un retour au menu sont historiques.
+
+Le runtime Three.js, les assets et l’audio de mission 2 sont intégrés comme choix provisoires réversibles. Ils ne valident ni le canon, ni la direction artistique, ni le mix, ni l’équilibrage. Les textes intégraux absents de la page du couronnement et de la lettre de la galerie est ne sont pas inventés ; ces props restent non interactifs.
+
+Le manifeste passe en version 1.6.0, révision `2026-12-29-M2-PROVISOIRE`, et reste synchronisé avec le bloc `DA_MANIFEST` de `standalone-helpers.js`. Cinq déclarations sont autorisées : `mission-2-surfaces`, `mission-2-fire`, `mission-2-sang-noir`, `mission-2-zone-geometry` et `mission-2-props-pages`. Les déclarations `mission-2-actors` et `mission-2-choeur-ecorche` restent bloquées pendant l’arbitrage explicite de Ryan sur les deux rouges déjà présents dans la baseline. Elles ne sont pas activées dans le manifeste documenté.
+
+Le contrôle `tests/mission-2-unified-20261229/test_color_scope.js` compare les littéraux normalisés à la baseline HEAD et à la liste explicite du candidat. Les nouveaux fichiers ne peuvent utiliser que les couleurs canoniques déjà présentes. Les fichiers HTML, CSS et JavaScript existants du périmètre ne peuvent ni ajouter ni retirer une couleur. `prologue-frames.js`, `rodeur-system.js` et `three.r128.min.js` sont comparés par SHA-256 ; dans `standalone-helpers.js`, seule la ligne `DA_MANIFEST` peut différer. Le Sang Noir reste `#000000` et les 33 frames, palettes et assets gelés restent préservés.
+
+Les rapports DA et couleurs sont des preuves logicielles. Ils ne mesurent pas les couleurs calculées dynamiquement, le rendu sous lanterne, le WebGL réel, l’écoute, les performances ou le playtest humain. Le déploiement Pages doit être vérifié séparément sur le commit exact.
+
+## Révisions historiques du village, des portes et des intérieurs du 23 décembre 2026
 
 - Ryan a refusé la proposition 3D extérieure et les barrières ajoutées sans demande. Le commit `e318f0cbc149aebabae200325e5be30a5a383710` restaure les anciens blocs R2 des arbres, props, feux et portes des villageois, ainsi que l’atlas d’icônes, depuis `27f3b48bbf442b6f3d01c4f15673f1a6b53bf9a8`. Les 19 arbres et rochers ajoutés au chemin, `buildMillPathDetails` et les nouvelles barrières 3D restent supprimés.
 - Ryan refuse ensuite les images de porte flottantes et demande le retrait de la porte de Valmire. Les commits `6d0001dae54ea6f18f32f5d8c7cbcf2a4f4abf51` et `68974e69b0c6b28ce5d6765c2f9727ca08f928a0` suppriment la cible `gate`, le drapeau `gateOpen` et les représentations flottantes. Sept seuils conservent **E** avec `hideIcon: true`. Les vraies portes R2 des villageois sont préservées et aucune entrée physique continue n’est ajoutée.
@@ -31,9 +43,7 @@ Syntaxe **12/12**, contrôle statique mobile **18/18**, tactile simulé **41/41*
 
 Les planches et inspections logicielles ne constituent ni captures WebGL, ni validation des couleurs sous la lanterne, ni validation artistique. Les blobs prouvent le dépôt, pas tous les fichiers servis par Pages. Aucun test humain n’est demandé tant que l’échec du harnais local n’est pas traité ou explicitement arbitré.
 
-## Candidate Pages : socle interactions et moulin
-
-## Candidate Pages : socle interactions et moulin
+## Candidate Pages historique : socle interactions et moulin
 
 - Les commits `9a93ee0` et `4268e1e` restent le socle. Les **18 portes physiques** conservent leur rayon divisé par deux et la sélection **E** par proximité et regard, sans visée d’arme. `#path-refuge` conserve son volume doublé.
 - Seules `#mill-door` et `#mill-path-exit` restent automatiques avec verrou dans la candidate courante. Les anciens `exit-path` et `exit-finish` ne sont plus créés après le rite dans la candidate courante.
@@ -41,26 +51,26 @@ Les planches et inspections logicielles ne constituent ni captures WebGL, ni val
 - Le sol devant `#mill-door` utilise trois segments, union **105,48 m²**, recouvrement **0** et précision **0,001 m**. Les deux anciens plans se chevauchaient sur **6,12 m² à `y=-0,02`**. Le second segment mesure 22,2 m et une bande de jointure couvre `x=[6 ; 6,2]`.
 - `#mill-puzzle-note` remplace seulement `#mill-hide` et reste facultative. Elle donne **œil, main, cœur** et la réinitialisation ; une erreur réinitialise sans poursuite ni dégât. `#house1-hide` reste. Les trois vannes ont des matières texturées et symboles colorés avec les palettes existantes.
 
-## Candidate Pages : Sang Noir, F3 et continuité
+## Candidate Pages historique : Sang Noir, F3 et continuité
 
 - `first-person-sword-blood` reste limité à `#000000`, avec 21 paliers et nearest-neighbor. Le tremblement sous 25 % respecte le réglage de confort. Aucune jauge de vie n’est réintroduite.
 - Le mode F3 et ses repères restent des outils de développement. `devHealthDraft` conserve la saisie pendant le focus et le rafraîchissement. Appliquer et Entrée appellent `setDevHealth`, borné à `mission.getMaxHp()` ; valeur vide ou invalide sans effet, 0 PV déclenche la mort. Le HTML conserve `max="125"`.
 - Le relais des villageois réutilise les frames préservées. Les états `idle/entering/inside`, la zone active et `worldTime` restent couverts par les tests de continuité simulée.
 - Le bloc hors `mission1Candidate` du manifeste documenté reproduit exactement le `DA_MANIFEST` embarqué dans `standalone-helpers.js`, qui contient déjà la Mère, la relique et la texture de main.
 
-## Candidate Pages : Mère des Cendres, mort et relique
+## Candidate Pages historique : Mère des Cendres, mort et relique
 
-- L’arène utilise `interiorHeight: 7`, contre 4,2 m pour les autres intérieurs. Le billboard vivant reste à **4 × 5 m**. `groundSlam` remplace `embrace` dans cette candidate : deux mains, deux télégraphes au sol, **25 dégâts même pendant un saut**, pose de **0,22 s** et rayon de **0,88 m**. Les 450 PV, les deux invocations et les autres phases sont préservés.
+- Historique R6, remplacé par la campagne unifiée : l’arène utilise `interiorHeight: 7`, contre 4,2 m pour les autres intérieurs. Le billboard vivant reste à **4 × 5 m**. `groundSlam` remplaçait `embrace` dans cette ancienne candidate : deux mains, deux télégraphes au sol, **25 dégâts même pendant un saut**, pose de **0,22 s** et rayon de **0,88 m**. Les 450 PV, les deux invocations et les autres phases sont préservés.
 - La mort utilise une frame `dead` horizontale persistante à `y=0.08`, sans double rotation. L’ordre Euler `YXZ` est explicite dans `mereMesh.rotation.set(-Math.PI / 2, mereYaw, 0, "YXZ")`, afin que `deathYaw` ne réincline pas le plan avec l’ordre `XYZ` par défaut. `deadOpaqueBounds [2,38,61,77]` borne les pixels opaques et le halo thoracique est masqué. Le test `tests/boss-carcasse-20261227/test_dead_rotation.js` exécute le vrai système avec THREE r128 et vérifie sur huit yaw la normale verticale, les quatre coins world-space à `y=0.08`, le centre opaque aligné, la persistance et le retour à l’état vivant. L’ancien billboard vertical centré à `height/2`, sa disparition après 2,5 s et son halo temporaire ne décrivent plus la candidate. Ce correctif ne change aucun asset, aucune palette et aucune mécanique.
 - `#heart-relic` est une cible séparée `digitizedRelic`, raster **17 × 27**, **222 pixels opaques**, **sept couleurs existantes**, RLE/`daRawFill` sans `px()`. Ancrage absolu `[34,31]`, ancrage crop `[8,10]`, SHA pixels `d9433702e52704a2431fd8e9ae4d083b6fb46e5b9fb69e8b2284ff1f3d6826af`. Le cadavre et la relique ne partagent plus le halo central.
 
-## Candidate Pages : rite et vérification des couleurs
+## Candidate Pages historique : rite et vérification des couleurs
 
-Après le rite : récompense, fondu de **2,4 s**, maintien noir de **0,8 s** et retour au menu, choix d’implémentation non validé narrativement. Zone `exit`, `exit-path`/`exit-finish` et ancien tutoriel supprimés ; neuf objectifs requis au lieu de onze ; dash et 125 PV conservés. `resetRiteFade()` utilise `blackout.style.opacity = ""` et le contre-test `normal-blackout-transparent` couvre la régression de blackout.
+Historique de l’ancienne candidate : après le rite, elle enchaînait récompense, fondu de **2,4 s**, maintien noir de **0,8 s** et retour au menu. Zone `exit`, `exit-path`/`exit-finish` et ancien tutoriel étaient alors supprimés. La campagne courante restaure la sortie et le tutoriel, puis transmet la main à la mission 2 après la réflexion finale. `resetRiteFade()` utilise toujours `blackout.style.opacity = ""` et le contre-test `normal-blackout-transparent` couvre la régression de blackout.
 
 Les ensembles de littéraux hexadécimaux des 16 fichiers runtime comptent **445 couleurs uniques avant et après**, sans couleur unique ajoutée ou supprimée. Les occurrences peuvent être déplacées ou réutilisées. Ce contrôle statique ne valide pas les matières sous la lanterne ni l’acceptation artistique.
 
-## Candidate Pages : mode tactile navigateur
+## Candidate Pages historique : mode tactile navigateur
 
 Le bouton `mobile-game` « Mobile tactile » lance directement la mission 1 sans prologue. Le joystick, le glissement caméra et les boutons Épée, E, Saut, Dash, Soin, Lampe et Pause réutilisent les systèmes existants via Pointer Events multi-touch avec capture. Le viewport utilise `viewport-fit=cover` et les safe-areas, sans nouvelle couleur unique ni dépendance externe.
 
@@ -68,7 +78,7 @@ Le mode PC et le pointer lock sont préservés. En mobile, pas de pointer lock n
 
 Ce changement d’interface ne modifie ni les familles DA, ni les assets gelés, ni le canon. Les 41 contrôles sont une simulation DOM/Pointer Events, pas une validation tactile physique.
 
-## Candidate Pages : PNJ tuables, fuite intérieure et Rôdeurs R3
+## Candidate Pages historique : PNJ tuables, fuite intérieure et Rôdeurs R3
 
 - Périmètre limité à la candidate de la **mission 1**. Les cinq PNJ présents, les quatre fuyards et l’Aveugle, ont 45 PV et peuvent être tués par trois coups d’épée de 20 dégâts. Leur mort dure 0,9 s. Aucun kill ne conditionne un objectif, une clef ou une récompense. Les cinq autres missions, Lucian, Rovan et la fin ne sont pas modifiés.
 - Les six frames et les cinq pages de dialogue de l’Aveugle sont inchangées. Son interaction est désactivée après sa mort. Cette possibilité de kill vient de la consigne récente de Ryan, pas d’une réécriture de son statut de témoin facultatif.
@@ -79,7 +89,7 @@ Ce changement d’interface ne modifie ni les familles DA, ni les assets gelés,
 - La [planche native R3](../assets/images/Jeu/planche-rodeurs-r3.svg) est régénérée par `tests/r3/render_rodeur_r3.py` depuis `GENERATED_CHARACTER_FRAMES` du build. Elle incorpore les quatre PNG dans un SVG textuel. C’est une preuve logicielle inspectée, pas une capture WebGL.
 - Publication : runtime `fc11a1f`, parent `26105a3`, 21 blobs de `main` comparés exactement. Pages à `fc11a1f` reste **PASS_PARTIAL** : le nouveau `tests/r3/reports/native-sheet.json` est servi et comparé exactement, **14 624 octets**, SHA-256 `c05cd46bfc8b37e50bd41144be4f66d106dc7d727bf454ea6efd1cf3205aba51`. Le SVG R3 est reconnu mais son contenu n’est pas lisible comme texte par l’outil. HTML seulement extrait, HTML brut et libellés non comparés, zéro JavaScript servi comparé et `runtimeDeploymentProven: false`. Ne pas rouvrir les URL JavaScript précédemment refusées.
 
-## Candidate Pages : peau, yeux et feedback des coups R4
+## Candidate Pages historique : peau, yeux et feedback des coups R4
 
 - La demande de Ryan refuse la peau verdâtre, signale des yeux mal cadrés et l'absence de juice aux coups. Le correctif visuel R4 est limité à la peau et aux yeux dans la candidate de la mission 1. Le feedback des coups a été traité dans une modification logique séparée, sans changer les positions logiques, les collisions ou les dégâts.
 - Le feedback confirmé ajoute un flash de 0,16 s, un recul visuel et cinq éclats. Les Rôdeurs et le boss utilisent le Sang Noir `#000000` ; les PNJ utilisent l'éclat neutre `#d2d0d0` déjà présent. Preuves logicielles : **90/90** contrôles du feedback en `PASS_SOFTWARE_ONLY` et **21/21** contre-tests. Le rendu navigateur, les captures avant/après et le ressenti restent à valider.
@@ -89,7 +99,7 @@ Ce changement d’interface ne modifie ni les familles DA, ni les assets gelés,
 - Le manifeste passe en **1.3.0**, révision **2026-12-26-R4**. Les preuves fraîches sont syntaxe **12/12**, assets **621/621** en `PASS_LOGICIEL_SEULEMENT`, runtime simulé **338/338** en `PASS_SOFTWARE_ONLY` et contre-tests **11/11**. Ces compteurs sont distincts et non additifs.
 - La [planche native R4](../assets/images/Jeu/planche-rodeurs-r4.svg) est régénérée par `tests/r4/render_rodeur_r4.py` depuis les frames du build. Ses quatre PNG ont été ouverts et inspectés comme rendus logiciels : peau gris-brun, yeux recentrés sur la planche, aucun œil de dos et progression du sang visible. Le stage 3 reste très massif, provisoire et non validé artistiquement. Aucun rendu WebGL ou navigateur n’est validé.
 
-## Candidate Pages : décalage des yeux R5
+## Candidate Pages historique : décalage des yeux R5
 
 - Ryan signale encore des yeux mal centrés sur sa capture et demande de les déplacer légèrement en haut à gauche. R5 interprète cette demande comme un décalage d’**un pixel natif vers la gauche et un vers le haut** (`x-1`, `y-1`) sur les frames front/side et leurs variantes de sang. Cette interprétation technique n’est pas une validation artistique humaine.
 - Les orbites front passent à `[21,8]` et `[26,8]`, avec les iris `[22,8]` et `[25,8]`. De profil, l’orbite passe à `[28,7]` et l’iris à `[29,7]`. Les rouges `#6f1518` et `#b52a2d` sont conservés, sans highlight `#f05a44` et sans œil de dos.
@@ -99,14 +109,14 @@ Ce changement d’interface ne modifie ni les familles DA, ni les assets gelés,
 - La [planche native R5](../assets/images/Jeu/planche-rodeurs-r5.svg) est régénérée par `tests/r5/render_rodeur_r5.py` depuis les frames du build. Sa régénération est identique et ses quatre PNG ont été ouverts et inspectés comme rendus logiciels. Le décalage y est visible, sans œil de dos. Cela ne prouve ni le rendu WebGL, ni le cadrage dans le navigateur, ni l’acceptation artistique.
 - Aucun dialogue n’est modifié dans ce chantier visuel R5. L’arbitrage éditorial du 27 décembre 2026 est appliqué séparément dans `door-man`, avec synchronisation de la bible et de l’audit ; l’indice `house2-table` reste inchangé.
 
-## Candidate Pages : franchissement du seuil par le quatrième fuyard
+## Candidate Pages historique : franchissement du seuil par le quatrième fuyard
 
 - Le sprite `arrival-villager-3`, distinct du repère d’interaction `#door-man`, suit une traversée smoothstep de **0,65 s**, de `(3.678, -6.2)` à `(5.158, -6.2)`. Avec le vrai `buildEnvironment` et THREE r128, la porte mesure `x=4.673` et la façade `x=4.708` : le centre visible franchit la façade puis termine **0,45 m derrière elle** avant le masquage. La première itération, qui s’arrêtait à `x=4.628` devant la façade, est conservée comme historique dans l’audit et n’est plus présentée comme une entrée réussie.
 - La porte reste ouverte pendant la traversée puis se referme une fois. Aucun intérieur jouable, asset, dialogue, couleur ou mécanique n’est ajouté. Pause, reset, hors écran, persistance et retour de zone sont couverts. Une mort pendant la traversée annule la cachette ; si le seuil est déjà franchi, la résolution de collision replace le corps à **0,22 m devant la façade** et synchronise sa position logique.
 - Preuves logicielles : test ciblé **28/28**, runtimes R3, R4 et R5 **341/341 chacun**, syntaxe **12/12**, feedback **90/90**, rotation du cadavre **65/65** et contre-tests **9/9**, dont **7/7 mutations détectées**. Les compteurs sont distincts et non additifs. Ces simulations ne valident ni WebGL, ni le rendu réel, ni les performances, ni le JavaScript servi par Pages.
 
 
-## Candidate Pages : animation R6 de la Mère des Cendres
+## Candidate Pages historique : animation R6 de la Mère des Cendres
 
 - Ryan a validé la planche dérivée puis demandé son intégration. La source conserve le PNG exact de SHA-256 `226e501fc52f5eed6be42cd9aa16d09a863f81b8e4cd8a8d087b97ae7d0be77e`, avec `gen-image://ed2f9800` pour `idle`, `walk` et `ashRain`, `gen-image://629e859f` pour `groundSlam`, et le design original `gen-image://76fb23ff`. L’ancienne entrée R5 est conservée dans `mission1Candidate.mereAnimation.supersededR5Entry`.
 - Le manifeste passe en **1.5.0**, révision **2026-12-27-R6-MERE**. La Mère utilise cinq frames natives **64 × 80** : `idle`, `walk`, `ashRain`, `groundSlam` et `dead`, avec la palette `surface+fire` de **43 couleurs**, Bayer 4×4, RLE hors ligne et `daRawFill`, sans `px()` ni requantification runtime. La frame `dead` et la relique sont préservées exactement.

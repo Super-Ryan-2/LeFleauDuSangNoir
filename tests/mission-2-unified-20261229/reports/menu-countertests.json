@@ -1,0 +1,317 @@
+{
+  "schema": "gallia.mission-2.menu-countertests.v1",
+  "status": "PASS",
+  "mode": "PASS_SOFTWARE_ONLY",
+  "mutants": 11,
+  "detected": 11,
+  "controls": 11,
+  "checks": 22,
+  "passed": 22,
+  "failed": 0,
+  "results": [
+    {
+      "name": "audio-m2-instancie-pendant-m1",
+      "expectedTest": "Relais M1 réel",
+      "controlPassed": true,
+      "detected": true
+    },
+    {
+      "name": "double-degat-m2-dans-le-menu",
+      "expectedTest": "Attaques menu",
+      "controlPassed": true,
+      "detected": true
+    },
+    {
+      "name": "retour-aux-choix-supprime",
+      "expectedTest": "Choix Elianor",
+      "controlPassed": true,
+      "detected": true
+    },
+    {
+      "name": "analogique-ignore",
+      "expectedTest": "Analogique diagonal",
+      "controlPassed": true,
+      "detected": true
+    },
+    {
+      "name": "multiplicateur-dev-ignore",
+      "expectedTest": "Analogique diagonal",
+      "controlPassed": true,
+      "detected": true
+    },
+    {
+      "name": "pas-audio-duplique",
+      "expectedTest": "Audio M2",
+      "controlPassed": true,
+      "detected": true
+    },
+    {
+      "name": "epee-audio-dupliquee",
+      "expectedTest": "Audio M2",
+      "controlPassed": true,
+      "detected": true
+    },
+    {
+      "name": "checkpoint-clef-supprime",
+      "expectedTest": "Relais M1 réel",
+      "controlPassed": true,
+      "detected": true
+    },
+    {
+      "name": "lettre-absente-recomptee-dans-le-hud",
+      "expectedTest": "Objectifs facultatifs",
+      "controlPassed": true,
+      "detected": true
+    },
+    {
+      "name": "redemarrage-apres-continuer-casse",
+      "expectedTest": "Continuer puis redémarrer",
+      "controlPassed": true,
+      "detected": true
+    },
+    {
+      "name": "f3-zero-pv-ne-declenche-pas-la-mort",
+      "expectedTest": "F3 zéro PV en mission 2",
+      "controlPassed": true,
+      "detected": true
+    }
+  ],
+  "details": [
+    {
+      "name": "audio-m2-instancie-pendant-m1: témoin non muté",
+      "ok": true,
+      "exitCode": 0,
+      "reportStatus": "PASS",
+      "checks": 228,
+      "failures": [],
+      "stderr": "(node:22847) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+    },
+    {
+      "name": "audio-m2-instancie-pendant-m1: mutant détecté par le test attendu",
+      "ok": true,
+      "expectedTest": "Relais M1 réel",
+      "exitCode": 1,
+      "reportStatus": "FAIL",
+      "checks": 2,
+      "failures": [
+        "Relais M1 réel, clef instantanée, sortie et transition avec PV et fioles conservés"
+      ],
+      "stderr": "(node:22855) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+    },
+    {
+      "name": "double-degat-m2-dans-le-menu: témoin non muté",
+      "ok": true,
+      "exitCode": 0,
+      "reportStatus": "PASS",
+      "checks": 67,
+      "failures": [],
+      "stderr": "(node:22863) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+    },
+    {
+      "name": "double-degat-m2-dans-le-menu: mutant détecté par le test attendu",
+      "ok": true,
+      "expectedTest": "Attaques menu",
+      "exitCode": 1,
+      "reportStatus": "FAIL",
+      "checks": 27,
+      "failures": [
+        "Attaques menu, résonateur, dégâts autoritaires, mort et respawn"
+      ],
+      "stderr": "(node:22871) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+    },
+    {
+      "name": "retour-aux-choix-supprime: témoin non muté",
+      "ok": true,
+      "exitCode": 0,
+      "reportStatus": "PASS",
+      "checks": 78,
+      "failures": [],
+      "stderr": "(node:22879) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+    },
+    {
+      "name": "retour-aux-choix-supprime: mutant détecté par le test attendu",
+      "ok": true,
+      "expectedTest": "Choix Elianor",
+      "exitCode": 1,
+      "reportStatus": "FAIL",
+      "checks": 64,
+      "failures": [
+        "Choix Elianor visibles, répétables, annulables et retour aux choix"
+      ],
+      "stderr": "(node:22887) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+    },
+    {
+      "name": "analogique-ignore: témoin non muté",
+      "ok": true,
+      "exitCode": 0,
+      "reportStatus": "PASS",
+      "checks": 9,
+      "failures": [],
+      "stderr": "(node:22895) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+    },
+    {
+      "name": "analogique-ignore: mutant détecté par le test attendu",
+      "ok": true,
+      "expectedTest": "Analogique diagonal",
+      "exitCode": 1,
+      "reportStatus": "FAIL",
+      "checks": 5,
+      "failures": [
+        "Analogique diagonal normalisé et multiplicateur de vitesse dev transmis"
+      ],
+      "stderr": "(node:22903) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+    },
+    {
+      "name": "multiplicateur-dev-ignore: témoin non muté",
+      "ok": true,
+      "exitCode": 0,
+      "reportStatus": "PASS",
+      "checks": 9,
+      "failures": [],
+      "stderr": "(node:22911) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+    },
+    {
+      "name": "multiplicateur-dev-ignore: mutant détecté par le test attendu",
+      "ok": true,
+      "expectedTest": "Analogique diagonal",
+      "exitCode": 1,
+      "reportStatus": "FAIL",
+      "checks": 7,
+      "failures": [
+        "Analogique diagonal normalisé et multiplicateur de vitesse dev transmis"
+      ],
+      "stderr": "(node:22919) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+    },
+    {
+      "name": "pas-audio-duplique: témoin non muté",
+      "ok": true,
+      "exitCode": 0,
+      "reportStatus": "PASS",
+      "checks": 42,
+      "failures": [],
+      "stderr": "(node:22927) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+    },
+    {
+      "name": "pas-audio-duplique: mutant détecté par le test attendu",
+      "ok": true,
+      "expectedTest": "Audio M2",
+      "exitCode": 1,
+      "reportStatus": "FAIL",
+      "checks": 6,
+      "failures": [
+        "Audio M2 paresseux et relais sans pas, épée, hurt ou impact dupliqué"
+      ],
+      "stderr": "(node:22935) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+    },
+    {
+      "name": "epee-audio-dupliquee: témoin non muté",
+      "ok": true,
+      "exitCode": 0,
+      "reportStatus": "PASS",
+      "checks": 42,
+      "failures": [],
+      "stderr": "(node:22943) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+    },
+    {
+      "name": "epee-audio-dupliquee: mutant détecté par le test attendu",
+      "ok": true,
+      "expectedTest": "Audio M2",
+      "exitCode": 1,
+      "reportStatus": "FAIL",
+      "checks": 9,
+      "failures": [
+        "Audio M2 paresseux et relais sans pas, épée, hurt ou impact dupliqué"
+      ],
+      "stderr": "(node:22951) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+    },
+    {
+      "name": "checkpoint-clef-supprime: témoin non muté",
+      "ok": true,
+      "exitCode": 0,
+      "reportStatus": "PASS",
+      "checks": 228,
+      "failures": [],
+      "stderr": "(node:22959) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+    },
+    {
+      "name": "checkpoint-clef-supprime: mutant détecté par le test attendu",
+      "ok": true,
+      "expectedTest": "Relais M1 réel",
+      "exitCode": 1,
+      "reportStatus": "FAIL",
+      "checks": 12,
+      "failures": [
+        "Relais M1 réel, clef instantanée, sortie et transition avec PV et fioles conservés"
+      ],
+      "stderr": "(node:22967) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+    },
+    {
+      "name": "lettre-absente-recomptee-dans-le-hud: témoin non muté",
+      "ok": true,
+      "exitCode": 0,
+      "reportStatus": "PASS",
+      "checks": 15,
+      "failures": [],
+      "stderr": "(node:22975) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+    },
+    {
+      "name": "lettre-absente-recomptee-dans-le-hud: mutant détecté par le test attendu",
+      "ok": true,
+      "expectedTest": "Objectifs facultatifs",
+      "exitCode": 1,
+      "reportStatus": "FAIL",
+      "checks": 8,
+      "failures": [
+        "Objectifs facultatifs comptés sans inventer la lettre absente"
+      ],
+      "stderr": "(node:22983) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+    },
+    {
+      "name": "redemarrage-apres-continuer-casse: témoin non muté",
+      "ok": true,
+      "exitCode": 0,
+      "reportStatus": "PASS",
+      "checks": 27,
+      "failures": [],
+      "stderr": "(node:22991) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+    },
+    {
+      "name": "redemarrage-apres-continuer-casse: mutant détecté par le test attendu",
+      "ok": true,
+      "expectedTest": "Continuer puis redémarrer",
+      "exitCode": 1,
+      "reportStatus": "FAIL",
+      "checks": 13,
+      "failures": [
+        "Continuer puis redémarrer sur place et après rechargement"
+      ],
+      "stderr": "(node:22999) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+    },
+    {
+      "name": "f3-zero-pv-ne-declenche-pas-la-mort: témoin non muté",
+      "ok": true,
+      "exitCode": 0,
+      "reportStatus": "PASS",
+      "checks": 20,
+      "failures": [],
+      "stderr": "(node:23007) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+    },
+    {
+      "name": "f3-zero-pv-ne-declenche-pas-la-mort: mutant détecté par le test attendu",
+      "ok": true,
+      "expectedTest": "F3 zéro PV en mission 2",
+      "exitCode": 1,
+      "reportStatus": "FAIL",
+      "checks": 10,
+      "failures": [
+        "F3 zéro PV en mission 2, blackout et respawn unique"
+      ],
+      "stderr": "(node:23015) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+    }
+  ],
+  "limits": [
+    "Chaque témoin non muté et chaque mutant sont exécutés sous Node avec les vrais scripts M1/M2 et THREE r128.",
+    "DOM, canvas 2D, WebGLRenderer, horloge, capture du pointeur et Web Audio sont simulés; les mutants sont appliqués uniquement en mémoire.",
+    "Aucun navigateur, GPU, rendu WebGL réel, écoute, mesure de performance ou playtest humain validé."
+  ]
+}

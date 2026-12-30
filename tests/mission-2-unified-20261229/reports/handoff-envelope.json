@@ -2,10 +2,10 @@
   "schema": "gallia.mission-2.handoff-envelope.v1",
   "status": "PASS",
   "mode": "PASS_SOFTWARE_ONLY",
-  "tests": 9,
-  "passed": 9,
+  "tests": 10,
+  "passed": 10,
   "failed": 0,
-  "checks": 45,
+  "checks": 60,
   "results": [
     {
       "name": "Le relais plat reste compatible et reçoit les valeurs par défaut explicites",
@@ -46,6 +46,11 @@
       "name": "Redémarrer la mission 2 réinitialise la progression et recharge les ressources",
       "ok": true,
       "checks": 5
+    },
+    {
+      "name": "Continuer puis redémarrer ne dépend plus de la mission 1 réinitialisée",
+      "ok": true,
+      "checks": 15
     },
     {
       "name": "Un ancien relais plat reste accepté par la campagne",

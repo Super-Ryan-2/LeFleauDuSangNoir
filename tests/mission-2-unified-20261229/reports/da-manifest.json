@@ -1,0 +1,107 @@
+{
+  "schema": "gallia.mission-2.da-manifest.v1",
+  "status": "PASS_SOFTWARE_ONLY",
+  "manifestStatus": "BLOCKED_PENDING_RYAN_FOR_ACTOR_AND_CHOEUR_DECLARATIONS",
+  "complete": false,
+  "checks": 10551,
+  "manifestVersion": "1.6.0",
+  "visualRevision": "2026-12-29-M2-PROVISOIRE",
+  "sourceSha256": "2da2cf629ac0e185b0de348203b5aba57da71a71bf50cd865a52443c462bc383",
+  "declaredAssets": [
+    "mission-2-surfaces",
+    "mission-2-fire",
+    "mission-2-sang-noir",
+    "mission-2-zone-geometry",
+    "mission-2-props-pages"
+  ],
+  "blockedDeclarations": [
+    "mission-2-actors",
+    "mission-2-choeur-ecorche"
+  ],
+  "texturesInstantiated": 77,
+  "pixelOperations": 5002,
+  "operationColors": [
+    "#000000",
+    "#11141b",
+    "#1c1816",
+    "#1c1d25",
+    "#293039",
+    "#302822",
+    "#383d46",
+    "#565c60",
+    "#58483a",
+    "#6f5040",
+    "#747875",
+    "#7e2d18",
+    "#afafb5",
+    "#c84c1d",
+    "#d3bdae",
+    "#ffb34d",
+    "#ffe0a0"
+  ],
+  "geometry": {
+    "meshes": 184,
+    "sprites": 136,
+    "floors": 32,
+    "walls": 49
+  },
+  "zones": [
+    {
+      "zoneId": "entrance",
+      "enemies": 0,
+      "boss": false
+    },
+    {
+      "zoneId": "scriptorium",
+      "enemies": 0,
+      "boss": false
+    },
+    {
+      "zoneId": "archives",
+      "enemies": 0,
+      "boss": false
+    },
+    {
+      "zoneId": "catacombs",
+      "enemies": 4,
+      "boss": false
+    },
+    {
+      "zoneId": "westTower",
+      "enemies": 3,
+      "boss": false
+    },
+    {
+      "zoneId": "bellTower",
+      "enemies": 0,
+      "boss": false
+    },
+    {
+      "zoneId": "arena",
+      "enemies": 0,
+      "boss": true
+    },
+    {
+      "zoneId": "chapel",
+      "enemies": 0,
+      "boss": false
+    },
+    {
+      "zoneId": "exitGallery",
+      "enemies": 0,
+      "boss": false
+    },
+    {
+      "zoneId": "eastGallery",
+      "enemies": 2,
+      "boss": false
+    }
+  ],
+  "embeddedManifestExact": true,
+  "limits": [
+    "THREE r128 et le vrai générateur M2 sont exécutés sous Node ; DOM, canvas 2D et WebGLRenderer sont simulés.",
+    "Les opérations fillRect et leurs couleurs sont instrumentées, pas les pixels d’un vrai GPU ni le rendu sous lanterne.",
+    "Les declarations mission-2-actors et mission-2-choeur-ecorche restent hors manifeste tant que Ryan n’a pas arbitré les deux rouges existants.",
+    "Aucun rendu navigateur, WebGL réel, écoute, mesure de performance, validation artistique ou playtest humain."
+  ]
+}

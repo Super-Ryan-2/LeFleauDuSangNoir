@@ -5,146 +5,144 @@ const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.resolve(__dirname, "../..");
-const REPORT_PATH = process.env.MISSION2_PRESERVATION_REPORT || path.join(__dirname, "reports", "preservation.json");
-const ALLOWED_CHANGED = new Set(["README.md", "SHA256SUMS.txt"]);
-const ALLOWED_MISSION2_PREFIXES = ["mission-2-40min/", "tests/mission-2-20261229/", "tests/mission-2-full-20261229/"];
-const ALLOWED_NEW_PREFIXES = ALLOWED_MISSION2_PREFIXES;
-const EXCLUDED_NEW_PREFIXES = ["tests/mission-2-20261229/reports/", "tests/mission-2-full-20261229/reports/"];
-
-function isAllowedMission2Change(relativePath) {
-  return ALLOWED_CHANGED.has(relativePath) || ALLOWED_MISSION2_PREFIXES.some((prefix) => relativePath.startsWith(prefix));
-}
+const DEFAULT_REPORT = path.join(__dirname, "reports", "preservation.json");
+const GENERATED_REPORT = /^tests\/mission-2-[^/]+\/reports\//;
+const ALLOWED_MISSING_FROM_BOTH = [
+  "assets/audio/Gallia_Valmire_Music/GAL_M01_Valmire_Boss.wav",
+  "assets/audio/Gallia_Valmire_Music/GAL_M01_Valmire_Combat.wav",
+  "assets/audio/Gallia_Valmire_Music/GAL_M01_Valmire_Exploration.wav",
+  "assets/audio/Gallia_Valmire_Music/GAL_M01_Valmire_Rite.wav",
+  "assets/audio/Gallia_Valmire_Music/GAL_Prologue_Sous_Titres.wav"
+];
 
 function parseArgs(argv) {
-  const args = { before: process.env.LEFLEAU_BASELINE_DIR || "", after: ROOT };
+  const args = { before: "", after: ROOT, allowlist: "", report: process.env.MISSION2_PRESERVATION_REPORT || DEFAULT_REPORT };
   for (let index = 0; index < argv.length; index += 1) {
-    if (argv[index] === "--before") {
-      args.before = argv[index + 1] || "";
-      index += 1;
-    } else if (argv[index] === "--after") {
-      args.after = argv[index + 1] || ROOT;
-      index += 1;
-    } else if (argv[index] === "--report") {
-      process.env.MISSION2_PRESERVATION_REPORT = argv[index + 1] || REPORT_PATH;
-      index += 1;
-    } else throw new Error(`Argument inconnu : ${argv[index]}`);
+    const argument = argv[index];
+    if (argument === "--before") args.before = argv[++index] || "";
+    else if (argument === "--after") args.after = argv[++index] || ROOT;
+    else if (argument === "--allowlist") args.allowlist = argv[++index] || "";
+    else if (argument === "--report") args.report = argv[++index] || DEFAULT_REPORT;
+    else throw new Error(`Argument inconnu : ${argument}`);
   }
-  if (!args.before) throw new Error("--before ou LEFLEAU_BASELINE_DIR est requis.");
+  if (!args.before) throw new Error("--before est requis.");
   args.before = path.resolve(args.before);
   args.after = path.resolve(args.after);
+  args.report = path.resolve(args.report);
+  args.allowlist = path.resolve(args.allowlist || path.join(args.after, "tests/mission-2-unified-20261229/candidate-paths.txt"));
+  if (args.before === args.after) throw new Error("Les copies avant et après doivent être distinctes.");
   return args;
 }
 
-function relativeName(root, filePath) {
-  return path.relative(root, filePath).split(path.sep).join("/");
-}
-
 function walk(root) {
-  const files = new Map();
-  function visit(directory) {
-    const entries = fs.readdirSync(directory, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name));
-    for (const entry of entries) {
-      if (entry.name === ".git" || entry.name === "__pycache__" || entry.name.endsWith(".pyc")) continue;
-      const absolutePath = path.join(directory, entry.name);
-      const relativePath = relativeName(root, absolutePath);
-      if (EXCLUDED_NEW_PREFIXES.some((prefix) => relativePath.startsWith(prefix))) continue;
-      if (entry.isDirectory()) visit(absolutePath);
-      else files.set(relativePath, absolutePath);
+  const files = [];
+  function visit(relative) {
+    const absolute = path.join(root, relative);
+    for (const entry of fs.readdirSync(absolute, { withFileTypes: true })) {
+      const child = relative ? `${relative}/${entry.name}` : entry.name;
+      if (entry.isDirectory()) visit(child);
+      else if (entry.isFile() && !GENERATED_REPORT.test(child)) files.push(child);
     }
   }
-  visit(root);
-  return files;
+  visit("");
+  return files.sort();
 }
 
 function sha256(filePath) {
   return crypto.createHash("sha256").update(fs.readFileSync(filePath)).digest("hex");
 }
 
-function listedFilesMissingFromBoth(beforeRoot, afterRoot) {
-  const sumsPath = path.join(beforeRoot, "SHA256SUMS.txt");
-  if (!fs.existsSync(sumsPath)) return [];
-  return fs.readFileSync(sumsPath, "utf8").split(/\r?\n/).reduce((missing, line) => {
-    const match = line.match(/^[0-9a-f]{64}  \.\/(.+)$/);
-    if (!match) return missing;
-    const relativePath = match[1];
-    if (!fs.existsSync(path.join(beforeRoot, relativePath)) && !fs.existsSync(path.join(afterRoot, relativePath))) {
-      missing.push(relativePath);
+function readAllowlist(filePath) {
+  const lines = fs.readFileSync(filePath, "utf8").split(/\r?\n/).map((line) => line.trim()).filter((line) => line && !line.startsWith("#"));
+  for (const relative of lines) {
+    if (path.isAbsolute(relative) || relative.split("/").includes("..") || relative.includes("\\")) {
+      throw new Error(`Chemin d’allowlist invalide : ${relative}`);
     }
-    return missing;
-  }, []);
+  }
+  if (new Set(lines).size !== lines.length) throw new Error("L’allowlist contient des doublons.");
+  return lines.sort();
+}
+
+function readSumPaths(root) {
+  const filePath = path.join(root, "SHA256SUMS.txt");
+  if (!fs.existsSync(filePath)) return [];
+  return fs.readFileSync(filePath, "utf8").split(/\r?\n/).filter(Boolean).map((line) => {
+    const match = line.match(/^[0-9a-f]{64}  \.\/(.+)$/);
+    if (!match) throw new Error(`Ligne SHA-256 invalide dans ${filePath}`);
+    return match[1];
+  });
 }
 
 let report;
+let outputPath = process.env.MISSION2_PRESERVATION_REPORT || DEFAULT_REPORT;
 try {
   const args = parseArgs(process.argv.slice(2));
-  const before = walk(args.before);
-  const after = walk(args.after);
-  const beforePaths = Array.from(before.keys()).sort();
-  const afterPaths = Array.from(after.keys()).sort();
-  const commonPaths = beforePaths.filter((filePath) => after.has(filePath));
-  const changedCommonFiles = commonPaths.filter((filePath) => sha256(before.get(filePath)) !== sha256(after.get(filePath)));
-  const newFiles = afterPaths.filter((filePath) => !before.has(filePath));
-  const deletedFiles = beforePaths.filter((filePath) => !after.has(filePath));
-  const unexpectedChanges = [];
-  changedCommonFiles.forEach((filePath) => {
-    if (!isAllowedMission2Change(filePath)) unexpectedChanges.push({ type: "modified", path: filePath });
-  });
-  newFiles.forEach((filePath) => {
-    if (!ALLOWED_NEW_PREFIXES.some((prefix) => filePath.startsWith(prefix))) {
-      unexpectedChanges.push({ type: "added", path: filePath });
-    }
-  });
-  deletedFiles.forEach((filePath) => unexpectedChanges.push({ type: "deleted", path: filePath }));
-  const protectedCommonFiles = commonPaths.filter((filePath) => !isAllowedMission2Change(filePath));
-  const protectedChanges = changedCommonFiles.filter((filePath) => !isAllowedMission2Change(filePath));
-  const missingFromBothCopies = listedFilesMissingFromBoth(args.before, args.after);
-  const preserved = unexpectedChanges.length === 0 && protectedChanges.length === 0;
+  outputPath = args.report;
+  const allowedList = readAllowlist(args.allowlist);
+  const allowed = new Set(allowedList);
+  const beforeFiles = walk(args.before);
+  const afterFiles = walk(args.after);
+  const beforeSet = new Set(beforeFiles);
+  const afterSet = new Set(afterFiles);
+  const common = beforeFiles.filter((relative) => afterSet.has(relative));
+  const changedCommonFiles = common.filter((relative) => sha256(path.join(args.before, relative)) !== sha256(path.join(args.after, relative)));
+  const newFiles = afterFiles.filter((relative) => !beforeSet.has(relative));
+  const deletedFiles = beforeFiles.filter((relative) => !afterSet.has(relative));
+  const expected = new Set([...readSumPaths(args.after), ...beforeFiles, ...afterFiles]);
+  const missingFromBoth = [...expected].filter((relative) => !beforeSet.has(relative) && !afterSet.has(relative) && !GENERATED_REPORT.test(relative)).sort();
+  const unexpectedMissingFromBoth = missingFromBoth.filter((relative) => !ALLOWED_MISSING_FROM_BOTH.includes(relative));
+  const unexpectedChangedFiles = changedCommonFiles.filter((relative) => !allowed.has(relative));
+  const unexpectedNewFiles = newFiles.filter((relative) => !allowed.has(relative));
+  const unchangedProtectedFiles = common.filter((relative) => !allowed.has(relative) && !changedCommonFiles.includes(relative));
+  const failed = unexpectedChangedFiles.length > 0 || unexpectedNewFiles.length > 0 || deletedFiles.length > 0 || unexpectedMissingFromBoth.length > 0;
+  const partial = missingFromBoth.length > 0;
   report = {
-    suite: "mission-2-preservation-20261229",
+    suite: "mission-2-unified-preservation-20261229",
     mode: "SOFTWARE_ONLY",
-    status: !preserved ? "FAIL" : (missingFromBothCopies.length ? "PASS_PARTIAL_SOFTWARE_ONLY" : "PASS"),
-    roots: { before: "--before", after: "--after" },
-    baselineFiles: beforePaths.length,
-    candidateFiles: afterPaths.length,
-    commonFiles: commonPaths.length,
-    unchangedCommonFiles: commonPaths.length - changedCommonFiles.length,
-    changedCommonFiles,
-    allowedChangedFiles: Array.from(ALLOWED_CHANGED),
-    allowedMission2Prefixes: ALLOWED_MISSION2_PREFIXES,
-    newFiles,
+    status: failed ? "FAIL" : partial ? "PASS_PARTIAL_SOFTWARE_ONLY" : "PASS_SOFTWARE_ONLY",
+    complete: !partial && !failed,
+    before: "--before",
+    after: "--after",
+    allowlist: "--allowlist",
+    allowedPaths: allowedList.length,
+    comparedCommonFiles: common.length,
+    unchangedProtectedFiles: unchangedProtectedFiles.length,
+    allowedChangedFiles: changedCommonFiles.filter((relative) => allowed.has(relative)),
+    unexpectedChangedFiles,
+    allowedNewFiles: newFiles.filter((relative) => allowed.has(relative)),
+    unexpectedNewFiles,
     deletedFiles,
-    protectedCommonFiles: protectedCommonFiles.length,
-    protectedChanges,
-    unexpectedChanges,
-    generatedReportsExcludedFromComparison: EXCLUDED_NEW_PREFIXES,
-    missingFromBothCopies,
-    limits: [
-      "Comparaison octet par octet des fichiers présents dans les deux copies, hors rapports générés de mission 2, .git et __pycache__.",
-      "Les fichiers listés absents des deux copies ne sont pas comptés comme supprimés ni comme vérifiés ; leurs blobs distants doivent être contrôlés séparément.",
-      "Aucun navigateur, WebGL, rendu, audio réel, performance ou playtest humain."
-    ]
+    missingFromBoth,
+    allowedMissingFromBoth: missingFromBoth.filter((relative) => ALLOWED_MISSING_FROM_BOTH.includes(relative)),
+    unexpectedMissingFromBoth,
+    generatedMission2ReportsExcluded: true,
+    deletionPolicy: "Toute suppression est refusée, même si le chemin figure dans l’allowlist.",
+    limits: "Comparaison SHA-256 de deux copies locales contre une allowlist explicite. Les cinq gros WAV absents des deux copies restent à vérifier par leurs blobs distants. Aucun navigateur, WebGL, audio réel ou playtest humain."
   };
 } catch (error) {
   report = {
-    suite: "mission-2-preservation-20261229",
+    suite: "mission-2-unified-preservation-20261229",
     mode: "SOFTWARE_ONLY",
     status: "FAIL",
+    complete: false,
     error: error.stack || String(error)
   };
 }
 
-const outputPath = path.resolve(process.env.MISSION2_PRESERVATION_REPORT || REPORT_PATH);
 fs.mkdirSync(path.dirname(outputPath), { recursive: true });
 fs.writeFileSync(outputPath, JSON.stringify(report, null, 2) + "\n");
 console.log(JSON.stringify({
   status: report.status,
-  unchangedCommonFiles: report.unchangedCommonFiles,
-  commonFiles: report.commonFiles,
-  changedCommonFiles: report.changedCommonFiles,
-  newFiles: report.newFiles && report.newFiles.length,
-  deletedFiles: report.deletedFiles,
-  unexpectedChanges: report.unexpectedChanges,
-  missingFromBothCopies: report.missingFromBothCopies && report.missingFromBothCopies.length,
+  comparedCommonFiles: report.comparedCommonFiles,
+  unchangedProtectedFiles: report.unchangedProtectedFiles,
+  allowedChanged: report.allowedChangedFiles && report.allowedChangedFiles.length,
+  unexpectedChanged: report.unexpectedChangedFiles,
+  allowedNew: report.allowedNewFiles && report.allowedNewFiles.length,
+  unexpectedNew: report.unexpectedNewFiles,
+  deleted: report.deletedFiles,
+  missingFromBoth: report.missingFromBoth,
+  unexpectedMissingFromBoth: report.unexpectedMissingFromBoth,
+  error: report.error,
   reportPath: outputPath
 }, null, 2));
 if (report.status === "FAIL") process.exitCode = 1;

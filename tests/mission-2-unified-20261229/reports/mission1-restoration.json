@@ -1,0 +1,645 @@
+{
+  "status": "PASS_SOFTWARE_ONLY",
+  "root": ".",
+  "tests": 74,
+  "passed": 74,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "exit-zone-present",
+      "ok": true,
+      "details": [
+        "village",
+        "house1",
+        "house2",
+        "house3",
+        "chapel",
+        "millPath",
+        "millExterior",
+        "millInterior",
+        "arena",
+        "exit"
+      ]
+    },
+    {
+      "name": "zone-count-preserved-plus-exit",
+      "ok": true,
+      "details": {
+        "actual": 10,
+        "expected": 10
+      }
+    },
+    {
+      "name": "core-target-mill-hide",
+      "ok": true,
+      "details": null
+    },
+    {
+      "name": "core-target-wax-key",
+      "ok": true,
+      "details": null
+    },
+    {
+      "name": "core-target-exit-path",
+      "ok": true,
+      "details": null
+    },
+    {
+      "name": "core-target-exit-finish",
+      "ok": true,
+      "details": null
+    },
+    {
+      "name": "canonical-ending-pages",
+      "ok": true,
+      "details": {
+        "actual": [
+          "Il est venu avant la cloche.",
+          "Alors il était déjà ici.",
+          "dans une flaque, le reflet du joueur semble brièvement porter des yeux rouges. Cut sec."
+        ],
+        "expected": [
+          "Il est venu avant la cloche.",
+          "Alors il était déjà ici.",
+          "dans une flaque, le reflet du joueur semble brièvement porter des yeux rouges. Cut sec."
+        ]
+      }
+    },
+    {
+      "name": "canonical-ending-title",
+      "ok": true,
+      "details": {
+        "actual": "Dernière image",
+        "expected": "Dernière image"
+      }
+    },
+    {
+      "name": "no-new-exterior-exit-barriers",
+      "ok": true,
+      "details": {
+        "actual": [],
+        "expected": []
+      }
+    },
+    {
+      "name": "no-invented-miller-service-page",
+      "ok": true,
+      "details": {
+        "actual": 2,
+        "expected": 2
+      }
+    },
+    {
+      "name": "five-primary-rodeurs",
+      "ok": true,
+      "details": {
+        "actual": 5,
+        "expected": 5
+      }
+    },
+    {
+      "name": "rodeur-hp-45",
+      "ok": true,
+      "details": [
+        45,
+        45,
+        45,
+        45,
+        45
+      ]
+    },
+    {
+      "name": "boss-hp-450",
+      "ok": true,
+      "details": {
+        "actual": 450,
+        "expected": 450
+      }
+    },
+    {
+      "name": "two-summons",
+      "ok": true,
+      "details": {
+        "actual": 2,
+        "expected": 2
+      }
+    },
+    {
+      "name": "wax-key-interaction",
+      "ok": true,
+      "details": {
+        "actual": "wax-key",
+        "expected": "wax-key"
+      }
+    },
+    {
+      "name": "wax-key-flag",
+      "ok": true,
+      "details": {
+        "actual": true,
+        "expected": true
+      }
+    },
+    {
+      "name": "wax-key-no-invented-dialogue",
+      "ok": true,
+      "details": {
+        "actual": 0,
+        "expected": 0
+      }
+    },
+    {
+      "name": "wax-key-checkpoint",
+      "ok": true,
+      "details": {
+        "actual": "clef-cire",
+        "expected": "clef-cire"
+      }
+    },
+    {
+      "name": "wax-key-physical-prop",
+      "ok": true,
+      "details": null
+    },
+    {
+      "name": "wax-key-hidden-after-pickup",
+      "ok": true,
+      "details": {
+        "actual": false,
+        "expected": false
+      }
+    },
+    {
+      "name": "valve-error-dialogue",
+      "ok": true,
+      "details": {
+        "actual": "valve-error",
+        "expected": "valve-error"
+      }
+    },
+    {
+      "name": "pursuit-started",
+      "ok": true,
+      "details": null
+    },
+    {
+      "name": "pursuit-does-not-add-enemy",
+      "ok": true,
+      "details": {
+        "actual": 7,
+        "expected": 7
+      }
+    },
+    {
+      "name": "pursuit-event",
+      "ok": true,
+      "details": null
+    },
+    {
+      "name": "hide-locked-with-lantern",
+      "ok": true,
+      "details": {
+        "actual": true,
+        "expected": true
+      }
+    },
+    {
+      "name": "hide-not-entered-with-lantern",
+      "ok": true,
+      "details": {
+        "actual": false,
+        "expected": false
+      }
+    },
+    {
+      "name": "hide-entered-lantern-off",
+      "ok": true,
+      "details": {
+        "actual": true,
+        "expected": true
+      }
+    },
+    {
+      "name": "pursuit-ended-by-hide",
+      "ok": true,
+      "details": {
+        "actual": null,
+        "expected": null
+      }
+    },
+    {
+      "name": "valves-reset-by-hide",
+      "ok": true,
+      "details": {
+        "actual": 0,
+        "expected": 0
+      }
+    },
+    {
+      "name": "mill-hidden-flag",
+      "ok": true,
+      "details": {
+        "actual": true,
+        "expected": true
+      }
+    },
+    {
+      "name": "hide-event",
+      "ok": true,
+      "details": null
+    },
+    {
+      "name": "pursuit-view-hidden-while-hidden",
+      "ok": true,
+      "details": {
+        "actual": false,
+        "expected": false
+      }
+    },
+    {
+      "name": "embrace-selected",
+      "ok": true,
+      "details": {
+        "actual": "embrace",
+        "expected": "embrace"
+      }
+    },
+    {
+      "name": "embrace-warning-duration",
+      "ok": true,
+      "details": {
+        "actual": true,
+        "expected": true
+      }
+    },
+    {
+      "name": "embrace-range",
+      "ok": true,
+      "details": {
+        "actual": 2.3,
+        "expected": 2.3
+      }
+    },
+    {
+      "name": "embrace-telegraph-visible",
+      "ok": true,
+      "details": {
+        "actual": true,
+        "expected": true
+      }
+    },
+    {
+      "name": "embrace-telegraph-color",
+      "ok": true,
+      "details": {
+        "actual": "d2d0d0",
+        "expected": "d2d0d0"
+      }
+    },
+    {
+      "name": "embrace-damage-25",
+      "ok": true,
+      "details": {
+        "hit": {
+          "type": "playerHit",
+          "time": 0,
+          "damage": 25,
+          "source": "boss",
+          "attack": "embrace"
+        },
+        "events": [
+          {
+            "type": "playerHit",
+            "time": 0,
+            "damage": 25,
+            "source": "boss",
+            "attack": "embrace"
+          },
+          {
+            "type": "bossStrike",
+            "time": 0,
+            "attack": "embrace"
+          }
+        ],
+        "boss": {
+          "x": 160,
+          "z": 0.010400000000000001,
+          "hp": 450,
+          "maxHp": 450,
+          "phase": 1,
+          "state": "recovery",
+          "timer": 1.4,
+          "cooldown": 0.45,
+          "attackIndex": 3,
+          "attack": {
+            "type": "embrace",
+            "range": 2.3
+          },
+          "addsSpawned": false,
+          "flash": 0,
+          "deathTimer": 0,
+          "deathYaw": 0,
+          "groundSlamPose": 0,
+          "moving": false
+        },
+        "camera": {
+          "x": 160,
+          "y": 1.6,
+          "z": 2
+        }
+      }
+    },
+    {
+      "name": "ground-slam-telegraph-preserved",
+      "ok": true,
+      "details": {
+        "actual": "f07d28",
+        "expected": "f07d28"
+      }
+    },
+    {
+      "name": "well-deposit-dialogue",
+      "ok": true,
+      "details": {
+        "actual": "well-deposit",
+        "expected": "well-deposit"
+      }
+    },
+    {
+      "name": "relic-conserved-after-visual-deposit",
+      "ok": true,
+      "details": {
+        "actual": [
+          "coeur-de-cendre"
+        ],
+        "expected": [
+          "coeur-de-cendre"
+        ]
+      }
+    },
+    {
+      "name": "rite-formula-dialogue",
+      "ok": true,
+      "details": {
+        "actual": "rite-formula",
+        "expected": "rite-formula"
+      }
+    },
+    {
+      "name": "rite-done",
+      "ok": true,
+      "details": {
+        "actual": true,
+        "expected": true
+      }
+    },
+    {
+      "name": "dash-unlocked",
+      "ok": true,
+      "details": {
+        "actual": true,
+        "expected": true
+      }
+    },
+    {
+      "name": "max-hp-125",
+      "ok": true,
+      "details": {
+        "actual": 125,
+        "expected": 125
+      }
+    },
+    {
+      "name": "relic-conserved-after-rite",
+      "ok": true,
+      "details": {
+        "actual": [
+          "coeur-de-cendre"
+        ],
+        "expected": [
+          "coeur-de-cendre"
+        ]
+      }
+    },
+    {
+      "name": "no-premature-complete-at-rite",
+      "ok": true,
+      "details": null
+    },
+    {
+      "name": "hole-fall-returns-to-start",
+      "ok": true,
+      "details": {
+        "actual": 18,
+        "expected": 18
+      }
+    },
+    {
+      "name": "hole-fall-count",
+      "ok": true,
+      "details": {
+        "actual": 1,
+        "expected": 1
+      }
+    },
+    {
+      "name": "hole-crossed-flag",
+      "ok": true,
+      "details": {
+        "actual": true,
+        "expected": true
+      }
+    },
+    {
+      "name": "flames-return-to-start",
+      "ok": true,
+      "details": {
+        "actual": 18,
+        "expected": 18
+      }
+    },
+    {
+      "name": "flame-crossed-with-dash",
+      "ok": true,
+      "details": {
+        "actual": true,
+        "expected": true
+      }
+    },
+    {
+      "name": "dash-crosses-flames",
+      "ok": true,
+      "details": {
+        "x": 200,
+        "y": 1.6,
+        "z": -16.363636363636353
+      }
+    },
+    {
+      "name": "ending-dialogue-id",
+      "ok": true,
+      "details": {
+        "actual": "ending",
+        "expected": "ending"
+      }
+    },
+    {
+      "name": "ending-has-no-meta-page",
+      "ok": true,
+      "details": {
+        "actual": 3,
+        "expected": 3
+      }
+    },
+    {
+      "name": "ending-seen",
+      "ok": true,
+      "details": {
+        "actual": true,
+        "expected": true
+      }
+    },
+    {
+      "name": "complete-only-after-ending",
+      "ok": true,
+      "details": null
+    },
+    {
+      "name": "handoff-version",
+      "ok": true,
+      "details": {
+        "actual": 2,
+        "expected": 2
+      }
+    },
+    {
+      "name": "handoff-complete",
+      "ok": true,
+      "details": {
+        "actual": true,
+        "expected": true
+      }
+    },
+    {
+      "name": "handoff-key",
+      "ok": true,
+      "details": {
+        "actual": true,
+        "expected": true
+      }
+    },
+    {
+      "name": "handoff-relic-inventory",
+      "ok": true,
+      "details": {
+        "actual": [
+          "coeur-de-cendre"
+        ],
+        "expected": [
+          "coeur-de-cendre"
+        ]
+      }
+    },
+    {
+      "name": "handoff-rite",
+      "ok": true,
+      "details": {
+        "actual": [
+          "sang"
+        ],
+        "expected": [
+          "sang"
+        ]
+      }
+    },
+    {
+      "name": "handoff-runtime-hp-flasks",
+      "ok": true,
+      "details": {
+        "actual": {
+          "version": 1,
+          "hp": 73,
+          "maxHp": 125,
+          "flasks": 1
+        },
+        "expected": {
+          "version": 1,
+          "hp": 73,
+          "maxHp": 125,
+          "flasks": 1
+        }
+      }
+    },
+    {
+      "name": "set-active-false-groups",
+      "ok": true,
+      "details": null
+    },
+    {
+      "name": "set-active-false-root",
+      "ok": true,
+      "details": {
+        "actual": false,
+        "expected": false
+      }
+    },
+    {
+      "name": "set-active-false-particles",
+      "ok": true,
+      "details": {
+        "actual": false,
+        "expected": false
+      }
+    },
+    {
+      "name": "set-active-true-root",
+      "ok": true,
+      "details": {
+        "actual": true,
+        "expected": true
+      }
+    },
+    {
+      "name": "set-active-restores-current-zone",
+      "ok": true,
+      "details": {
+        "actual": true,
+        "expected": true
+      }
+    },
+    {
+      "name": "set-active-hides-other-zones",
+      "ok": true,
+      "details": null
+    },
+    {
+      "name": "no-obsolete-missing-mission2-meta",
+      "ok": true,
+      "details": null
+    },
+    {
+      "name": "no-physical-relic-loss-wording",
+      "ok": true,
+      "details": null
+    },
+    {
+      "name": "no-invented-service-note",
+      "ok": true,
+      "details": null
+    },
+    {
+      "name": "embrace-warning-canonical",
+      "ok": true,
+      "details": null
+    },
+    {
+      "name": "embrace-warning-not-ring-exit",
+      "ok": true,
+      "details": null
+    }
+  ],
+  "limits": [
+    "Node et THREE r128 simulés",
+    "Aucun vrai navigateur, WebGL, rendu GPU, écoute réelle ou playtest humain"
+  ]
+}

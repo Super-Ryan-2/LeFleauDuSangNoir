@@ -1,3 +1,16 @@
+## Campagne unifiée courante, priorité sur les sections historiques
+
+- Le point d’entrée est `LeFleauDuSangNoir.html`. `LeFleauDuSangNoir-Mission1-30min.html` reste un alias identique octet pour octet. Conserver les 12 scripts classiques dans leur ordre relatif et insérer les 8 scripts de mission 2 après `mission-1-system.js`, avant `menu-prologue-init.js` : contenu, noyau, monde, simulation, assets, audio, runtime, campagne.
+- Les arbitrages de Ryan du 29 décembre 2026 priment sur les anciennes exceptions ci-dessous. Restaurer et conserver la poursuite scriptée sans ennemi ajouté, `mill-hide` en plus de la note facultative, `embrace` en plus de `groundSlam`, la sortie, le tutoriel du dash, les murmures et la réflexion finale. Après le dialogue `ending`, enchaîner directement sur la mission 2 avec les PV et les fioles courants, sans retour au menu.
+- La clef de cire reste près du registre de la chapelle. Elianor est essentielle, non tuable et ses deux choix sont répétables. Les reliques restent dans l’inventaire réel malgré les dépôts visuels. « Continuer » charge uniquement une sauvegarde locale de mission 2 valide ; ne pas inventer de sauvegarde persistante de mission 1.
+- Le runtime, les assets et l’audio de mission 2 sont intégrés mais provisoires. La gravité, les plateformes, les placements, la boucle du boss et les checkpoints restent réversibles. Ne pas inventer les textes intégraux absents de la page du couronnement et de la lettre de la galerie est ; ces props restent non interactifs et l’ancien drapeau de sauvegarde ne gonfle pas le compteur facultatif.
+- Préserver Three.js, les 33 frames, les palettes et assets gelés, le Sang Noir `#000000`, les cinq Rôdeurs principaux à 45 PV, les deux invocations et la Mère à 450 PV. Aucun kill requis, FPS, arme à feu ou voix. Ne pas modifier Unreal, les missions 3 et 4 ou l’ancienne copie Desktop dans ce chantier.
+- Le manifeste DA 1.6.0 et sa copie embarquée doivent rester synchronisés. Cinq déclarations provisoires sont autorisées ; `mission-2-actors` et `mission-2-choeur-ecorche` restent bloquées pendant l’arbitrage explicite de Ryan. Toute nouvelle couleur ou activation de ces déclarations sans arbitrage est un échec.
+- Publier seulement depuis une copie candidate alignée sur le HEAD distant et une liste explicite de chemins. Revérifier HEAD avant chaque push, puis le commit, le diff, les blobs et les contenus réellement servis par Pages. Ne jamais publier depuis l’ancien répertoire de travail local.
+- Recharger `amelioration-lefleau` et exécuter ses 19 contrôles sur le commit exact. Les simulations Node ne satisfont pas les contrôles de vrai navigateur, captures réelles, performance, écoute ou feedback perceptible. Consigner les blocages sans les transformer en demande de playtest.
+
+Les sections suivantes conservent l’historique des candidates R2 à R6. Elles ne priment pas sur les règles ci-dessus lorsqu’elles décrivent une ancienne suppression, un ancien retour au menu ou un ancien nombre de contrôles.
+
 ## Lecture préalable
 
 Pour toute tâche liée à LeFléauDuSangNoir, le jeu en développement dans l’univers de Gallia :
@@ -17,7 +30,7 @@ Pour toute tâche liée à LeFléauDuSangNoir, le jeu en développement dans l�
 - `assets/images/Jeu` contient les cinq planches PNG du jeu, pas des sources de canon ; consulter `docs/index-references-DA.md` pour leurs statuts. Les anciennes copies JPG des propositions 16 bits ont été supprimées, leurs liens Drive restent documentés.
 - Les anciens documents texte Drive n’ont pas été importés et ne doivent pas être réintroduits comme source de canon.
 
-## Règles de travail
+## Règles de travail historiques R2 à R6
 
 - Le joueur incarne le Porteur, jamais Sir Lucian. Les deux personnages restent distincts.
 - Ne pas ajouter de FPS, de tir, d’arme à feu ou de narration vocale à cette version.
@@ -46,13 +59,13 @@ Pour toute tâche liée à LeFléauDuSangNoir, le jeu en développement dans l�
 - Ne pas préfixer les prompts monde par leur touche et ne pas utiliser d’ordinal dans leurs libellés. Conserver les indications de touches dans l’aide, les tutoriels et les boutons de dialogue. Ne pas réintroduire `first-corpse` ou « EXAMINER LE CORPS AU SEUIL ».
 - Conserver le correctif de capture du pointeur pendant les dialogues lus avec E, dont Ryan confirme qu’il supprime le bug. Seule la pause volontaire avec Échap doit libérer le contrôle.
 - **Placements et énigme du moulin :** trois segments de sol, union 105,48 m², recouvrement 0 à 0,001 m près. `#mill-puzzle-note` donne œil, main, cœur et la réinitialisation ; une erreur réinitialise sans poursuite ni dégât. Les trois vannes ont des matières texturées et symboles colorés avec les palettes existantes.
-- **Mère des Cendres :** arène `interiorHeight: 7`, boss vivant inchangé à 4 × 5 m. `groundSlam` remplace `embrace` dans cette candidate : deux mains, deux télégraphes au sol, 25 dégâts même pendant un saut, pose de 0,22 s et rayon de 0,88 m.
+- **Mère des Cendres, historique :** arène `interiorHeight: 7`, boss vivant inchangé à 4 × 5 m. Dans cette ancienne candidate, `groundSlam` remplaçait `embrace` : deux mains, deux télégraphes au sol, 25 dégâts même pendant un saut, pose de 0,22 s et rayon de 0,88 m. La campagne courante conserve les deux attaques selon la section prioritaire.
 - **Mort, relique et rite :** frame `dead` horizontale persistante à `y=0.08`, sans double rotation, halo thoracique masqué. `#heart-relic` utilise `digitizedRelic`, 17 × 27 pixels. Récompense puis fondu de 2,4 s, noir de 0,8 s et retour au menu, choix d’implémentation non validé narrativement.
 - Laisser les maisons, le puits, l’Aveugle et les lectures facultatifs. Le joueur doit pouvoir aller directement au chemin du moulin sans examiner chaque porte ou objet.
 - Conserver un vrai extérieur pour le chemin du moulin avec les sprites R2, et n’ajouter aucune lecture, attente ou répétition obligatoire pour remplir la durée de 30 minutes.
 - Ne pas demander de playtest humain tant que le harnais local d’assets reste en échec sans arbitrage. Après correction et rejeu, limiter la passe aux six points PC du guide et au point tactile mobile. Ne pas étendre au village/refuge complet, à une sortie, à un mini-tutoriel ou à toute la mission.
 
-## Jeu en développement et validation
+## Jeu en développement et validation, historique R3
 
 Les six commits runtime de cette passe sont :
 - [`b911919`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/b911919f08022e3c3ec0356276efe9cfa362b5ff) (30/6, 3 fichiers) : Corrige le sol du moulin et la saisie des PV.
@@ -74,4 +87,4 @@ Preuves logicielles et dépôt seulement. Aucun vrai navigateur, WebGL interacti
 
 - Préserver les 33 frames validées, les 15 frames de base R3 et leurs 45 variantes provisoires de Rôdeur, les palettes et assets gelés, le Sang Noir `#000000`, l’ordre des 12 scripts, les dialogues non concernés, les cinq Rôdeurs de 45 PV, les deux invocations et les 450 PV du boss. Aucun kill requis pour les objectifs ou récompenses, FPS, arme à feu ou voix.
 - L’ancien `LeFléauDuSangNoir.html` reste une version autonome partielle séparée. Ne pas l’utiliser pour tester cette candidate et ne pas utiliser le dossier Desktop historique comme source de publication.
-- Après le lot documentaire, recharger `amelioration-lefleau` et exécuter les 18 contrôles sur le HEAD exact. Ne pas demander de playtest tant que l’échec technique connu n’est pas corrigé ou explicitement arbitré.
+- Après le lot documentaire historique, la consigne était de recharger `amelioration-lefleau` et d’exécuter les 18 contrôles alors documentés sur le HEAD exact. La règle courante est maintenant les 19 contrôles de la section prioritaire ci-dessus.

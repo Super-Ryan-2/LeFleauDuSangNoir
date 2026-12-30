@@ -12,12 +12,12 @@
   "comparisons": [
     {
       "path": "LeFleauDuSangNoir-Mission1-30min.html",
-      "sha256": "50f0b805929b33e539a33ee7eb4400ca76ee2b8431d9d85bf28fb5160246082c",
+      "sha256": "8c40da7bba9c37cccdb1800e16a0ee884bbcc4e1cc18425c3d05d537db0352ec",
       "identical": true
     },
     {
       "path": "mission-1-30min/README.md",
-      "sha256": "d116f218a9e0813f69205e8b5bae3f43217521143ceaaf29262ff920b63b48ba",
+      "sha256": "c03d1438854bfa061f5d44b8f4409abe23defea31af5c3c24f37a3c2f66c1ae9",
       "identical": true
     },
     {
@@ -27,7 +27,7 @@
     },
     {
       "path": "mission-1-30min/css/menu-prologue-style.css",
-      "sha256": "b047e29cbd99e1d6939a865dad5a6cf149e7c4fa09d82da6fda828dd756eab48",
+      "sha256": "36e7ae0e4a4bf3b5a845d1cf3ba84226086300966599f59d36b7b7216aeda192",
       "identical": true
     },
     {
@@ -42,22 +42,22 @@
     },
     {
       "path": "mission-1-30min/js/audio-system.js",
-      "sha256": "22fe2353a718b8daff5a0fa06148f24e6df194e8a67edc0da826367466ad9103",
+      "sha256": "c55ea7d9feda9ce12835a1858d242ce6e271bd9881680cea7199262bcbf921a9",
       "identical": true
     },
     {
       "path": "mission-1-30min/js/menu-prologue-init.js",
-      "sha256": "c35aa887899d5c1b5c4b4240259436c11079e38a2217d923a6dbe8f162ebc6ca",
+      "sha256": "5d1ce5edc4a1c0c6843e683895c429c58e6973e9f643efb314052056fdc2f2e4",
       "identical": true
     },
     {
       "path": "mission-1-30min/js/mission-1-content.js",
-      "sha256": "0007398ba42f80d3a74862f4a01bc96518fc7fe649d3d3720786d6bf088ea6f7",
+      "sha256": "f068a4d63b51d167564acd38e8b1aaf1ab2b089d3eccecb7e6fbf661fe2500f7",
       "identical": true
     },
     {
       "path": "mission-1-30min/js/mission-1-system.js",
-      "sha256": "25c55b8b498e5c3115cf82348b148c6848a7c1cc00dc75ec836e87bdb51ddfb7",
+      "sha256": "f38edd34270da7322443424ff33e573cdb2d1f5f52c82b088b0fe0a63d6f1281",
       "identical": true
     },
     {
@@ -82,7 +82,7 @@
     },
     {
       "path": "mission-1-30min/js/standalone-helpers.js",
-      "sha256": "96cbe45deb7fb7e0202e7f3cb80e9b4a77caaa30856364e79eb8758d934fa714",
+      "sha256": "cdd576282a53209e840875e26d7c83fd9b7ad4e103d3c4c9cb35ec9c54f93642",
       "identical": true
     },
     {
@@ -102,12 +102,12 @@
     },
     {
       "path": "tests/village-moulin-20261228/test_village_moulin.js",
-      "sha256": "f756b9e99de66dabc8bff6e43ce4e6f1bf7016bb60c1e7c5bf00aa0b036ea2a2",
+      "sha256": "0f2dc5d3d8a40d5b48678a628c4d166235bc6ee3d4f9aad8c931ab30e03a1d9d",
       "identical": true
     },
     {
       "path": "tests/sound-design-20261228/test_sound_design.js",
-      "sha256": "b289e306e0e01e9e205f3ec0d3553034d10557c04bd4b5e4ef1c940a04214d87",
+      "sha256": "a5577014f514968556be3edff143057046cee0c3f4ad0a385f0360866a215778",
       "identical": true
     },
     {

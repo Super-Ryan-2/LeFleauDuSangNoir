@@ -1,0 +1,79 @@
+{
+  "schema": "gallia.mission-2.menu-integration.v1",
+  "status": "PASS",
+  "mode": "PASS_SOFTWARE_ONLY",
+  "mutant": null,
+  "filter": null,
+  "tests": 12,
+  "passed": 12,
+  "failed": 0,
+  "checks": 1464,
+  "limits": [
+    "Codes M1/M2 et THREE r128 réels; DOM, canvas 2D, WebGLRenderer, horloge, capture du pointeur et Web Audio simulés.",
+    "Des fixtures placent certains états et positions de départ; les interactions, déplacements M2, attaques, dialogues, transitions et événements testés passent par le vrai menu et les vrais runtimes.",
+    "Aucun navigateur, GPU, rendu WebGL réel, écoute, mesure de performance ou playtest humain validé.",
+    "Les textes intégraux de la page du couronnement et de la lettre est sont absents; leurs props restent non interactives."
+  ],
+  "results": [
+    {
+      "name": "Relais M1 réel, clef instantanée, sortie et transition avec PV et fioles conservés",
+      "ok": true,
+      "checks": 228
+    },
+    {
+      "name": "Archives réelles, extraits limités, Elianor et descente sans double hauteur",
+      "ok": true,
+      "checks": 372
+    },
+    {
+      "name": "Choix Elianor visibles, répétables, annulables et retour aux choix",
+      "ok": true,
+      "checks": 78
+    },
+    {
+      "name": "Clocher, arène, HUD du boss et diagnostic F3 de la mission 2",
+      "ok": true,
+      "checks": 153
+    },
+    {
+      "name": "F3 zéro PV en mission 2, blackout et respawn unique",
+      "ok": true,
+      "checks": 20
+    },
+    {
+      "name": "Attaques menu, résonateur, dégâts autoritaires, mort et respawn",
+      "ok": true,
+      "checks": 67
+    },
+    {
+      "name": "Route relique, rite, récompense, double saut, Elianor finale et fin M2",
+      "ok": true,
+      "checks": 410
+    },
+    {
+      "name": "Chute dans le vide, checkpoint et progression conservés sans mort supplémentaire",
+      "ok": true,
+      "checks": 43
+    },
+    {
+      "name": "Continuer puis redémarrer sur place et après rechargement",
+      "ok": true,
+      "checks": 27
+    },
+    {
+      "name": "Analogique diagonal normalisé et multiplicateur de vitesse dev transmis",
+      "ok": true,
+      "checks": 9
+    },
+    {
+      "name": "Audio M2 paresseux et relais sans pas, épée, hurt ou impact dupliqué",
+      "ok": true,
+      "checks": 42
+    },
+    {
+      "name": "Objectifs facultatifs comptés sans inventer la lettre absente",
+      "ok": true,
+      "checks": 15
+    }
+  ]
+}

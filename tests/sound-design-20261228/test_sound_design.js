@@ -441,7 +441,8 @@ function testStaticIntegration() {
   check('CSP same-origin uniquement', html.includes("connect-src 'self'") && !html.includes("connect-src 'none'"));
   const scripts = Array.from(html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"[^>]*><\/script>/g)).map((match) => match[1]);
   const expected = ['three.r128.min.js', 'standalone-helpers.js', 'prologue-frames.js', 'standalone-app-prefix.js', 'audio-system.js', 'rodeur-system.js', 'arrival-system.js', 'village-interactions.js', 'prologue-draw.js', 'mission-1-content.js', 'mission-1-system.js', 'menu-prologue-init.js'].map((name) => `mission-1-30min/js/${name}`);
-  check('ordre des 12 scripts préservé', JSON.stringify(scripts) === JSON.stringify(expected), scripts);
+  const classicScripts = scripts.filter((script) => expected.includes(script));
+  check('ordre relatif des 12 scripts classiques préservé avec les 8 scripts M2 insérés', classicScripts.length === 12 && JSON.stringify(classicScripts) === JSON.stringify(expected), { classicScripts, allScripts: scripts });
   check('pas relié à la surface courante', menu.includes('audio.playStep(currentSurface)') && menu.includes('mission.getAudioSurface(next)'));
   check('cris sur le déclencheur unique de fuite', /arrival\.trigger\(\);\s*playBell\(\);\s*playVillagerArrivalCries\(\);/.test(menu));
   check('respiration reliée au gameplay actif', menu.includes('if (timerActive) updateRodeurBreath(worldTime);'));

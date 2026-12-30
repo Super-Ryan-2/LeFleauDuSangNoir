@@ -1,72 +1,80 @@
 {
-  "suite": "mission-2-preservation-20261229",
+  "suite": "mission-2-unified-preservation-20261229",
   "mode": "SOFTWARE_ONLY",
   "status": "PASS_PARTIAL_SOFTWARE_ONLY",
-  "roots": {
-    "before": "--before",
-    "after": "--after"
-  },
-  "baselineFiles": 174,
-  "candidateFiles": 178,
-  "commonFiles": 174,
-  "unchangedCommonFiles": 162,
-  "changedCommonFiles": [
+  "complete": false,
+  "before": "--before",
+  "after": "--after",
+  "allowlist": "--allowlist",
+  "allowedPaths": 64,
+  "comparedCommonFiles": 205,
+  "unchangedProtectedFiles": 178,
+  "allowedChangedFiles": [
+    "AGENTS.md",
+    "LeFleauDuSangNoir-Mission1-30min.html",
     "README.md",
     "SHA256SUMS.txt",
+    "docs/DA-PIPELINE.md",
+    "docs/da-manifest.json",
+    "mission-1-30min/README.md",
+    "mission-1-30min/css/menu-prologue-style.css",
+    "mission-1-30min/js/audio-system.js",
+    "mission-1-30min/js/menu-prologue-init.js",
+    "mission-1-30min/js/mission-1-content.js",
+    "mission-1-30min/js/mission-1-system.js",
+    "mission-1-30min/js/standalone-helpers.js",
     "mission-2-40min/README.md",
-    "mission-2-40min/js/mission-2-content.js",
-    "mission-2-40min/js/mission-2-core.js",
-    "mission-2-40min/js/mission-2-simulation.js",
+    "mission-2-40min/js/mission-2-campaign.js",
+    "mission-2-40min/js/mission-2-runtime.js",
     "mission-2-40min/js/mission-2-world.js",
     "tests/mission-2-20261229/README.md",
-    "tests/mission-2-20261229/countertests.js",
     "tests/mission-2-20261229/preservation.js",
-    "tests/mission-2-20261229/test_core.js",
-    "tests/mission-2-full-20261229/test_logic.js"
-  ],
-  "allowedChangedFiles": [
-    "README.md",
-    "SHA256SUMS.txt"
-  ],
-  "allowedMission2Prefixes": [
-    "mission-2-40min/",
-    "tests/mission-2-20261229/",
-    "tests/mission-2-full-20261229/"
-  ],
-  "newFiles": [
+    "tests/mission-2-20261229/run_syntax.js",
     "tests/mission-2-full-20261229/README.md",
-    "tests/mission-2-full-20261229/countertests.js",
     "tests/mission-2-full-20261229/run_syntax.js",
-    "tests/mission-2-full-20261229/verify_sha256sums.js"
+    "tests/mission-2-full-20261229/verify_sha256sums.js",
+    "tests/mission-2-unified-20261229/countertests_handoff.js",
+    "tests/mission-2-unified-20261229/test_handoff_envelope.js",
+    "tests/sound-design-20261228/test_sound_design.js",
+    "tests/village-moulin-20261228/test_village_moulin.js"
   ],
+  "unexpectedChangedFiles": [],
+  "allowedNewFiles": [
+    "LeFleauDuSangNoir.html",
+    "mission-2-40min/js/mission-2-assets.js",
+    "mission-2-40min/js/mission-2-audio.js",
+    "tests/mission-2-campaign-20261229/test_campaign.js",
+    "tests/mission-2-unified-20261229/README.md",
+    "tests/mission-2-unified-20261229/campaign-fixtures.js",
+    "tests/mission-2-unified-20261229/candidate-paths.txt",
+    "tests/mission-2-unified-20261229/color-baseline-paths.json",
+    "tests/mission-2-unified-20261229/countertests_legacy_scripts.js",
+    "tests/mission-2-unified-20261229/countertests_menu.js",
+    "tests/mission-2-unified-20261229/menu-harness.js",
+    "tests/mission-2-unified-20261229/menu-mutants.js",
+    "tests/mission-2-unified-20261229/test_color_scope.js",
+    "tests/mission-2-unified-20261229/test_da_manifest.js",
+    "tests/mission-2-unified-20261229/test_menu_integration.js",
+    "tests/mission-2-unified-20261229/test_mission1_restoration.js"
+  ],
+  "unexpectedNewFiles": [],
   "deletedFiles": [],
-  "protectedCommonFiles": 160,
-  "protectedChanges": [],
-  "unexpectedChanges": [],
-  "generatedReportsExcludedFromComparison": [
-    "tests/mission-2-20261229/reports/",
-    "tests/mission-2-full-20261229/reports/"
-  ],
-  "missingFromBothCopies": [
-    "LeFléauDuSangNoir.html",
+  "missingFromBoth": [
     "assets/audio/Gallia_Valmire_Music/GAL_M01_Valmire_Boss.wav",
     "assets/audio/Gallia_Valmire_Music/GAL_M01_Valmire_Combat.wav",
     "assets/audio/Gallia_Valmire_Music/GAL_M01_Valmire_Exploration.wav",
     "assets/audio/Gallia_Valmire_Music/GAL_M01_Valmire_Rite.wav",
-    "assets/audio/Gallia_Valmire_Music/GAL_Prologue_Sous_Titres.wav",
-    "assets/images/Jeu/apercu-prologue-digitise.png",
-    "assets/images/Jeu/apercu-rodeurs-proposition.png",
-    "assets/images/Jeu/apercu-villageois-aveugle.png",
-    "assets/images/Jeu/assets-natifs-build-r2.png",
-    "assets/images/Jeu/corrections-natives-r2.png",
-    "assets/images/References/01 - Mère des Cendres - design validé.jpg",
-    "assets/images/References/02 - Valmire nocturne - design validé.jpg",
-    "assets/images/References/03 - Porteur du Fléau - design validé.jpg",
-    "assets/images/References/04 - Sir Lucian - design validé.jpg"
+    "assets/audio/Gallia_Valmire_Music/GAL_Prologue_Sous_Titres.wav"
   ],
-  "limits": [
-    "Comparaison octet par octet des fichiers présents dans les deux copies, hors rapports générés de mission 2, .git et __pycache__.",
-    "Les fichiers listés absents des deux copies ne sont pas comptés comme supprimés ni comme vérifiés ; leurs blobs distants doivent être contrôlés séparément.",
-    "Aucun navigateur, WebGL, rendu, audio réel, performance ou playtest humain."
-  ]
+  "allowedMissingFromBoth": [
+    "assets/audio/Gallia_Valmire_Music/GAL_M01_Valmire_Boss.wav",
+    "assets/audio/Gallia_Valmire_Music/GAL_M01_Valmire_Combat.wav",
+    "assets/audio/Gallia_Valmire_Music/GAL_M01_Valmire_Exploration.wav",
+    "assets/audio/Gallia_Valmire_Music/GAL_M01_Valmire_Rite.wav",
+    "assets/audio/Gallia_Valmire_Music/GAL_Prologue_Sous_Titres.wav"
+  ],
+  "unexpectedMissingFromBoth": [],
+  "generatedMission2ReportsExcluded": true,
+  "deletionPolicy": "Toute suppression est refusée, même si le chemin figure dans l’allowlist.",
+  "limits": "Comparaison SHA-256 de deux copies locales contre une allowlist explicite. Les cinq gros WAV absents des deux copies restent à vérifier par leurs blobs distants. Aucun navigateur, WebGL, audio réel ou playtest humain."
 }

@@ -7,7 +7,7 @@
     "reportStatus": "PASS",
     "tests": "37/37",
     "checks": 1569,
-    "stderr": "(node:8299) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+    "stderr": "(node:21540) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
   },
   "mutantsTotal": 14,
   "mutantsDetected": 14,
@@ -20,7 +20,7 @@
       "failureNames": [
         "Les dix zones et les constantes de travail du saut final sont présentes"
       ],
-      "stderr": "(node:8307) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      "stderr": "(node:21548) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
     },
     {
       "name": "gap-final-modifie",
@@ -31,7 +31,7 @@
         "Les dix zones et les constantes de travail du saut final sont présentes",
         "Le double saut canonique à 5,8 m/s franchit le gap final de 4,5 m avec une marge utile"
       ],
-      "stderr": "(node:8315) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      "stderr": "(node:21556) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
     },
     {
       "name": "plateforme-secrete-modifiee",
@@ -42,7 +42,7 @@
         "Les dix zones et les constantes de travail du saut final sont présentes",
         "La plateforme secrète à 1,8 m exige et permet le double saut canonique avec une marge utile"
       ],
-      "stderr": "(node:8323) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      "stderr": "(node:21564) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
     },
     {
       "name": "horloge-traqueur-assouplie",
@@ -52,7 +52,7 @@
       "failureNames": [
         "Le Traqueur effectue un vrai bond et respecte l’horloge collective de 0,8 s"
       ],
-      "stderr": "(node:8331) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      "stderr": "(node:21572) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
     },
     {
       "name": "bond-traqueur-sans-hauteur",
@@ -62,7 +62,7 @@
       "failureNames": [
         "Le Traqueur effectue un vrai bond et respecte l’horloge collective de 0,8 s"
       ],
-      "stderr": "(node:8339) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      "stderr": "(node:21580) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
     },
     {
       "name": "interruption-choriste-supprimee",
@@ -72,7 +72,7 @@
       "failureNames": [
         "Le Choriste ne peut pas soigner pendant les 3 s qui suivent une interruption"
       ],
-      "stderr": "(node:8347) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      "stderr": "(node:21588) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
     },
     {
       "name": "resonateurs-reprennent-pendant-exposition",
@@ -82,7 +82,7 @@
       "failureNames": [
         "Les résonateurs restent brisés pendant les 8 s puis attendent 2,5 s après la fenêtre"
       ],
-      "stderr": "(node:8355) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      "stderr": "(node:21596) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
     },
     {
       "name": "exposition-deux-fois-plus-courte",
@@ -93,7 +93,7 @@
         "Quatorze coups exposés sont nécessaires et les résonateurs permettent une seconde fenêtre",
         "Les résonateurs restent brisés pendant les 8 s puis attendent 2,5 s après la fenêtre"
       ],
-      "stderr": "(node:8363) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      "stderr": "(node:21604) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
     },
     {
       "name": "respiration-resonateurs-trop-courte",
@@ -104,7 +104,7 @@
         "Les dix zones et les constantes de travail du saut final sont présentes",
         "Les résonateurs restent brisés pendant les 8 s puis attendent 2,5 s après la fenêtre"
       ],
-      "stderr": "(node:8371) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      "stderr": "(node:21612) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
     },
     {
       "name": "borne-inspiration-boss-supprimee",
@@ -114,7 +114,7 @@
       "failureNames": [
         "Les minuteurs franchissent leur borne exacte sans image supplémentaire"
       ],
-      "stderr": "(node:8379) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      "stderr": "(node:21620) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
     },
     {
       "name": "borne-recuperation-boss-supprimee",
@@ -124,7 +124,7 @@
       "failureNames": [
         "Les minuteurs franchissent leur borne exacte sans image supplémentaire"
       ],
-      "stderr": "(node:8387) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      "stderr": "(node:21628) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
     },
     {
       "name": "borne-respiration-resonateur-supprimee",
@@ -135,7 +135,7 @@
         "Les résonateurs restent brisés pendant les 8 s puis attendent 2,5 s après la fenêtre",
         "Les minuteurs franchissent leur borne exacte sans image supplémentaire"
       ],
-      "stderr": "(node:8395) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      "stderr": "(node:21636) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
     },
     {
       "name": "borne-attaque-ennemie-supprimee",
@@ -146,7 +146,7 @@
         "Le Traqueur effectue un vrai bond et respecte l’horloge collective de 0,8 s",
         "Les minuteurs franchissent leur borne exacte sans image supplémentaire"
       ],
-      "stderr": "(node:8403) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      "stderr": "(node:21644) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
     },
     {
       "name": "borne-reprise-soin-supprimee",
@@ -158,7 +158,7 @@
         "Les minuteurs franchissent leur borne exacte sans image supplémentaire",
         "Les Choristes du boss soignent le boss, sauf interruption"
       ],
-      "stderr": "(node:8411) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      "stderr": "(node:21652) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
     }
   ],
   "sources": {
@@ -166,16 +166,16 @@
       "sha256": "df3e620c50ab9ddb5b5e01719947579ac54517ad4fb49fa46b9b99646998c5ed"
     },
     "mission-2-40min/js/mission-2-core.js": {
-      "sha256": "2f9fd5370ff7cd04f85f4e4c5a7152671cc9eaf3092aa93cc33835d832dedd98"
+      "sha256": "360008cfea566313f11a32efb722d5c5d55cf355a3f1c1e1fcc395bb8b813007"
     },
     "mission-2-40min/js/mission-2-world.js": {
-      "sha256": "0086adcf80e997735ad95d1fbf3a9fecfa42cb51b2e5941746e84adc9fd1ed7c"
+      "sha256": "9fc9fb29d37687126869c43c20c274610d519fd7feb53c27038cb7be07e90289"
     },
     "mission-2-40min/js/mission-2-simulation.js": {
       "sha256": "c9ee96352799fb542eb8d6d5e00a7625245bc87c969deab3272e616cb5172b5e"
     },
     "tests/mission-2-full-20261229/test_logic.js": {
-      "sha256": "6c2485f0c88ab63e0197e6a9bb260bfa7ed803bf72a509b59b2bf185678bfdfa"
+      "sha256": "a1a5a52c841176f3e7a8b7f966c9d194317d54a31a5f3a4b30165efac059cd82"
     },
     "tests/mission-2-full-20261229/countertests.js": {
       "sha256": "c932d7219d2a57bf69829ce4801d1d1a4ccb35b4ade76f3df81b96b758d16b13"

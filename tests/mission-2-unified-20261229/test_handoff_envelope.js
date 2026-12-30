@@ -212,6 +212,43 @@ test("Redémarrer la mission 2 réinitialise la progression et recharge les ress
   equal(campaign.getActiveId(), "mission2");
 });
 
+test("Continuer puis redémarrer ne dépend plus de la mission 1 réinitialisée", () => {
+  const storage = storageMock();
+  const mission1 = mission1Stub();
+  mission1.reset = function reset() {
+    this.active = true;
+    this.getCampaignHandoff = () => ({ progression: validProgression(), runtime: runtimeSave(0, 1) });
+    return { x: 0, y: 1.6, z: 38, yaw: 0 };
+  };
+  const campaign = createCampaign(mission1, storage);
+  campaign.startMission2();
+  campaign.setHealth(83);
+  equal(campaign.save().ok, true);
+  campaign.reset();
+  equal(campaign.loadMission2().ok, true);
+  equal(campaign.getState().player.hp, 83);
+  let spawn = campaign.restartMission2();
+  equal(spawn.zone, "entrance");
+  equal(campaign.getState().player.hp, 125);
+  equal(campaign.getState().player.flasks, 2);
+
+  const fresh = createCampaign(mission1Stub({ invalidRuntime: true }), storage);
+  equal(fresh.loadMission2().ok, true);
+  spawn = fresh.restartMission2();
+  equal(spawn.zone, "entrance");
+  equal(fresh.getState().checkpoint, "entrance");
+  equal(fresh.getActiveId(), "mission2");
+
+  storage.removeItem(CONTENT.storageKeys.campaign);
+  const oldSave = createCampaign(mission1Stub({ invalidRuntime: true }), storage);
+  equal(oldSave.loadMission2().ok, true, "Une ancienne sauvegarde reste chargeable sans relais persisté");
+  spawn = oldSave.restartMission2();
+  equal(spawn.zone, "entrance");
+  equal(oldSave.getState().player.hp, 125);
+  equal(oldSave.getState().recoveredRelics.includes("coeur-de-cendre"), true);
+  equal(oldSave.getState().completedRites.includes("sang"), true);
+});
+
 test("Un ancien relais plat reste accepté par la campagne", () => {
   const mission1 = mission1Stub({ flat: true });
   const campaign = createCampaign(mission1);

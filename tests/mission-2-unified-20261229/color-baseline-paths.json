@@ -1,0 +1,14 @@
+[
+  "LeFleauDuSangNoir-Mission1-30min.html",
+  "mission-1-30min/css/menu-prologue-style.css",
+  "mission-1-30min/js/audio-system.js",
+  "mission-1-30min/js/menu-prologue-init.js",
+  "mission-1-30min/js/mission-1-content.js",
+  "mission-1-30min/js/mission-1-system.js",
+  "mission-1-30min/js/standalone-helpers.js",
+  "mission-2-40min/js/mission-2-campaign.js",
+  "mission-2-40min/js/mission-2-runtime.js",
+  "mission-2-40min/js/mission-2-world.js",
+  "tests/mission-2-full-20261229/run_syntax.js",
+  "tests/mission-2-unified-20261229/test_handoff_envelope.js"
+]

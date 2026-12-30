@@ -1,6 +1,18 @@
 Ce dossier contient le jeu LeFléauDuSangNoir et ses documents de développement dans l’univers de Gallia. Commence par `AGENTS.md`, puis lis `docs/projet-gallia.md`, `docs/bible-canonique.md` et `docs/audit-synchronisation.md`. Pour tout travail sur un asset, lis aussi `docs/DA-PIPELINE.md` et `docs/da-manifest.json`.
 
-## État courant au 24 décembre 2026
+## Campagne unifiée courante au 29 décembre 2026
+
+Le point d’entrée de la campagne Three.js est `LeFleauDuSangNoir.html`. `LeFleauDuSangNoir-Mission1-30min.html` est conservé comme alias et doit rester identique octet pour octet. Les deux pages chargent les 12 scripts classiques dans leur ordre relatif, puis les 8 scripts de mission 2 avant `menu-prologue-init.js`.
+
+La mission 1 conserve les 33 frames, les palettes et les assets gelés, le Sang Noir `#000000`, les cinq Rôdeurs principaux à 45 PV, les deux invocations et la Mère des Cendres à 450 PV. Les arbitrages du 29 décembre restaurent la poursuite scriptée et la cachette, `embrace`, la sortie, le tutoriel du dash, les murmures et la réflexion finale. La clef de cire est près du registre de la chapelle. Après le dialogue final, le fondu transmet les PV et les fioles courants à la mission 2 au lieu de revenir au menu.
+
+La mission 2 possède maintenant un runtime Three.js, dix zones, des assets et un audio procéduraux provisoires, une campagne et une sauvegarde locale. Elianor est essentielle et non tuable ; ses deux choix sont visibles, répétables et annulables. Les reliques restent dans l’inventaire réel malgré leurs dépôts visuels. « Continuer » charge seulement une sauvegarde locale de mission 2 valide ; aucune sauvegarde persistante de mission 1 n’est inventée.
+
+La gravité, les plateformes, les placements, la boucle du boss, les checkpoints, les assets et l’audio restent des choix réversibles, pas du canon validé. Les textes intégraux absents de la page du couronnement et de la lettre de la galerie est ne sont pas inventés ; ces deux props restent non interactifs. Le manifeste DA 1.6.0 autorise cinq déclarations provisoires et laisse les déclarations des acteurs et du Chœur bloquées pendant l’arbitrage de Ryan.
+
+Les preuves et commandes sont dans [tests/mission-2-unified-20261229/README.md](tests/mission-2-unified-20261229/README.md). Les tests Node simulent le DOM, le canvas, WebGL et Web Audio. Ils ne valent ni vrai navigateur, ni rendu GPU, ni écoute réelle, ni mesure de performance, ni playtest humain. Le déploiement Pages doit être comparé au commit publié avant de considérer l’adresse comme vérifiée.
+
+## Historique de la mission 1 au 24 décembre 2026
 
 Les six commits runtime de cette passe sont :
 - [`b911919`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/b911919f08022e3c3ec0356276efe9cfa362b5ff) (30/6, 3 fichiers) : Corrige le sol du moulin et la saisie des PV.
@@ -10,7 +22,7 @@ Les six commits runtime de cette passe sont :
 - [`cfd1345`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/cfd1345eb82fba75de8b25236061d21d127d757c) (416/17, 3 fichiers) : Ajoute un mode tactile mobile à la mission 1.
 - [`fc11a1f`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/fc11a1f387230eb6752f3e458c1537063dc73e04) (9065/89, 21 fichiers) : Rend les PNJ tuables, ajoute la fuite intérieure et corrige les Rôdeurs R3.
 
-La candidate est [mission 1 sur GitHub Pages](https://super-ryan-2.github.io/LeFleauDuSangNoir/LeFleauDuSangNoir-Mission1-30min.html). Sur PC, faire **Ctrl+F5**, choisir **« Jouer la mission 1 »** et cliquer dans le jeu. Sur mobile, recharger sans cache puis choisir **« Mobile tactile »** : la mission 1 démarre directement, sans prologue.
+À cette étape historique, la candidate était [mission 1 sur GitHub Pages](https://super-ryan-2.github.io/LeFleauDuSangNoir/LeFleauDuSangNoir-Mission1-30min.html). Sur PC, il fallait faire **Ctrl+F5**, choisir **« Jouer la mission 1 »** et cliquer dans le jeu. Sur mobile, il fallait recharger sans cache puis choisir **« Mobile tactile »** : la mission 1 démarrait directement, sans prologue. Ces instructions décrivent l’historique R3, pas la campagne unifiée courante.
 
 Le mode tactile ajoute un joystick, le glissement pour la caméra et les boutons **Épée, E, Saut, Dash, Soin, Lampe et Pause**. Il utilise les Pointer Events multi-touch avec capture et réutilise les systèmes existants. Le mode PC et le pointer lock sont préservés. Les commandes sont masquées pendant les dialogues, pauses et blackouts ; la reprise et le respawn restent contrôlables. « Recommencer le prologue » est masqué dans la pause mobile pour éviter un retour involontaire au mode PC.
 
@@ -28,13 +40,11 @@ Preuves logicielles et dépôt seulement. Aucun vrai navigateur, WebGL interacti
 
 Le lot documentaire est séparé, limité à dix fichiers, sans JavaScript, HTML ou asset. Il référence le runtime `fc11a1f` et ne contient pas le SHA de son propre commit. Le HEAD de `main` fait foi. Aucun playtest humain n'est demandé tant que l'échec du harnais local n'est pas traité ou explicitement arbitré.
 
-## Mission 2 : monde et simulation logiques, non jouables
+## Mission 2 : runtime intégré et limites
 
-Le dossier `mission-2-40min/` contient le noyau de progression, dix zones avec collisions, les rencontres et la machine à états du Chœur Écorché. Le double saut canonique reste à 5,8 m/s, le dash conserve 7 m avec une entrée analogique normalisée et les reliques restent dans l'inventaire réel malgré leur dépôt visuel.
+Le dossier `mission-2-40min/` contient le noyau de progression, dix zones avec collisions, les rencontres, la machine à états du Chœur Écorché, le runtime Three.js, les assets, l’audio et l’adaptateur de campagne. Le double saut canonique reste à 5,8 m/s, le dash conserve 7 m avec une entrée analogique normalisée et les reliques restent dans l’inventaire réel malgré leur dépôt visuel.
 
-Ce socle n'est pas jouable. Il ne contient encore ni HTML unifié, ni scène Three.js, ni runtime, ni assets, ni audio, ni transition depuis la mission 1. Les choix réversibles de gravité, plateformes, placements, boucle de boss et checkpoints restent à valider en jeu. Les dialogues repris dans le contenu sont ceux de la bible, sans voix.
-
-La mission 1, les 33 frames gelées, les palettes, les assets et les documents canoniques ne sont pas modifiés. Voir le [README de mission 2](mission-2-40min/README.md) et le [guide de tests complet](tests/mission-2-full-20261229/README.md) pour les commandes, les preuves et les limites.
+L’intégration logicielle ne valide pas encore le rendu, la durée, l’équilibrage ou le mix. Les choix réversibles de gravité, plateformes, placements, boucle de boss et checkpoints restent à valider en jeu. Les dialogues repris dans le contenu sont ceux de la bible, sans voix. Voir le [README de mission 2](mission-2-40min/README.md), le [guide de tests complet](tests/mission-2-full-20261229/README.md) et le [guide de la campagne unifiée](tests/mission-2-unified-20261229/README.md).
 
 ## Missions 3 et 4 : slice 3 greybox jouable, chantier séparé
 
@@ -49,8 +59,9 @@ Le [rapport d'audit post-travail](docs/mission-3-4-slice3-audit.md) consigne les
 ## Contenu
 
 - `LeFleauDuSangNoir-Mission3.html` et `mission-3-45min/`, puis `LeFleauDuSangNoir-Mission4.html` et `mission-4-50min/` : slice 3 greybox jouable des missions 3 et 4, avec noyau, runtime et tests Node partagés.
-- `mission-2-40min/` : monde et simulation logiques non jouables de la mission 2, avec dix zones, ennemis, boss et tests.
-- `LeFleauDuSangNoir-Mission1-30min.html` et `mission-1-30min/` : candidate de la mission 1 déployée sur GitHub Pages, avec sources JavaScript et CSS directement modifiables.
+- `LeFleauDuSangNoir.html` : point d’entrée unifié de la campagne, avec `LeFleauDuSangNoir-Mission1-30min.html` comme alias identique.
+- `mission-2-40min/` : noyau, monde, simulation, runtime Three.js, assets, audio, campagne et tests de la mission 2.
+- `mission-1-30min/` : sources JavaScript et CSS de la mission 1 et du menu commun.
 - `assets/images/Jeu` : 5 planches PNG du jeu, avec leurs statuts détaillés dans `docs/index-references-DA.md`.
 - `assets/images/References` : 4 designs Drive validés. Les propositions 16 bits n’ont plus de copie JPG locale, mais leurs liens Drive restent documentés.
 - `Mission 1` : dialogue de l’Aveugle à réécrire, puis notes, scénario exact et gameplay de la mission.
@@ -62,7 +73,7 @@ L’ancien HTML autonome incorpore ses assets. La candidate Pages charge ses scr
 
 ## Statuts à respecter
 
-La bible et l’audit sont les références de design. LeFléauDuSangNoir est le jeu en développement, appelé à être amélioré continuellement. L’ancien HTML Three.js couvre un périmètre partiel. La candidate Pages implémente la mission 1 jusqu’au boss, au rite et au fondu final dans le noyau simulé. La sortie et le mini-tutoriel sont retirés de cette candidate, sans réécrire le canon narratif, et le code ne remplace pas le playtest.
+La bible et l’audit sont les références de design, sous réserve des arbitrages explicites plus récents de Ryan. LeFléauDuSangNoir est le jeu en développement, appelé à être amélioré continuellement. La campagne unifiée enchaîne la mission 1 restaurée et la mission 2 dans le même point d’entrée. La sortie et le mini-tutoriel du dash sont restaurés selon l’arbitrage du 29 décembre. Le code et les simulations ne remplacent ni le vrai navigateur ni le playtest.
 
 Les **24 frames de villageois**, les **6 frames du villageois aveugle** et les **3 rasters de cadavres** sont préservés à l’identique. Ryan a validé le design des villageois et des six frames de l’Aveugle : ne plus les modifier. Cette validation ne porte pas sur le dialogue de l’Aveugle ni sur un rendu dans un vrai navigateur.
 
@@ -76,7 +87,7 @@ Aucun fichier `.uproject` ou `.blend` n’a été trouvé dans les sources rasse
 
 ## Ancienne version autonome : Valmire en sprites 2D
 
-Cette section décrit l’ancien `LeFléauDuSangNoir.html`, pas la candidate Pages nommée au début du README. Double-cliquer sur ce fichier ouvre la version autonome partielle dans ton navigateur. Il incorpore Three.js r128 et sa licence MIT : aucune installation, aucun serveur local et aucune connexion ne sont nécessaires. Ce HTML possède sa propre version du jeu ; modifier le canvas React ou les fichiers de la candidate Pages ne le met pas à jour automatiquement.
+Cette section historique décrit l’ancienne version autonome autrefois appelée `LeFléauDuSangNoir.html`. Ce nom désigne maintenant le point d’entrée unifié de la campagne ; ne pas appliquer ces anciennes descriptions au build courant. L’ancienne version autonome incorporait Three.js r128 et sa licence MIT et possédait sa propre adaptation impérative du jeu. Les sections suivantes sont conservées comme historique technique, pas comme documentation de la campagne unifiée.
 
 ### Prologue automatique
 
@@ -191,7 +202,7 @@ Le rendu du prologue, des décors et des personnages, la capture du pointeur, le
 
 ## Organisation retenue
 
-L’ancien HTML autonome est à la racine pour être ouvert directement. La candidate Pages utilise une coquille à la racine et ses sources dans `mission-1-30min/` ; son URL Pages est la cible de test, pas le double-clic local. `assets/images` ne contient que `Jeu` et `References`. L’ancien dossier de travail a été supprimé après déplacement de ses fichiers. Les six propositions JPG locales ont été supprimées à ta demande ; leurs références Drive restent dans les index. Le dossier `Mission 1` accueillera les dialogues, notes, scénario exact et gameplay de la mission.
+La campagne Pages utilise `LeFleauDuSangNoir.html` à la racine et ses sources dans `mission-1-30min/` et `mission-2-40min/`. L’ancien alias de mission 1 charge exactement la même page. `assets/images` ne contient que `Jeu` et `References`. L’ancien dossier de travail local reste historique et n’est pas une source de publication. Les six propositions JPG locales ont été supprimées à ta demande ; leurs références Drive restent dans les index. Le dossier `Mission 1` accueille les dialogues, notes, scénario exact et gameplay de la mission.
 
 Le canvas séparé « Le Fléau du Sang Noir : prologue et mission 1 » existe toujours dans Vibe. Cette réorganisation locale ne l’a pas supprimé ; ne pas le modifier sans demande explicite.
 

@@ -1,16 +1,16 @@
-# Tests du socle initial de mission 2
+# Tests du socle initial et non-régression de mission 1
 
 ## Compatibilité et suite de référence
 
-`test_core.js` et `countertests.js` sont conservés comme anciens points d'entrée, mais appellent désormais la suite complète de `tests/mission-2-full-20261229/`. Ils ne mesurent pas un périmètre supplémentaire. Les compteurs, commandes et limites actuels sont documentés dans le README de cette suite.
+`test_core.js` et `countertests.js` sont conservés comme anciens points d’entrée, mais appellent la suite complète de `tests/mission-2-full-20261229/`. Ils ne mesurent pas un périmètre supplémentaire. Les deux points d’entrée produisent PASS 37/37 tests et 1 569 vérifications, puis PASS 14/14 mutants détectés sur le candidat de référence.
 
-Sur le candidat local, les deux points d'entrée produisent PASS 37/37 tests et 1 569 vérifications, puis PASS 14/14 mutants détectés. `run_syntax.js` conserve son contrôle historique de 7/7 fichiers et de l'ordre des 12 scripts de mission 1 ; le contrôle syntaxique étendu au monde et à la simulation est dans la suite complète.
+`run_syntax.js` contrôle maintenant 13/13 fichiers de cette suite et des modules de mission 2, les 12 scripts classiques, les 8 scripts de mission 2 avant le menu et l’identité des deux HTML unifiés. Le contrôle syntaxique de tous les JavaScript du candidat est dans la suite complète. Les compteurs et limites de la campagne sont documentés dans `tests/mission-2-unified-20261229/README.md`.
 
 ## Non-régression de mission 1
 
 Les rapports `non-regression.json`, `village-moulin.json`, `sound-design.json` et `door-entry.json` concernent uniquement des tests logiciels de mission 1 sur copie jetable. Ils ne valident ni un vrai navigateur, ni WebGL, ni une écoute réelle.
 
-Pour rejouer ces tests sans écraser les anciens rapports pendant l'exécution :
+Pour rejouer ces tests sans écraser les anciens rapports pendant l’exécution :
 
 ```bash
 cp -a "$PWD" /tmp/lefleau-m2-nonreg
@@ -27,16 +27,16 @@ Revenir dans le candidat, copier les trois nouveaux rapports à leurs emplacemen
 node tests/mission-2-20261229/compare_nonreg.js --execution-copy /tmp/lefleau-m2-nonreg
 ```
 
-Les harnais R3, R4 et R5 ne sont pas exécutés dans cette passe. Leur échec historique lié à `bloodViews` n'est ni corrigé ni présenté comme un PASS ou une nouvelle régression.
+Les harnais R3, R4 et R5 ne sont pas exécutés dans cette passe. Leur échec historique lié à `bloodViews` n’est ni corrigé ni présenté comme un PASS ou une nouvelle régression.
 
 ## Préservation avant/après
 
 ```bash
-node tests/mission-2-20261229/preservation.js --before "/chemin/vers/copie-base" --after "$PWD"
+node tests/mission-2-20261229/preservation.js --before "/chemin/vers/HEAD" --after "$PWD"
 ```
 
-Ce contrôle autorise uniquement les documents racine et les chemins de mission 2, exclut les rapports générés et signale séparément les fichiers absents des deux copies. Son statut partiel doit être lu avec le diff exact du commit et la vérification des blobs distants, sans être présenté comme une validation globale.
+Ce contrôle lit `tests/mission-2-unified-20261229/candidate-paths.txt`. Seuls les chemins explicitement listés peuvent différer ou être ajoutés. Toute suppression est refusée. Tous les rapports générés `tests/mission-2-.../reports/` sont exclus. Les cinq gros WAV absents des deux copies produisent `PASS_PARTIAL_SOFTWARE_ONLY` et restent à vérifier par leurs blobs distants ; toute autre absence ou tout changement hors liste produit `FAIL`.
 
 ## Limites
 
-Tous ces résultats sont logiciels. Ils ne valident ni une mission jouable, ni un vrai navigateur, ni WebGL, ni le rendu, ni une écoute réelle, ni les performances, ni un playtest humain.
+Tous ces résultats sont logiciels. Ils ne valident ni un vrai navigateur, ni WebGL, ni le rendu, ni une écoute réelle, ni les performances, ni un playtest humain. Les preuves de campagne unifiée et les textes absents sont documentés dans le README de la suite unifiée.

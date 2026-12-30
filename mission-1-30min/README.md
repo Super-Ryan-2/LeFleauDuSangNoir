@@ -2,7 +2,13 @@
 
 Version candidate multi-fichiers de **LeFléauDuSangNoir**, runtime [`fc11a1f`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/fc11a1f387230eb6752f3e458c1537063dc73e04). Les anciens designs extérieurs R2 et les assets gelés sont conservés. **Le rendu réel, la fidélité artistique, la continuité perçue, le confort tactile et les performances ne sont pas déclarés validés.**
 
-## Candidate et lancement
+## Campagne unifiée courante au 29 décembre 2026
+
+Utiliser `LeFleauDuSangNoir.html` pour lancer la campagne. L’ancien `LeFleauDuSangNoir-Mission1-30min.html` reste un alias identique. La mission 1 conserve les restaurations arbitrées : poursuite scriptée et cachette, `mill-hide` et note facultative, `embrace`, sortie, tutoriel du dash, murmures et réflexion finale. La clef de cire est près du registre de la chapelle. Après le dialogue final, la campagne démarre directement la mission 2 avec les PV et les fioles courants.
+
+Le reste de ce guide décrit les candidates historiques R3 à R6. Ses instructions de suppression de `mill-hide`, de remplacement d’`embrace`, de retour au menu et d’interdiction de tester la sortie ne décrivent plus le build courant. Les preuves historiques ne sont pas des preuves de la campagne unifiée ; voir `tests/mission-2-unified-20261229/README.md`. L’audit courant comporte 19 contrôles. Aucun vrai navigateur, WebGL réel, écoute réelle, mesure de performance ou playtest humain n’est validé par les simulations.
+
+## Candidate et lancement, historique R3
 
 Ouvrir https://super-ryan-2.github.io/LeFleauDuSangNoir/LeFleauDuSangNoir-Mission1-30min.html.
 
@@ -68,7 +74,7 @@ Vérifier le bouton **Mobile tactile**, le démarrage direct, le joystick, la ca
 - **Pause mobile :** la relecture a détecté que « Recommencer le prologue » pouvait faire quitter le mode tactile. `restartPrologueButton.classList.toggle("hidden", mobileMode)` masque ce bouton seulement en mobile ; deux contrôles couvrent ce garde-fou et sa visibilité PC.
 - **Sol :** les deux anciens plans se chevauchaient sur 6,12 m² à `y=-0,02`. Le second segment mesure maintenant 22,2 m et une bande de jointure couvre `x=[6 ; 6,2]`.
 - **Moulin :** `#mill-puzzle-note` remplace seulement `#mill-hide` et reste facultative. Les vannes réutilisent les matières et palettes existantes.
-- **Mère :** l’ancienne hauteur de 4,2 m plaçait la tête dans le plafond. `groundSlam` remplace `embrace` dans cette candidate. Les 450 PV et les deux invocations sont préservés.
+- **Mère, historique :** l’ancienne hauteur de 4,2 m plaçait la tête dans le plafond. `groundSlam` remplaçait `embrace` dans cette candidate R6. La campagne courante conserve les deux attaques. Les 450 PV et les deux invocations sont préservés.
 - **Mort :** l’ancien billboard vertical centré à `height/2` disparaissait après 2,5 s et conservait temporairement le halo. La frame `dead` est maintenant horizontale et persistante à `y=0.08`, avec `deadOpaqueBounds [2,38,61,77]`. L’ordre Euler `YXZ` est explicite dans `mereMesh.rotation.set(-Math.PI / 2, mereYaw, 0, "YXZ")` : le yaw ne peut plus incliner le plan selon l’ancien ordre `XYZ`. Le test world-space vérifie la normale verticale, les quatre coins à `y=0.08` et l’alignement du centre opaque sur huit yaw.
 - **Quatrième fuyard :** `#door-man` est le repère F3 d’une interaction, pas le nom du sprite visible. Le sprite `arrival-villager-3` restait devant la façade parce que son `interiorZone` était `null` et que l’ancienne branche d’arrivée le laissait visible indéfiniment. Sa traversée continue dure maintenant **0,65 s**, de `(3.678, -6.2)` à `(5.158, -6.2)`. La porte réelle mesurée est à `x=4.673` et la façade à `x=4.708` : le centre du sprite franchit donc la façade et termine **0,45 m derrière elle** avant d’être masqué. La porte se referme une seule fois, sans intérieur jouable ajouté. Pause, reset, mort pendant l’entrée, hors écran et changement de zone sont couverts ; une mort après franchissement replace le corps hors du collider par résolution de collision. Les trois relais intérieurs existants sont préservés.
 - **Relique :** cible séparée `digitizedRelic`, RLE/`daRawFill` sans `px()`, ancrage absolu `[34,31]`, ancrage crop `[8,10]`, SHA pixels `d9433702e52704a2431fd8e9ae4d083b6fb46e5b9fb69e8b2284ff1f3d6826af`.
@@ -88,7 +94,7 @@ Vérifier le bouton **Mobile tactile**, le démarrage direct, le joystick, la ca
 2. Exécuter les tests et contre-tests sur les fichiers du commit exact. Injecter les régressions dans des copies temporaires, jamais dans le candidat.
 3. **Faire un commit sur `main` après chaque modification logique**, revérifier le HEAD avant chaque push, puis le diff, les blobs et les contenus.
 4. Attendre GitHub Pages, recharger sans cache, vérifier la console et tester sur PC et sur un appareil mobile réel. Les blobs prouvent le dépôt, pas les fichiers rechargés.
-5. Recharger le skill `amelioration-lefleau` et exécuter ses 18 contrôles avant tout playtest humain. Ne pas modifier sa checklist validée sans accord.
+5. Pour les anciennes candidates, cette étape mentionnait 18 contrôles. La règle courante est de recharger le skill `amelioration-lefleau` et d’exécuter ses 19 contrôles avant tout playtest humain. Ne pas modifier sa checklist validée sans accord.
 
 Le correctif ciblé du cadavre, ses commandes, ses contre-tests et ses limites sont documentés dans [le guide de test](../tests/boss-carcasse-20261227/README.md). Celui du quatrième fuyard est documenté dans [son guide de test](../tests/pnj-fuyard-20261227/README.md) : **28/28** contrôles ciblés, **341/341** contrôles runtime pour chacun des harnais R3, R4 et R5, **90/90** contrôles feedback avec baseline, **12/12** syntaxe et **7/7** mutations détectées, avec témoin candidate PASS et baseline détectée. Ces compteurs sont distincts et non additifs. La contradiction entre le renvoi historique à 18 contrôles et la checklist actuelle de 19 contrôles est signalée dans l’audit, sans correction silencieuse.
 

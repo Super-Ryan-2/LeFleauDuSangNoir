@@ -1077,11 +1077,11 @@
             "message": "Décodage simulé refusé"
           },
           {
-            "key": "fire-crackle",
+            "key": "fire-loop",
             "message": "Décodage simulé refusé"
           },
           {
-            "key": "fire-loop",
+            "key": "fire-crackle",
             "message": "Décodage simulé refusé"
           },
           {
@@ -1790,22 +1790,46 @@
     },
     {
       "group": "intégration HTML et scripts",
-      "name": "ordre des 12 scripts préservé",
+      "name": "ordre relatif des 12 scripts classiques préservé avec les 8 scripts M2 insérés",
       "status": "PASS",
-      "details": [
-        "mission-1-30min/js/three.r128.min.js",
-        "mission-1-30min/js/standalone-helpers.js",
-        "mission-1-30min/js/prologue-frames.js",
-        "mission-1-30min/js/standalone-app-prefix.js",
-        "mission-1-30min/js/audio-system.js",
-        "mission-1-30min/js/rodeur-system.js",
-        "mission-1-30min/js/arrival-system.js",
-        "mission-1-30min/js/village-interactions.js",
-        "mission-1-30min/js/prologue-draw.js",
-        "mission-1-30min/js/mission-1-content.js",
-        "mission-1-30min/js/mission-1-system.js",
-        "mission-1-30min/js/menu-prologue-init.js"
-      ]
+      "details": {
+        "classicScripts": [
+          "mission-1-30min/js/three.r128.min.js",
+          "mission-1-30min/js/standalone-helpers.js",
+          "mission-1-30min/js/prologue-frames.js",
+          "mission-1-30min/js/standalone-app-prefix.js",
+          "mission-1-30min/js/audio-system.js",
+          "mission-1-30min/js/rodeur-system.js",
+          "mission-1-30min/js/arrival-system.js",
+          "mission-1-30min/js/village-interactions.js",
+          "mission-1-30min/js/prologue-draw.js",
+          "mission-1-30min/js/mission-1-content.js",
+          "mission-1-30min/js/mission-1-system.js",
+          "mission-1-30min/js/menu-prologue-init.js"
+        ],
+        "allScripts": [
+          "mission-1-30min/js/three.r128.min.js",
+          "mission-1-30min/js/standalone-helpers.js",
+          "mission-1-30min/js/prologue-frames.js",
+          "mission-1-30min/js/standalone-app-prefix.js",
+          "mission-1-30min/js/audio-system.js",
+          "mission-1-30min/js/rodeur-system.js",
+          "mission-1-30min/js/arrival-system.js",
+          "mission-1-30min/js/village-interactions.js",
+          "mission-1-30min/js/prologue-draw.js",
+          "mission-1-30min/js/mission-1-content.js",
+          "mission-1-30min/js/mission-1-system.js",
+          "mission-2-40min/js/mission-2-content.js",
+          "mission-2-40min/js/mission-2-core.js",
+          "mission-2-40min/js/mission-2-world.js",
+          "mission-2-40min/js/mission-2-simulation.js",
+          "mission-2-40min/js/mission-2-assets.js",
+          "mission-2-40min/js/mission-2-audio.js",
+          "mission-2-40min/js/mission-2-runtime.js",
+          "mission-2-40min/js/mission-2-campaign.js",
+          "mission-1-30min/js/menu-prologue-init.js"
+        ]
+      }
     },
     {
       "group": "intégration HTML et scripts",

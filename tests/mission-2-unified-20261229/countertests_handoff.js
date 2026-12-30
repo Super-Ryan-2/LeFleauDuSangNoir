@@ -27,8 +27,8 @@ const mutants = [
   {
     id: "current-mission1-runtime-not-forwarded",
     file: "mission-2-40min/js/mission-2-campaign.js",
-    from: "const handoff = mission1.getCampaignHandoff(runtimeSave || currentMission1Runtime());",
-    to: "const handoff = mission1.getCampaignHandoff();",
+    from: "const handoff = cloneHandoff(mission1.getCampaignHandoff(runtimeSave || currentMission1Runtime()));",
+    to: "const handoff = cloneHandoff(mission1.getCampaignHandoff());",
     expected: "La campagne transmet explicitement les PV et fioles courants de la mission 1"
   },
   {
@@ -56,12 +56,18 @@ function check(name, ok, details = null) {
   checks.push({ name, ok: Boolean(ok), details });
 }
 
+function portableText(value, temporary = "") {
+  let text = String(value || "");
+  if (temporary) text = text.split(temporary).join("<temporary>");
+  return text.split(root).join("<root>").replace(/\/tmp\/gallia-[A-Za-z0-9_-]+/g, "<temporary>");
+}
+
 const originalReport = path.join(os.tmpdir(), `gallia-handoff-original-${process.pid}.json`);
 const original = runTest(root, originalReport);
 check("original-passe", original.result.status === 0 && original.data && original.data.status === "PASS", {
   status: original.result.status,
-  stdout: original.result.stdout,
-  stderr: original.result.stderr
+  stdout: portableText(original.result.stdout),
+  stderr: portableText(original.result.stderr)
 });
 
 const results = [];
@@ -83,8 +89,8 @@ mutants.forEach((mutant) => {
       status: executed.result.status,
       expected: mutant.expected,
       failures: executed.data ? executed.data.results.filter((entry) => !entry.ok).map((entry) => entry.name) : [],
-      stdout: executed.result.stdout,
-      stderr: executed.result.stderr
+      stdout: portableText(executed.result.stdout, temporary),
+      stderr: portableText(executed.result.stderr, temporary)
     });
     results.push({ id: mutant.id, detected: Boolean(detected) });
   } finally {
