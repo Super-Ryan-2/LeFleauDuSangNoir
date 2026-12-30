@@ -5,12 +5,12 @@
   "tests": 10,
   "passed": 10,
   "failed": 0,
-  "checks": 60,
+  "checks": 62,
   "results": [
     {
       "name": "Le relais plat reste compatible et reçoit les valeurs par défaut explicites",
       "ok": true,
-      "checks": 3
+      "checks": 5
     },
     {
       "name": "Le relais enveloppé conserve progression, PV et fioles sans clé inconnue",
@@ -53,7 +53,7 @@
       "checks": 15
     },
     {
-      "name": "Un ancien relais plat reste accepté par la campagne",
+      "name": "Un ancien relais plat avec clef reste accepté par la campagne",
       "ok": true,
       "checks": 3
     }

@@ -1,0 +1,85 @@
+{
+  "schema": "visual-feedback-countertests-20261230-v1",
+  "mode": "PASS_SOFTWARE_ONLY",
+  "root": ".",
+  "generatedAt": "2026-12-30T18:23:46.056Z",
+  "ok": true,
+  "tests": [
+    {
+      "id": "healthy-control",
+      "ok": true,
+      "expectedStatus": 0,
+      "actualStatus": 0,
+      "detectedBy": "PASS_SOFTWARE_ONLY",
+      "checks": 629
+    },
+    {
+      "id": "black-ground",
+      "ok": true,
+      "expectedStatus": 1,
+      "actualStatus": 1,
+      "detectedBy": "ground-mud: empreinte RGBA: {\"actual\":\"6fc21503d3eca7d059a657ff91c1b9c8d572dcf98e4fa134c4a7d861c40a948e\",\"expected\":\"7f8122d113b145db868a38a29111a277d4d2fcedab37662a9e4fa5fce88a2a9d\"}",
+      "checks": 0
+    },
+    {
+      "id": "decoder-uses-px",
+      "ok": true,
+      "expectedStatus": 1,
+      "actualStatus": 1,
+      "detectedBy": "décodeur RLE exclusif daRawFill, sans px",
+      "checks": 595
+    },
+    {
+      "id": "corrupt-drawing-rle",
+      "ok": true,
+      "expectedStatus": 1,
+      "actualStatus": 1,
+      "detectedBy": "Initialisation du menu impossible: Error: RLE de chapelle invalide : mission1-chapel-drawing-v11\n    at <tmp>/mission-1-30min/js/standalone-helpers.js:1265:15\n    at pixelTexture (<tmp>/mission-1-30min/js/standalone-helpers.js:321:5)\n    at mission1ChapelDigitizedTexture (<tmp>/mission-1-30min/js/standalone-helpers.js:1257:10)\n    at mission1DrawingPixelTexture (<tmp>/mission-1-30min/js/standalone-helpers.js:1281:10)\n    at createProceduralObjectModel (<tmp>/mission-1-30min/js/standalone-app-prefix.js:863:75)\n    at createProceduralTargetModel (<tmp>/mission-1-30min/js/mission-1-system.js:846:18)\n    at createTargetModel (<tmp>/mission-1-30min/js/mission-1-system.js:905:18)\n    at <tmp>/mission-1-30min/js/mission-1-system.js:1171:21\n    at Array.forEach (<anonymous>)\n    at <tmp>/mission-1-30min/js/mission-1-system.js:1170:18; fatal=Impossible de démarrer le prototype WebGL : RLE de chapelle invalide : mission1-chapel-drawing-v11",
+      "checks": 0
+    },
+    {
+      "id": "old-drawing-mesh",
+      "ok": true,
+      "expectedStatus": 1,
+      "actualStatus": 1,
+      "detectedBy": "anciens meshes, chandelier central et calque sombre absents: {\"actual\":[\"mission1-target-drawing-drawing-body\",\"mission1-target-drawing-drawing-body\"],\"expected\":[]}",
+      "checks": 127
+    },
+    {
+      "id": "approach-shade-restored",
+      "ok": true,
+      "expectedStatus": 1,
+      "actualStatus": 1,
+      "detectedBy": "approachShade explicitement null: {\"actual\":\"[object Object]\",\"expected\":null}",
+      "checks": 127
+    },
+    {
+      "id": "old-m1-ground-tint",
+      "ok": true,
+      "expectedStatus": 1,
+      "actualStatus": 1,
+      "detectedBy": "M1 ground: teint de surface: {\"actual\":\"777d8c\",\"expected\":\"d2d0d0\"}",
+      "checks": 127
+    },
+    {
+      "id": "global-m2-white-altered",
+      "ok": true,
+      "expectedStatus": 1,
+      "actualStatus": 1,
+      "detectedBy": "M2: blanc global restauré: {\"actual\":\"#d2d0d0\",\"expected\":\"#ffffff\"}",
+      "checks": 308
+    },
+    {
+      "id": "m2-floor-back-to-white",
+      "ok": true,
+      "expectedStatus": 1,
+      "actualStatus": 1,
+      "detectedBy": "M2 entrance-near: teint walkable: {\"actual\":\"ffffff\",\"expected\":\"d2d0d0\"}",
+      "checks": 308
+    }
+  ],
+  "passed": 9,
+  "total": 9,
+  "failure": null,
+  "limits": "Copies jetables sous Node. Aucun navigateur, WebGL, GPU ou playtest humain."
+}

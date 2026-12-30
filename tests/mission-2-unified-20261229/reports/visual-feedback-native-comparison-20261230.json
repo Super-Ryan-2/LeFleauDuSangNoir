@@ -1,0 +1,213 @@
+{
+  "suite": "mission-1-feedback-native-comparison-20261230",
+  "mode": "SOFTWARE_ONLY",
+  "status": "PASS_SOFTWARE_ONLY",
+  "complete": false,
+  "pngInspectes": 7,
+  "rastersNatifsIdentiques": 6,
+  "sourcesHautesResolutionVerifiees": 1,
+  "comparisons": [
+    {
+      "key": "ground-mud",
+      "path": "docs/da-sources/mission-1-feedback-20261230/sol-proposalB-64x64.svg",
+      "role": "RASTER_NATIF",
+      "width": 64,
+      "height": 64,
+      "fileSha256": "a76211239ba9f5ce8476ee128a76fe9dbc00ffde04b31b54df2c2dbe56a2dae6",
+      "rgbaSha256": "7f8122d113b145db868a38a29111a277d4d2fcedab37662a9e4fa5fce88a2a9d",
+      "regeneratedRgbaSha256": "7f8122d113b145db868a38a29111a277d4d2fcedab37662a9e4fa5fce88a2a9d",
+      "checks": {
+        "dimensions": true,
+        "pixelsExacts": true,
+        "shaFichierManifeste": true,
+        "shaRgbaManifeste": true,
+        "shaRgbaRegénéréManifeste": true,
+        "containerDecodeExact": true,
+        "signatureDimensions": true
+      },
+      "payloadPath": "docs/da-sources/mission-1-feedback-20261230/sol-proposalB-64x64.png",
+      "encoding": "svg-xlink-png-base64",
+      "containerSha256": "446052ed77c3dff26e63d51c35a857755c9c4902d52d832a20341e6f1fce227d",
+      "containerBytes": 2941,
+      "decodedPayloadBytes": 1799,
+      "decodedPayloadSha256": "a76211239ba9f5ce8476ee128a76fe9dbc00ffde04b31b54df2c2dbe56a2dae6"
+    },
+    {
+      "key": "road-cobbles",
+      "path": "docs/da-sources/mission-1-feedback-20261230/road-cobbles-native-64x128.svg",
+      "role": "RASTER_NATIF",
+      "width": 64,
+      "height": 128,
+      "fileSha256": "873397f349d97012b059b96ecbd7934bd161fe187d74af79aa0153afab5cd3ef",
+      "rgbaSha256": "528cccbb603988b10118aed31cfdc5435b545a03e35bfc755cd01ef7baae93ae",
+      "regeneratedRgbaSha256": "528cccbb603988b10118aed31cfdc5435b545a03e35bfc755cd01ef7baae93ae",
+      "checks": {
+        "dimensions": true,
+        "pixelsExacts": true,
+        "shaFichierManifeste": true,
+        "shaRgbaManifeste": true,
+        "shaRgbaRegénéréManifeste": true,
+        "containerDecodeExact": true,
+        "signatureDimensions": true
+      },
+      "payloadPath": "docs/da-sources/mission-1-feedback-20261230/road-cobbles-native-64x128.png",
+      "encoding": "svg-xlink-png-base64",
+      "containerSha256": "ad24ce71f885bc4fe880357cfe93c253dbc474fc9460f220e6426eb627ef4c42",
+      "containerBytes": 6303,
+      "decodedPayloadBytes": 4313,
+      "decodedPayloadSha256": "873397f349d97012b059b96ecbd7934bd161fe187d74af79aa0153afab5cd3ef"
+    },
+    {
+      "key": "mission1-chapel-drawing-v11",
+      "path": "docs/da-sources/mission-1-feedback-20261230/dessin-v11-native-128x96.svg",
+      "role": "RASTER_NATIF",
+      "width": 128,
+      "height": 96,
+      "fileSha256": "0f91c0b151c39b4ec9735732a09dc50a45b91bf9f4dc16ef52d0f9f766f07c36",
+      "rgbaSha256": "23a85b6ad2e5257b31b5a69655e069a9c6e6b489adfeec68eb63f438d6b5ec1c",
+      "regeneratedRgbaSha256": "23a85b6ad2e5257b31b5a69655e069a9c6e6b489adfeec68eb63f438d6b5ec1c",
+      "checks": {
+        "dimensions": true,
+        "pixelsExacts": true,
+        "shaFichierManifeste": true,
+        "shaRgbaManifeste": true,
+        "shaRgbaRegénéréManifeste": true,
+        "containerDecodeExact": true,
+        "signatureDimensions": true
+      },
+      "payloadPath": "docs/da-sources/mission-1-feedback-20261230/dessin-v11-native-128x96.png",
+      "encoding": "svg-xlink-png-base64",
+      "containerSha256": "5e99e3d3d97d6e0d95d70f05f7afaae4a3d974e0526a92e3cde7ec222c118162",
+      "containerBytes": 12177,
+      "decodedPayloadBytes": 8720,
+      "decodedPayloadSha256": "0f91c0b151c39b4ec9735732a09dc50a45b91bf9f4dc16ef52d0f9f766f07c36"
+    },
+    {
+      "key": "mission1-chapel-fresco-a",
+      "path": "docs/da-sources/mission-1-feedback-20261230/fresque-a-native-128x112.svg",
+      "role": "RASTER_NATIF",
+      "width": 128,
+      "height": 112,
+      "fileSha256": "9f14a99ddfe17eb8ab39ea25e67d9d3d08e1004987dae217f27c41f126286783",
+      "rgbaSha256": "4bfb29fa255347889413ecb9dd08f1a5d1419227bb218b5da1046910bdd5d6ea",
+      "regeneratedRgbaSha256": "4bfb29fa255347889413ecb9dd08f1a5d1419227bb218b5da1046910bdd5d6ea",
+      "checks": {
+        "dimensions": true,
+        "pixelsExacts": true,
+        "shaFichierManifeste": true,
+        "shaRgbaManifeste": true,
+        "shaRgbaRegénéréManifeste": true,
+        "containerDecodeExact": true,
+        "signatureDimensions": true
+      },
+      "payloadPath": "docs/da-sources/mission-1-feedback-20261230/fresque-a-native-128x112.png",
+      "encoding": "svg-xlink-png-base64",
+      "containerSha256": "074af170b25977ce126bfb9b08962d8572bd6cd5866706eef4bf5af52f3cce70",
+      "containerBytes": 14888,
+      "decodedPayloadBytes": 10751,
+      "decodedPayloadSha256": "9f14a99ddfe17eb8ab39ea25e67d9d3d08e1004987dae217f27c41f126286783"
+    },
+    {
+      "key": "m2-stone-floor",
+      "path": "docs/da-sources/mission-1-feedback-20261230/m2-stone-floor-native-64x64.svg",
+      "role": "RASTER_NATIF",
+      "width": 64,
+      "height": 64,
+      "fileSha256": "4ee2930bddb6a1538533a29f01098c71c3900b5e0a3534ed252fcd8bf84d5bed",
+      "rgbaSha256": "7f8122d113b145db868a38a29111a277d4d2fcedab37662a9e4fa5fce88a2a9d",
+      "regeneratedRgbaSha256": "7f8122d113b145db868a38a29111a277d4d2fcedab37662a9e4fa5fce88a2a9d",
+      "checks": {
+        "dimensions": true,
+        "pixelsExacts": true,
+        "shaFichierManifeste": true,
+        "shaRgbaManifeste": true,
+        "shaRgbaRegénéréManifeste": true,
+        "containerDecodeExact": true,
+        "signatureDimensions": true
+      },
+      "payloadPath": "docs/da-sources/mission-1-feedback-20261230/m2-stone-floor-native-64x64.png",
+      "encoding": "svg-xlink-png-base64",
+      "containerSha256": "0416870502c7e0025107bcab554ce19c1c8bbe75242c4524f3e9db532aee31ff",
+      "containerBytes": 3017,
+      "decodedPayloadBytes": 1849,
+      "decodedPayloadSha256": "4ee2930bddb6a1538533a29f01098c71c3900b5e0a3534ed252fcd8bf84d5bed"
+    },
+    {
+      "key": "m2-wood-floor",
+      "path": "docs/da-sources/mission-1-feedback-20261230/m2-wood-floor-native-64x64.svg",
+      "role": "RASTER_NATIF",
+      "width": 64,
+      "height": 64,
+      "fileSha256": "560a5ed6384d0074d8675383520a2d0ebbff0d1d8fa9d37419778af9c6551ec7",
+      "rgbaSha256": "e36f1eeab36f3b1804a0581612a194e3ce4875b7b3a57641f1c9f134ddb11de9",
+      "regeneratedRgbaSha256": "e36f1eeab36f3b1804a0581612a194e3ce4875b7b3a57641f1c9f134ddb11de9",
+      "checks": {
+        "dimensions": true,
+        "pixelsExacts": true,
+        "shaFichierManifeste": true,
+        "shaRgbaManifeste": true,
+        "shaRgbaRegénéréManifeste": true,
+        "containerDecodeExact": true,
+        "signatureDimensions": true
+      },
+      "payloadPath": "docs/da-sources/mission-1-feedback-20261230/m2-wood-floor-native-64x64.png",
+      "encoding": "svg-xlink-png-base64",
+      "containerSha256": "4a92680dec0a7570e7d36f9e51e80fe560ba453c6df282a1ba850a51aaf3a121",
+      "containerBytes": 3036,
+      "decodedPayloadBytes": 1865,
+      "decodedPayloadSha256": "560a5ed6384d0074d8675383520a2d0ebbff0d1d8fa9d37419778af9c6551ec7"
+    },
+    {
+      "key": "mission1-chapel-drawing-v11-source",
+      "path": "docs/da-sources/mission-1-feedback-20261230/dessin-propre-source-retouchee-v11.svg",
+      "role": "SOURCE_HAUTE_RESOLUTION_HORS_RASTER_RUNTIME",
+      "width": 1024,
+      "height": 768,
+      "fileSha256": "0e62b2364f3c7f99391ddb68456aa8d2f839b534079a6807bc50be42ca25970c",
+      "checks": {
+        "shaSourceManifeste": true,
+        "dimensionsSource": true,
+        "distinctDuRasterNative": true,
+        "containerDecodeExact": true,
+        "signatureDimensions": true
+      },
+      "payloadPath": "docs/da-sources/mission-1-feedback-20261230/dessin-propre-source-retouchee-v11.png",
+      "encoding": "svg-xlink-png-base64",
+      "containerSha256": "06d71708cec86967db93add6d2eb9cbcb90a4db2a3e697b9269d2964a35b2864",
+      "containerBytes": 1507656,
+      "decodedPayloadBytes": 1130320,
+      "decodedPayloadSha256": "0e62b2364f3c7f99391ddb68456aa8d2f839b534079a6807bc50be42ca25970c"
+    }
+  ],
+  "failures": [],
+  "sheet": "Planche logicielle régénérée depuis les opérations fillRect réelles et inspectée séparément.",
+  "limits": [
+    "Les sept wrappers SVG ont été décodés et leurs octets PNG sont identiques aux originaux. Les dimensions et signatures PNG sont vérifiées.",
+    "Six rasters natifs sont comparés octet par octet en RGBA aux fonctions réelles.",
+    "Le septième PNG est la source 1024x768 du dessin ; il est vérifié par SHA-256 et dimensions, sans être confondu avec le raster natif 128x96.",
+    "Aucun rendu WebGL, GPU, navigateur, écoute ou playtest humain.",
+    "Validation artistique par Ryan requise.",
+    "Les empreintes des PNG décodés ne sont pas les empreintes des wrappers SVG. SHA256SUMS.txt couvre ces derniers."
+  ],
+  "inspection": {
+    "mode": "INSPECTION_LOGICIELLE_SANS_WEBGL",
+    "sheetReviewed": true,
+    "reviewedBy": "Vibe",
+    "findings": [
+      "Le dessin natif représente deux silhouettes devant une cloche fendue, avec un modelé et une ombre au sol plus lisibles que dans l’ancien dessin.",
+      "La fresque conserve les deux personnages canoniques, ses fissures et sa bordure, avec une palette plus lisible.",
+      "Les rasters marchables mesurés ne contiennent aucun pixel noir pur ; leur rendu sous éclairage reste à tester.",
+      "Les joints noirs visibles sur le bois non marchable sont hors du périmètre des surfaces marchables."
+    ],
+    "artisticApproval": "EN_ATTENTE_RYAN"
+  },
+  "svgContainersVerifies": 7,
+  "containerConversion": {
+    "status": "PASS_SOFTWARE_ONLY",
+    "encoding": "svg-xlink-png-base64",
+    "decodedPayloadsIdentical": true,
+    "totalPngBytes": 1159617,
+    "totalSvgBytes": 1550018,
+    "note": "Les chemins path désignent les wrappers SVG texte. fileSha256 et decodedPayloadSha256 portent sur les octets PNG décodés. containerSha256 porte sur le fichier SVG texte."
+  }
+}

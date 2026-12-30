@@ -7,7 +7,7 @@
   "tests": 12,
   "passed": 12,
   "failed": 0,
-  "checks": 1464,
+  "checks": 1285,
   "limits": [
     "Codes M1/M2 et THREE r128 réels; DOM, canvas 2D, WebGLRenderer, horloge, capture du pointeur et Web Audio simulés.",
     "Des fixtures placent certains états et positions de départ; les interactions, déplacements M2, attaques, dialogues, transitions et événements testés passent par le vrai menu et les vrais runtimes.",
@@ -16,9 +16,9 @@
   ],
   "results": [
     {
-      "name": "Relais M1 réel, clef instantanée, sortie et transition avec PV et fioles conservés",
+      "name": "Relais M1 réel, suppression de la clef, fondu du rite et transition directe",
       "ok": true,
-      "checks": 228
+      "checks": 48
     },
     {
       "name": "Archives réelles, extraits limités, Elianor et descente sans double hauteur",
@@ -48,7 +48,7 @@
     {
       "name": "Route relique, rite, récompense, double saut, Elianor finale et fin M2",
       "ok": true,
-      "checks": 410
+      "checks": 411
     },
     {
       "name": "Chute dans le vide, checkpoint et progression conservés sans mort supplémentaire",

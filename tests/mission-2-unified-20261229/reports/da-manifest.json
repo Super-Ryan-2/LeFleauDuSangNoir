@@ -3,10 +3,10 @@
   "status": "PASS_SOFTWARE_ONLY",
   "manifestStatus": "BLOCKED_PENDING_RYAN_FOR_ACTOR_AND_CHOEUR_DECLARATIONS",
   "complete": false,
-  "checks": 10551,
-  "manifestVersion": "1.6.0",
-  "visualRevision": "2026-12-29-M2-PROVISOIRE",
-  "sourceSha256": "2da2cf629ac0e185b0de348203b5aba57da71a71bf50cd865a52443c462bc383",
+  "checks": 30483,
+  "manifestVersion": "1.7.0",
+  "visualRevision": "2026-12-30-M1-FEEDBACK",
+  "sourceSha256": "1e323bc97ad4e99415f2ecc82583fad0baaeb568c563ea0665e36d72fa8b5e63",
   "declaredAssets": [
     "mission-2-surfaces",
     "mission-2-fire",
@@ -18,8 +18,8 @@
     "mission-2-actors",
     "mission-2-choeur-ecorche"
   ],
-  "texturesInstantiated": 77,
-  "pixelOperations": 5002,
+  "texturesInstantiated": 79,
+  "pixelOperations": 13198,
   "operationColors": [
     "#000000",
     "#11141b",
@@ -27,12 +27,16 @@
     "#1c1d25",
     "#293039",
     "#302822",
+    "#303741",
     "#383d46",
+    "#44382e",
+    "#454c52",
     "#565c60",
     "#58483a",
     "#6f5040",
     "#747875",
     "#7e2d18",
+    "#886a58",
     "#afafb5",
     "#c84c1d",
     "#d3bdae",
@@ -40,10 +44,10 @@
     "#ffe0a0"
   ],
   "geometry": {
-    "meshes": 184,
+    "meshes": 182,
     "sprites": 136,
     "floors": 32,
-    "walls": 49
+    "walls": 51
   },
   "zones": [
     {

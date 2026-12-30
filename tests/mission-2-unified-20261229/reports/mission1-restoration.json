@@ -1,32 +1,36 @@
 {
   "status": "PASS_SOFTWARE_ONLY",
   "root": ".",
-  "tests": 74,
-  "passed": 74,
+  "tests": 73,
+  "passed": 73,
   "failed": 0,
   "checks": [
     {
-      "name": "exit-zone-present",
-      "ok": true,
-      "details": [
-        "village",
-        "house1",
-        "house2",
-        "house3",
-        "chapel",
-        "millPath",
-        "millExterior",
-        "millInterior",
-        "arena",
-        "exit"
-      ]
-    },
-    {
-      "name": "zone-count-preserved-plus-exit",
+      "name": "nine-zones-without-obsolete-exit",
       "ok": true,
       "details": {
-        "actual": 10,
-        "expected": 10
+        "actual": [
+          "village",
+          "house1",
+          "house2",
+          "house3",
+          "chapel",
+          "millPath",
+          "millExterior",
+          "millInterior",
+          "arena"
+        ],
+        "expected": [
+          "village",
+          "house1",
+          "house2",
+          "house3",
+          "chapel",
+          "millPath",
+          "millExterior",
+          "millInterior",
+          "arena"
+        ]
       }
     },
     {
@@ -35,51 +39,54 @@
       "details": null
     },
     {
-      "name": "core-target-wax-key",
+      "name": "core-target-mill-path-return",
       "ok": true,
       "details": null
     },
     {
-      "name": "core-target-exit-path",
+      "name": "core-target-mill-exterior-return",
       "ok": true,
       "details": null
     },
     {
-      "name": "core-target-exit-finish",
+      "name": "core-target-mill-return",
       "ok": true,
       "details": null
     },
     {
-      "name": "canonical-ending-pages",
+      "name": "core-target-arena-return",
       "ok": true,
-      "details": {
-        "actual": [
-          "Il est venu avant la cloche.",
-          "Alors il était déjà ici.",
-          "dans une flaque, le reflet du joueur semble brièvement porter des yeux rouges. Cut sec."
-        ],
-        "expected": [
-          "Il est venu avant la cloche.",
-          "Alors il était déjà ici.",
-          "dans une flaque, le reflet du joueur semble brièvement porter des yeux rouges. Cut sec."
-        ]
-      }
+      "details": null
     },
     {
-      "name": "canonical-ending-title",
+      "name": "obsolete-core-target-absent-wax-key",
       "ok": true,
-      "details": {
-        "actual": "Dernière image",
-        "expected": "Dernière image"
-      }
+      "details": null
     },
     {
-      "name": "no-new-exterior-exit-barriers",
+      "name": "obsolete-core-target-absent-exit-path",
       "ok": true,
-      "details": {
-        "actual": [],
-        "expected": []
-      }
+      "details": null
+    },
+    {
+      "name": "obsolete-core-target-absent-exit-finish",
+      "ok": true,
+      "details": null
+    },
+    {
+      "name": "obsolete-target-absent-wax-key",
+      "ok": true,
+      "details": null
+    },
+    {
+      "name": "obsolete-target-absent-exit-path",
+      "ok": true,
+      "details": null
+    },
+    {
+      "name": "obsolete-target-absent-exit-finish",
+      "ok": true,
+      "details": null
     },
     {
       "name": "no-invented-miller-service-page",
@@ -87,6 +94,106 @@
       "details": {
         "actual": 2,
         "expected": 2
+      }
+    },
+    {
+      "name": "four-return-transitions",
+      "ok": true,
+      "details": {
+        "actual": 4,
+        "expected": 4
+      }
+    },
+    {
+      "name": "return-transitions-preserve-checkpoint",
+      "ok": true,
+      "details": [
+        {
+          "id": "mill-path-return",
+          "to": "village",
+          "spawn": {
+            "x": 6.2,
+            "z": -26,
+            "yaw": 3.141592653589793
+          },
+          "preserveCheckpoint": true,
+          "automatic": true
+        },
+        {
+          "id": "mill-exterior-return",
+          "to": "millPath",
+          "spawn": {
+            "x": 40,
+            "z": -142,
+            "yaw": 3.141592653589793
+          },
+          "preserveCheckpoint": true,
+          "automatic": true
+        },
+        {
+          "id": "mill-return",
+          "to": "millExterior",
+          "spawn": {
+            "x": 89,
+            "z": -5.2,
+            "yaw": 1.5707963267948966
+          },
+          "preserveCheckpoint": true,
+          "automatic": false
+        },
+        {
+          "id": "arena-return",
+          "to": "millInterior",
+          "spawn": {
+            "x": 120,
+            "z": -12.5,
+            "yaw": 3.141592653589793
+          },
+          "preserveCheckpoint": true,
+          "automatic": false
+        }
+      ]
+    },
+    {
+      "name": "return-destinations",
+      "ok": true,
+      "details": {
+        "actual": [
+          [
+            "mill-path-return",
+            "village"
+          ],
+          [
+            "mill-exterior-return",
+            "millPath"
+          ],
+          [
+            "mill-return",
+            "millExterior"
+          ],
+          [
+            "arena-return",
+            "millInterior"
+          ]
+        ],
+        "expected": [
+          [
+            "mill-path-return",
+            "village"
+          ],
+          [
+            "mill-exterior-return",
+            "millPath"
+          ],
+          [
+            "mill-return",
+            "millExterior"
+          ],
+          [
+            "arena-return",
+            "millInterior"
+          ]
+        ]
       }
     },
     {
@@ -125,15 +232,45 @@
       }
     },
     {
-      "name": "wax-key-interaction",
+      "name": "chapel-has-no-candle-obstacle",
       "ok": true,
       "details": {
-        "actual": "wax-key",
-        "expected": "wax-key"
+        "actual": false,
+        "expected": false
       }
     },
     {
-      "name": "wax-key-flag",
+      "name": "chapel-chandelier-meshes-removed",
+      "ok": true,
+      "details": [
+        "mission1-chapel-altar-0-altar-candle-0",
+        "mission1-chapel-altar-0-altar-candle-1",
+        "mission1-zone-chapel-interior-candle-bracket-chapel--1-0",
+        "mission1-zone-chapel-interior-wall-candle-chapel--1-0",
+        "mission1-zone-chapel-interior-candle-bracket-chapel--1-1",
+        "mission1-zone-chapel-interior-wall-candle-chapel--1-1",
+        "mission1-zone-chapel-interior-candle-bracket-chapel-1-0",
+        "mission1-zone-chapel-interior-wall-candle-chapel-1-0",
+        "mission1-zone-chapel-interior-candle-bracket-chapel-1-1",
+        "mission1-zone-chapel-interior-wall-candle-chapel-1-1"
+      ]
+    },
+    {
+      "name": "chapel-altar-candles-preserved",
+      "ok": true,
+      "details": [
+        "mission1-chapel-altar-0-altar-flame-outer-0",
+        "mission1-chapel-altar-0-altar-flame-inner-0",
+        "mission1-chapel-altar-0-altar-flame-outer-1",
+        "mission1-chapel-altar-0-altar-flame-inner-1",
+        "mission1-zone-chapel-interior-wall-flame-chapel--1-0",
+        "mission1-zone-chapel-interior-wall-flame-chapel--1-1",
+        "mission1-zone-chapel-interior-wall-flame-chapel-1-0",
+        "mission1-zone-chapel-interior-wall-flame-chapel-1-1"
+      ]
+    },
+    {
+      "name": "chapel-drawing-target-preserved",
       "ok": true,
       "details": {
         "actual": true,
@@ -141,32 +278,11 @@
       }
     },
     {
-      "name": "wax-key-no-invented-dialogue",
+      "name": "chapel-fresco-target-preserved",
       "ok": true,
       "details": {
-        "actual": 0,
-        "expected": 0
-      }
-    },
-    {
-      "name": "wax-key-checkpoint",
-      "ok": true,
-      "details": {
-        "actual": "clef-cire",
-        "expected": "clef-cire"
-      }
-    },
-    {
-      "name": "wax-key-physical-prop",
-      "ok": true,
-      "details": null
-    },
-    {
-      "name": "wax-key-hidden-after-pickup",
-      "ok": true,
-      "details": {
-        "actual": false,
-        "expected": false
+        "actual": true,
+        "expected": true
       }
     },
     {
@@ -386,6 +502,22 @@
       }
     },
     {
+      "name": "rite-pages-canonical",
+      "ok": true,
+      "details": {
+        "actual": [
+          "Que le sang ouvre la voie.",
+          "[ les flammes noires reculent et le puits se calme. Tu crois avoir accompli une purification ]",
+          "Pas de cendre et vie maximale portée à 125. Le rituel est terminé."
+        ],
+        "expected": [
+          "Que le sang ouvre la voie.",
+          "[ les flammes noires reculent et le puits se calme. Tu crois avoir accompli une purification ]",
+          "Pas de cendre et vie maximale portée à 125. Le rituel est terminé."
+        ]
+      }
+    },
+    {
       "name": "rite-done",
       "ok": true,
       "details": {
@@ -427,82 +559,9 @@
       "details": null
     },
     {
-      "name": "hole-fall-returns-to-start",
+      "name": "no-obsolete-ending-flag",
       "ok": true,
-      "details": {
-        "actual": 18,
-        "expected": 18
-      }
-    },
-    {
-      "name": "hole-fall-count",
-      "ok": true,
-      "details": {
-        "actual": 1,
-        "expected": 1
-      }
-    },
-    {
-      "name": "hole-crossed-flag",
-      "ok": true,
-      "details": {
-        "actual": true,
-        "expected": true
-      }
-    },
-    {
-      "name": "flames-return-to-start",
-      "ok": true,
-      "details": {
-        "actual": 18,
-        "expected": 18
-      }
-    },
-    {
-      "name": "flame-crossed-with-dash",
-      "ok": true,
-      "details": {
-        "actual": true,
-        "expected": true
-      }
-    },
-    {
-      "name": "dash-crosses-flames",
-      "ok": true,
-      "details": {
-        "x": 200,
-        "y": 1.6,
-        "z": -16.363636363636353
-      }
-    },
-    {
-      "name": "ending-dialogue-id",
-      "ok": true,
-      "details": {
-        "actual": "ending",
-        "expected": "ending"
-      }
-    },
-    {
-      "name": "ending-has-no-meta-page",
-      "ok": true,
-      "details": {
-        "actual": 3,
-        "expected": 3
-      }
-    },
-    {
-      "name": "ending-seen",
-      "ok": true,
-      "details": {
-        "actual": true,
-        "expected": true
-      }
-    },
-    {
-      "name": "complete-only-after-ending",
-      "ok": true,
-      "details": null
+      "details": {}
     },
     {
       "name": "handoff-version",
@@ -521,7 +580,12 @@
       }
     },
     {
-      "name": "handoff-key",
+      "name": "handoff-without-key",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "name": "handoff-gate-open",
       "ok": true,
       "details": {
         "actual": true,
@@ -609,6 +673,11 @@
     },
     {
       "name": "set-active-hides-other-zones",
+      "ok": true,
+      "details": null
+    },
+    {
+      "name": "no-obsolete-key-or-exit-code",
       "ok": true,
       "details": null
     },

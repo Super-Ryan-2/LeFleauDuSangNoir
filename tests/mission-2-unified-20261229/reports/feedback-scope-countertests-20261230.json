@@ -1,0 +1,124 @@
+{
+  "schema": "feedback-scope-countertests-20261230-v1",
+  "mode": "PASS_SOFTWARE_ONLY",
+  "root": ".",
+  "generatedAt": "2026-12-30T18:23:55.613Z",
+  "ok": true,
+  "tests": [
+    {
+      "id": "healthy-control",
+      "ok": true,
+      "expectedStatus": 0,
+      "executions": [
+        {
+          "kind": "color",
+          "status": 0,
+          "reportStatus": "PASS_SOFTWARE_ONLY",
+          "detectedBy": "PASS_SOFTWARE_ONLY"
+        },
+        {
+          "kind": "da",
+          "status": 0,
+          "reportStatus": "PASS_SOFTWARE_ONLY",
+          "detectedBy": "PASS_SOFTWARE_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "dynamic-forbidden-pixel",
+      "ok": true,
+      "expectedStatus": 1,
+      "executions": [
+        {
+          "kind": "da",
+          "status": 1,
+          "reportStatus": "NO_REPORT_ON_THROW",
+          "detectedBy": "Couleur de pixel hors palettes surface/feu"
+        }
+      ]
+    },
+    {
+      "id": "white-moved-to-pixel",
+      "ok": true,
+      "expectedStatus": 1,
+      "executions": [
+        {
+          "kind": "color",
+          "status": 1,
+          "reportStatus": "FAIL",
+          "detectedBy": "Lignes de couleur ajoutées non autorisées"
+        }
+      ]
+    },
+    {
+      "id": "helper-change-outside-blocks",
+      "ok": true,
+      "expectedStatus": 1,
+      "executions": [
+        {
+          "kind": "color",
+          "status": 1,
+          "reportStatus": "FAIL",
+          "detectedBy": "standalone-helpers.js diffère hors"
+        }
+      ]
+    },
+    {
+      "id": "stale-m2-source-sha",
+      "ok": true,
+      "expectedStatus": 1,
+      "executions": [
+        {
+          "kind": "da",
+          "status": 1,
+          "reportStatus": "NO_REPORT_ON_THROW",
+          "detectedBy": "SHA-256 de la source candidate"
+        }
+      ]
+    },
+    {
+      "id": "embedded-manifest-desynchronized",
+      "ok": true,
+      "expectedStatus": 1,
+      "executions": [
+        {
+          "kind": "da",
+          "status": 1,
+          "reportStatus": "NO_REPORT_ON_THROW",
+          "detectedBy": "Le manifeste hors mission1Candidate doit égaler DA_MANIFEST"
+        }
+      ]
+    },
+    {
+      "id": "blocked-declaration-enabled",
+      "ok": true,
+      "expectedStatus": 1,
+      "executions": [
+        {
+          "kind": "da",
+          "status": 1,
+          "reportStatus": "NO_REPORT_ON_THROW",
+          "detectedBy": "Une déclaration bloquée ne doit pas être activée: mission-2-actors"
+        }
+      ]
+    },
+    {
+      "id": "false-artistic-approval",
+      "ok": true,
+      "expectedStatus": 1,
+      "executions": [
+        {
+          "kind": "da",
+          "status": 1,
+          "reportStatus": "NO_REPORT_ON_THROW",
+          "detectedBy": "Approbation non fondée"
+        }
+      ]
+    }
+  ],
+  "passed": 8,
+  "total": 8,
+  "failure": null,
+  "baselineProvided": true,
+  "limits": "Copies jetables sous Node avec baseline externe pour le diff de couleurs. Aucun navigateur, WebGL, GPU ou playtest humain."
+}

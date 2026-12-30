@@ -52,7 +52,7 @@
       "detected": true
     },
     {
-      "name": "checkpoint-clef-supprime",
+      "name": "fondu-rite-m1-supprime",
       "expectedTest": "Relais M1 réel",
       "controlPassed": true,
       "detected": true
@@ -82,9 +82,9 @@
       "ok": true,
       "exitCode": 0,
       "reportStatus": "PASS",
-      "checks": 228,
+      "checks": 48,
       "failures": [],
-      "stderr": "(node:22847) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      "stderr": ""
     },
     {
       "name": "audio-m2-instancie-pendant-m1: mutant détecté par le test attendu",
@@ -94,9 +94,9 @@
       "reportStatus": "FAIL",
       "checks": 2,
       "failures": [
-        "Relais M1 réel, clef instantanée, sortie et transition avec PV et fioles conservés"
+        "Relais M1 réel, suppression de la clef, fondu du rite et transition directe"
       ],
-      "stderr": "(node:22855) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      "stderr": ""
     },
     {
       "name": "double-degat-m2-dans-le-menu: témoin non muté",
@@ -105,7 +105,7 @@
       "reportStatus": "PASS",
       "checks": 67,
       "failures": [],
-      "stderr": "(node:22863) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      "stderr": ""
     },
     {
       "name": "double-degat-m2-dans-le-menu: mutant détecté par le test attendu",
@@ -117,7 +117,7 @@
       "failures": [
         "Attaques menu, résonateur, dégâts autoritaires, mort et respawn"
       ],
-      "stderr": "(node:22871) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      "stderr": ""
     },
     {
       "name": "retour-aux-choix-supprime: témoin non muté",
@@ -126,7 +126,7 @@
       "reportStatus": "PASS",
       "checks": 78,
       "failures": [],
-      "stderr": "(node:22879) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      "stderr": ""
     },
     {
       "name": "retour-aux-choix-supprime: mutant détecté par le test attendu",
@@ -138,7 +138,7 @@
       "failures": [
         "Choix Elianor visibles, répétables, annulables et retour aux choix"
       ],
-      "stderr": "(node:22887) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      "stderr": ""
     },
     {
       "name": "analogique-ignore: témoin non muté",
@@ -147,7 +147,7 @@
       "reportStatus": "PASS",
       "checks": 9,
       "failures": [],
-      "stderr": "(node:22895) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      "stderr": ""
     },
     {
       "name": "analogique-ignore: mutant détecté par le test attendu",
@@ -159,7 +159,7 @@
       "failures": [
         "Analogique diagonal normalisé et multiplicateur de vitesse dev transmis"
       ],
-      "stderr": "(node:22903) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      "stderr": ""
     },
     {
       "name": "multiplicateur-dev-ignore: témoin non muté",
@@ -168,7 +168,7 @@
       "reportStatus": "PASS",
       "checks": 9,
       "failures": [],
-      "stderr": "(node:22911) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      "stderr": ""
     },
     {
       "name": "multiplicateur-dev-ignore: mutant détecté par le test attendu",
@@ -180,7 +180,7 @@
       "failures": [
         "Analogique diagonal normalisé et multiplicateur de vitesse dev transmis"
       ],
-      "stderr": "(node:22919) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      "stderr": ""
     },
     {
       "name": "pas-audio-duplique: témoin non muté",
@@ -189,7 +189,7 @@
       "reportStatus": "PASS",
       "checks": 42,
       "failures": [],
-      "stderr": "(node:22927) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      "stderr": ""
     },
     {
       "name": "pas-audio-duplique: mutant détecté par le test attendu",
@@ -201,7 +201,7 @@
       "failures": [
         "Audio M2 paresseux et relais sans pas, épée, hurt ou impact dupliqué"
       ],
-      "stderr": "(node:22935) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      "stderr": ""
     },
     {
       "name": "epee-audio-dupliquee: témoin non muté",
@@ -210,7 +210,7 @@
       "reportStatus": "PASS",
       "checks": 42,
       "failures": [],
-      "stderr": "(node:22943) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      "stderr": ""
     },
     {
       "name": "epee-audio-dupliquee: mutant détecté par le test attendu",
@@ -222,28 +222,28 @@
       "failures": [
         "Audio M2 paresseux et relais sans pas, épée, hurt ou impact dupliqué"
       ],
-      "stderr": "(node:22951) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      "stderr": ""
     },
     {
-      "name": "checkpoint-clef-supprime: témoin non muté",
+      "name": "fondu-rite-m1-supprime: témoin non muté",
       "ok": true,
       "exitCode": 0,
       "reportStatus": "PASS",
-      "checks": 228,
+      "checks": 48,
       "failures": [],
-      "stderr": "(node:22959) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      "stderr": ""
     },
     {
-      "name": "checkpoint-clef-supprime: mutant détecté par le test attendu",
+      "name": "fondu-rite-m1-supprime: mutant détecté par le test attendu",
       "ok": true,
       "expectedTest": "Relais M1 réel",
       "exitCode": 1,
       "reportStatus": "FAIL",
-      "checks": 12,
+      "checks": 32,
       "failures": [
-        "Relais M1 réel, clef instantanée, sortie et transition avec PV et fioles conservés"
+        "Relais M1 réel, suppression de la clef, fondu du rite et transition directe"
       ],
-      "stderr": "(node:22967) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      "stderr": ""
     },
     {
       "name": "lettre-absente-recomptee-dans-le-hud: témoin non muté",
@@ -252,7 +252,7 @@
       "reportStatus": "PASS",
       "checks": 15,
       "failures": [],
-      "stderr": "(node:22975) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      "stderr": ""
     },
     {
       "name": "lettre-absente-recomptee-dans-le-hud: mutant détecté par le test attendu",
@@ -264,7 +264,7 @@
       "failures": [
         "Objectifs facultatifs comptés sans inventer la lettre absente"
       ],
-      "stderr": "(node:22983) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      "stderr": ""
     },
     {
       "name": "redemarrage-apres-continuer-casse: témoin non muté",
@@ -273,7 +273,7 @@
       "reportStatus": "PASS",
       "checks": 27,
       "failures": [],
-      "stderr": "(node:22991) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      "stderr": ""
     },
     {
       "name": "redemarrage-apres-continuer-casse: mutant détecté par le test attendu",
@@ -285,7 +285,7 @@
       "failures": [
         "Continuer puis redémarrer sur place et après rechargement"
       ],
-      "stderr": "(node:22999) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      "stderr": ""
     },
     {
       "name": "f3-zero-pv-ne-declenche-pas-la-mort: témoin non muté",
@@ -294,7 +294,7 @@
       "reportStatus": "PASS",
       "checks": 20,
       "failures": [],
-      "stderr": "(node:23007) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      "stderr": ""
     },
     {
       "name": "f3-zero-pv-ne-declenche-pas-la-mort: mutant détecté par le test attendu",
@@ -306,7 +306,7 @@
       "failures": [
         "F3 zéro PV en mission 2, blackout et respawn unique"
       ],
-      "stderr": "(node:23015) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+      "stderr": ""
     }
   ],
   "limits": [
