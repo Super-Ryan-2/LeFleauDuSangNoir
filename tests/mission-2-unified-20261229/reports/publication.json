@@ -1,0 +1,102 @@
+{
+  "schema": "gallia.mission-2.publication.v1",
+  "status": "PASS_PARTIAL_SOFTWARE_ONLY",
+  "complete": false,
+  "checkedAt": "2026-12-30T00:04:18.836Z",
+  "baseline": {
+    "sha": "53d46a1a1045efd105de4260455bc866912e3cc1",
+    "url": "https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/53d46a1a1045efd105de4260455bc866912e3cc1"
+  },
+  "codeHead": {
+    "sha": "57b579326e800f7f1d62e4bab0a5d49217f4f2e9",
+    "url": "https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/57b579326e800f7f1d62e4bab0a5d49217f4f2e9"
+  },
+  "commits": [
+    {
+      "sha": "4a65bd4789f4ee6edd4ff33f2b70b16d85df83f8",
+      "url": "https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/4a65bd4789f4ee6edd4ff33f2b70b16d85df83f8",
+      "message": "Synchronise les helpers de la campagne unifiée",
+      "files": 1
+    },
+    {
+      "sha": "24a2896e5b32213f72c48d8b2600d52d2bff8921",
+      "url": "https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/24a2896e5b32213f72c48d8b2600d52d2bff8921",
+      "message": "Ajoute le runtime jouable de la mission 2",
+      "files": 6
+    },
+    {
+      "sha": "490116ba0f6c57939c1aef06634a880bd20cef59",
+      "url": "https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/490116ba0f6c57939c1aef06634a880bd20cef59",
+      "message": "Unifie les missions 1 et 2 dans Three.js",
+      "files": 7
+    },
+    {
+      "sha": "57b579326e800f7f1d62e4bab0a5d49217f4f2e9",
+      "url": "https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/57b579326e800f7f1d62e4bab0a5d49217f4f2e9",
+      "message": "Ajoute les tests et documente la campagne unifiée",
+      "files": 47
+    }
+  ],
+  "remoteVerification": {
+    "headMatchedCodeHead": true,
+    "expectedPaths": 61,
+    "actualPaths": 61,
+    "missingPaths": [],
+    "unexpectedPaths": [],
+    "duplicatedPaths": [],
+    "candidateBlobsMatched": 61,
+    "candidateBlobsTotal": 61,
+    "blobAlgorithm": "SHA-1 de l’en-tête Git 'blob <taille>\\0' suivi du contenu, comparé au champ sha renvoyé par github_app.get_file_contents sur les répertoires au commit final.",
+    "wavBlobsMatched": 5,
+    "wavBlobsTotal": 5,
+    "htmlBlobIdentical": true,
+    "htmlBlobSha": "95ad43224dedb6bde2032611be8aef2277ae7372"
+  },
+  "pages": {
+    "root": {
+      "url": "https://super-ryan-2.github.io/LeFleauDuSangNoir/LeFleauDuSangNoir.html",
+      "canOpen": true,
+      "title": "Le Fléau du Sang Noir : Missions 1 et 2",
+      "date": "2026-12-30T00:02:35",
+      "extractedLength": 2241
+    },
+    "alias": {
+      "url": "https://super-ryan-2.github.io/LeFleauDuSangNoir/LeFleauDuSangNoir-Mission1-30min.html",
+      "canOpen": true,
+      "title": "Le Fléau du Sang Noir : Missions 1 et 2",
+      "date": "2026-12-30T00:02:35",
+      "extractedLength": 2241
+    },
+    "extractedHtmlIdentical": true,
+    "extractedMarkers": {
+      "PROGRESSION 0/11": true,
+      "SECONDAIRES 0/7": true,
+      "Maj dash après le rite": true,
+      "MODE DÉVELOPPEMENT · F3": true
+    },
+    "css": {
+      "url": "https://super-ryan-2.github.io/LeFleauDuSangNoir/mission-1-30min/css/menu-prologue-style.css",
+      "canOpen": true,
+      "normalizedExact": true,
+      "rawExact": false,
+      "difference": "Un caractère d’espacement final en plus dans la sortie de l’outil ; égalité après normalisation CRLF et suppression des espaces de fin."
+    },
+    "javascriptServedCompared": 0,
+    "assetsServedCompared": 0,
+    "runtimeDeploymentProven": false,
+    "refusedJavaScriptUrls": [
+      "https://super-ryan-2.github.io/LeFleauDuSangNoir/mission-1-30min/js/menu-prologue-init.js",
+      "https://super-ryan-2.github.io/LeFleauDuSangNoir/mission-2-40min/js/mission-2-campaign.js",
+      "https://super-ryan-2.github.io/LeFleauDuSangNoir/mission-2-40min/js/mission-2-runtime.js",
+      "https://super-ryan-2.github.io/LeFleauDuSangNoir/mission-2-40min/js/mission-2-content.js",
+      "https://super-ryan-2.github.io/LeFleauDuSangNoir/mission-2-40min/js/mission-2-core.js"
+    ],
+    "refusal": "Could not open this page: its file type cannot be read as text. Do not retry this URL."
+  },
+  "limits": [
+    "Les ouvertures Pages et les comparaisons de blobs ne valent pas un vrai navigateur, du WebGL, une écoute ou un playtest humain.",
+    "Le HTML Pages est seulement extrait en texte ; ses balises, son ordre de scripts et ses octets ne sont pas comparables avec cette sortie.",
+    "Les JavaScript et assets effectivement servis n’ont pas pu être comparés octet par octet avec les outils disponibles.",
+    "Les cinq URL JavaScript refusées ne doivent pas être réessayées avec le même outil."
+  ]
+}

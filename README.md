@@ -10,7 +10,7 @@ La mission 2 possède maintenant un runtime Three.js, dix zones, des assets et u
 
 La gravité, les plateformes, les placements, la boucle du boss, les checkpoints, les assets et l’audio restent des choix réversibles, pas du canon validé. Les textes intégraux absents de la page du couronnement et de la lettre de la galerie est ne sont pas inventés ; ces deux props restent non interactifs. Le manifeste DA 1.6.0 autorise cinq déclarations provisoires et laisse les déclarations des acteurs et du Chœur bloquées pendant l’arbitrage de Ryan.
 
-Les preuves et commandes sont dans [tests/mission-2-unified-20261229/README.md](tests/mission-2-unified-20261229/README.md). Les tests Node simulent le DOM, le canvas, WebGL et Web Audio. Ils ne valent ni vrai navigateur, ni rendu GPU, ni écoute réelle, ni mesure de performance, ni playtest humain. Le déploiement Pages doit être comparé au commit publié avant de considérer l’adresse comme vérifiée.
+Les preuves et commandes sont dans [tests/mission-2-unified-20261229/README.md](tests/mission-2-unified-20261229/README.md). Le [rapport d’audit post-travail](docs/mission-1-2-unified-audit.md) et la [preuve de publication](tests/mission-2-unified-20261229/reports/publication.json) consignent les 19 contrôles, les commits et les limites Pages. Les tests Node simulent le DOM, le canvas, WebGL et Web Audio. Ils ne valent ni vrai navigateur, ni rendu GPU, ni écoute réelle, ni mesure de performance, ni playtest humain. La [campagne Pages](https://super-ryan-2.github.io/LeFleauDuSangNoir/LeFleauDuSangNoir.html) sert le nouveau HTML et un CSS identique après normalisation ; la comparaison des JavaScript et assets servis reste partielle.
 
 ## Historique de la mission 1 au 24 décembre 2026
 

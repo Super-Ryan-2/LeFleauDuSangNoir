@@ -3,7 +3,7 @@ b85f60bfe86f4a3a74ef9cd1c4dfbb0f368aae98f70e56c3b7b5312cd2085b58  ./AGENTS.md
 97ababcf49b71d90814c647643af818f6fd8e01621b75c44ea7b124de6f4453e  ./LeFleauDuSangNoir-Mission3.html
 07316bf1891cad490f087d28390a7b812f8df71190b783918ca6caed097ff814  ./LeFleauDuSangNoir-Mission4.html
 1a042e1a271e3f16f2b82cb8add50264fddf49c9e95c68a605913f03bf6f5c4c  ./Mission 1/dialogue-villageois-aveugle.md
-b0a219b7e3f9e499ee71e5d2c01dae3ff50fcc63f32ad851af8864271ac7eed7  ./README.md
+515929827e0b1b2349ecd254dc3ecd87a5982603aeae37cdcc82de8205539e0f  ./README.md
 b7de081fb281e2a689508e80cf7c4aa6908502e3773fb8a01fa63ced4da218c7  ./assets/audio/Gallia_Valmire_Music/GAL_M01_Valmire_Boss.wav
 4de7bdef76466387164db55f91c5015e6765609fdef61b7ee6ee0b24fed6f1d9  ./assets/audio/Gallia_Valmire_Music/GAL_M01_Valmire_Combat.wav
 201beb1a53d88dbe43859d5ca628eb0b3815acf78d51e582d862e3b68c4c5324  ./assets/audio/Gallia_Valmire_Music/GAL_M01_Valmire_Exploration.wav
@@ -211,7 +211,7 @@ f3174bcd62e390f0bbb56cf0bcc1605ce87c2c885dcda34846881d77a8d4cce8  ./mission-2-40
 70071023d7e45d25465dec316af25035245acaea4b3e8643fc68e5aa026d7f77  ./tests/mission-2-campaign-20261229/test_campaign.js
 41a723af5a81e4ec4f4d5fadd80782c117178d57d981ce1522c4f38fa6d6e818  ./tests/mission-2-unified-20261229/README.md
 4015e3711cd91690c77c1e2439936ea1c3dc4abd38b8c18e3c9a829848b143e0  ./tests/mission-2-unified-20261229/campaign-fixtures.js
-819460855dad3f1ce34bf2e0b67486a141be4dd203987a60e17d112784fbac8f  ./tests/mission-2-unified-20261229/candidate-paths.txt
+628cbb04af923d95c1516ff62c6c558a1b58061bf069c707c4e152d7ee831ee0  ./tests/mission-2-unified-20261229/candidate-paths.txt
 4cc1b508671c2e80f67bc178a78be9df5cdcfba3795f1f991a7d53e59927b8d6  ./tests/mission-2-unified-20261229/color-baseline-paths.json
 691e0c6ef701a250aae5c2cc5925e898dda5edb0db30efd7ac6590e08a2af9fc  ./tests/mission-2-unified-20261229/countertests_handoff.js
 5d6dac4591f1f395918e0a8b3e56377b4a49d653b5a82a59cc77f807ce992bb5  ./tests/mission-2-unified-20261229/countertests_menu.js
@@ -223,3 +223,4 @@ c77d9ef537e146ebe7eb4a232413d8e88657aaf0c1d388a9d2cd799633c1033c  ./tests/missio
 f60e8f0be4ffc4802d1b1178973819edf3dfc3c4541ec06d1c19bc179aa1b916  ./tests/mission-2-unified-20261229/test_menu_integration.js
 40497b213830cb813dfde7068c4f3fa46fe28875842694adced88fe3c8121aad  ./tests/mission-2-unified-20261229/test_mission1_restoration.js
 d59f5c7ea618f6c618b2543dbfe67739248396c55b00ffbcc399dc09b893358a  ./tests/mission-2-unified-20261229/countertests_legacy_scripts.js
+37019ef59325856235e7758fd663c79f6310cbefe22f6387146be9d6f48a68bf  ./docs/mission-1-2-unified-audit.md

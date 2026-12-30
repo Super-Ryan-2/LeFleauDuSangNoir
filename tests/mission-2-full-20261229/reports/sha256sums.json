@@ -2,10 +2,10 @@
   "suite": "mission-2-full-sha256sums-20261229",
   "mode": "SOFTWARE_ONLY",
   "status": "PASS_PARTIAL_SOFTWARE_ONLY",
-  "entriesTotal": 225,
-  "verifiedPresentEntries": 220,
+  "entriesTotal": 226,
+  "verifiedPresentEntries": 221,
   "mission2SourceEntries": 35,
-  "requiredCandidateEntries": 42,
+  "requiredCandidateEntries": 43,
   "requiredMissingEntries": [],
   "missingLocalEntries": [
     "assets/audio/Gallia_Valmire_Music/GAL_M01_Valmire_Boss.wav",
