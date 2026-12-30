@@ -2,7 +2,7 @@
   "suite": "mission-1-non-regression-for-mission-2-20261229",
   "mode": "SOFTWARE_ONLY",
   "status": "PASS_SOFTWARE_ONLY",
-  "executionCopy": "Copie jetable du candidat, sans écrasement des rapports historiques de mission 1.",
+  "executionCopy": "Copie jetable intégrale du candidat converti, sans écrasement des rapports historiques de mission 1.",
   "roots": {
     "candidate": "--candidate",
     "executionCopy": "--execution-copy"
@@ -17,7 +17,7 @@
     },
     {
       "path": "mission-1-30min/README.md",
-      "sha256": "c03d1438854bfa061f5d44b8f4409abe23defea31af5c3c24f37a3c2f66c1ae9",
+      "sha256": "9bec2243b633f441ecde2d67ee8383faae2beb0927876df7c512b9981dbd5673",
       "identical": true
     },
     {
@@ -47,17 +47,17 @@
     },
     {
       "path": "mission-1-30min/js/menu-prologue-init.js",
-      "sha256": "5d1ce5edc4a1c0c6843e683895c429c58e6973e9f643efb314052056fdc2f2e4",
+      "sha256": "7d66e34fb285f348f4c1585303888f9db20336fd0e7239ad1d8513db43afeaca",
       "identical": true
     },
     {
       "path": "mission-1-30min/js/mission-1-content.js",
-      "sha256": "f068a4d63b51d167564acd38e8b1aaf1ab2b089d3eccecb7e6fbf661fe2500f7",
+      "sha256": "9e46d3be39b1ddc2a9be7266eef6c7a099168902754751cabc84873af2aa1357",
       "identical": true
     },
     {
       "path": "mission-1-30min/js/mission-1-system.js",
-      "sha256": "f38edd34270da7322443424ff33e573cdb2d1f5f52c82b088b0fe0a63d6f1281",
+      "sha256": "f84efe9d22161a16ba70836de36cdf88b1f3da95401da17e98c2aa09f7501063",
       "identical": true
     },
     {
@@ -77,12 +77,12 @@
     },
     {
       "path": "mission-1-30min/js/standalone-app-prefix.js",
-      "sha256": "36c351d3a3e99c40d3a861acb8cc503bcc3fd510f9e8c60c61944e788796c0d9",
+      "sha256": "9f3b264be2bfce75440a3957db858c4bd83c4bc5532b62ad0f72a52d57365c28",
       "identical": true
     },
     {
       "path": "mission-1-30min/js/standalone-helpers.js",
-      "sha256": "cdd576282a53209e840875e26d7c83fd9b7ad4e103d3c4c9cb35ec9c54f93642",
+      "sha256": "e524fbf9ef102cc0654780bd459b0952c2a9c6c1bb0320d0d49f2d12ce8e8bfc",
       "identical": true
     },
     {
@@ -107,7 +107,7 @@
     },
     {
       "path": "tests/sound-design-20261228/test_sound_design.js",
-      "sha256": "a5577014f514968556be3edff143057046cee0c3f4ad0a385f0360866a215778",
+      "sha256": "986156057ea097aa32bb56a9ef305fa2c03db2e27e38636a7cf11be4f26374de",
       "identical": true
     },
     {
@@ -125,8 +125,8 @@
     },
     "soundDesign": {
       "status": "PASS_SOFTWARE_ONLY",
-      "passed": 97,
-      "total": 97,
+      "passed": 98,
+      "total": 98,
       "failed": 0,
       "realListening": false
     },
@@ -134,6 +134,7 @@
       "status": "PASS_SOFTWARE_ONLY",
       "passed": 28,
       "total": 28,
+      "failed": 0,
       "error": null
     }
   },

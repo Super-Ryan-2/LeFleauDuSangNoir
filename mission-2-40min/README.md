@@ -2,13 +2,13 @@
 
 ## Statut
 
-Campagne de mission 2 intégrée au point d’entrée unifié `LeFleauDuSangNoir.html`, avec noyau, dix zones, simulation, runtime Three.js, assets et audio procéduraux provisoires. La transition depuis la mission 1 transmet les PV et les fioles courants après la réflexion finale. L’ancien `LeFleauDuSangNoir-Mission1-30min.html` reste un alias identique. Les choix M2-01 à M2-10 ci-dessous sont des choix de travail réversibles autorisés pour cette implémentation. Ils ne constituent ni une validation artistique, ni une validation audio, ni un équilibrage validé par Ryan, ni une preuve de rendu dans un vrai navigateur.
+Campagne de mission 2 intégrée au point d’entrée unifié `LeFleauDuSangNoir.html`, avec noyau, dix zones, simulation, runtime Three.js, assets et audio procéduraux provisoires. Après le retour à pied dans le village et la réflexion finale, un fondu au noir précède la transition, qui transmet les PV et les fioles courants et ouvre directement le monastère. L’ancien `LeFleauDuSangNoir-Mission1-30min.html` reste un alias identique. Les choix M2-01 à M2-10 ci-dessous sont des choix de travail réversibles autorisés pour cette implémentation. Ils ne constituent ni une validation artistique, ni une validation audio, ni un équilibrage validé par Ryan, ni une preuve de rendu dans un vrai navigateur.
 
 La bible canonique n'est pas réécrite. Les dialogues canoniques sont repris dans `js/mission-2-content.js`. Les textes entre crochets décrivent des actions ou des signaux, sans ajouter de voix. Le port Unreal Engine 5.9 reste séparé.
 
 ## Acquis du canon représentés
 
-- Entrée après le premier rite : 125 PV, deux fioles, clef de cire, dash acquis, course et double saut verrouillés.
+- Entrée après le premier rite et le fondu : PV et fioles courants transmis, dash acquis, course et double saut verrouillés. Aucune clef n’est requise pour entrer dans le monastère.
 - Marche à 2,4 m/s, puis course automatique à 4,6 m/s après la récompense.
 - Épée : 20 dégâts, intervalle de 0,65 s, portée de 2,2 m et arc de 100 degrés.
 - Soin : deux fioles de 45 PV en 1 s, interruptible et vulnérable pendant la séquence.
@@ -23,9 +23,9 @@ Les tableaux `recoveredRelics` et `completedRites` représentent l'inventaire r�
 
 ## Choix de travail réversibles M2-01 à M2-10
 
-### M2-01 : clef, entrée, sauvegarde et transition
+### M2-01 : entrée, sauvegarde et transition
 
-La clef de cire se trouve dans la chapelle de Valmire, près du registre. Elle se découvre par exploration, sans dialogue indicateur. Le Cœur de cendre reste dans l’inventaire malgré son dépôt visuel au puits. Après le tutoriel de sortie de la mission 1, les murmures et la réflexion finale, le fondu appelle le contrôleur de campagne et démarre le monastère avec les PV et les fioles courants.
+L’entrée du monastère est ouverte par le relais de campagne, sans clef à ramasser dans la chapelle de Valmire. Le Cœur de cendre reste dans l’inventaire malgré son dépôt visuel au puits. Après le retour à pied dans le village, les murmures et la réflexion finale, un fondu au noir appelle le contrôleur de campagne et démarre le monastère avec les PV et les fioles courants. Les anciennes données `waxKey` restent lisibles pour migrer les sauvegardes existantes, mais ne conditionnent plus l’entrée.
 
 La sauvegarde du noyau passe en version 2. Elle contient le checkpoint, la zone et la position, les capacités, les reliques, les rites, les portes, les raccourcis, les lectures, les dialogues, le temps de jeu et les morts. Les paramètres utilisent une clé distincte. Le runtime et la campagne couvrent aussi la vie, les fioles, les ennemis, les résonateurs et le boss. Une sauvegarde version 1 du socle initial peut être migrée explicitement avec un relais de campagne valide ; une donnée invalide est refusée sans écraser la sauvegarde existante. « Continuer » ne propose qu’une sauvegarde locale de mission 2 valide. La mission 1 reste une session sans sauvegarde persistante inventée.
 
@@ -92,6 +92,8 @@ Les PV, placements, dégâts de cloche et temps de récupération ajoutés sont 
 
 Dans les deux HTML unifiés, les 12 scripts classiques conservent leur ordre relatif. Les huit scripts de mission 2 sont insérés après `mission-1-system.js` et avant `menu-prologue-init.js`, dans l’ordre contenu, noyau, monde, simulation, assets, audio, runtime, campagne. Le runtime de mission 2 reste instancié paresseusement. Pendant la mission 2, le menu filtre les anciens systèmes de village, les Rôdeurs et les cues audio legacy pour éviter les doubles mises à jour et les doubles sons.
 
-## Tests et preuves
+## Sols et tests
+
+Les trente-deux rasters de planchers inspectés ne contiennent aucun pixel noir sur les surfaces marchables. Cette règle s’applique aussi aux futures missions. Elle ne prouve pas l’absence de zones sombres à l’écran sous l’éclairage, la lanterne ou le brouillard : ce rendu reste à vérifier dans un vrai navigateur.
 
 Les commandes et compteurs distincts sont documentés dans `tests/mission-2-unified-20261229/README.md`. Le socle initial reste dans `tests/mission-2-20261229/` et les tests du monde et de la simulation dans `tests/mission-2-full-20261229/`. Les parcours du menu utilisent les vrais noyaux et runtimes avec DOM, canvas, WebGL et Web Audio simulés. Ils ne prouvent ni un rendu WebGL réel, ni une écoute réelle, ni les performances, ni l’équilibrage. Les rapports JSON générés sont exclus de `SHA256SUMS.txt` pour éviter les références circulaires.

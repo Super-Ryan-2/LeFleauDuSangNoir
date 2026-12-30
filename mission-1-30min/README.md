@@ -2,11 +2,13 @@
 
 Version candidate multi-fichiers de **LeFléauDuSangNoir**, runtime [`fc11a1f`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/fc11a1f387230eb6752f3e458c1537063dc73e04). Les anciens designs extérieurs R2 et les assets gelés sont conservés. **Le rendu réel, la fidélité artistique, la continuité perçue, le confort tactile et les performances ne sont pas déclarés validés.**
 
-## Campagne unifiée courante au 29 décembre 2026
+## Campagne unifiée courante au 30 décembre 2026
 
-Utiliser `LeFleauDuSangNoir.html` pour lancer la campagne. L’ancien `LeFleauDuSangNoir-Mission1-30min.html` reste un alias identique. La mission 1 conserve les restaurations arbitrées : poursuite scriptée et cachette, `mill-hide` et note facultative, `embrace`, sortie, tutoriel du dash, murmures et réflexion finale. La clef de cire est près du registre de la chapelle. Après le dialogue final, la campagne démarre directement la mission 2 avec les PV et les fioles courants.
+Utiliser `LeFleauDuSangNoir.html` pour lancer la campagne. L’ancien `LeFleauDuSangNoir-Mission1-30min.html` reste un alias identique. La poursuite scriptée, `mill-hide`, la note facultative, `embrace`, les murmures et la réflexion finale sont conservés. Après le boss et le Cœur, le joueur revient à pied par l’arène, le moulin, le chemin et le village jusqu’au puits. Le rite est suivi d’un fondu au noir avant la mission 2 avec les PV et les fioles courants. Le ramassage de la clef dans la chapelle et `#exit-path` sont supprimés.
 
-Le reste de ce guide décrit les candidates historiques R3 à R6. Ses instructions de suppression de `mill-hide`, de remplacement d’`embrace`, de retour au menu et d’interdiction de tester la sortie ne décrivent plus le build courant. Les preuves historiques ne sont pas des preuves de la campagne unifiée ; voir `tests/mission-2-unified-20261229/README.md`. L’audit courant comporte 19 contrôles. Aucun vrai navigateur, WebGL réel, écoute réelle, mesure de performance ou playtest humain n’est validé par les simulations.
+Le chandelier central de la chapelle est retiré, sans supprimer les bougies de l’autel ou les bougies murales. Le nouveau dessin et les nouvelles couleurs de la fresque sont des propositions intégrées en attente de validation artistique. Les rasters des seize surfaces marchables inspectées en M1 et des trente-deux planchers inspectés en M2 ne contiennent aucun pixel noir. Cette règle vaut aussi pour les futures missions ; sa visibilité sous éclairage et lanterne reste à tester dans un vrai navigateur.
+
+Le reste de ce guide décrit les candidates historiques R3 à R6. Ses instructions de suppression de `mill-hide`, de remplacement d’`embrace`, de retour au menu et d’ancien chemin de sortie ne décrivent plus le build courant. Les preuves historiques ne sont pas des preuves de la campagne unifiée ; voir `tests/mission-2-unified-20261229/README.md`. L’audit courant comporte 19 contrôles. Aucun vrai navigateur, WebGL réel, écoute réelle, mesure de performance ou playtest humain n’est validé par les simulations.
 
 ## Candidate et lancement, historique R3
 

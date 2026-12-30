@@ -6,9 +6,9 @@
   "realWebAudio": false,
   "realListening": false,
   "humanPlaytest": false,
-  "passed": 97,
+  "passed": 98,
   "failed": 0,
-  "total": 97,
+  "total": 98,
   "checks": [
     {
       "group": "chargement et gesture",
@@ -1756,22 +1756,28 @@
       "name": "meshes et sources audio alignés dans chapel",
       "status": "PASS",
       "details": {
-        "expected": 9,
-        "logical": 9,
-        "physical": 11,
+        "expected": 6,
+        "logical": 6,
+        "physical": 8,
         "unmatched": [],
         "extra": []
       }
     },
     {
       "group": "mapping mission réel",
-      "name": "21 sources pour les 23 meshes de flammes intérieures",
+      "name": "18 sources pour les 20 meshes de flammes intérieures après retrait du chandelier",
       "status": "PASS",
       "details": {
-        "logicalFlameTotal": 21,
-        "physicalFlameTotal": 23,
-        "note": "Les deux bougies de l’autel ont chacune un cône intérieur et extérieur, regroupés en une source."
+        "logicalFlameTotal": 18,
+        "physicalFlameTotal": 20,
+        "note": "Les deux bougies de l’autel ont chacune un cône intérieur et extérieur, regroupés en une source. Le chandelier près du banc est retiré."
       }
+    },
+    {
+      "group": "mapping mission réel",
+      "name": "chandelier de la chapelle supprimé sans retirer les autres bougies",
+      "status": "PASS",
+      "details": null
     },
     {
       "group": "mapping mission réel",

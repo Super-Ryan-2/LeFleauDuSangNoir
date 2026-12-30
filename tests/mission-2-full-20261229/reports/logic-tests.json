@@ -4,7 +4,7 @@
   "tests": 37,
   "passed": 37,
   "failed": 0,
-  "checks": 1569,
+  "checks": 1565,
   "results": [
     {
       "name": "Les dialogues canoniques sont exacts et dans le bon ordre",
@@ -17,19 +17,19 @@
       "checks": 16
     },
     {
-      "name": "Le relais de campagne exige toutes les preuves de mission 1",
+      "name": "Le relais de campagne exige les preuves de mission 1 sans clef",
       "ok": true,
       "checks": 14
     },
     {
       "name": "La progression complète est valide sans tuer aucun ennemi normal",
       "ok": true,
-      "checks": 34
+      "checks": 33
     },
     {
       "name": "Le dépôt visuel ne retire jamais la relique de l’inventaire",
       "ok": true,
-      "checks": 22
+      "checks": 21
     },
     {
       "name": "Les flags de catacombes sont modifiés atomiquement",
@@ -39,12 +39,12 @@
     {
       "name": "Les sauvegardes strictes rejettent les clés, ordres et paires incohérents",
       "ok": true,
-      "checks": 75
+      "checks": 72
     },
     {
       "name": "La migration v1 exige un relais et produit des sauvegardes v2 valides",
       "ok": true,
-      "checks": 13
+      "checks": 18
     },
     {
       "name": "Les entrées analogiques diagonales sont normalisées sans sur-vitesse",
@@ -64,12 +64,12 @@
     {
       "name": "Le saut simple, le double saut, le coyote time et le buffer répondent aux constantes",
       "ok": true,
-      "checks": 32
+      "checks": 31
     },
     {
-      "name": "Les murs arrêtent le joueur et la porte du monastère devient inactive une fois ouverte",
+      "name": "Les murs arrêtent le joueur et le cadre du monastère reste ouvert",
       "ok": true,
-      "checks": 5
+      "checks": 12
     },
     {
       "name": "Les frappes ne confirment que les cibles dans l’arc et à portée",
@@ -79,7 +79,7 @@
     {
       "name": "Le gap d’entrée de 5 m est franchissable avec le dash de mission 1",
       "ok": true,
-      "checks": 3
+      "checks": 2
     },
     {
       "name": "Les deux issues des catacombes rejoignent la sortie",
@@ -94,32 +94,32 @@
     {
       "name": "Les trois niveaux de l’arène à 12, 13 et 14 m sont accessibles par les escaliers",
       "ok": true,
-      "checks": 29
+      "checks": 28
     },
     {
       "name": "Le double saut canonique à 5,8 m/s franchit le gap final de 4,5 m avec une marge utile",
       "ok": true,
-      "checks": 337
+      "checks": 335
     },
     {
       "name": "La plateforme secrète à 1,8 m exige et permet le double saut canonique avec une marge utile",
       "ok": true,
-      "checks": 127
+      "checks": 126
     },
     {
       "name": "L’effondrement du pont facultatif ne coupe jamais le sol principal",
       "ok": true,
-      "checks": 19
+      "checks": 18
     },
     {
       "name": "La galerie est est gravissable et son raccourci ne dépend pas de la lettre absente",
       "ok": true,
-      "checks": 25
+      "checks": 24
     },
     {
       "name": "Une chute après la récompense conserve le checkpoint, les reliques et le double saut",
       "ok": true,
-      "checks": 31
+      "checks": 30
     },
     {
       "name": "Les télégraphes canoniques et la limite de deux attaquants sont appliqués",
@@ -139,7 +139,7 @@
     {
       "name": "Le boss invoque deux Choristes par phase et le pont facultatif seule s’effondre",
       "ok": true,
-      "checks": 24
+      "checks": 23
     },
     {
       "name": "Le Poumon est immunisé hors exposition puis encaisse 50 par coup exposé",
@@ -189,7 +189,7 @@
     {
       "name": "Les objectifs suivent le scénario canonique sans ouvrir la mission 3",
       "ok": true,
-      "checks": 34
+      "checks": 33
     }
   ],
   "limits": [

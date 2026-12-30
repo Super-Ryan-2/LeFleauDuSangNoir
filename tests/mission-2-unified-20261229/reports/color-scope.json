@@ -3,25 +3,80 @@
   "mode": "SOFTWARE_ONLY",
   "status": "PASS_SOFTWARE_ONLY",
   "complete": true,
-  "checks": 111,
+  "checks": 177,
   "failures": [],
   "canonicalBaselinePaths": [
     "LeFleauDuSangNoir-Mission1-30min.html",
+    "LeFleauDuSangNoir.html",
     "mission-1-30min/css/menu-prologue-style.css",
     "mission-1-30min/js/audio-system.js",
     "mission-1-30min/js/menu-prologue-init.js",
     "mission-1-30min/js/mission-1-content.js",
     "mission-1-30min/js/mission-1-system.js",
+    "mission-1-30min/js/standalone-app-prefix.js",
     "mission-1-30min/js/standalone-helpers.js",
+    "mission-2-40min/js/mission-2-assets.js",
+    "mission-2-40min/js/mission-2-audio.js",
     "mission-2-40min/js/mission-2-campaign.js",
+    "mission-2-40min/js/mission-2-content.js",
+    "mission-2-40min/js/mission-2-core.js",
     "mission-2-40min/js/mission-2-runtime.js",
     "mission-2-40min/js/mission-2-world.js",
+    "tests/mission-2-20261229/preservation.js",
+    "tests/mission-2-20261229/run_syntax.js",
+    "tests/mission-2-campaign-20261229/test_campaign.js",
     "tests/mission-2-full-20261229/run_syntax.js",
-    "tests/mission-2-unified-20261229/test_handoff_envelope.js"
+    "tests/mission-2-full-20261229/test_logic.js",
+    "tests/mission-2-full-20261229/verify_sha256sums.js",
+    "tests/mission-2-unified-20261229/campaign-fixtures.js",
+    "tests/mission-2-unified-20261229/countertests_handoff.js",
+    "tests/mission-2-unified-20261229/countertests_legacy_scripts.js",
+    "tests/mission-2-unified-20261229/countertests_menu.js",
+    "tests/mission-2-unified-20261229/menu-harness.js",
+    "tests/mission-2-unified-20261229/menu-mutants.js",
+    "tests/mission-2-unified-20261229/test_color_scope.js",
+    "tests/mission-2-unified-20261229/test_da_manifest.js",
+    "tests/mission-2-unified-20261229/test_handoff_envelope.js",
+    "tests/mission-2-unified-20261229/test_menu_integration.js",
+    "tests/mission-2-unified-20261229/test_mission1_restoration.js",
+    "tests/sound-design-20261228/test_sound_design.js",
+    "tests/village-moulin-20261228/test_village_moulin.js"
   ],
-  "canonicalColors": 458,
-  "scopedCodeFiles": 31,
-  "afterUnionColors": 458,
+  "canonicalColors": 467,
+  "scopedCodeFiles": 40,
+  "afterUnionColors": 454,
+  "globalAdded": [],
+  "globalRemoved": [
+    "#010208",
+    "#0a0d12",
+    "#0c1016",
+    "#10151c",
+    "#11151c",
+    "#121820",
+    "#151a22",
+    "#1b2128",
+    "#20241f",
+    "#242b34",
+    "#292a2d",
+    "#454952",
+    "#777d8c"
+  ],
+  "allowedGlobalRemovals": [
+    "#010208",
+    "#0a0d12",
+    "#0c1016",
+    "#10151c",
+    "#11151c",
+    "#121820",
+    "#151a22",
+    "#1b2128",
+    "#20241f",
+    "#242b34",
+    "#292a2d",
+    "#454952",
+    "#777d8c"
+  ],
+  "scopeFile": "tests/mission-2-unified-20261229/color-feedback-scope.json",
   "files": [
     {
       "path": "LeFleauDuSangNoir-Mission1-30min.html",
@@ -29,15 +84,21 @@
       "beforeColors": 0,
       "afterColors": 0,
       "added": [],
-      "removed": []
+      "removed": [],
+      "expectedAdded": [],
+      "expectedRemoved": [],
+      "controlledAddedLines": []
     },
     {
       "path": "LeFleauDuSangNoir.html",
-      "existedBefore": false,
+      "existedBefore": true,
       "beforeColors": 0,
       "afterColors": 0,
       "added": [],
-      "removed": []
+      "removed": [],
+      "expectedAdded": [],
+      "expectedRemoved": [],
+      "controlledAddedLines": []
     },
     {
       "path": "mission-1-30min/css/menu-prologue-style.css",
@@ -45,7 +106,10 @@
       "beforeColors": 68,
       "afterColors": 68,
       "added": [],
-      "removed": []
+      "removed": [],
+      "expectedAdded": [],
+      "expectedRemoved": [],
+      "controlledAddedLines": []
     },
     {
       "path": "mission-1-30min/js/audio-system.js",
@@ -53,7 +117,10 @@
       "beforeColors": 0,
       "afterColors": 0,
       "added": [],
-      "removed": []
+      "removed": [],
+      "expectedAdded": [],
+      "expectedRemoved": [],
+      "controlledAddedLines": []
     },
     {
       "path": "mission-1-30min/js/menu-prologue-init.js",
@@ -61,7 +128,10 @@
       "beforeColors": 6,
       "afterColors": 6,
       "added": [],
-      "removed": []
+      "removed": [],
+      "expectedAdded": [],
+      "expectedRemoved": [],
+      "controlledAddedLines": []
     },
     {
       "path": "mission-1-30min/js/mission-1-content.js",
@@ -69,39 +139,120 @@
       "beforeColors": 0,
       "afterColors": 0,
       "added": [],
-      "removed": []
+      "removed": [],
+      "expectedAdded": [],
+      "expectedRemoved": [],
+      "controlledAddedLines": []
     },
     {
       "path": "mission-1-30min/js/mission-1-system.js",
       "existedBefore": true,
       "beforeColors": 32,
-      "afterColors": 32,
+      "afterColors": 31,
       "added": [],
-      "removed": []
+      "removed": [
+        "#777d8c"
+      ],
+      "expectedAdded": [],
+      "expectedRemoved": [
+        "#777d8c"
+      ],
+      "controlledAddedLines": []
+    },
+    {
+      "path": "mission-1-30min/js/standalone-app-prefix.js",
+      "existedBefore": true,
+      "beforeColors": 57,
+      "afterColors": 55,
+      "added": [],
+      "removed": [
+        "#010208",
+        "#777d8c"
+      ],
+      "expectedAdded": [],
+      "expectedRemoved": [
+        "#010208",
+        "#777d8c"
+      ],
+      "controlledAddedLines": [
+        "const material = new THREE.MeshBasicMaterial({ map: texture, color: \"#ffffff\", side: THREE.DoubleSide, toneMapped: false });",
+        "mesh.userData.baseColor = \"#ffffff\";"
+      ]
     },
     {
       "path": "mission-1-30min/js/standalone-helpers.js",
       "existedBefore": true,
       "beforeColors": 376,
-      "afterColors": 376,
+      "afterColors": 365,
       "added": [],
-      "removed": []
+      "removed": [
+        "#0a0d12",
+        "#0c1016",
+        "#10151c",
+        "#11151c",
+        "#121820",
+        "#151a22",
+        "#1b2128",
+        "#20241f",
+        "#242b34",
+        "#292a2d",
+        "#454952"
+      ],
+      "expectedAdded": [],
+      "expectedRemoved": [
+        "#0a0d12",
+        "#0c1016",
+        "#10151c",
+        "#11151c",
+        "#121820",
+        "#151a22",
+        "#1b2128",
+        "#20241f",
+        "#242b34",
+        "#292a2d",
+        "#454952"
+      ],
+      "controlledAddedLines": []
     },
     {
       "path": "mission-2-40min/js/mission-2-assets.js",
-      "existedBefore": false,
-      "beforeColors": 0,
-      "afterColors": 26,
-      "added": [],
-      "removed": []
+      "existedBefore": true,
+      "beforeColors": 26,
+      "afterColors": 31,
+      "added": [
+        "#303741",
+        "#44382e",
+        "#454c52",
+        "#886a58",
+        "#ffffff"
+      ],
+      "removed": [],
+      "expectedAdded": [
+        "#303741",
+        "#44382e",
+        "#454c52",
+        "#886a58",
+        "#ffffff"
+      ],
+      "expectedRemoved": [],
+      "controlledAddedLines": [
+        "white: \"#ffffff\",",
+        "groundDark: \"#303741\",",
+        "groundMid: \"#454c52\",",
+        "woodMid: \"#44382e\",",
+        "woodLight: \"#886a58\""
+      ]
     },
     {
       "path": "mission-2-40min/js/mission-2-audio.js",
-      "existedBefore": false,
+      "existedBefore": true,
       "beforeColors": 0,
       "afterColors": 0,
       "added": [],
-      "removed": []
+      "removed": [],
+      "expectedAdded": [],
+      "expectedRemoved": [],
+      "controlledAddedLines": []
     },
     {
       "path": "mission-2-40min/js/mission-2-campaign.js",
@@ -109,7 +260,32 @@
       "beforeColors": 0,
       "afterColors": 0,
       "added": [],
-      "removed": []
+      "removed": [],
+      "expectedAdded": [],
+      "expectedRemoved": [],
+      "controlledAddedLines": []
+    },
+    {
+      "path": "mission-2-40min/js/mission-2-content.js",
+      "existedBefore": true,
+      "beforeColors": 0,
+      "afterColors": 0,
+      "added": [],
+      "removed": [],
+      "expectedAdded": [],
+      "expectedRemoved": [],
+      "controlledAddedLines": []
+    },
+    {
+      "path": "mission-2-40min/js/mission-2-core.js",
+      "existedBefore": true,
+      "beforeColors": 0,
+      "afterColors": 0,
+      "added": [],
+      "removed": [],
+      "expectedAdded": [],
+      "expectedRemoved": [],
+      "controlledAddedLines": []
     },
     {
       "path": "mission-2-40min/js/mission-2-runtime.js",
@@ -117,7 +293,10 @@
       "beforeColors": 0,
       "afterColors": 0,
       "added": [],
-      "removed": []
+      "removed": [],
+      "expectedAdded": [],
+      "expectedRemoved": [],
+      "controlledAddedLines": []
     },
     {
       "path": "mission-2-40min/js/mission-2-world.js",
@@ -125,7 +304,10 @@
       "beforeColors": 0,
       "afterColors": 0,
       "added": [],
-      "removed": []
+      "removed": [],
+      "expectedAdded": [],
+      "expectedRemoved": [],
+      "controlledAddedLines": []
     },
     {
       "path": "tests/mission-2-20261229/preservation.js",
@@ -133,7 +315,10 @@
       "beforeColors": 0,
       "afterColors": 0,
       "added": [],
-      "removed": []
+      "removed": [],
+      "expectedAdded": [],
+      "expectedRemoved": [],
+      "controlledAddedLines": []
     },
     {
       "path": "tests/mission-2-20261229/run_syntax.js",
@@ -141,31 +326,21 @@
       "beforeColors": 0,
       "afterColors": 0,
       "added": [],
-      "removed": []
+      "removed": [],
+      "expectedAdded": [],
+      "expectedRemoved": [],
+      "controlledAddedLines": []
     },
     {
       "path": "tests/mission-2-campaign-20261229/test_campaign.js",
-      "existedBefore": false,
-      "beforeColors": 0,
-      "afterColors": 0,
-      "added": [],
-      "removed": []
-    },
-    {
-      "path": "tests/sound-design-20261228/test_sound_design.js",
       "existedBefore": true,
       "beforeColors": 0,
       "afterColors": 0,
       "added": [],
-      "removed": []
-    },
-    {
-      "path": "tests/village-moulin-20261228/test_village_moulin.js",
-      "existedBefore": true,
-      "beforeColors": 1,
-      "afterColors": 1,
-      "added": [],
-      "removed": []
+      "removed": [],
+      "expectedAdded": [],
+      "expectedRemoved": [],
+      "controlledAddedLines": []
     },
     {
       "path": "tests/mission-2-full-20261229/run_syntax.js",
@@ -173,7 +348,21 @@
       "beforeColors": 0,
       "afterColors": 0,
       "added": [],
-      "removed": []
+      "removed": [],
+      "expectedAdded": [],
+      "expectedRemoved": [],
+      "controlledAddedLines": []
+    },
+    {
+      "path": "tests/mission-2-full-20261229/test_logic.js",
+      "existedBefore": true,
+      "beforeColors": 0,
+      "afterColors": 0,
+      "added": [],
+      "removed": [],
+      "expectedAdded": [],
+      "expectedRemoved": [],
+      "controlledAddedLines": []
     },
     {
       "path": "tests/mission-2-full-20261229/verify_sha256sums.js",
@@ -181,15 +370,32 @@
       "beforeColors": 0,
       "afterColors": 0,
       "added": [],
-      "removed": []
+      "removed": [],
+      "expectedAdded": [],
+      "expectedRemoved": [],
+      "controlledAddedLines": []
     },
     {
       "path": "tests/mission-2-unified-20261229/campaign-fixtures.js",
-      "existedBefore": false,
+      "existedBefore": true,
       "beforeColors": 0,
       "afterColors": 0,
       "added": [],
-      "removed": []
+      "removed": [],
+      "expectedAdded": [],
+      "expectedRemoved": [],
+      "controlledAddedLines": []
+    },
+    {
+      "path": "tests/mission-2-unified-20261229/countertests_feedback_scope_20261230.js",
+      "existedBefore": false,
+      "beforeColors": 0,
+      "afterColors": 2,
+      "added": [],
+      "removed": [],
+      "expectedAdded": [],
+      "expectedRemoved": [],
+      "controlledAddedLines": []
     },
     {
       "path": "tests/mission-2-unified-20261229/countertests_handoff.js",
@@ -197,55 +403,98 @@
       "beforeColors": 0,
       "afterColors": 0,
       "added": [],
-      "removed": []
+      "removed": [],
+      "expectedAdded": [],
+      "expectedRemoved": [],
+      "controlledAddedLines": []
     },
     {
       "path": "tests/mission-2-unified-20261229/countertests_legacy_scripts.js",
+      "existedBefore": true,
+      "beforeColors": 0,
+      "afterColors": 0,
+      "added": [],
+      "removed": [],
+      "expectedAdded": [],
+      "expectedRemoved": [],
+      "controlledAddedLines": []
+    },
+    {
+      "path": "tests/mission-2-unified-20261229/countertests_m1_feedback_20261230.js",
       "existedBefore": false,
       "beforeColors": 0,
       "afterColors": 0,
       "added": [],
-      "removed": []
+      "removed": [],
+      "expectedAdded": [],
+      "expectedRemoved": [],
+      "controlledAddedLines": []
     },
     {
       "path": "tests/mission-2-unified-20261229/countertests_menu.js",
-      "existedBefore": false,
+      "existedBefore": true,
       "beforeColors": 0,
       "afterColors": 0,
       "added": [],
-      "removed": []
+      "removed": [],
+      "expectedAdded": [],
+      "expectedRemoved": [],
+      "controlledAddedLines": []
+    },
+    {
+      "path": "tests/mission-2-unified-20261229/countertests_visual_feedback_20261230.js",
+      "existedBefore": false,
+      "beforeColors": 0,
+      "afterColors": 4,
+      "added": [],
+      "removed": [],
+      "expectedAdded": [],
+      "expectedRemoved": [],
+      "controlledAddedLines": []
     },
     {
       "path": "tests/mission-2-unified-20261229/menu-harness.js",
-      "existedBefore": false,
-      "beforeColors": 0,
+      "existedBefore": true,
+      "beforeColors": 1,
       "afterColors": 1,
       "added": [],
-      "removed": []
+      "removed": [],
+      "expectedAdded": [],
+      "expectedRemoved": [],
+      "controlledAddedLines": []
     },
     {
       "path": "tests/mission-2-unified-20261229/menu-mutants.js",
-      "existedBefore": false,
+      "existedBefore": true,
       "beforeColors": 0,
       "afterColors": 0,
       "added": [],
-      "removed": []
+      "removed": [],
+      "expectedAdded": [],
+      "expectedRemoved": [],
+      "controlledAddedLines": []
     },
     {
       "path": "tests/mission-2-unified-20261229/test_color_scope.js",
-      "existedBefore": false,
+      "existedBefore": true,
       "beforeColors": 0,
       "afterColors": 0,
       "added": [],
-      "removed": []
+      "removed": [],
+      "expectedAdded": [],
+      "expectedRemoved": [],
+      "controlledAddedLines": []
     },
     {
       "path": "tests/mission-2-unified-20261229/test_da_manifest.js",
-      "existedBefore": false,
-      "beforeColors": 0,
+      "existedBefore": true,
+      "beforeColors": 1,
       "afterColors": 1,
       "added": [],
-      "removed": []
+      "removed": [],
+      "expectedAdded": [],
+      "expectedRemoved": [],
+      "controlledAddedLines": []
     },
     {
       "path": "tests/mission-2-unified-20261229/test_handoff_envelope.js",
@@ -253,23 +502,76 @@
       "beforeColors": 0,
       "afterColors": 0,
       "added": [],
-      "removed": []
+      "removed": [],
+      "expectedAdded": [],
+      "expectedRemoved": [],
+      "controlledAddedLines": []
+    },
+    {
+      "path": "tests/mission-2-unified-20261229/test_m1_feedback_20261230.js",
+      "existedBefore": false,
+      "beforeColors": 0,
+      "afterColors": 0,
+      "added": [],
+      "removed": [],
+      "expectedAdded": [],
+      "expectedRemoved": [],
+      "controlledAddedLines": []
     },
     {
       "path": "tests/mission-2-unified-20261229/test_menu_integration.js",
-      "existedBefore": false,
+      "existedBefore": true,
       "beforeColors": 0,
       "afterColors": 0,
       "added": [],
-      "removed": []
+      "removed": [],
+      "expectedAdded": [],
+      "expectedRemoved": [],
+      "controlledAddedLines": []
     },
     {
       "path": "tests/mission-2-unified-20261229/test_mission1_restoration.js",
-      "existedBefore": false,
+      "existedBefore": true,
       "beforeColors": 0,
       "afterColors": 0,
       "added": [],
-      "removed": []
+      "removed": [],
+      "expectedAdded": [],
+      "expectedRemoved": [],
+      "controlledAddedLines": []
+    },
+    {
+      "path": "tests/mission-2-unified-20261229/test_visual_feedback_20261230.js",
+      "existedBefore": false,
+      "beforeColors": 0,
+      "afterColors": 3,
+      "added": [],
+      "removed": [],
+      "expectedAdded": [],
+      "expectedRemoved": [],
+      "controlledAddedLines": []
+    },
+    {
+      "path": "tests/sound-design-20261228/test_sound_design.js",
+      "existedBefore": true,
+      "beforeColors": 0,
+      "afterColors": 0,
+      "added": [],
+      "removed": [],
+      "expectedAdded": [],
+      "expectedRemoved": [],
+      "controlledAddedLines": []
+    },
+    {
+      "path": "tests/village-moulin-20261228/test_village_moulin.js",
+      "existedBefore": true,
+      "beforeColors": 1,
+      "afterColors": 1,
+      "added": [],
+      "removed": [],
+      "expectedAdded": [],
+      "expectedRemoved": [],
+      "controlledAddedLines": []
     }
   ],
   "frozen": [
@@ -290,6 +592,20 @@
     }
   ],
   "helperNonManifestLinesIdentical": true,
-  "normalization": "Hex 3/4/6/8 chiffres et rgb()/rgba() statiques normalisés en minuscules ; alpha opaque omise.",
-  "limits": "Analyse statique des littéraux sur la liste explicite et comparaison SHA-256 des fichiers gelés. Cela ne valide ni les couleurs calculées dynamiquement, ni les matériaux sous lanterne, ni un rendu navigateur ou GPU."
+  "helperOutsideFeedbackBlocksIdentical": true,
+  "neutralWhiteLines": {
+    "mission-1-30min/js/standalone-app-prefix.js": [
+      "const material = new THREE.MeshBasicMaterial({ map: texture, color: \"#ffffff\", side: THREE.DoubleSide, toneMapped: false });",
+      "mesh.userData.baseColor = \"#ffffff\";"
+    ],
+    "mission-2-40min/js/mission-2-assets.js": [
+      "white: \"#ffffff\",",
+      "groundDark: \"#303741\",",
+      "groundMid: \"#454c52\",",
+      "woodMid: \"#44382e\",",
+      "woodLight: \"#886a58\""
+    ]
+  },
+  "normalization": "Hex 3/4/6/8 chiffres et rgb()/rgba() statiques normalisés en minuscules ; alpha opaque omise. DA_MANIFEST est exclu du scan helper et validé séparément par test_da_manifest.js.",
+  "limits": "Analyse statique des littéraux sur la liste explicite, diff de lignes pour les couleurs contrôlées et comparaison SHA-256 des fichiers gelés. Cela ne valide ni les couleurs calculées dynamiquement, ni les matériaux sous lanterne, ni un rendu navigateur ou GPU."
 }
