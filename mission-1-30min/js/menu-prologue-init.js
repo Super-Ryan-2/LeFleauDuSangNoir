@@ -15,8 +15,11 @@ function init() {
   const dialogueTitle = byId("dialogue-title");
   const dialogueText = byId("dialogue-text");
   const closeDialogueButton = byId("close-dialogue");
+  const dialogueChoiceContainer = byId("dialogue-choices");
   const menuScreen = byId("menu-screen");
   const newGameButton = byId("new-game");
+  const continueGameButton = byId("continue-game");
+  const continueGameLabel = continueGameButton ? continueGameButton.querySelector("small") : null;
   const exploreButton = byId("explore-village");
   const mobileGameButton = byId("mobile-game");
   const touchControls = byId("touch-controls");
@@ -115,7 +118,7 @@ function init() {
   const villageObjects = scene.children.filter((object) => object !== view.weaponRoot && object !== view.lanternLight);
   const DEV_DEFAULTS = Object.freeze({ speed: 1, lanternPower: 2.7, lanternDistance: 11 });
   let devSpeedMultiplier = DEV_DEFAULTS.speed;
-  const mission = createMission1System(scene, camera, {
+  const mission1 = createMission1System(scene, camera, {
     villageObjects,
     rodeurs,
     isAttacking: () => attackHitPending,
@@ -125,7 +128,18 @@ function init() {
       ...interactions.getAttackTargets()
     ]
   });
-  arrival.attachInteriors(mission.getZoneGroups(), mission);
+  arrival.attachInteriors(mission1.getZoneGroups(), mission1);
+  const mission = typeof GalliaMission2Campaign !== "undefined"
+    ? GalliaMission2Campaign.createCampaignController({
+      mission1,
+      scene,
+      camera,
+      legacyAudio: audio,
+      getListener: () => ({ position: camera.position, yaw }),
+      isAttacking: () => attackHitPending,
+      soundEnabled: () => soundEnabled
+    })
+    : mission1;
 
   // Cette racine est créée après le snapshot du village : les transitions de zone
   // ne peuvent donc pas masquer les repères de développement avec le décor.
@@ -192,6 +206,7 @@ function init() {
   let nextRodeurBreath = 0;
   let blackoutNext = "start";
   let currentDialogueId = null;
+  let dialogueChoicesRoot = null;
   let missionComplete = false;
   let zoneBannerRemaining = 0;
   let devOpen = false;
@@ -212,6 +227,31 @@ function init() {
   const devProjectVector = new THREE.Vector3();
   const devDirectionVector = new THREE.Vector3();
   const devCameraForward = new THREE.Vector3();
+
+  function campaignAvailable() {
+    return mission !== mission1 && typeof mission.isMission2 === "function";
+  }
+
+  function isMission2Active() {
+    return campaignAvailable() && mission.isMission2();
+  }
+
+  function currentEyeHeight() {
+    return isMission2Active() && typeof mission.getEyeHeight === "function" ? mission.getEyeHeight() : 1.6;
+  }
+
+  function syncContinueButton() {
+    if (!continueGameButton) return;
+    const available = campaignAvailable() && typeof mission.hasSave === "function" && mission.hasSave();
+    continueGameButton.disabled = !available;
+    if (continueGameLabel) continueGameLabel.textContent = available ? "Mission 2 · sauvegarde locale" : "Aucune sauvegarde";
+  }
+
+  function showZoneBanner(title) {
+    zoneBanner.textContent = String(title || "").toUpperCase();
+    zoneBannerRemaining = title ? 2.2 : 0;
+    zoneBanner.classList.toggle("hidden", !title);
+  }
 
   function updateToggle(button, active) {
     button.setAttribute("aria-pressed", String(active));
@@ -341,7 +381,9 @@ function init() {
   }
 
   function ensureAudio() {
-    return audio.ensure();
+    const legacy = audio.ensure();
+    const mission2 = campaignAvailable() && typeof mission.ensureAudio === "function" ? mission.ensureAudio() : false;
+    return Boolean(legacy || mission2);
   }
 
   function playBell() {
@@ -376,6 +418,7 @@ function init() {
     if (!event || !event.id) return null;
     const actor = mission.getEnemyViews().get(event.id);
     if (actor) return actor.mesh.position;
+    if (isMission2Active()) return null;
     const target = arrival.getAttackTargets().find((item) => item.id === event.id);
     if (target) return target.position;
     const match = /^arrival-villager-(\d+)$/.exec(event.id);
@@ -453,6 +496,12 @@ function init() {
   }
 
   function updateAudio(time, nearestFireDistance = 99) {
+    if (isMission2Active()) {
+      // Le runtime M2 pilote son propre mix. Les boucles legacy sont coupées,
+      // tandis que ses relais ponctuels (pas, épée, impact) restent audibles.
+      audio.update(time, "mission2", 99, 0, { outdoor: false, firePan: 0, fireVolume: 0 });
+      return;
+    }
     let audioMode = mode;
     if (mode === "options") audioMode = optionsReturnMode === "menu" ? "menu" : "paused";
     if (mode === "paused") audioMode = pauseReturnMode === "prologue" ? "prologue" : "paused";
@@ -578,6 +627,7 @@ function init() {
   }
 
   function getDevSnapshot() {
+    if (isMission2Active()) return mission.getDevSnapshot();
     const state = mission.getState();
     const zone = MISSION1_ZONE_DEFINITIONS[state.zone];
     const targets = [...mission.getTargetViews().values()]
@@ -674,6 +724,99 @@ function init() {
     });
   }
 
+  function rebuildMission2DevDebug(snapshot, labelEntries) {
+    const content = GalliaMission2Content;
+    const state = snapshot.state;
+    const boss = snapshot.boss;
+    const resonators = state.zone === "arena" && boss && Array.isArray(boss.resonators) ? boss.resonators : [];
+    const livingResonators = resonators.filter((resonator) => resonator.active && !boss.dead);
+
+    if (devOverlayState.collisions) {
+      const group = devDebugGroups.collisions;
+      (snapshot.geometry.walls || []).forEach((wall) => {
+        devBox(group, wall.x, wall.y + wall.h / 2, wall.z, wall.w, wall.h, wall.d, 0, "#90827e");
+      });
+      (snapshot.geometry.floors || []).forEach((floor) => {
+        devBox(group, floor.x, floor.y - 0.09, floor.z, floor.w, 0.18, floor.d, 0, "#646b6a");
+      });
+      snapshot.enemies.filter((entry) => entry.living).forEach((entry) => {
+        devCircle(group, entry.x, entry.z, entry.radius, "#90827e", entry.y + 0.12);
+      });
+      livingResonators.forEach((resonator) => {
+        devCircle(group, resonator.x, resonator.z, resonator.radius, "#90827e", resonator.y + 0.12);
+      });
+      if (state.zone === "arena" && boss && !boss.dead && boss.state !== "dormant") {
+        devCircle(group, boss.x, boss.z, boss.radius, "#90827e", boss.y + 0.12);
+      }
+      devCircle(group, camera.position.x, camera.position.z, content.player.radius, "#d2d0d0", camera.position.y - content.player.eyeHeight + 0.12);
+    }
+
+    if (devOverlayState.interactions) {
+      snapshot.targets.forEach((target) => {
+        devCircle(devDebugGroups.interactions, target.accessX, target.accessZ, target.radius, "#afafb5", target.y + 0.10);
+        labelEntries.push({
+          key: `interaction:${target.id}`,
+          id: target.id,
+          x: target.x,
+          y: target.y + 0.35,
+          z: target.z,
+          maxDistance: 40
+        });
+      });
+    }
+
+    if (devOverlayState.attacks) {
+      const group = devDebugGroups.attacks;
+      snapshot.enemies.filter((entry) => entry.living).forEach((entry) => {
+        const definition = content.enemies[entry.actor.type] || {};
+        const range = Number.isFinite(definition.attackRange) ? definition.attackRange : 2;
+        devCircle(group, entry.x, entry.z, range, "#c84c1d", entry.y + 0.12);
+        if (entry.state === "telegraph") {
+          devSector(group, entry.x, entry.z, entry.forward, range, Math.PI / 3, "#c84c1d", entry.y + 0.13);
+        }
+      });
+      if (state.zone === "arena" && boss && boss.state === "windup" && boss.currentAttack) {
+        const attack = boss.currentAttack;
+        if (attack.type === "wave") {
+          devCircle(group, boss.x, boss.z, content.boss.waveRadius, "#c84c1d", boss.y + 0.14);
+        } else if (attack.type === "bell") {
+          devCircle(group, attack.targetX, attack.targetZ, content.boss.bellRadius, "#c84c1d", attack.targetY + 0.14);
+        } else if (attack.type === "lance") {
+          devLine(group, [
+            new THREE.Vector3(attack.originX, boss.y + 0.14, attack.originZ),
+            new THREE.Vector3(attack.targetX, attack.targetY + 0.14, attack.targetZ)
+          ], "#c84c1d");
+        }
+      }
+    }
+
+    if (devOverlayState.sword) {
+      const group = devDebugGroups.sword;
+      devBoxHelper(group, view.sword, "#d2d0d0");
+      devSector(group, camera.position.x, camera.position.z,
+        { x: -Math.sin(yaw), z: -Math.cos(yaw) },
+        content.player.swordRange, content.player.swordArcDegrees * Math.PI / 360, "#d2d0d0",
+        camera.position.y - content.player.eyeHeight + 0.15);
+    }
+
+    if (devOverlayState.pnjs) {
+      const group = devDebugGroups.pnjs;
+      snapshot.enemies.forEach((entry) => {
+        if (!entry.visible) return;
+        devBox(group, entry.x, entry.y + entry.height / 2, entry.z, entry.width, entry.height, 0.24, entry.actor.yaw || 0, "#90827e");
+        labelEntries.push({ key: `pnj:${entry.id}`, id: entry.id, x: entry.x, y: entry.y + entry.height + 0.25, z: entry.z, maxDistance: 28 });
+      });
+      livingResonators.forEach((resonator) => {
+        devBox(group, resonator.x, resonator.y + resonator.height / 2, resonator.z, resonator.radius * 2, resonator.height, 0.24, 0, "#90827e");
+        labelEntries.push({ key: `pnj:${resonator.id}`, id: resonator.id, x: resonator.x, y: resonator.y + resonator.height + 0.25, z: resonator.z, maxDistance: 32 });
+      });
+      if (state.zone === "arena" && boss && !boss.dead && boss.state !== "dormant") {
+        devBox(group, boss.x, boss.y + boss.height / 2, boss.z, boss.radius * 2, boss.height, 0.35, 0, "#90827e");
+        labelEntries.push({ key: "pnj:choeur-ecorche", id: "choeur-ecorche", x: boss.x, y: boss.y + boss.height + 0.25, z: boss.z, maxDistance: 36 });
+      }
+    }
+  }
+
   function rebuildDevDebug() {
     const snapshot = getDevSnapshot();
     const { state, zone } = snapshot;
@@ -681,6 +824,15 @@ function init() {
     Object.entries(devDebugGroups).forEach(([name, group]) => { group.visible = Boolean(devOverlayState[name]); });
     scene.updateMatrixWorld(true);
     const labelEntries = [];
+
+    if (isMission2Active()) {
+      rebuildMission2DevDebug(snapshot, labelEntries);
+      syncDevLabels(labelEntries);
+      syncDevPanel(snapshot);
+      syncDevOverlayVisibility();
+      updateDevLabelPositions();
+      return;
+    }
 
     if (devOverlayState.collisions) {
       const group = devDebugGroups.collisions;
@@ -849,6 +1001,7 @@ function init() {
     if (!Number.isFinite(numeric)) return false;
     const maximum = mission.getMaxHp();
     playerHealth = clampNumber(numeric, 0, maximum);
+    if (isMission2Active() && typeof mission.setHealth === "function") mission.setHealth(playerHealth);
     devHealthDraft = null;
     updateHealthView();
     syncDevPanel();
@@ -981,7 +1134,7 @@ function init() {
     clearInput();
     exitPointerLock();
     showCombatMessage("");
-    arrival.updateWitness(0, worldTime, false, false, animationEnabled);
+    if (!isMission2Active()) arrival.updateWitness(0, worldTime, false, false, animationEnabled);
     showWitnessSubtitle("");
     syncScreens();
   }
@@ -990,10 +1143,10 @@ function init() {
     clearDevModeState();
     resetRiteFade();
     const value = mission.respawn();
-    camera.position.set(value.x, 1.6, value.z);
-    yaw = value.yaw;
+    camera.position.set(value.x, Number.isFinite(value.y) ? value.y : currentEyeHeight(), value.z);
+    yaw = Number.isFinite(value.yaw) ? value.yaw : 0;
     pitch = 0;
-    playerHealth = mission.getMaxHp();
+    playerHealth = Number.isFinite(value.hp) ? value.hp : mission.getMaxHp();
     attackTime = -10;
     attackHitPending = false;
     attackRequested = false;
@@ -1008,7 +1161,108 @@ function init() {
     syncScreens();
   }
 
+  function handleMission2Events(events) {
+    let zoneChanged = false;
+    let confirmedHits = 0;
+    let confirmedKills = 0;
+    let heartHits = 0;
+    let confirmedHitPosition = null;
+    let confirmedHitDistance = Infinity;
+    events.forEach((event) => {
+      if (event.type === "mission2PlayerHit") {
+        playerHealth = Number.isFinite(event.hp) ? event.hp : Math.max(0, playerHealth - event.damage);
+        audio.playHurt();
+        showCombatMessage("COUP REÇU", 0.8);
+        updateHealthView();
+      } else if (event.type === "mission2PlayerDeath") {
+        playerHealth = 0;
+        updateHealthView();
+        triggerDeath();
+      } else if (event.type === "mission2FallRecovered") {
+        camera.position.set(event.x, Number.isFinite(event.y) ? event.y : currentEyeHeight(), event.z);
+        yaw = Number.isFinite(event.yaw) ? event.yaw : yaw;
+        pitch = 0;
+        playerHealth = Number.isFinite(event.hp) ? event.hp : playerHealth;
+        showCombatMessage("CHUTE · RETOUR AU CHECKPOINT · PROGRESSION CONSERVÉE", 1.8);
+        updateHealthView();
+      } else if (event.type === "hit" || event.type === "bossHit") {
+        confirmedHits += 1;
+        if (event.type === "bossHit" && event.heart) heartHits += 1;
+        const hitPosition = eventAudioPosition(event);
+        if (hitPosition) {
+          const hitDistance = Math.hypot(camera.position.x - hitPosition.x, camera.position.z - hitPosition.z);
+          if (hitDistance < confirmedHitDistance) {
+            confirmedHitPosition = hitPosition;
+            confirmedHitDistance = hitDistance;
+          }
+        }
+      } else if (event.type === "kill") {
+        confirmedKills += 1;
+      } else if (event.type === "healStart") {
+        showCombatMessage("SOIN EN COURS · TU RESTES VULNÉRABLE", 1);
+      } else if (event.type === "healInterrupt") {
+        showCombatMessage("SOIN INTERROMPU · FIOLE PERDUE", 1.2);
+      } else if (event.type === "healEnd") {
+        playerHealth = Number.isFinite(event.hp) ? event.hp : Math.min(mission.getMaxHp(), playerHealth + event.amount);
+        showCombatMessage(`SOIN TERMINÉ · +${event.amount} VIE`, 0.9);
+        updateHealthView();
+      } else if (event.type === "checkpoint") {
+        playerHealth = Number.isFinite(event.hp) ? event.hp : event.maxHp;
+        showCombatMessage(`CHECKPOINT · ${event.id.toUpperCase()} · FIOLES RECHARGÉES`, 1.5);
+        updateHealthView();
+      } else if (event.type === "respawn") {
+        camera.position.set(event.x, Number.isFinite(event.y) ? event.y : currentEyeHeight(), event.z);
+        yaw = Number.isFinite(event.yaw) ? event.yaw : 0;
+        playerHealth = Number.isFinite(event.hp) ? event.hp : event.maxHp;
+        showCombatMessage(`RETOUR AU CHECKPOINT · MORT ${event.deaths}`, 1.8);
+        updateHealthView();
+      } else if (event.type === "reward") {
+        playerHealth = Number.isFinite(event.hp) ? event.hp : Math.min(event.maxHp, playerHealth + (event.heal || 0));
+        showCombatMessage(event.message || "COURSE ET DOUBLE SAUT DÉBLOQUÉS", 2.4);
+        updateHealthView();
+      } else if (event.type === "zone") {
+        zoneChanged = true;
+        devRefreshRemaining = 0;
+        if (Number.isFinite(event.x) && Number.isFinite(event.z)) {
+          camera.position.set(event.x, Number.isFinite(event.y) ? event.y : currentEyeHeight(), event.z);
+        }
+        if (Number.isFinite(event.yaw)) {
+          yaw = event.yaw;
+          pitch = Number.isFinite(event.pitch) ? event.pitch : 0;
+          clearInput();
+        }
+        showZoneBanner(event.title);
+      } else if (event.type === "dialogue") {
+        setDialogue(event.value);
+      } else if (event.type === "message") {
+        showCombatMessage(event.text, Number.isFinite(event.duration) ? event.duration : 1.2);
+      } else if (event.type === "bossStrike") {
+        bossShakeRemaining = BOSS_SHAKE_DURATION;
+      } else if (event.type === "bossDown") {
+        showCombatMessage(`${event.name || "CHŒUR ÉCORCHÉ"} VAINCU · ${missionTimeLabel(event.activeTime)}`, 2.6);
+      } else if (event.type === "relic") {
+        showCombatMessage("RELIQUE CONSERVÉE DANS L’INVENTAIRE", 1.8);
+        audio.playTransition();
+      } else if (event.type === "relicDeposit") {
+        showCombatMessage("EMPREINTE DÉPOSÉE · RELIQUE CONSERVÉE", 1.8);
+        audio.playTransition();
+      } else if (event.type === "complete") {
+        missionComplete = true;
+        showCombatMessage(event.message || "MISSION 2 TERMINÉE · PROCHAINE ÉTAPE : LES RUINES ANCIENNES", 3);
+      }
+    });
+    if (confirmedHits > 0 && mode === "playing") {
+      audio.playImpact(spatialAudioOptions(confirmedHitPosition, 12));
+      showCombatMessage(heartHits > 0 ? `POUMON TOUCHÉ · ${heartHits} COUP(S)` : confirmedKills > 0 ? "ENNEMI ABATTU" : "COUP CONFIRMÉ", 0.65);
+    }
+    if (zoneChanged && mode === "playing" && devOverlaysEngaged) rebuildDevDebug();
+  }
+
   function handleGameEvents(events) {
+    if (isMission2Active()) {
+      handleMission2Events(events);
+      return;
+    }
     let zoneChanged = false;
     let incomingDamage = 0;
     let confirmedHits = 0;
@@ -1051,20 +1305,33 @@ function init() {
         if (event.type === "bossHit" && event.heart) heartHits += 1;
       } else if (event.type === "kill") confirmedKills += 1;
       else if (event.type === "pnjKill") confirmedPnjKills += 1;
-      else if (event.type === "healStart") showCombatMessage("SOIN EN COURS · 1 SECONDE VULNÉRABLE", 1);
+      else if (event.type === "waxKey") {
+        showCombatMessage("CLEF DE CIRE ACQUISE", 1.8);
+        audio.playTransition();
+      } else if (event.type === "pursuit") {
+        showCombatMessage("FLUX DE SANG NOIR · ETEINS LA LANTERNE ET CACHE-TOI", 2.4);
+        audio.playRodeurAlert({ maxDistance: 14 });
+      } else if (event.type === "pursuitEnd") {
+        showCombatMessage("LE FLUX PASSE SANS TE VOIR · VANNES RÉINITIALISÉES", 2);
+      } else if (event.type === "tutorialReset") {
+        showCombatMessage(event.message, 2.2);
+      } else if (event.type === "tutorialCrossed") {
+        showCombatMessage(event.kind === "hole" ? "TROU FRANCHI · PAS DE CENDRE" : "FLAMMES FRANCHIES · PAS DE CENDRE", 1.4);
+        audio.playTransition();
+      } else if (event.type === "healStart") showCombatMessage("SOIN EN COURS · 1 SECONDE VULNÉRABLE", 1);
       else if (event.type === "healInterrupt") showCombatMessage("SOIN INTERROMPU · FIOLE PERDUE", 1.2);
       else if (event.type === "healEnd") {
         playerHealth = Math.min(mission.getMaxHp(), playerHealth + event.amount);
         showCombatMessage("SOIN TERMINÉ · +45 VIE", 0.9);
         updateHealthView();
       } else if (event.type === "checkpoint") {
-        playerHealth = event.maxHp;
+        playerHealth = Number.isFinite(event.hp) ? event.hp : event.maxHp;
         showCombatMessage(`CHECKPOINT · ${event.id.toUpperCase()} · FIOLES RECHARGÉES`, 1.5);
         updateHealthView();
       } else if (event.type === "respawn") {
-        camera.position.set(event.x, 1.6, event.z);
+        camera.position.set(event.x, Number.isFinite(event.y) ? event.y : 1.6, event.z);
         yaw = event.yaw;
-        playerHealth = event.maxHp;
+        playerHealth = Number.isFinite(event.hp) ? event.hp : event.maxHp;
         showCombatMessage(`RETOUR AU CHECKPOINT · MORT ${event.deaths}`, 1.8);
         updateHealthView();
       } else if (event.type === "reward") {
@@ -1075,7 +1342,7 @@ function init() {
       } else if (event.type === "zone") {
         zoneChanged = true;
         devRefreshRemaining = 0;
-        if (Number.isFinite(event.x) && Number.isFinite(event.z)) camera.position.set(event.x, 1.6, event.z);
+        if (Number.isFinite(event.x) && Number.isFinite(event.z)) camera.position.set(event.x, Number.isFinite(event.y) ? event.y : 1.6, event.z);
         if (Number.isFinite(event.yaw)) {
           yaw = event.yaw;
           pitch = Number.isFinite(event.pitch) ? event.pitch : 0;
@@ -1106,7 +1373,7 @@ function init() {
         showCombatMessage("ŒIL · MAIN · CŒUR · LE PASSAGE EST OUVERT", 1.8);
         audio.playTransition();
       } else if (event.type === "bossDown") {
-        showCombatMessage(`MÈRE DES CENDRES VAINCUE · ${missionTimeLabel(event.activeTime)}`, 2.6);
+        showCombatMessage(`${event.name ? event.name + " VAINCU" : "MÈRE DES CENDRES VAINCUE"} · ${missionTimeLabel(event.activeTime)}`, 2.6);
         audio.playBell();
       } else if (event.type === "relic" || event.type === "relicDeposit") {
         audio.playTransition();
@@ -1114,7 +1381,7 @@ function init() {
         audio.playHeartbeat();
       } else if (event.type === "complete") {
         missionComplete = true;
-        showCombatMessage("VERTICAL SLICE TERMINÉE · CONSULTE LES STATISTIQUES EN PAUSE", 3);
+        showCombatMessage("MISSION 1 TERMINÉE", 3);
       }
     });
     if (confirmedHits > 0) {
@@ -1131,40 +1398,78 @@ function init() {
     }
   }
 
+  function clearDialogueChoices() {
+    if (!dialogueChoiceContainer) return;
+    while (dialogueChoiceContainer.firstChild) dialogueChoiceContainer.removeChild(dialogueChoiceContainer.firstChild);
+    dialogueChoiceContainer.classList.add("hidden");
+  }
+
+  function renderDialogueChoices(choices) {
+    clearDialogueChoices();
+    if (!dialogueChoiceContainer || !Array.isArray(choices) || choices.length === 0) return;
+    dialogueChoiceContainer.classList.remove("hidden");
+    choices.forEach((choice) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.classList.add("text-button", "dialogue-choice");
+      button.setAttribute("data-choice-id", choice.id);
+      button.textContent = choice.label;
+      button.addEventListener("click", () => selectDialogueChoice(choice.id));
+      dialogueChoiceContainer.appendChild(button);
+    });
+  }
+
   function renderDialoguePage() {
     if (!dialogue) return;
+    const choiceRoot = Array.isArray(dialogue.choices) && dialogue.choices.length > 0 && dialoguePages.length === 0;
+    if (choiceRoot) {
+      dialogueTitle.textContent = dialogue.title || "";
+      dialogueText.textContent = dialogue.text || "";
+      closeDialogueButton.textContent = mobileMode ? "Fermer" : "Fermer [Échap]";
+      renderDialogueChoices(dialogue.choices);
+      return;
+    }
+    renderDialogueChoices(null);
     const page = dialoguePages[dialoguePageIndex] || { title: dialogue.title, text: dialogue.text };
+    const lastPage = dialoguePageIndex >= dialoguePages.length - 1;
+    const returnsToChoices = lastPage && dialogueChoicesRoot && dialogueChoicesRoot.id !== currentDialogueId;
     dialogueTitle.textContent = page.title || dialogue.title || "";
     dialogueText.textContent = page.text || "";
     closeDialogueButton.textContent = mobileMode
-      ? (dialoguePageIndex < dialoguePages.length - 1 ? "Suite" : "Fermer")
-      : (dialoguePageIndex < dialoguePages.length - 1 ? "Continuer [E]" : "Fermer [E]");
+      ? (!lastPage ? "Suite" : returnsToChoices ? "Choix" : "Fermer")
+      : (!lastPage ? "Continuer [E]" : returnsToChoices ? "Retour aux choix [E]" : "Fermer [E]");
   }
 
-  function setDialogue(value) {
+  function setDialogue(value, preserveChoiceRoot = false) {
     // Une transition peut transporter le joueur sans contenir de texte. Le
     // téléport et les événements de mission restent donc traités dans tous les
     // cas, mais aucune page vide ne doit devenir un dialogue « Fermer [E] ».
     if (value && value.teleport) {
-      camera.position.set(value.x, 1.6, value.z);
+      camera.position.set(value.x, Number.isFinite(value.y) ? value.y : currentEyeHeight(), value.z);
       if (Number.isFinite(value.yaw)) {
         yaw = value.yaw;
         pitch = 0;
       }
     }
+    const hasChoices = Boolean(value && Array.isArray(value.choices) && value.choices.length > 0);
+    if (!preserveChoiceRoot) dialogueChoicesRoot = hasChoices ? value : null;
     const rawPages = value
-      ? (Array.isArray(value.pages) && value.pages.length
-        ? value.pages
-        : [{ title: value.title, text: value.text }])
+      ? hasChoices
+        ? (Array.isArray(value.pages) ? value.pages : [])
+        : (Array.isArray(value.pages) && value.pages.length
+          ? value.pages
+          : [{ title: value.title, text: value.text }])
       : [];
     const pages = rawPages.filter((page) => Boolean(
       page && (String(page.title || "").trim() || String(page.text || "").trim())
     ));
     dialoguePageIndex = 0;
-    if (!value || pages.length === 0) {
+    if (!value || (pages.length === 0 && !hasChoices)) {
       dialogue = null;
       currentDialogueId = null;
       dialoguePages = [];
+      dialogueChoicesRoot = null;
+      clearDialogueChoices();
       syncScreens();
       return;
     }
@@ -1174,8 +1479,19 @@ function init() {
     renderDialoguePage();
     clearInput();
     // Le dialogue gèle les commandes sans quitter la capture du pointeur.
-    // E fait défiler puis referme le texte sans imposer un clic de reprise.
     syncScreens();
+  }
+
+  function selectDialogueChoice(choiceId) {
+    if (!dialogue || !Array.isArray(dialogue.choices) || typeof mission.chooseDialogue !== "function") return false;
+    const choice = dialogue.choices.find((item) => item.id === choiceId);
+    if (!choice) return false;
+    const value = mission.chooseDialogue(choice.id);
+    if (!value) return false;
+    setDialogue(value, true);
+    handleGameEvents(mission.drainEvents());
+    updateMissionHud();
+    return true;
   }
 
   function startRiteFade() {
@@ -1194,20 +1510,30 @@ function init() {
 
   function finishDialogue(completed = true) {
     const completedId = currentDialogueId;
+    const choicesRoot = dialogueChoicesRoot;
+    const returnToChoices = completed && choicesRoot && completedId !== choicesRoot.id ? choicesRoot : null;
     clearInput();
     setDialogue(null);
     if (completed && completedId) {
       mission.completeDialogue(completedId);
       handleGameEvents(mission.drainEvents());
+    } else if (!completed && completedId && typeof mission.cancelDialogue === "function") {
+      mission.cancelDialogue(completedId);
+      if (choicesRoot && choicesRoot.id !== completedId) mission.cancelDialogue(choicesRoot.id);
     }
+    if (returnToChoices && isMission2Active() && mode === "playing") setDialogue(returnToChoices);
     updateMissionHud();
-    if (completed && completedId === "rite-formula" && mission.getState().flags.riteDone) {
+    if (completed && completedId === "ending" && mission.getState().flags.endingSeen) {
       startRiteFade();
     }
   }
 
   function advanceDialogue() {
     if (!dialogue) return;
+    if (Array.isArray(dialogue.choices) && dialogue.choices.length > 0 && dialoguePages.length === 0) {
+      finishDialogue(false);
+      return;
+    }
     if (dialoguePageIndex < dialoguePages.length - 1) {
       dialoguePageIndex += 1;
       renderDialoguePage();
@@ -1219,7 +1545,7 @@ function init() {
   function getInteractionChoice() {
     const view = { yaw, pitch };
     const missionTarget = mission.getNearestInteraction(camera.position, view);
-    const legacyTarget = mission.getState().zone === "village"
+    const legacyTarget = !isMission2Active() && mission.getState().zone === "village"
       ? interactions.getNearestInteraction(camera.position, view)
       : null;
     if (!missionTarget) return { mission: null, legacy: legacyTarget };
@@ -1274,7 +1600,7 @@ function init() {
 
   function toggleLantern() {
     lanternOn = !lanternOn;
-    view.lanternMesh.visible = lanternOn;
+    view.lanternMesh.visible = !isMission2Active() && lanternOn;
     mission.onLanternChanged(lanternOn);
     updateToggle(lanternButton, lanternOn);
     syncScreens();
@@ -1294,7 +1620,7 @@ function init() {
     currentSurface = "mud";
     nextRodeurBreath = 0;
     bossShakeRemaining = 0;
-    rodeurs.reset();
+    if (!isMission2Active()) rodeurs.reset();
     attackWarning.classList.add("hidden");
     combatMessage.textContent = "";
     showWitnessSubtitle("");
@@ -1319,6 +1645,8 @@ function init() {
     clearInput();
     exitPointerLock();
     dialogue = null;
+    dialogueChoicesRoot = null;
+    clearDialogueChoices();
     dialoguePages = [];
     dialoguePageIndex = 0;
     interactions.reset();
@@ -1349,6 +1677,8 @@ function init() {
     clearDevSession();
     clearInput();
     dialogue = null;
+    dialogueChoicesRoot = null;
+    clearDialogueChoices();
     dialoguePages = [];
     dialoguePageIndex = 0;
     started = false;
@@ -1358,8 +1688,8 @@ function init() {
     currentDialogueId = null;
     missionComplete = false;
     blackoutNext = "start";
-    camera.position.set(spawn.x, 1.6, spawn.z);
-    yaw = spawn.yaw;
+    camera.position.set(spawn.x, Number.isFinite(spawn.y) ? spawn.y : 1.6, spawn.z);
+    yaw = Number.isFinite(spawn.yaw) ? spawn.yaw : 0;
     pitch = 0;
     resetCombatState();
     objective.textContent = "REJOINDRE LE MOULIN · EXPLORATION FACULTATIVE";
@@ -1383,6 +1713,93 @@ function init() {
     syncScreens();
   }
 
+  function applyMission2State(spawn, result = null) {
+    const state = mission.getState();
+    const point = spawn || (state.player && state.player.eyePosition) || { x: 0, y: currentEyeHeight(), z: 0, yaw: 0 };
+    camera.position.set(point.x, Number.isFinite(point.y) ? point.y : currentEyeHeight(), point.z);
+    yaw = Number.isFinite(point.yaw) ? point.yaw : (state.player && Number.isFinite(state.player.yaw) ? state.player.yaw : 0);
+    pitch = 0;
+    playerHealth = result && Number.isFinite(result.hp)
+      ? result.hp
+      : Number.isFinite(state.player.hp) ? state.player.hp : mission.getMaxHp();
+    missionComplete = Boolean(state.flags && state.flags.missionComplete);
+    attackTime = -10;
+    attackHitPending = false;
+    attackRequested = false;
+    bossShakeRemaining = 0;
+    showZoneBanner(state.zoneTitle || "");
+    updateHealthView();
+    updatePlayer(0, worldTime);
+    updateMissionHud();
+    if (devOverlaysEngaged) rebuildDevDebug();
+  }
+
+  function enterMission2(start) {
+    if (!campaignAvailable()) return false;
+    clearDevSession();
+    clearInput();
+    exitPointerLock();
+    setDialogue(null);
+    const result = start();
+    if (!result || result.ok === false) return false;
+    const spawn = result.spawn || result;
+    worldTime = 0;
+    arrivalSeen = true;
+    missionComplete = false;
+    blackoutNext = "start";
+    mode = "playing";
+    started = mobileMode;
+    resetCombatState();
+    applyMission2State(spawn, result);
+    ensureAudio();
+    syncContinueButton();
+    syncScreens();
+    renderer.render(scene, camera);
+    return true;
+  }
+
+  function startMission2FromCampaign() {
+    if (!campaignAvailable()) {
+      returnToMenu();
+      return false;
+    }
+    return enterMission2(() => mission.startMission2({
+      version: 1,
+      hp: playerHealth,
+      maxHp: mission1.getMaxHp(),
+      flasks: mission1.getFioles()
+    }));
+  }
+
+  function restartMission2FromMenu() {
+    return enterMission2(() => mission.restartMission2());
+  }
+
+  function continueMission2() {
+    if (!campaignAvailable() || typeof mission.loadMission2 !== "function" || !mission.hasSave()) {
+      syncContinueButton();
+      return false;
+    }
+    mobileMode = false;
+    try {
+      const entered = enterMission2(() => mission.loadMission2());
+      if (!entered) {
+        syncContinueButton();
+        if (continueGameLabel) continueGameLabel.textContent = "Sauvegarde illisible";
+      }
+      return entered;
+    } catch (error) {
+      syncContinueButton();
+      if (continueGameLabel) continueGameLabel.textContent = "Sauvegarde illisible";
+      return false;
+    }
+  }
+
+  function finishRiteFade() {
+    if (campaignAvailable()) startMission2FromCampaign();
+    else returnToMenu();
+  }
+
   function finishPrologue() {
     if (mode !== "prologue") return;
     resetRiteFade();
@@ -1403,9 +1820,17 @@ function init() {
     clearInput();
     exitPointerLock();
     if (pauseReturnMode === "playing") started = false;
-    handleWitnessEvents(arrival.updateWitness(0, worldTime, false, false, animationEnabled));
+    if (!isMission2Active()) handleWitnessEvents(arrival.updateWitness(0, worldTime, false, false, animationEnabled));
     showWitnessSubtitle("");
-    pauseKicker.textContent = pauseReturnMode === "prologue" ? "Prologue interrompu" : "Pause";
+    const pausedMission2 = isMission2Active();
+    pauseKicker.textContent = pauseReturnMode === "prologue"
+      ? "Prologue interrompu"
+      : pausedMission2 ? "Mission 2 · Le Monastère des Veines" : "Pause";
+    resetButton.querySelector("span").textContent = pausedMission2 ? "Recommencer la mission 2" : "Recommencer la mission";
+    resetButton.querySelector("small").textContent = "Réinitialise la progression et le chronomètre";
+    returnMenuButton.querySelector("small").textContent = pausedMission2 ? "Sauvegarde locale M2 conservée" : "Sans sauvegarde";
+    restartPrologueButton.querySelector("span").textContent = pausedMission2 ? "Recommencer la campagne" : "Recommencer le prologue";
+    restartPrologueButton.querySelector("small").textContent = pausedMission2 ? "Depuis le prologue, puis la mission 1" : "Depuis le premier tableau";
     updateMissionHud();
     syncScreens();
   }
@@ -1437,6 +1862,8 @@ function init() {
     clearInput();
     exitPointerLock();
     dialogue = null;
+    dialogueChoicesRoot = null;
+    clearDialogueChoices();
     started = false;
     arrivalSeen = false;
     dialoguePages = [];
@@ -1454,16 +1881,19 @@ function init() {
     view.weaponRoot.visible = false;
     view.lanternLight.intensity = 0;
     mode = "menu";
+    syncContinueButton();
     syncScreens();
   }
 
   function resetPosition() {
-    startPlaying();
+    if (isMission2Active()) restartMission2FromMenu();
+    else startPlaying();
   }
 
   function toggleSound() {
     soundEnabled = !soundEnabled;
     audio.setEnabled(soundEnabled);
+    if (campaignAvailable() && typeof mission.setSoundEnabled === "function") mission.setSoundEnabled(soundEnabled);
     updateToggle(soundButton, soundEnabled);
   }
 
@@ -1763,18 +2193,21 @@ function init() {
     const previousX = camera.position.x;
     const previousZ = camera.position.z;
     const controlActive = started && !dialogue && !devOpen && !devResumePending;
-    const next = mission.movePlayer(camera.position, yaw, keys, controlActive ? step : 0, !controlActive);
+    const analog = mobileMode && Math.hypot(touchMove.x, touchMove.y) > 0.0001
+      ? { x: touchMove.x, y: touchMove.y }
+      : null;
+    const next = mission.movePlayer(camera.position, yaw, keys, controlActive ? step : 0, !controlActive, analog, devSpeedMultiplier);
     const traveled = Math.hypot(next.x - previousX, next.z - previousZ);
     camera.position.set(next.x, next.y, next.z);
     currentSurface = typeof mission.getAudioSurface === "function" ? mission.getAudioSurface(next) : "mud";
-    if (traveled > 0.0001 && !dialogue) {
+    if (!isMission2Active() && traveled > 0.0001 && !dialogue) {
       stepDistance += traveled;
       if (stepDistance >= 1.45) {
         stepDistance %= 1.45;
         audio.playStep(currentSurface);
       }
     }
-    if (controlActive && !arrivalSeen && mission.getState().zone === "village" && next.z <= VILLAGE_ENTRY_Z) {
+    if (!isMission2Active() && controlActive && !arrivalSeen && mission.getState().zone === "village" && next.z <= VILLAGE_ENTRY_Z) {
       arrivalSeen = true;
       arrival.trigger();
       playBell();
@@ -1786,7 +2219,7 @@ function init() {
       if (time - attackTime >= PLAYER_SWORD_COOLDOWN) {
         attackTime = time;
         attackHitPending = true;
-        audio.playSword();
+        if (!isMission2Active()) audio.playSword();
       }
     }
     const attackPose = sampleSwordAttack(time, attackTime);
@@ -1825,11 +2258,11 @@ function init() {
     view.weaponRoot.visible = true;
     view.weaponRoot.position.copy(camera.position);
     view.weaponRoot.quaternion.copy(camera.quaternion);
-    view.lanternMesh.visible = lanternOn && !mission.getState().player.hidden;
+    view.lanternMesh.visible = !isMission2Active() && lanternOn && !mission.getState().player.hidden;
     view.lanternLight.position.copy(camera.position);
     view.lanternLight.distance = devLanternRange;
     const lanternFlicker = noise(tick + 907) * 0.55 * (devLanternIntensity / DEV_DEFAULTS.lanternPower);
-    view.lanternLight.intensity = lanternOn && !mission.getState().player.hidden ? devLanternIntensity + lanternFlicker : 0;
+    view.lanternLight.intensity = !isMission2Active() && lanternOn && !mission.getState().player.hidden ? devLanternIntensity + lanternFlicker : 0;
   }
 
   function updateCombatHud(step) {
@@ -1839,7 +2272,13 @@ function init() {
       sweep: "! · BALAYAGE · SAUTE OU SORS DU CÔNE",
       rain: "! · PLUIE DE CENDRE · QUITTE LES ANNEAUX",
       groundSlam: "! · FRAPPE DES DEUX MAINS · QUITTE LES CERCLES",
-      fireline: "! · LIGNE DE FEU · CHANGE D’AXE"
+      embrace: "! · ÉTREINTE · PASSE DERRIÈRE UN PILIER",
+      fireline: "! · LIGNE DE FEU · CHANGE D’AXE",
+      wave: "! · TROIS NOTES · ONDE SONORE · QUITTE LA ZONE",
+      lance: "! · NOTE COURTE · LANCES · CHANGE D’AXE",
+      bell: "! · CHŒUR · COURS · QUITTE L’ANNEAU",
+      "held-note": "! · NOTE TENUE · INTERROMS LE CHORISTE",
+      "stalker-leap": "! · TRAQUEUR · ÉVITE LA ZONE D’ATTERRISSAGE"
     };
     attackWarning.textContent = telegraph ? labels[telegraph.type] || labels.rodeur : "";
     attackWarning.classList.toggle("hidden", !(mode === "playing" && started && !dialogue && !devOpen && !devResumePending && telegraph));
@@ -1868,12 +2307,12 @@ function init() {
       : `${dashLabel} · CAPACITÉ VERROUILLÉE`;
     bossHud.classList.toggle("hidden", !state.bossVisible);
     if (state.bossVisible) {
-      bossPhase.textContent = `MÈRE DES CENDRES · PHASE ${state.bossPhase}`;
+      bossPhase.textContent = `${state.bossName || "MÈRE DES CENDRES"} · PHASE ${state.bossPhase}`;
       bossHealthFill.style.width = `${clampNumber(state.bossHp / state.bossMaxHp * 100, 0, 100)}%`;
     }
     pauseStats.textContent = missionComplete
       ? `Mission terminée · temps actif ${state.activeTimeLabel} · combat ${state.bossFightDurationLabel} · rite ${state.riteTimeLabel} · morts ${state.stats.deaths} · distance ${Math.round(state.stats.distance)} m.`
-      : `Temps actif ${state.activeTimeLabel} · combat ${state.bossFightDurationLabel} · rite ${state.riteTimeLabel} · morts ${state.stats.deaths} · checkpoints de session uniquement.`;
+      : `Temps actif ${state.activeTimeLabel} · combat ${state.bossFightDurationLabel} · rite ${state.riteTimeLabel} · morts ${state.stats.deaths} · ${isMission2Active() ? "sauvegarde locale automatique" : "checkpoints de session uniquement"}.`;
   }
 
   function updatePrologue(step) {
@@ -1905,6 +2344,7 @@ function init() {
   }
 
   newGameButton.addEventListener("click", startPrologue);
+  continueGameButton.addEventListener("click", continueMission2);
   exploreButton.addEventListener("click", startPcPlaying);
   mobileGameButton.addEventListener("click", startMobilePlaying);
   menuOptionsButton.addEventListener("click", () => openOptions("menu"));
@@ -2035,6 +2475,7 @@ function init() {
   updateToggle(shakeButton, shakeEnabled);
   updateToggle(flickerButton, reducedFlicker);
   fovValue.textContent = String(camera.fov);
+  syncContinueButton();
   syncScreens();
   resize();
 
@@ -2046,16 +2487,24 @@ function init() {
     const time = clock.elapsedTime;
     if (mode === "menu" || (mode === "options" && optionsReturnMode === "menu")) {
       updateMenuCamera(time);
-      arrival.update(step, time, false, true, null, animationEnabled);
-      interactions.update(time, animationEnabled);
-      mission.update(0, time, { active: false, mode: "menu", timerActive: false, lanternOn, animationEnabled });
+      if (!isMission2Active()) {
+        arrival.update(step, time, false, true, null, animationEnabled);
+        interactions.update(time, animationEnabled);
+      }
+      mission.update(0, time, { active: false, mode: "menu", timerActive: false, lanternOn, animationEnabled, dialogueOpen: false });
       mission.drainEvents();
-      arrival.updateInteriors(worldTime, animationEnabled);
-      environment.update(camera, time, animationEnabled);
+      if (!isMission2Active()) {
+        arrival.updateInteriors(worldTime, animationEnabled);
+        environment.update(camera, time, animationEnabled);
+      }
       renderer.render(scene, camera);
     } else if (mode === "prologue") {
       updatePrologue(step);
     } else if (mode === "blackout") {
+      if (isMission2Active()) {
+        const events = mission.update(0, time, { active: false, mode: "blackout", timerActive: false, lanternOn, animationEnabled, dialogueOpen: false });
+        handleGameEvents(events);
+      }
       blackoutRemaining -= step;
       if (blackoutRemaining <= 0) {
         if (blackoutNext === "respawn") respawnPlayer();
@@ -2066,8 +2515,9 @@ function init() {
       const opacity = clampNumber(riteFadeElapsed / RITE_FADE_SECONDS, 0, 1);
       blackout.style.opacity = opacity.toFixed(3);
       renderer.render(scene, camera);
-      if (riteFadeElapsed >= RITE_FADE_SECONDS + RITE_BLACK_HOLD_SECONDS) returnToMenu();
+      if (riteFadeElapsed >= RITE_FADE_SECONDS + RITE_BLACK_HOLD_SECONDS) finishRiteFade();
     } else if (mode === "playing") {
+      const mission2Active = isMission2Active();
       const worldRunning = !devOpen && !devResumePending;
       const timerActive = started && !dialogue && worldRunning;
       const worldStep = worldRunning ? step : 0;
@@ -2078,44 +2528,54 @@ function init() {
         mode,
         timerActive,
         lanternOn,
-        animationEnabled
+        animationEnabled,
+        dialogueOpen: Boolean(dialogue)
       });
       handleGameEvents(missionEvents);
       if (mode !== "playing") {
+        if (isMission2Active()) {
+          mission.update(0, time, { active: false, mode: "blackout", timerActive: false, lanternOn, animationEnabled, dialogueOpen: false });
+          mission.drainEvents();
+        }
         updateAudio(time, nearestFireDistance);
         return;
       }
-      if (timerActive) updateRodeurBreath(worldTime);
-      const inVillage = mission.getState().zone === "village";
-      // Les fuyards poursuivent leur course hors écran. Leurs sprites extérieurs
-      // restent masqués dans les autres zones, mais leurs états intérieur/extérieur
-      // restent cohérents si le joueur entre avant la fin de la fuite.
-      const closedDoors = arrival.update(
-        worldStep,
-        worldTime,
-        inVillage && worldRunning,
-        inVillage,
-        worldRunning ? mission.getState().zone : null,
-        animationEnabled
-      );
-      if (inVillage && closedDoors > 0) playDoorSlam(closedDoors);
-      handleWitnessEvents(arrival.updateWitness(worldStep, worldTime, inVillage && timerActive, inVillage, animationEnabled));
-      updateWitnessSubtitle(timerActive ? worldStep : 0);
-      arrival.updateInteriors(worldTime, animationEnabled, worldStep, worldRunning ? mission.getState().zone : null);
-      if (inVillage) interactions.update(worldTime, animationEnabled, worldStep);
+      if (!mission2Active) {
+        if (timerActive) updateRodeurBreath(worldTime);
+        const inVillage = mission.getState().zone === "village";
+        // Les fuyards poursuivent leur course hors écran. Leurs sprites extérieurs
+        // restent masqués dans les autres zones, mais leurs états intérieur/extérieur
+        // restent cohérents si le joueur entre avant la fin de la fuite.
+        const closedDoors = arrival.update(
+          worldStep,
+          worldTime,
+          inVillage && worldRunning,
+          inVillage,
+          worldRunning ? mission.getState().zone : null,
+          animationEnabled
+        );
+        if (inVillage && closedDoors > 0) playDoorSlam(closedDoors);
+        handleWitnessEvents(arrival.updateWitness(worldStep, worldTime, inVillage && timerActive, inVillage, animationEnabled));
+        updateWitnessSubtitle(timerActive ? worldStep : 0);
+        arrival.updateInteriors(worldTime, animationEnabled, worldStep, worldRunning ? mission.getState().zone : null);
+        if (inVillage) interactions.update(worldTime, animationEnabled, worldStep);
+      }
       updateReticle(getCurrentInteraction());
       updateCombatHud(worldStep);
       updateMissionHud();
-      if (inVillage) environment.update(camera, worldTime, animationEnabled);
+      if (!mission2Active && mission.getState().zone === "village") environment.update(camera, worldTime, animationEnabled);
       updateDevMode(step);
       renderer.render(scene, camera);
     } else if ((mode === "paused" || mode === "options") && pauseReturnMode === "playing") {
-      mission.update(0, time, { active: false, mode, timerActive: false, lanternOn, animationEnabled });
-      mission.drainEvents();
-      arrival.updateInteriors(worldTime, animationEnabled);
-      if (mission.getState().zone === "village") {
-        interactions.update(time, animationEnabled);
-        environment.update(camera, time, animationEnabled);
+      const events = mission.update(0, time, { active: false, mode, timerActive: false, lanternOn, animationEnabled, dialogueOpen: Boolean(dialogue) });
+      if (isMission2Active()) handleGameEvents(events);
+      else mission.drainEvents();
+      if (!isMission2Active()) {
+        arrival.updateInteriors(worldTime, animationEnabled);
+        if (mission.getState().zone === "village") {
+          interactions.update(time, animationEnabled);
+          environment.update(camera, time, animationEnabled);
+        }
       }
       renderer.render(scene, camera);
     }

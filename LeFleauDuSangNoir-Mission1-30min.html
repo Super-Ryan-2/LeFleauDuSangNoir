@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>Le Fléau du Sang Noir : Les Cendres de Valmire</title>
+  <title>Le Fléau du Sang Noir : Missions 1 et 2</title>
   <!--
   Three.js r128, projet mrdoob/three.js, tag r128.
   Licence MIT reproduite intégralement :
@@ -103,23 +103,24 @@ THE SOFTWARE.
       <div id="dialogue" class="dialogue hidden" role="dialog" aria-live="polite" aria-labelledby="dialogue-title">
         <h2 id="dialogue-title"></h2>
         <p id="dialogue-text"></p>
+        <div id="dialogue-choices" class="dialogue-choices hidden" role="group" aria-label="Choix de dialogue"></div>
         <button id="close-dialogue" class="text-button" type="button">Fermer [E]</button>
       </div>
 
       <section id="menu-screen" class="screen menu-screen" aria-labelledby="game-title">
         <div class="menu-shade"></div>
         <div class="menu-ink"></div>
-        <div class="menu-index">GALLIA<br>MISSION 01 · VERTICAL SLICE</div>
+        <div class="menu-index">GALLIA<br>MISSIONS 01 ET 02 · CAMPAGNE</div>
         <div class="menu-content">
-          <p class="kicker flicker">Mission 1 · Les Cendres de Valmire</p>
+          <p class="kicker flicker">Campagne · Les Cendres de Valmire puis Le Monastère des Veines</p>
           <h1 id="game-title" class="game-title flicker"><span>Le Fléau</span><span>du Sang Noir</span></h1>
           <div class="title-rule"></div>
           <p class="menu-subtitle">Prototype PC et mobile · Enquête, exploration et combat au corps à corps</p>
           <nav class="menu-nav" aria-label="Menu principal">
-            <button id="mobile-game" class="menu-button mobile-game" type="button"><span>Mobile tactile</span><small>Mission 1 · joystick et boutons à l’écran</small></button>
-            <button id="new-game" class="menu-button primary" type="button"><span>Nouvelle partie</span><small>Commencer le prologue · PC</small></button>
+            <button id="mobile-game" class="menu-button mobile-game" type="button"><span>Mobile tactile</span><small>Mission 1 puis mission 2 · joystick et boutons à l’écran</small></button>
+            <button id="new-game" class="menu-button primary" type="button"><span>Nouvelle partie</span><small>Prologue puis missions 1 et 2 · PC</small></button>
             <button id="continue-game" class="menu-button" type="button" disabled><span>Continuer</span><small>Aucune sauvegarde</small></button>
-            <button id="explore-village" class="menu-button" type="button"><span>Jouer la mission 1</span><small>Sans le prologue · checkpoints de session</small></button>
+            <button id="explore-village" class="menu-button" type="button"><span>Jouer la mission 1</span><small>Sans le prologue · puis transition vers la mission 2</small></button>
             <button id="menu-options" class="menu-button" type="button"><span>Options</span><small>Son, image et confort</small></button>
           </nav>
         </div>
@@ -148,7 +149,7 @@ THE SOFTWARE.
             <button id="return-menu" class="menu-button" type="button"><span>Retour au menu</span><small>Sans sauvegarde</small></button>
           </nav>
           <p id="pause-stats" class="pause-stats">Temps actif 00:00 · checkpoints de session uniquement.</p>
-          <p class="panel-note">Vertical slice avec cinq rencontres de Rôdeurs et deux invocations. Leur design et les nouveaux visuels restent en attente de validation. Les kills ne conditionnent ni les objectifs ni les récompenses. Navigateur, équilibrage et durée humaine restent à playtester.</p>
+          <p class="panel-note">Campagne prototype avec les rencontres et invocations prévues. Les kills ne conditionnent ni les objectifs ni les récompenses. Assets procéduraux provisoires, équilibrage, durée, rendu navigateur et écoute restent à valider.</p>
         </div>
       </section>
 
@@ -187,6 +188,14 @@ THE SOFTWARE.
   <script id="gallia-script-9" src="mission-1-30min/js/prologue-draw.js"></script>
   <script id="gallia-script-10" src="mission-1-30min/js/mission-1-content.js"></script>
   <script id="gallia-script-11" src="mission-1-30min/js/mission-1-system.js"></script>
+  <script id="mission-2-content" src="mission-2-40min/js/mission-2-content.js"></script>
+  <script id="mission-2-core" src="mission-2-40min/js/mission-2-core.js"></script>
+  <script id="mission-2-world" src="mission-2-40min/js/mission-2-world.js"></script>
+  <script id="mission-2-simulation" src="mission-2-40min/js/mission-2-simulation.js"></script>
+  <script id="mission-2-assets" src="mission-2-40min/js/mission-2-assets.js"></script>
+  <script id="mission-2-audio" src="mission-2-40min/js/mission-2-audio.js"></script>
+  <script id="mission-2-runtime" src="mission-2-40min/js/mission-2-runtime.js"></script>
+  <script id="mission-2-campaign" src="mission-2-40min/js/mission-2-campaign.js"></script>
   <script id="gallia-script-12" src="mission-1-30min/js/menu-prologue-init.js"></script>
 </body>
 </html>

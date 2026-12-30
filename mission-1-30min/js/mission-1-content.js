@@ -7,15 +7,16 @@ const MISSION1_DURATION_TARGET_SECONDS = 30 * 60;
 
 const MISSION1_REQUIRED_FLAGS = Object.freeze([
   "millPathComplete", "millBarricade1", "millBarricade2", "millExteriorComplete",
-  "puzzleSolved", "bossDefeated", "heartCollected", "heartDeposited", "riteDone"
+  "puzzleSolved", "bossDefeated", "heartCollected", "heartDeposited", "riteDone",
+  "waxKey", "holeCrossed", "flameCrossed", "endingSeen"
 ]);
 
 // Seules ces cibles font avancer la mission. Les autres sont facultatives et
 // ne conservent pas les anciennes chaînes de prérequis de remplissage.
 const MISSION1_CORE_TARGET_IDS = Object.freeze([
   "mill-door", "mill-path-exit", "mill-barricade-1", "mill-barricade-2",
-  "mill-exterior-door", "valve-eye", "valve-hand", "valve-heart",
-  "arena-door", "heart-relic", "arena-return"
+  "mill-exterior-door", "valve-eye", "valve-hand", "valve-heart", "mill-hide",
+  "arena-door", "heart-relic", "arena-return", "wax-key", "exit-path", "exit-finish"
 ]);
 
 const MISSION1_OPTIONAL_FLAGS = Object.freeze([
@@ -136,6 +137,13 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
         data: { automatic: true, aimY: 1.95 },
         spawn: { x: 40, z: 100, yaw: 0 },
         lockedMessage: "Approche de la façade du moulin : le chemin commence automatiquement."
+      }),
+      m1Target("exit-path", "REJOINDRE LE CHEMIN DE SORTIE", 0, 8.3, "exit", {
+        action: "transition", to: "exit", required: true, visibleIf: ["riteDone"],
+        requires: ["riteDone", "waxKey"], presentation: "existingFacade", hideIcon: true,
+        data: { accessX: 0, accessZ: 6.4, interactionRadius: 2.2, aimY: 1.4 },
+        spawn: { x: 200, z: 18, yaw: 0 },
+        lockedMessage: "La clef de cire du monastère doit être récupérée avant de quitter Valmire."
       })
     ]),
     enemies: Object.freeze([])
@@ -342,6 +350,11 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
           m1Page("Phrase au dos", "Maman dit qu’il ne faut pas regarder ses yeux.")
         ]
       }),
+      m1Target("wax-key", "RECUPERER LA CLEF DE CIRE", -189.2, -8, "wax-key", {
+        action: "waxKey", flag: "waxKey", required: true, hiddenIf: ["waxKey"],
+        presentation: "procedural", y: 0.08, size: 0.8,
+        data: { accessX: -190.2, accessZ: -8, interactionRadius: 1.6, aimY: 0.18 }
+      }),
       m1Target("chapel-exit", "REJOINDRE LE PUITS", -200, 13.5, "exit", {
         action: "transition", to: "village", required: true, completeFlag: "chapelComplete",
         data: { doorScale: 0.5 },
@@ -541,7 +554,8 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
     obstacles: Object.freeze([
       Object.freeze({ x: 114, z: 1, r: 0.55 }), Object.freeze({ x: 126, z: 1, r: 0.55 }),
       Object.freeze({ x: 114, z: -4, r: 0.55 }), Object.freeze({ x: 126, z: -4, r: 0.55 }),
-      Object.freeze({ x: 120, z: 9, r: 0.72, targetId: "mill-puzzle-note" })
+      Object.freeze({ x: 120, z: 9, r: 0.72, targetId: "mill-hide" }),
+      Object.freeze({ x: 120, z: -5, r: 0.85, targetId: "mill-puzzle-note" })
     ]),
     targets: Object.freeze([
       m1Target("valve-eye", "ACTIONNER LA VANNE DE L’ŒIL", 112, -9, "eye", {
@@ -556,9 +570,13 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
         action: "valve", valve: "heart", required: true, data: { aimY: 1.28 },
         pages: [m1Page("Vanne du cœur", "Le cœur saigne.")]
       }),
-      m1Target("mill-puzzle-note", "LIRE LA NOTE DU MEUNIER", 120, 9, "letter", {
-        action: "note", flag: "millNoteRead", optional: true, presentation: "procedural",
-        data: { accessX: 120, accessZ: 10.5, interactionRadius: 1.6, aimY: 0.95 },
+      m1Target("mill-hide", "SE CACHER SOUS LE PLANCHER", 120, 9, "hatch", {
+        action: "hide", required: true, presentation: "procedural",
+        data: { accessX: 120, accessZ: 10.5, interactionRadius: 1.6, aimY: 0.25 }
+      }),
+      m1Target("mill-puzzle-note", "LIRE LA NOTE DU MEUNIER", 120, -5, "letter", {
+        action: "note", flag: "millNoteRead", optional: true, y: 0.95, presentation: "procedural",
+        data: { accessX: 120, accessZ: -3.2, interactionRadius: 2, aimY: 1.0 },
         pages: [
           m1Page("Note du meunier", "« L’œil voit d’abord. La main retient ensuite. Le cœur saigne en dernier. »"),
           m1Page("Correction du meunier", "« Si une vanne se trompe, les trois se réinitialisent. Reprends par l’œil, puis la main et le cœur. »")
@@ -577,7 +595,7 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
         lockedMessage: "Le bon enchaînement des vannes doit couper le Sang Noir et exposer le Cœur.",
         pages: [
           m1Page("Mère des Cendres", "[ la créature déplie ses bras calcinés. Son Cœur de cendre brûle dans sa cage thoracique ]"),
-          m1Page("Signaux de combat", "[ bras lumineux : balayage, saute à l’impact ou sors du cône. Anneaux : pluie de cendre. Deux cercles rapprochés : frappe des deux mains au sol, éloigne-toi. Le saut ne neutralise pas les autres attaques ]")
+          m1Page("Signaux de combat", "[ bras lumineux : balayage, saute à l’impact ou sors du cône. Anneaux : pluie de cendre. Inspiration et grand anneau : étreinte. Deux cercles rapprochés : frappe des deux mains au sol. Les piliers arrêtent certaines attaques ]")
         ]
       })
     ]),
@@ -605,6 +623,30 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
         data: { doorScale: 0.5, accessX: 160, accessZ: 10.2, interactionRadius: 1.075, aimY: 1.2, openIf: ["heartCollected"] },
         spawn: { x: 2.8, z: -20.5, yaw: 0 },
         lockedMessage: "Récupère le Cœur de cendre avant de quitter l’arène."
+      })
+    ]),
+    enemies: Object.freeze([])
+  }),
+
+  exit: Object.freeze({
+    id: "exit", title: "Chemin de sortie", center: Object.freeze([200, 0]), width: 10, depth: 44,
+    spawn: Object.freeze({ x: 200, z: 18, yaw: 0 }), outdoor: true,
+    rects: Object.freeze([]), obstacles: Object.freeze([]),
+    structures: Object.freeze([]),
+    hazards: Object.freeze([
+      Object.freeze({ type: "hole", x: 200, z: -2.5, width: 10, depth: 5 }),
+      Object.freeze({ type: "flames", x: 200, z: -10, width: 10, depth: 1.1 })
+    ]),
+    targets: Object.freeze([
+      m1Target("exit-finish", "QUITTER VALMIRE", 200, -18, "exit", {
+        action: "finish", required: true, requires: ["holeCrossed", "flameCrossed", "waxKey"], presentation: "existingFacade", hideIcon: true,
+        data: { accessX: 200, accessZ: -16.5, interactionRadius: 2, aimY: 1.0 },
+        lockedMessage: "Franchis le trou de 5 mètres puis la ligne de flammes avec Pas de cendre [Maj gauche].",
+        pages: [
+          m1Page("Villageois 1", "Il est venu avant la cloche."),
+          m1Page("Villageois 2", "Alors il était déjà ici."),
+          m1Page("Dernière image", "dans une flaque, le reflet du joueur semble brièvement porter des yeux rouges. Cut sec.")
+        ]
       })
     ]),
     enemies: Object.freeze([])

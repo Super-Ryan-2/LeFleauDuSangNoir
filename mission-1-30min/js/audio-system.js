@@ -518,23 +518,25 @@ function createAudioSystem() {
   function update(time, mode, nearestFireDistance = 99, danger = 0, environment = {}) {
     if (!context || !enabled || time - lastUpdate < 0.08) return;
     lastUpdate = time;
-    const droneLevel = mode === "prologue" ? 0.30
-      : mode === "menu" ? 0.15
-        : mode === "playing" ? 0.075 + Math.max(0, Math.min(1, danger)) * 0.09
-          : mode === "blackout" ? 0.025 : 0.04;
+    const droneLevel = mode === "mission2" ? 0.0001
+      : mode === "prologue" ? 0.30
+        : mode === "menu" ? 0.15
+          : mode === "playing" ? 0.075 + Math.max(0, Math.min(1, danger)) * 0.09
+            : mode === "blackout" ? 0.025 : 0.04;
     currentDroneLevel = droneLevel;
     droneGain.gain.setTargetAtTime(droneLevel, context.currentTime, 0.15);
 
     const proximity = Math.max(0, Math.min(1, 1 - nearestFireDistance / 9));
     const fireVolume = Number.isFinite(environment.fireVolume) ? Math.max(0, environment.fireVolume) : 1;
-    currentFireLevel = mode === "playing" ? Math.max(0.0001, proximity * 0.30 * fireVolume) : mode === "menu" ? 0.035 : 0.0001;
+    currentFireLevel = mode === "mission2" ? 0.0001 : mode === "playing" ? Math.max(0.0001, proximity * 0.30 * fireVolume) : mode === "menu" ? 0.035 : 0.0001;
     setLoopLevels("fire-loop", fireGain, currentFireLevel, context.currentTime);
     fireFilter.frequency.setTargetAtTime(720 + proximity * 620, context.currentTime, 0.10);
 
     const outdoor = Boolean(environment.outdoor);
-    currentWindLevel = mode === "playing" ? (outdoor ? 0.18 : 0.0001)
-      : mode === "menu" ? 0.055
-        : mode === "paused" && outdoor ? 0.055 : 0.0001;
+    currentWindLevel = mode === "mission2" ? 0.0001
+      : mode === "playing" ? (outdoor ? 0.18 : 0.0001)
+        : mode === "menu" ? 0.055
+          : mode === "paused" && outdoor ? 0.055 : 0.0001;
     setLoopLevels("wind-outdoor", windGain, currentWindLevel, context.currentTime);
 
     if (mode === "playing" && nearestFireDistance < 6 && time >= nextCrackle) {

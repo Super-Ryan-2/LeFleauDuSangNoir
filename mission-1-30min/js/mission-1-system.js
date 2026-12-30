@@ -23,7 +23,8 @@ function createMission1System(scene, camera, options = {}) {
   const targetViews = new Map();
   const enemyViews = new Map();
   const events = [];
-  const iconNames = ["door", "clue", "letter", "lamp", "hatch", "exit", "barricade", "well", "fresco", "registry", "eye", "hand", "heart", "fire", "boss", "flame"];
+  const iconNames = ["door", "clue", "letter", "lamp", "hatch", "exit", "barricade", "well", "fresco", "registry", "eye", "hand", "heart", "fire", "boss", "flame", "wax-key"];
+  let systemActive = true;
   const solution = ["eye", "hand", "heart"];
   const chimeSolution = ["large", "medium", "small"];
   const transitionCompletionFlags = Object.freeze({
@@ -151,7 +152,8 @@ function createMission1System(scene, camera, options = {}) {
       "frescoRead", "registryRead", "chapelPews", "wellReflection",
       "millWheel", "millBarricade1", "millBarricade2",
       "pathChimeSolved", "millPathComplete",
-      "puzzleSolved", "bossDefeated", "heartCollected", "heartDeposited", "riteDone"
+      "puzzleSolved", "bossDefeated", "heartCollected", "heartDeposited", "riteDone",
+      "waxKey", "holeCrossed", "flameCrossed", "endingSeen", "millHidden"
     ]);
     Object.values(MISSION1_ZONE_DEFINITIONS).forEach((zone) => {
       zone.targets.forEach((target) => names.add(target.flag));
@@ -215,6 +217,9 @@ function createMission1System(scene, camera, options = {}) {
     checkpoint: { zone: "village", x: 0, z: 38, yaw: 0, id: "entree" },
     valves: [],
     chimes: [],
+    pursuit: null,
+    inventory: [],
+    tutorialResets: 0,
     lanternOn: true,
     seen: [],
     relicLocation: null,
@@ -310,11 +315,21 @@ function createMission1System(scene, camera, options = {}) {
     if (target.action === "chime") return flag("pathChimeSolved") || state.chimes.includes(target.chime);
     if (target.action === "well") return flag("heartCollected") ? flag("riteDone") : flag("wellReflection");
     if (target.action === "heart") return flag("heartCollected");
-    if (target.action === "hide") return target.id === "house1-hide" ? flag("house1Hidden") : flag(target.flag);
+    if (target.action === "hide") {
+      if (target.id === "house1-hide") return flag("house1Hidden");
+      return !state.pursuit || flag("millHidden");
+    }
+    if (target.action === "finish") return flag("endingSeen");
     return flag(target.flag);
   }
 
   function lockedMessage(target) {
+    if (target.action === "hide" && state.pursuit && state.lanternOn) {
+      return "La lanterne trahit ta cachette. Éteins-la avec F avant de te cacher.";
+    }
+    if (target.action === "valve" && state.pursuit) {
+      return "Le flux te repère. Éteins la lanterne et cache-toi sous le plancher avant de réessayer.";
+    }
     if (target.action === "valve" && flag("puzzleSolved")) {
       return "Le Cœur de cendre est déjà exposé. Entre dans l’arène.";
     }
@@ -332,8 +347,9 @@ function createMission1System(scene, camera, options = {}) {
 
   function isTargetEnabled(target) {
     if (target.action === "well") return true;
-    if (target.action === "hide" && state.hidden) return true;
-    if (target.action === "valve" && (flag("puzzleSolved") || state.valves.includes(target.valve))) return false;
+    if (target.action === "hide" && state.player.hidden) return true;
+    if (target.action === "hide" && state.pursuit && state.lanternOn) return false;
+    if (target.action === "valve" && (state.pursuit || flag("puzzleSolved") || state.valves.includes(target.valve))) return false;
     if (target.action === "chime" && (flag("pathChimeSolved") || state.chimes.includes(target.chime))) return false;
     return allRequirements(target.requires);
   }
@@ -403,7 +419,8 @@ function createMission1System(scene, camera, options = {}) {
       return hide ? { ...hide, label: "RESSORTIR DE LA CACHETTE" } : null;
     }
     if (state.zone === "village") {
-      if (f.riteDone) return null;
+      if (f.riteDone && !f.waxKey) return target("chapel-door");
+      if (f.riteDone) return target("exit-path");
       if (f.heartCollected || f.heartDeposited) return target("well");
       return target("mill-door");
     }
@@ -413,6 +430,10 @@ function createMission1System(scene, camera, options = {}) {
     if (state.zone === "chapel") return target("chapel-exit");
     if (state.zone === "millPath") return target("mill-path-exit");
     if (state.zone === "millInterior") {
+      if (state.pursuit) {
+        const hide = target("mill-hide");
+        return hide ? { ...hide, label: state.lanternOn ? "ETEINS LA LANTERNE [F] PUIS CACHE-TOI" : "CACHE-TOI SOUS LE PLANCHER" } : null;
+      }
       if (!f.puzzleSolved) {
         const expected = solution[state.valves.length] || solution[0];
         const valve = target(`valve-${expected}`);
@@ -424,6 +445,11 @@ function createMission1System(scene, camera, options = {}) {
       if (!f.bossDefeated) return synthetic("mere-des-cendres", "VAINCRE LA MÈRE DES CENDRES", state.boss.x, state.boss.z);
       if (!f.heartCollected) return target("heart-relic");
       return target("arena-return");
+    }
+    if (state.zone === "exit") {
+      if (!f.holeCrossed) return synthetic("exit-hole", "FRANCHIR LE TROU AVEC PAS DE CENDRE [MAJ]", 200, -6);
+      if (!f.flameCrossed) return synthetic("exit-flames", "TRAVERSER LES FLAMMES AVEC PAS DE CENDRE [MAJ]", 200, -11);
+      return target("exit-finish");
     }
     return zone.targets.find((candidate) => candidate.required && isTargetVisible(candidate) && !isTargetDone(candidate)) || null;
   }
@@ -438,7 +464,8 @@ function createMission1System(scene, camera, options = {}) {
     const f = state.flags;
     if (state.player.hidden) return "RESSORTIR DE LA CACHETTE AVEC E";
     if (state.zone === "village") {
-      if (f.riteDone) return "RITUEL TERMINÉ";
+      if (f.riteDone && !f.waxKey) return "RECUPERER LA CLEF DE CIRE AVANT DE QUITTER VALMIRE";
+      if (f.riteDone) return "REJOINDRE LE CHEMIN DE SORTIE ET TESTER PAS DE CENDRE";
       if (f.heartDeposited) return "ACCOMPLIR LE RITE DU PUITS";
       if (f.heartCollected) return "RAPPORTER LE CŒUR DE CENDRE AU PUITS";
       if (f.bossDefeated) return "RÉCUPÉRER LE CŒUR DE CENDRE DANS LE MOULIN";
@@ -455,6 +482,7 @@ function createMission1System(scene, camera, options = {}) {
       return "ENTRER DANS LE MOULIN · LES KILLS NE SONT PAS REQUIS";
     }
     if (state.zone === "millInterior") {
+      if (state.pursuit) return "ETEINS TA LANTERNE [F] ET CACHE-TOI SOUS LE PLANCHER";
       if (!f.puzzleSolved) return "VANNES DU REGISTRE : 1 ŒIL → 2 MAIN → 3 CŒUR · AUCUN KILL REQUIS";
       return "ENTRER DANS L’ARÈNE DE LA MÈRE DES CENDRES";
     }
@@ -462,6 +490,11 @@ function createMission1System(scene, camera, options = {}) {
       if (!f.bossDefeated) return "VAINCRE LA MÈRE DES CENDRES · FRAPPE LE CŒUR PENDANT LES RÉCUPÉRATIONS";
       if (!f.heartCollected) return "RÉCUPÉRER LE CŒUR DE CENDRE";
       return "RAPPORTER LE CŒUR AU PUITS DE VALMIRE";
+    }
+    if (state.zone === "exit") {
+      if (!f.holeCrossed) return "FRANCHIR LE TROU DE 5 MÈTRES AVEC PAS DE CENDRE [MAJ]";
+      if (!f.flameCrossed) return "TRAVERSER LA LIGNE DE FLAMMES AVEC PAS DE CENDRE [MAJ]";
+      return "QUITTER VALMIRE";
     }
     return "REJOINDRE LE MOULIN · EXPLORATION FACULTATIVE";
   }
@@ -811,7 +844,33 @@ function createMission1System(scene, camera, options = {}) {
     return null;
   }
 
+  function createWaxKeyTargetModel(zone, target) {
+    const group = createEmptyTargetModel(zone, target, "procedural");
+    const metal = "#d2d0d0";
+    const dark = "#302822";
+    const bow = new THREE.Mesh(
+      new THREE.TorusGeometry(0.17, 0.045, 4, 8),
+      new THREE.MeshLambertMaterial({ color: metal })
+    );
+    bow.name = "mission1-wax-key-bow";
+    bow.rotation.x = Math.PI / 2;
+    bow.position.set(-0.28, 0.10, 0);
+    group.add(bow);
+    proceduralBox(group, "mission1-wax-key-shaft", [0.55, 0.07, 0.07], [0.05, 0.10, 0], metal);
+    proceduralBox(group, "mission1-wax-key-tooth-1", [0.07, 0.07, 0.18], [0.25, 0.10, 0.07], metal);
+    proceduralBox(group, "mission1-wax-key-tooth-2", [0.07, 0.07, 0.13], [0.10, 0.10, 0.05], metal);
+    proceduralBox(group, "mission1-wax-key-monastery-left", [0.035, 0.035, 0.16], [-0.32, 0.15, 0], dark);
+    proceduralBox(group, "mission1-wax-key-monastery-right", [0.035, 0.035, 0.16], [-0.24, 0.15, 0], dark);
+    proceduralBox(group, "mission1-wax-key-monastery-top", [0.11, 0.035, 0.035], [-0.28, 0.15, -0.07], dark);
+    group.position.set(target.x, 0, target.z);
+    group.userData.procedural3D = true;
+    group.userData.temporaryProcedural = true;
+    group.userData.waxKey = true;
+    return group;
+  }
+
   function createProceduralTargetModel(zone, target, presentation) {
+    if (target.icon === "wax-key") return createWaxKeyTargetModel(zone, target);
     const furnishedInterior = ["house1", "house2", "house3", "chapel"].includes(zone.id);
     const kind = presentation === "signpost" || presentation === "fullDoor" ? "door" : presentation === "pew" ? "pew" : target.icon;
     const mesh = createProceduralObjectModel(kind, {
@@ -1168,6 +1227,22 @@ function createMission1System(scene, camera, options = {}) {
     });
   });
 
+  const pursuitView = new THREE.Group();
+  pursuitView.name = "mission1-sang-noir-pursuit";
+  pursuitView.visible = false;
+  for (let index = 0; index < 3; index += 1) {
+    const mesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.5 + index * 0.35, 1.1 + index * 0.25),
+      new THREE.MeshBasicMaterial({ map: getPuddleTexture(), color: "#000000", transparent: true, opacity: 0.88, alphaTest: 0.08, depthWrite: false, side: THREE.DoubleSide, toneMapped: false })
+    );
+    mesh.name = "mission1-sang-noir-pursuit-flow-" + index;
+    mesh.rotation.x = -Math.PI / 2;
+    mesh.rotation.z = index * Math.PI / 3;
+    mesh.position.y = 0.035 + index * 0.012;
+    pursuitView.add(mesh);
+  }
+  zoneGroups.millInterior.add(pursuitView);
+
   // ---------- Rôdeurs : cinq rencontres principales et deux invocations ----------
 
   const enemyDefinitions = [];
@@ -1513,6 +1588,7 @@ function createMission1System(scene, camera, options = {}) {
   const telegraphs = {
     sweep: ringMesh(0.8, 3.0, "#d2d0d0"),
     groundSlam: [ringMesh(0.68, 0.88, "#f07d28"), ringMesh(0.68, 0.88, "#f07d28")],
+    embrace: ringMesh(2.15, 2.35, "#d2d0d0"),
     rain: [ringMesh(1.35, 1.52, "#afafb5"), ringMesh(1.35, 1.52, "#afafb5"), ringMesh(1.35, 1.52, "#afafb5")],
     fireline: new THREE.Mesh(
       new THREE.BoxGeometry(0.42, 0.035, 1),
@@ -1525,6 +1601,7 @@ function createMission1System(scene, camera, options = {}) {
   function hideTelegraphs() {
     telegraphs.sweep.visible = false;
     telegraphs.groundSlam.forEach((mesh) => { mesh.visible = false; });
+    telegraphs.embrace.visible = false;
     telegraphs.rain.forEach((mesh) => { mesh.visible = false; });
     telegraphs.fireline.visible = false;
   }
@@ -1638,8 +1715,8 @@ function createMission1System(scene, camera, options = {}) {
     const nx = dx / distance;
     const nz = dz / distance;
     const angle = Math.atan2(dx, dz);
-    const phaseOne = ["sweep", "rain", "groundSlam"];
-    const phaseTwo = ["sweep", "fireline", "rain", "groundSlam"];
+    const phaseOne = ["sweep", "rain", "embrace", "groundSlam"];
+    const phaseTwo = ["sweep", "fireline", "rain", "embrace", "groundSlam"];
     const sequence = boss.phase === 1 ? phaseOne : phaseTwo;
     const type = sequence[boss.attackIndex % sequence.length];
     boss.attackIndex += 1;
@@ -1657,6 +1734,9 @@ function createMission1System(scene, camera, options = {}) {
           { x: camera.position.x - 3, z: camera.position.z, r: 1.5 }
         ]
       };
+    } else if (type === "embrace") {
+      boss.timer = 1.1;
+      boss.attack = { type, range: 2.3 };
     } else if (type === "groundSlam") {
       boss.timer = 1.1;
       boss.groundSlamPose = 0;
@@ -1685,6 +1765,8 @@ function createMission1System(scene, camera, options = {}) {
       if (inSweep && jumpedSweep) emit("bossEvaded", { attack: attack.type, reason: "jump" });
     } else if (attack.type === "rain") {
       hit = attack.circles.some((circle) => Math.hypot(camera.position.x - circle.x, camera.position.z - circle.z) <= circle.r);
+    } else if (attack.type === "embrace") {
+      hit = distance <= attack.range && hasLineOfSight(boss, camera.position);
     } else if (attack.type === "groundSlam") {
       // Les deux impacts sont des zones au sol : le saut ne les neutralise pas.
       hit = attack.hands.some((hand) =>
@@ -1694,7 +1776,7 @@ function createMission1System(scene, camera, options = {}) {
     } else if (attack.type === "fireline") {
       hit = segmentDistance(camera.position.x, camera.position.z, attack.x1, attack.z1, attack.x2, attack.z2) < 0.65;
     }
-    if (hit) emit("playerHit", { damage: attack.type === "groundSlam" ? BOSS_GROUND_SLAM_DAMAGE : 18, source: "boss", attack: attack.type });
+    if (hit) emit("playerHit", { damage: attack.type === "groundSlam" || attack.type === "embrace" ? 25 : 18, source: "boss", attack: attack.type });
     emit("bossStrike", { attack: attack.type });
     boss.state = "recovery";
     boss.timer = boss.phase === 1 ? 1.4 : 1.0;
@@ -2008,13 +2090,33 @@ function createMission1System(scene, camera, options = {}) {
   // ---------- Checkpoints, transitions et interactions ----------
 
   function setZoneVisibility() {
+    root.visible = systemActive;
+    hitParticleRoot.visible = systemActive;
     villageObjects.forEach((object) => {
-      if (object.isLight) return;
-      object.visible = state.zone === "village" ? villageVisibility.get(object) : false;
+      object.visible = systemActive && state.zone === "village" ? villageVisibility.get(object) : false;
     });
     Object.entries(zoneGroups).forEach(([id, group]) => {
-      group.visible = id === state.zone;
+      group.visible = systemActive && id === state.zone;
+      group.traverse((object) => {
+        if (object.isLight) object.visible = systemActive && id === state.zone;
+      });
     });
+    if (!systemActive) {
+      mereMesh.visible = false;
+      mereHeart.visible = false;
+      hideBossHands();
+      hideTelegraphs();
+      pursuitView.visible = false;
+    }
+  }
+
+  function setActive(value) {
+    systemActive = Boolean(value);
+    if (!systemActive) {
+      purgeHitFeedback();
+      state.player.dashRequested = false;
+    }
+    setZoneVisibility();
   }
 
   function setCheckpoint(id, zoneId, spawn, yaw = 0) {
@@ -2048,6 +2150,7 @@ function createMission1System(scene, camera, options = {}) {
 
     if (zoneId === "millExterior" && !options.respawn) setCheckpoint("porte-moulin", zoneId, spawn, spawnYaw);
     if (zoneId === "millInterior" && !options.respawn) setCheckpoint("moulin", zoneId, spawn, spawnYaw);
+    if (zoneId === "exit" && !options.respawn) setCheckpoint("sortie", zoneId, spawn, spawnYaw);
     if (zoneId === "arena" && !options.respawn) {
       if (!flag("bossDefeated")) {
         resetBoss();
@@ -2118,14 +2221,13 @@ function createMission1System(scene, camera, options = {}) {
     if (flag("riteDone")) return;
     setFlag("riteDone");
     state.ritualStep = 1;
-    state.relicLocation = "Déposé physiquement sur le puits de Valmire ; continuité ultérieure non arbitrée";
+    state.relicLocation = "Inventaire du Porteur ; dépôt visuel sur le puits de Valmire";
     state.riteTime = state.activeTime;
     state.player.dashUnlocked = true;
     state.player.maxHp = 125;
     state.player.fioles = 2;
     setCheckpoint("rite", "village", { x: 2.8, z: -20.5 }, 0);
     emit("reward", { ability: "Pas de cendre", maxHp: 125, heal: 25, activeTime: state.activeTime });
-    emit("complete", getStats());
   }
 
   function interact(position, view = null, expectedId = null) {
@@ -2144,6 +2246,13 @@ function createMission1System(scene, camera, options = {}) {
         emit("unhidden", { id: target.id });
         return { id: `${target.id}-exit`, pages: [m1Page("Cachette", "Tu sors de sous le plancher. Les bruits du moulin reprennent.")] };
       }
+      if (state.pursuit && state.lanternOn) return { id: target.id, locked: true, message: lockedMessage(target) };
+      if (state.pursuit) {
+        state.pursuit = null;
+        state.valves = [];
+        setFlag("millHidden");
+        emit("pursuitEnd", { id: target.id });
+      }
       state.player.hidden = true;
       if (target.id === "house1-hide") setFlag("house1Hidden");
       enemyViews.forEach((actor) => {
@@ -2155,7 +2264,7 @@ function createMission1System(scene, camera, options = {}) {
       emit("hidden", { id: target.id });
       return {
         id: `${target.id}-enter`,
-        pages: [m1Page("Cachette", "[ sous le lit, ta respiration se calme. Ressors avec E lorsque tu es prêt ]")]
+        pages: [m1Page("Cachette", state.zone === "house1" ? "[ sous le lit, ta respiration se calme. Ressors avec E lorsque tu es prêt ]" : "[ sous le plancher, le flux passe sans te voir. Les vannes ont été réinitialisées ]")]
       };
     }
 
@@ -2185,10 +2294,13 @@ function createMission1System(scene, camera, options = {}) {
       const expected = solution[state.valves.length];
       if (target.valve !== expected) {
         state.valves = [];
+        setFlag("millHidden", false);
+        state.pursuit = { x: 120, z: -11 };
         emit("valveError", { valve: target.valve, expected: solution[0] });
+        emit("pursuit", { valve: target.valve });
         return {
           id: "valve-error",
-          pages: [m1Page("Vannes réinitialisées", "[ les trois vannes se réinitialisent, sans te blesser. Reprends par l’œil, puis la main et le cœur. La note du meunier donne le même ordre. ]")]
+          pages: [m1Page("Flux de Sang Noir", "[ un flux noir jaillit et te repère. Éteins la lanterne avec F, puis cache-toi sous le plancher. Tu pourras revenir lire le registre de la chapelle ]")]
         };
       }
       state.valves.push(target.valve);
@@ -2196,6 +2308,7 @@ function createMission1System(scene, camera, options = {}) {
       const pages = [...target.pages];
       if (state.valves.length === 3) {
         setFlag("puzzleSolved");
+        state.pursuit = null;
         setCheckpoint("vannes", "millInterior", { x: 120, z: 10.5 }, 0);
         emit("puzzleSolved");
         pages.push(m1Page("Cœur exposé", "[ le Sang Noir se retire du moulin. Le Cœur de cendre de la Mère est exposé ]"));
@@ -2206,7 +2319,7 @@ function createMission1System(scene, camera, options = {}) {
     if (target.action === "well") {
       if (flag("heartCollected") && !flag("heartDeposited")) {
         setFlag("heartDeposited");
-        state.relicLocation = "Déposé physiquement sur le puits de Valmire ; continuité ultérieure non arbitrée";
+        state.relicLocation = "Inventaire du Porteur ; dépôt visuel sur le puits de Valmire";
         emit("relicDeposit", { location: "Puits de Valmire" });
         return { id: "well-deposit", pages: [m1Page("Dépôt de la relique", "[ tu déposes le Cœur de cendre sur la margelle. Il reste à prononcer la formule du registre ]")] };
       }
@@ -2234,10 +2347,22 @@ function createMission1System(scene, camera, options = {}) {
 
     if (target.action === "heart") {
       setFlag("heartCollected");
-      state.relicLocation = "Portée par le joueur, à rapporter au puits de Valmire";
+      if (!state.inventory.includes("coeur-de-cendre")) state.inventory.push("coeur-de-cendre");
+      state.relicLocation = "Inventaire du Porteur, à rapporter au puits de Valmire";
       emit("relic", { relic: "Cœur de cendre" });
       return { id: "heart-collected", pages: [m1Page("Cœur de cendre", "[ la relique est chaude. Rapporte-la au puits de Valmire pour accomplir le rite ]")] };
     }
+
+    if (target.action === "waxKey") {
+      setFlag("waxKey");
+      // Ramassage instantané sans page de dialogue : le checkpoint ne peut pas
+      // dépendre d’une validation de dialogue que le menu n’a jamais à afficher.
+      setCheckpoint("clef-cire", "chapel", { x: -190.5, z: -8 }, 0);
+      emit("waxKey", { id: target.id });
+      return { id: target.dialogueId, pages: [] };
+    }
+
+    if (target.action === "finish") return { id: "ending", pages: [...target.pages] };
 
     if (target.action === "note") {
       setFlag(target.flag);
@@ -2261,6 +2386,11 @@ function createMission1System(scene, camera, options = {}) {
       state.boss.cooldown = 1.2;
     } else if (id === "well-deposit") setCheckpoint("relique", "village", { x: 2.8, z: -20.5 }, 0);
     else if (id === "rite-formula") performRite();
+    else if (id === "wax-key") setCheckpoint("clef-cire", "chapel", { x: -190.5, z: -8 }, 0);
+    else if (id === "ending") {
+      setFlag("endingSeen");
+      emit("complete", getStats());
+    }
   }
 
   function notifyVillageInteraction(id) {
@@ -2289,6 +2419,7 @@ function createMission1System(scene, camera, options = {}) {
     state.player.invulnerable = 0.65;
     state.valves = flag("puzzleSolved") ? ["eye", "hand", "heart"] : [];
     state.chimes = flag("pathChimeSolved") ? ["large", "medium", "small"] : [];
+    state.pursuit = null;
     resetEnemies();
     if (flag("bossDefeated")) {
       resetBoss();
@@ -2325,6 +2456,9 @@ function createMission1System(scene, camera, options = {}) {
     state.checkpoint = { zone: "village", x: 0, z: 38, yaw: 0, id: "entree" };
     state.valves = [];
     state.chimes = [];
+    state.pursuit = null;
+    state.inventory = [];
+    state.tutorialResets = 0;
     state.lanternOn = true;
     state.seen = [];
     state.relicLocation = null;
@@ -2370,15 +2504,60 @@ function createMission1System(scene, camera, options = {}) {
     return !state.player.hidden && state.player.invulnerable <= 0;
   }
 
+  function resetTutorial(kind, position) {
+    state.tutorialResets += 1;
+    state.player.dashTimer = 0;
+    state.player.dashRequested = false;
+    state.player.invulnerable = 0.55;
+    state.player.jumpHeight = 0;
+    state.player.verticalVelocity = 0;
+    position.x = 200;
+    position.z = 18;
+    emit("tutorialReset", { kind, message: kind === "hole" ? "La chute ramène au début du passage. Place-toi au bord et utilise Maj." : "Les flammes ramènent au début du passage. Traverse-les avec Maj." });
+  }
+
+  function updatePursuit(step) {
+    if (!state.pursuit || state.zone !== "millInterior" || state.player.hidden) return;
+    const dx = camera.position.x - state.pursuit.x;
+    const dz = camera.position.z - state.pursuit.z;
+    const distance = Math.hypot(dx, dz) || 1;
+    const speed = state.lanternOn ? 1.85 : 0.45;
+    if (distance > 0.55) {
+      state.pursuit.x += (dx / distance) * speed * step;
+      state.pursuit.z += (dz / distance) * speed * step;
+    }
+    if (distance < 0.72 && state.lanternOn && canTakeDamage()) emit("playerHit", { damage: 20, source: "pursuit" });
+  }
+
   function checkHazards(position) {
-    if (state.zone !== "house3") return;
-    const distance = Math.hypot(position.x + 160, position.z + 1);
-    if (!flag("house3PoolApproach") && distance < 1.55) {
-      setFlag("house3PoolApproach");
-      emit("clue", { id: "black-pool-approach", optional: true });
-    } else if (flag("house3PoolApproach") && !flag("house3Pool") && distance > 3.0) {
-      setFlag("house3Pool");
-      emit("clue", { id: "black-pool", optional: true });
+    if (state.zone === "house3") {
+      const distance = Math.hypot(position.x + 160, position.z + 1);
+      if (!flag("house3PoolApproach") && distance < 1.55) {
+        setFlag("house3PoolApproach");
+        emit("clue", { id: "black-pool-approach", optional: true });
+      } else if (flag("house3PoolApproach") && !flag("house3Pool") && distance > 3.0) {
+        setFlag("house3Pool");
+        emit("clue", { id: "black-pool", optional: true });
+      }
+    }
+    if (state.zone !== "exit") return;
+    const inHole = position.x > 195 && position.x < 205 && position.z < -0.15 && position.z > -5.15;
+    if (inHole && state.player.dashTimer <= 0 && state.player.jumpHeight < 0.25) {
+      resetTutorial("hole", position);
+      return;
+    }
+    if (position.z < -5.15 && !flag("holeCrossed")) {
+      setFlag("holeCrossed");
+      emit("tutorialCrossed", { kind: "hole" });
+    }
+    const inFlames = position.x > 195 && position.x < 205 && Math.abs(position.z + 10) < 0.62;
+    if (inFlames && state.player.dashTimer <= 0) {
+      resetTutorial("flames", position);
+      return;
+    }
+    if (position.z < -10.65 && !flag("flameCrossed")) {
+      setFlag("flameCrossed");
+      emit("tutorialCrossed", { kind: "flames" });
     }
   }
 
@@ -2485,6 +2664,7 @@ function createMission1System(scene, camera, options = {}) {
       }
       updateEnemies(step, time, animationEnabled);
       updateBoss(step);
+      updatePursuit(step);
       updateAutomaticTransitions();
     }
 
@@ -2493,6 +2673,11 @@ function createMission1System(scene, camera, options = {}) {
   }
 
   function updateVisuals(time, animationEnabled) {
+    pursuitView.visible = systemActive && state.zone === "millInterior" && Boolean(state.pursuit) && !state.player.hidden;
+    if (pursuitView.visible && state.pursuit) {
+      pursuitView.position.set(state.pursuit.x, 0, state.pursuit.z);
+      pursuitView.rotation.y = animationEnabled ? time * 0.8 : 0;
+    }
     const guidance = getGuidanceTarget();
     targetViews.forEach((view) => {
       const visible = view.zone === state.zone && isTargetVisible(view.target);
@@ -2595,6 +2780,10 @@ function createMission1System(scene, camera, options = {}) {
       telegraphs.sweep.position.x = boss.x;
       telegraphs.sweep.position.z = boss.z;
       telegraphs.sweep.rotation.z = -attack.angle;
+    } else if (attack.type === "embrace") {
+      telegraphs.embrace.visible = true;
+      telegraphs.embrace.position.x = boss.x;
+      telegraphs.embrace.position.z = boss.z;
     } else if (attack.type === "groundSlam") {
       attack.hands.forEach((hand, index) => {
         const mesh = telegraphs.groundSlam[index];
@@ -2680,6 +2869,7 @@ function createMission1System(scene, camera, options = {}) {
       dashUnlocked: state.player.dashUnlocked,
       dashCooldown: state.player.dashCooldown,
       hidden: state.player.hidden,
+      pursuit: Boolean(state.pursuit),
       bossVisible,
       bossHp: state.boss.hp,
       bossMaxHp: state.boss.maxHp,
@@ -2800,6 +2990,25 @@ function createMission1System(scene, camera, options = {}) {
     getHudState,
     getNearestTelegraph,
     getThreatLevel,
+    setActive,
+    getCampaignHandoff: (runtime = {}) => {
+      const hp = Number.isFinite(runtime.hp) ? Math.max(1, Math.min(state.player.maxHp, Math.round(runtime.hp))) : state.player.maxHp;
+      const flasks = Number.isFinite(runtime.flasks) ? Math.max(0, Math.min(2, Math.round(runtime.flasks))) : state.player.fioles;
+      return {
+        progression: {
+          version: 2,
+          mission1Complete: flag("endingSeen"),
+          riteDone: flag("riteDone"),
+          dashUnlocked: state.player.dashUnlocked,
+          waxKey: flag("waxKey"),
+          maxHp: state.player.maxHp,
+          recoveredRelics: [...state.inventory],
+          completedRites: flag("riteDone") ? ["sang"] : [],
+          monasteryGateOpen: false
+        },
+        runtime: { version: 1, hp, maxHp: state.player.maxHp, flasks }
+      };
+    },
     drainEvents,
     queueDash,
     requestHeal,
@@ -2815,6 +3024,7 @@ function createMission1System(scene, camera, options = {}) {
     },
     getState: () => state,
     getZoneGroups: () => zoneGroups,
+    getPursuitView: () => pursuitView,
     getTargetViews: () => targetViews,
     getEnemyViews: () => enemyViews,
     getBossMesh: () => mereMesh,
