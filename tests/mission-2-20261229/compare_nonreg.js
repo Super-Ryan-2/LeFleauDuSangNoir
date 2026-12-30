@@ -7,7 +7,7 @@ const path = require("path");
 const ROOT = path.resolve(__dirname, "../..");
 const DEFAULT_REPORT = path.join(__dirname, "reports", "non-regression.json");
 const TESTED_ROOTS = [
-  "LeFleauDuSangNoir-Mission1-30min.html",
+  "LeFleauDuSangNoir.html",
   "mission-1-30min",
   "tests/r5/runtime-harness.js",
   "tests/village-moulin-20261228/test_village_moulin.js",

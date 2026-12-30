@@ -2,7 +2,7 @@
   "schema": "gallia.mission-2.legacy-script-order-countertests.v1",
   "status": "PASS",
   "mode": "SOFTWARE_ONLY",
-  "mutant": "Permutation de audio-system.js et rodeur-system.js dans le seul alias HTML",
+  "mutant": "Permutation de audio-system.js et rodeur-system.js dans le HTML principal",
   "checks": 7,
   "passed": 7,
   "failed": 0,
@@ -60,13 +60,13 @@
       "details": {
         "status": 1,
         "checks": {
-          "exactScriptOrder": true,
-          "aliasScriptOrder": false,
-          "twelveClassicScriptsInRelativeOrder": true,
+          "exactScriptOrder": false,
+          "aliasAbsent": true,
+          "noAliasReferenceInEntrypoint": true,
+          "twelveClassicScriptsInRelativeOrder": false,
           "eightMission2ScriptsInOrder": true,
           "mission2InsertedBeforeMenu": true,
-          "noDuplicateScripts": true,
-          "identicalHtmlEntrypoints": false
+          "noDuplicateScripts": true
         }
       }
     }

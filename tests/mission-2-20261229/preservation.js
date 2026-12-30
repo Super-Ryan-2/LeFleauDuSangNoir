@@ -16,12 +16,13 @@ const ALLOWED_MISSING_FROM_BOTH = [
 ];
 
 function parseArgs(argv) {
-  const args = { before: "", after: ROOT, allowlist: "", report: process.env.MISSION2_PRESERVATION_REPORT || DEFAULT_REPORT };
+  const args = { before: "", after: ROOT, allowlist: "", deletions: "", report: process.env.MISSION2_PRESERVATION_REPORT || DEFAULT_REPORT };
   for (let index = 0; index < argv.length; index += 1) {
     const argument = argv[index];
     if (argument === "--before") args.before = argv[++index] || "";
     else if (argument === "--after") args.after = argv[++index] || ROOT;
     else if (argument === "--allowlist") args.allowlist = argv[++index] || "";
+    else if (argument === "--deletions") args.deletions = argv[++index] || "";
     else if (argument === "--report") args.report = argv[++index] || DEFAULT_REPORT;
     else throw new Error(`Argument inconnu : ${argument}`);
   }
@@ -30,6 +31,7 @@ function parseArgs(argv) {
   args.after = path.resolve(args.after);
   args.report = path.resolve(args.report);
   args.allowlist = path.resolve(args.allowlist || path.join(args.after, "tests/mission-2-unified-20261229/candidate-paths.txt"));
+  args.deletions = path.resolve(args.deletions || path.join(args.after, "tests/mission-2-unified-20261229/deleted-paths.txt"));
   if (args.before === args.after) throw new Error("Les copies avant et après doivent être distinctes.");
   return args;
 }
@@ -79,7 +81,11 @@ try {
   const args = parseArgs(process.argv.slice(2));
   outputPath = args.report;
   const allowedList = readAllowlist(args.allowlist);
+  const allowedDeletionList = fs.existsSync(args.deletions) ? readAllowlist(args.deletions) : [];
   const allowed = new Set(allowedList);
+  const allowedDeletions = new Set(allowedDeletionList);
+  const overlappingPaths = allowedList.filter((relative) => allowedDeletions.has(relative));
+  if (overlappingPaths.length > 0) throw new Error(`Chemins ambigus dans les allowlists: ${overlappingPaths.join(", ")}`);
   const beforeFiles = walk(args.before);
   const afterFiles = walk(args.after);
   const beforeSet = new Set(beforeFiles);
@@ -93,8 +99,11 @@ try {
   const unexpectedMissingFromBoth = missingFromBoth.filter((relative) => !ALLOWED_MISSING_FROM_BOTH.includes(relative));
   const unexpectedChangedFiles = changedCommonFiles.filter((relative) => !allowed.has(relative));
   const unexpectedNewFiles = newFiles.filter((relative) => !allowed.has(relative));
+  const allowedDeletedFiles = deletedFiles.filter((relative) => allowedDeletions.has(relative));
+  const unexpectedDeletedFiles = deletedFiles.filter((relative) => !allowedDeletions.has(relative));
+  const unusedAllowedDeletions = allowedDeletionList.filter((relative) => !deletedFiles.includes(relative));
   const unchangedProtectedFiles = common.filter((relative) => !allowed.has(relative) && !changedCommonFiles.includes(relative));
-  const failed = unexpectedChangedFiles.length > 0 || unexpectedNewFiles.length > 0 || deletedFiles.length > 0 || unexpectedMissingFromBoth.length > 0;
+  const failed = unexpectedChangedFiles.length > 0 || unexpectedNewFiles.length > 0 || unexpectedDeletedFiles.length > 0 || unusedAllowedDeletions.length > 0 || unexpectedMissingFromBoth.length > 0;
   const partial = missingFromBoth.length > 0;
   report = {
     suite: "mission-2-unified-preservation-20261229",
@@ -104,7 +113,9 @@ try {
     before: "--before",
     after: "--after",
     allowlist: "--allowlist",
+    deletionsAllowlist: fs.existsSync(args.deletions) ? "--deletions" : null,
     allowedPaths: allowedList.length,
+    allowedDeletionPaths: allowedDeletionList.length,
     comparedCommonFiles: common.length,
     unchangedProtectedFiles: unchangedProtectedFiles.length,
     allowedChangedFiles: changedCommonFiles.filter((relative) => allowed.has(relative)),
@@ -112,11 +123,14 @@ try {
     allowedNewFiles: newFiles.filter((relative) => allowed.has(relative)),
     unexpectedNewFiles,
     deletedFiles,
+    allowedDeletedFiles,
+    unexpectedDeletedFiles,
+    unusedAllowedDeletions,
     missingFromBoth,
     allowedMissingFromBoth: missingFromBoth.filter((relative) => ALLOWED_MISSING_FROM_BOTH.includes(relative)),
     unexpectedMissingFromBoth,
     generatedMission2ReportsExcluded: true,
-    deletionPolicy: "Toute suppression est refusée, même si le chemin figure dans l’allowlist.",
+    deletionPolicy: "Seules les suppressions explicitement listées dans deleted-paths.txt et réellement effectuées sont autorisées ; toute autre suppression ou allowance inutilisée est refusée.",
     limits: "Comparaison SHA-256 de deux copies locales contre une allowlist explicite. Les cinq gros WAV absents des deux copies restent à vérifier par leurs blobs distants. Aucun navigateur, WebGL, audio réel ou playtest humain."
   };
 } catch (error) {
@@ -140,6 +154,9 @@ console.log(JSON.stringify({
   allowedNew: report.allowedNewFiles && report.allowedNewFiles.length,
   unexpectedNew: report.unexpectedNewFiles,
   deleted: report.deletedFiles,
+  allowedDeleted: report.allowedDeletedFiles,
+  unexpectedDeleted: report.unexpectedDeletedFiles,
+  unusedAllowedDeletions: report.unusedAllowedDeletions,
   missingFromBoth: report.missingFromBoth,
   unexpectedMissingFromBoth: report.unexpectedMissingFromBoth,
   error: report.error,

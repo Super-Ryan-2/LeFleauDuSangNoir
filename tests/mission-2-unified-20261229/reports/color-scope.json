@@ -3,10 +3,9 @@
   "mode": "SOFTWARE_ONLY",
   "status": "PASS_SOFTWARE_ONLY",
   "complete": true,
-  "checks": 177,
+  "checks": 178,
   "failures": [],
   "canonicalBaselinePaths": [
-    "LeFleauDuSangNoir-Mission1-30min.html",
     "LeFleauDuSangNoir.html",
     "mission-1-30min/css/menu-prologue-style.css",
     "mission-1-30min/js/audio-system.js",
@@ -43,7 +42,7 @@
     "tests/village-moulin-20261228/test_village_moulin.js"
   ],
   "canonicalColors": 467,
-  "scopedCodeFiles": 40,
+  "scopedCodeFiles": 41,
   "afterUnionColors": 454,
   "globalAdded": [],
   "globalRemoved": [
@@ -78,17 +77,6 @@
   ],
   "scopeFile": "tests/mission-2-unified-20261229/color-feedback-scope.json",
   "files": [
-    {
-      "path": "LeFleauDuSangNoir-Mission1-30min.html",
-      "existedBefore": true,
-      "beforeColors": 0,
-      "afterColors": 0,
-      "added": [],
-      "removed": [],
-      "expectedAdded": [],
-      "expectedRemoved": [],
-      "controlledAddedLines": []
-    },
     {
       "path": "LeFleauDuSangNoir.html",
       "existedBefore": true,
@@ -310,6 +298,17 @@
       "controlledAddedLines": []
     },
     {
+      "path": "tests/mission-2-20261229/compare_nonreg.js",
+      "existedBefore": true,
+      "beforeColors": 0,
+      "afterColors": 0,
+      "added": [],
+      "removed": [],
+      "expectedAdded": [],
+      "expectedRemoved": [],
+      "controlledAddedLines": []
+    },
+    {
       "path": "tests/mission-2-20261229/preservation.js",
       "existedBefore": true,
       "beforeColors": 0,
@@ -378,6 +377,17 @@
     {
       "path": "tests/mission-2-unified-20261229/campaign-fixtures.js",
       "existedBefore": true,
+      "beforeColors": 0,
+      "afterColors": 0,
+      "added": [],
+      "removed": [],
+      "expectedAdded": [],
+      "expectedRemoved": [],
+      "controlledAddedLines": []
+    },
+    {
+      "path": "tests/mission-2-unified-20261229/countertests_entrypoint_20261230.js",
+      "existedBefore": false,
       "beforeColors": 0,
       "afterColors": 0,
       "added": [],

@@ -90,7 +90,7 @@
         "path": "tests/mission-2-20261229/preservation.js",
         "status": "PASS",
         "exitCode": 0,
-        "sha256": "de19a84d89f6a36d3cddeaaa586a7c8743565dfdf7db754d4a26830fb395a6ec",
+        "sha256": "37683220135415c38ebeff139717c0d772ae2af720a4d5930c2d26b389cf4537",
         "stderr": "",
         "error": null
       },
@@ -98,7 +98,7 @@
         "path": "tests/mission-2-20261229/compare_nonreg.js",
         "status": "PASS",
         "exitCode": 0,
-        "sha256": "616214a92c5a26378049c11f09c9ca1f8a0b9d92b102deedd03e9203457c4a37",
+        "sha256": "6135f52f851d2a58584f918d94a91268d3d7ec824831034c685d958a6a8f4a87",
         "stderr": "",
         "error": null
       },
@@ -106,7 +106,7 @@
         "path": "tests/mission-2-20261229/run_syntax.js",
         "status": "PASS",
         "exitCode": 0,
-        "sha256": "dcd4760d91d85dfb7775423a0deb99f43b359625e1fded7c386685aaa1a63cc9",
+        "sha256": "73a161ca3f2515a7688e2916c9e252fe529c595278ef5f04f2a32fa614bf390b",
         "stderr": "",
         "error": null
       }
@@ -118,7 +118,8 @@
     "scriptOrderPreserved": true,
     "classicOrderPreserved": true,
     "mission2OrderPreserved": true,
-    "identicalHtmlEntrypoints": true,
+    "aliasAbsent": true,
+    "noAliasReferenceInEntrypoint": true,
     "actualScriptOrder": [
       "mission-1-30min/js/three.r128.min.js",
       "mission-1-30min/js/standalone-helpers.js",
@@ -168,28 +169,6 @@
       "mission-2-40min/js/mission-2-campaign.js"
     ],
     "unifiedScriptOrder": [
-      "mission-1-30min/js/three.r128.min.js",
-      "mission-1-30min/js/standalone-helpers.js",
-      "mission-1-30min/js/prologue-frames.js",
-      "mission-1-30min/js/standalone-app-prefix.js",
-      "mission-1-30min/js/audio-system.js",
-      "mission-1-30min/js/rodeur-system.js",
-      "mission-1-30min/js/arrival-system.js",
-      "mission-1-30min/js/village-interactions.js",
-      "mission-1-30min/js/prologue-draw.js",
-      "mission-1-30min/js/mission-1-content.js",
-      "mission-1-30min/js/mission-1-system.js",
-      "mission-2-40min/js/mission-2-content.js",
-      "mission-2-40min/js/mission-2-core.js",
-      "mission-2-40min/js/mission-2-world.js",
-      "mission-2-40min/js/mission-2-simulation.js",
-      "mission-2-40min/js/mission-2-assets.js",
-      "mission-2-40min/js/mission-2-audio.js",
-      "mission-2-40min/js/mission-2-runtime.js",
-      "mission-2-40min/js/mission-2-campaign.js",
-      "mission-1-30min/js/menu-prologue-init.js"
-    ],
-    "aliasScriptOrder": [
       "mission-1-30min/js/three.r128.min.js",
       "mission-1-30min/js/standalone-helpers.js",
       "mission-1-30min/js/prologue-frames.js",

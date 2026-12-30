@@ -2,7 +2,7 @@
 
 ## Statut
 
-Campagne de mission 2 intégrée au point d’entrée unifié `LeFleauDuSangNoir.html`, avec noyau, dix zones, simulation, runtime Three.js, assets et audio procéduraux provisoires. Après le retour à pied dans le village et la réflexion finale, un fondu au noir précède la transition, qui transmet les PV et les fioles courants et ouvre directement le monastère. L’ancien `LeFleauDuSangNoir-Mission1-30min.html` reste un alias identique. Les choix M2-01 à M2-10 ci-dessous sont des choix de travail réversibles autorisés pour cette implémentation. Ils ne constituent ni une validation artistique, ni une validation audio, ni un équilibrage validé par Ryan, ni une preuve de rendu dans un vrai navigateur.
+Campagne de mission 2 intégrée au point d’entrée unifié `LeFleauDuSangNoir.html`, avec noyau, dix zones, simulation, runtime Three.js, assets et audio procéduraux provisoires. Après le retour à pied dans le village et la réflexion finale, un fondu au noir précède la transition, qui transmet les PV et les fioles courants et ouvre directement le monastère. L’ancien `LeFleauDuSangNoir-Mission1-30min.html` est supprimé ; le HTML principal est le seul point d’entrée. Les choix M2-01 à M2-10 ci-dessous sont des choix de travail réversibles autorisés pour cette implémentation. Ils ne constituent ni une validation artistique, ni une validation audio, ni un équilibrage validé par Ryan, ni une preuve de rendu dans un vrai navigateur.
 
 La bible canonique n'est pas réécrite. Les dialogues canoniques sont repris dans `js/mission-2-content.js`. Les textes entre crochets décrivent des actions ou des signaux, sans ajouter de voix. Le port Unreal Engine 5.9 reste séparé.
 
@@ -90,7 +90,7 @@ Les PV, placements, dégâts de cloche et temps de récupération ajoutés sont 
 - `js/mission-2-runtime.js` : déplacement, caméra, interactions, combat, HUD, événements, mort, chute et sauvegardes d’exécution.
 - `js/mission-2-campaign.js` : adaptateur paresseux entre le menu de mission 1 et le runtime de mission 2.
 
-Dans les deux HTML unifiés, les 12 scripts classiques conservent leur ordre relatif. Les huit scripts de mission 2 sont insérés après `mission-1-system.js` et avant `menu-prologue-init.js`, dans l’ordre contenu, noyau, monde, simulation, assets, audio, runtime, campagne. Le runtime de mission 2 reste instancié paresseusement. Pendant la mission 2, le menu filtre les anciens systèmes de village, les Rôdeurs et les cues audio legacy pour éviter les doubles mises à jour et les doubles sons.
+Dans le HTML unifié, les 12 scripts classiques conservent leur ordre relatif. Les huit scripts de mission 2 sont insérés après `mission-1-system.js` et avant `menu-prologue-init.js`, dans l’ordre contenu, noyau, monde, simulation, assets, audio, runtime, campagne. Le runtime de mission 2 reste instancié paresseusement. Pendant la mission 2, le menu filtre les anciens systèmes de village, les Rôdeurs et les cues audio legacy pour éviter les doubles mises à jour et les doubles sons.
 
 ## Sols et tests
 

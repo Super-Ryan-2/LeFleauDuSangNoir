@@ -35,7 +35,7 @@ function main() {
   arrival.attachInteriors(mission.getZoneGroups(), mission);
   scene.updateMatrixWorld(true);
   const zones = harness.evaluate('MISSION1_ZONE_DEFINITIONS');
-  const html = fs.readFileSync(path.join(ROOT, 'LeFleauDuSangNoir-Mission1-30min.html'), 'utf8');
+  const html = fs.readFileSync(path.join(ROOT, 'LeFleauDuSangNoir.html'), 'utf8');
   const menu = fs.readFileSync(path.join(ROOT, 'mission-1-30min/js/menu-prologue-init.js'), 'utf8');
   const arrivalSource = fs.readFileSync(path.join(ROOT, 'mission-1-30min/js/arrival-system.js'), 'utf8');
   const contentSource = fs.readFileSync(path.join(ROOT, 'mission-1-30min/js/mission-1-content.js'), 'utf8');

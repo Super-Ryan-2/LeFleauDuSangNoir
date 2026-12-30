@@ -3,8 +3,8 @@
   "mode": "SOFTWARE_ONLY",
   "status": "PASS",
   "syntax": {
-    "passed": 74,
-    "total": 74,
+    "passed": 75,
+    "total": 75,
     "results": [
       {
         "path": "mission-1-30min/js/arrival-system.js",
@@ -306,7 +306,7 @@
         "path": "tests/mission-2-20261229/compare_nonreg.js",
         "status": "PASS",
         "exitCode": 0,
-        "sha256": "616214a92c5a26378049c11f09c9ca1f8a0b9d92b102deedd03e9203457c4a37",
+        "sha256": "6135f52f851d2a58584f918d94a91268d3d7ec824831034c685d958a6a8f4a87",
         "stderr": "",
         "error": null
       },
@@ -322,7 +322,7 @@
         "path": "tests/mission-2-20261229/preservation.js",
         "status": "PASS",
         "exitCode": 0,
-        "sha256": "de19a84d89f6a36d3cddeaaa586a7c8743565dfdf7db754d4a26830fb395a6ec",
+        "sha256": "37683220135415c38ebeff139717c0d772ae2af720a4d5930c2d26b389cf4537",
         "stderr": "",
         "error": null
       },
@@ -330,7 +330,7 @@
         "path": "tests/mission-2-20261229/run_syntax.js",
         "status": "PASS",
         "exitCode": 0,
-        "sha256": "dcd4760d91d85dfb7775423a0deb99f43b359625e1fded7c386685aaa1a63cc9",
+        "sha256": "73a161ca3f2515a7688e2916c9e252fe529c595278ef5f04f2a32fa614bf390b",
         "stderr": "",
         "error": null
       },
@@ -362,7 +362,7 @@
         "path": "tests/mission-2-full-20261229/run_syntax.js",
         "status": "PASS",
         "exitCode": 0,
-        "sha256": "89ff26d3f206fdb54c93b956941d58136af90c9fc0c0ed1ac04063f1353bf125",
+        "sha256": "5d0f6f3e8f0f1ae0f4487f4c0d11bb8d8f722e511ba67630e106bf691db3ca96",
         "stderr": "",
         "error": null
       },
@@ -391,6 +391,14 @@
         "error": null
       },
       {
+        "path": "tests/mission-2-unified-20261229/countertests_entrypoint_20261230.js",
+        "status": "PASS",
+        "exitCode": 0,
+        "sha256": "76ba748c3f0e6679036e9c0c53acc5dce6b1d12fb39dfa9812ff83df97943509",
+        "stderr": "",
+        "error": null
+      },
+      {
         "path": "tests/mission-2-unified-20261229/countertests_feedback_scope_20261230.js",
         "status": "PASS",
         "exitCode": 0,
@@ -410,7 +418,7 @@
         "path": "tests/mission-2-unified-20261229/countertests_legacy_scripts.js",
         "status": "PASS",
         "exitCode": 0,
-        "sha256": "d59f5c7ea618f6c618b2543dbfe67739248396c55b00ffbcc399dc09b893358a",
+        "sha256": "e1abd62246570fd031f747b4f9c3a246c577b716db2acfbf96c30c1a6a22febb",
         "stderr": "",
         "error": null
       },
@@ -506,7 +514,7 @@
         "path": "tests/mission-2-unified-20261229/test_visual_feedback_20261230.js",
         "status": "PASS",
         "exitCode": 0,
-        "sha256": "ea22bb08ed2789f79156ed0054e4472674af10d3664bf6dfd03e589ed5a3fffa",
+        "sha256": "229d52e5135f48663cc12215ce4f5a2aa6603ce2b7e7c95e40d27bddd524c6dd",
         "stderr": "",
         "error": null
       },
@@ -586,7 +594,7 @@
         "path": "tests/sound-design-20261228/test_sound_design.js",
         "status": "PASS",
         "exitCode": 0,
-        "sha256": "986156057ea097aa32bb56a9ef305fa2c03db2e27e38636a7cf11be4f26374de",
+        "sha256": "3503914940976a6d445ffb5b81c858a9b00c4983d4192c2db32347ed61af8407",
         "stderr": "",
         "error": null
       },
@@ -594,21 +602,23 @@
         "path": "tests/village-moulin-20261228/test_village_moulin.js",
         "status": "PASS",
         "exitCode": 0,
-        "sha256": "0f2dc5d3d8a40d5b48678a628c4d166235bc6ee3d4f9aad8c931ab30e03a1d9d",
+        "sha256": "51f91e4e9672003de0732ddff4868710b67d77d112f22155f3989a4b51d94209",
         "stderr": "",
         "error": null
       }
     ]
   },
   "html": {
+    "entrypoint": "LeFleauDuSangNoir.html",
+    "alias": "LeFleauDuSangNoir-Mission1-30min.html",
     "checks": {
       "exactScriptOrder": true,
-      "aliasScriptOrder": true,
+      "aliasAbsent": true,
+      "noAliasReferenceInEntrypoint": true,
       "twelveClassicScriptsInRelativeOrder": true,
       "eightMission2ScriptsInOrder": true,
       "mission2InsertedBeforeMenu": true,
-      "noDuplicateScripts": true,
-      "identicalHtmlEntrypoints": true
+      "noDuplicateScripts": true
     },
     "actualScriptOrder": [
       "mission-1-30min/js/three.r128.min.js",
@@ -656,5 +666,5 @@
     ]
   },
   "countersAdditive": false,
-  "limits": "Validation syntaxique Node et contrôle statique des deux points d’entrée. Aucun navigateur, WebGL, rendu, audio réel, performance ou playtest humain."
+  "limits": "Validation syntaxique Node et contrôle statique du point d’entrée unique. Aucun navigateur, WebGL, rendu, audio réel, performance ou playtest humain."
 }

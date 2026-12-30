@@ -4,7 +4,7 @@ Version candidate multi-fichiers de **LeFléauDuSangNoir**, runtime [`fc11a1f`](
 
 ## Campagne unifiée courante au 30 décembre 2026
 
-Utiliser `LeFleauDuSangNoir.html` pour lancer la campagne. L’ancien `LeFleauDuSangNoir-Mission1-30min.html` reste un alias identique. La poursuite scriptée, `mill-hide`, la note facultative, `embrace`, les murmures et la réflexion finale sont conservés. Après le boss et le Cœur, le joueur revient à pied par l’arène, le moulin, le chemin et le village jusqu’au puits. Le rite est suivi d’un fondu au noir avant la mission 2 avec les PV et les fioles courants. Le ramassage de la clef dans la chapelle et `#exit-path` sont supprimés.
+Utiliser uniquement `LeFleauDuSangNoir.html` pour lancer la campagne. L’ancien `LeFleauDuSangNoir-Mission1-30min.html` est supprimé et ne doit pas être recréé. La poursuite scriptée, `mill-hide`, la note facultative, `embrace`, les murmures et la réflexion finale sont conservés. Après le boss et le Cœur, le joueur revient à pied par l’arène, le moulin, le chemin et le village jusqu’au puits. Le rite est suivi d’un fondu au noir avant la mission 2 avec les PV et les fioles courants. Le ramassage de la clef dans la chapelle et `#exit-path` sont supprimés.
 
 Le chandelier central de la chapelle est retiré, sans supprimer les bougies de l’autel ou les bougies murales. Le nouveau dessin et les nouvelles couleurs de la fresque sont des propositions intégrées en attente de validation artistique. Les rasters des seize surfaces marchables inspectées en M1 et des trente-deux planchers inspectés en M2 ne contiennent aucun pixel noir. Cette règle vaut aussi pour les futures missions ; sa visibilité sous éclairage et lanterne reste à tester dans un vrai navigateur.
 

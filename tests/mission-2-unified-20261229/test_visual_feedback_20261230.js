@@ -499,8 +499,8 @@ function testSourcesAndHeadless() {
     c.equal(sha256(decoded), expected.sha256, `source PNG décodée: ${name}`);
   }
   const htmlA = fs.readFileSync(path.join(ROOT, 'LeFleauDuSangNoir.html'));
-  const htmlB = fs.readFileSync(path.join(ROOT, 'LeFleauDuSangNoir-Mission1-30min.html'));
-  c.check(htmlA.equals(htmlB), 'les deux HTML restent identiques');
+  const aliasAbsent = !fs.existsSync(path.join(ROOT, 'LeFleauDuSangNoir-Mission1-30min.html'));
+  c.check(htmlA.length > 0 && aliasAbsent, 'HTML principal présent et ancien alias absent');
   const assets = require(path.join(ROOT, 'mission-2-40min/js/mission-2-assets.js'));
   const headless = assets.createMission2Assets(null, null);
   c.equal(headless.mode, 'headless', 'M2: mode headless Node explicite');
@@ -514,7 +514,7 @@ function testSourcesAndHeadless() {
   return {
     name: 'sources, décodeur et mode headless',
     checks: c.results.length,
-    payload: { sources: SOURCES, headless: true, declarations: headless.getDeclarations().length, htmlIdentical: true }
+    payload: { sources: SOURCES, headless: true, declarations: headless.getDeclarations().length, singleHtmlEntrypoint: true, aliasAbsent: true }
   };
 }
 

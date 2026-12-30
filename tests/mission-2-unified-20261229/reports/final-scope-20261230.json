@@ -1,22 +1,28 @@
 {
-  "suite": "mission-1-feedback-final-scope-20261230",
+  "suite": "entrypoint-main-final-scope-20261230",
   "mode": "SOFTWARE_ONLY",
   "status": "PASS_SOFTWARE_ONLY",
   "baseline": "7ee5dfd2c43dd18fe0dd808e258840c46c90e87e",
-  "changedIncludingGeneratedReports": 71,
-  "changedExcludingGeneratedReports": 46,
-  "addedExcludingGeneratedReports": 14,
-  "allowlistPaths": 93,
-  "htmlIdentical": true,
+  "changedIncludingGeneratedReports": 86,
+  "changedExcludingGeneratedReports": 59,
+  "addedExcludingGeneratedReports": 17,
+  "deletedExcludingGeneratedReports": 1,
+  "allowlistPaths": 98,
+  "deletionAllowlistPaths": 1,
+  "singleHtmlEntrypoint": true,
+  "aliasAbsent": true,
+  "runtimeScriptCount": 20,
   "failures": {
     "unexpectedChanged": [],
-    "deleted": [],
+    "unexpectedNew": [],
+    "unexpectedDeleted": [],
+    "unusedAllowedDeletions": [],
     "invalidAllowlist": [],
     "duplicateAllowlist": [],
     "missingAllowlistFiles": [],
     "forbiddenChanged": [],
     "localPathMatches": [],
-    "htmlIdentical": []
+    "entrypoint": []
   },
-  "limits": "Comparaison locale contre la baseline. Les rapports générés sont comptés séparément et exclus de allowlist. Le scan de chemins locaux porte sur les fichiers texte changés ou nouveaux, y compris les rapports générés présents lors du scan. Aucun contrôle distant, navigateur ou audio."
+  "limits": "Comparaison locale contre la baseline. Les rapports générés sont comptés séparément et exclus des compteurs hors rapports. Le scan de chemins locaux porte sur les lignes ajoutées dans les fichiers texte changés ou nouveaux, hors auto-référence du présent rapport. Aucun contrôle distant, navigateur ou audio."
 }

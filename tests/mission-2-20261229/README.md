@@ -2,9 +2,9 @@
 
 ## Compatibilité et suite de référence
 
-`test_core.js` et `countertests.js` sont conservés comme anciens points d’entrée, mais appellent la suite complète de `tests/mission-2-full-20261229/`. Ils ne mesurent pas un périmètre supplémentaire. Les deux points d’entrée produisent PASS 37/37 tests et 1 569 vérifications, puis PASS 14/14 mutants détectés sur le candidat de référence.
+`test_core.js` et `countertests.js` sont conservés comme anciens points d’entrée, mais appellent la suite complète de `tests/mission-2-full-20261229/`. Ils ne mesurent pas un périmètre supplémentaire. Les deux points d’entrée produisent PASS 37/37 tests et 1 565 vérifications, puis PASS 14/14 mutants détectés sur le candidat de référence.
 
-`run_syntax.js` contrôle maintenant 13/13 fichiers de cette suite et des modules de mission 2, les 12 scripts classiques, les 8 scripts de mission 2 avant le menu et l’identité des deux HTML unifiés. Le contrôle syntaxique de tous les JavaScript du candidat est dans la suite complète. Les compteurs et limites de la campagne sont documentés dans `tests/mission-2-unified-20261229/README.md`.
+`run_syntax.js` contrôle maintenant 13/13 fichiers de cette suite et des modules de mission 2, les 12 scripts classiques, les 8 scripts de mission 2 avant le menu, la présence du HTML principal et l’absence de l’ancien alias. Le contrôle syntaxique de tous les JavaScript du candidat est dans la suite complète. Les compteurs et limites de la campagne sont documentés dans `tests/mission-2-unified-20261229/README.md`.
 
 ## Non-régression de mission 1
 
@@ -35,7 +35,7 @@ Les harnais R3, R4 et R5 ne sont pas exécutés dans cette passe. Leur échec hi
 node tests/mission-2-20261229/preservation.js --before "/chemin/vers/HEAD" --after "$PWD"
 ```
 
-Ce contrôle lit `tests/mission-2-unified-20261229/candidate-paths.txt`. Seuls les chemins explicitement listés peuvent différer ou être ajoutés. Toute suppression est refusée. Tous les rapports générés `tests/mission-2-.../reports/` sont exclus. Les cinq gros WAV absents des deux copies produisent `PASS_PARTIAL_SOFTWARE_ONLY` et restent à vérifier par leurs blobs distants ; toute autre absence ou tout changement hors liste produit `FAIL`.
+Ce contrôle lit `tests/mission-2-unified-20261229/candidate-paths.txt`. Seuls les chemins explicitement listés peuvent différer ou être ajoutés. Les suppressions sont refusées sauf celles, réellement effectuées, qui sont listées dans `deleted-paths.txt` ; ce chantier n’autorise que la suppression de l’ancien alias HTML. Tous les rapports générés `tests/mission-2-.../reports/` sont exclus. Les cinq gros WAV absents des deux copies produisent `PASS_PARTIAL_SOFTWARE_ONLY` et restent à vérifier par leurs blobs distants ; toute autre absence ou tout changement hors liste produit `FAIL`.
 
 ## Limites
 

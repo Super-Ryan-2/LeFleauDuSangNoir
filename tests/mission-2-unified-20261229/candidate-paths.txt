@@ -1,5 +1,4 @@
 AGENTS.md
-LeFleauDuSangNoir-Mission1-30min.html
 LeFleauDuSangNoir.html
 README.md
 SHA256SUMS.txt
@@ -12,8 +11,10 @@ docs/da-sources/mission-1-feedback-20261230/m2-stone-floor-native-64x64.svg
 docs/da-sources/mission-1-feedback-20261230/m2-wood-floor-native-64x64.svg
 docs/da-sources/mission-1-feedback-20261230/road-cobbles-native-64x128.svg
 docs/da-sources/mission-1-feedback-20261230/sol-proposalB-64x64.svg
+docs/entrypoint-main-20261230-audit.md
 docs/mission-1-2-unified-audit.md
 docs/mission-1-feedback-20261230-audit.md
+docs/projet-gallia.md
 mission-1-30min/README.md
 mission-1-30min/css/menu-prologue-style.css
 mission-1-30min/js/audio-system.js
@@ -31,6 +32,7 @@ mission-2-40min/js/mission-2-core.js
 mission-2-40min/js/mission-2-runtime.js
 mission-2-40min/js/mission-2-world.js
 tests/mission-2-20261229/README.md
+tests/mission-2-20261229/compare_nonreg.js
 tests/mission-2-20261229/preservation.js
 tests/mission-2-20261229/reports/core-tests.json
 tests/mission-2-20261229/reports/countertests.json
@@ -56,16 +58,19 @@ tests/mission-2-unified-20261229/campaign-fixtures.js
 tests/mission-2-unified-20261229/candidate-paths.txt
 tests/mission-2-unified-20261229/color-baseline-paths.json
 tests/mission-2-unified-20261229/color-feedback-scope.json
+tests/mission-2-unified-20261229/countertests_entrypoint_20261230.js
 tests/mission-2-unified-20261229/countertests_feedback_scope_20261230.js
 tests/mission-2-unified-20261229/countertests_handoff.js
 tests/mission-2-unified-20261229/countertests_legacy_scripts.js
 tests/mission-2-unified-20261229/countertests_m1_feedback_20261230.js
 tests/mission-2-unified-20261229/countertests_menu.js
 tests/mission-2-unified-20261229/countertests_visual_feedback_20261230.js
+tests/mission-2-unified-20261229/deleted-paths.txt
 tests/mission-2-unified-20261229/menu-harness.js
 tests/mission-2-unified-20261229/menu-mutants.js
 tests/mission-2-unified-20261229/reports/color-scope.json
 tests/mission-2-unified-20261229/reports/da-manifest.json
+tests/mission-2-unified-20261229/reports/entrypoint-countertests-20261230.json
 tests/mission-2-unified-20261229/reports/feedback-scope-countertests-20261230.json
 tests/mission-2-unified-20261229/reports/final-scope-20261230.json
 tests/mission-2-unified-20261229/reports/handoff-countertests.json

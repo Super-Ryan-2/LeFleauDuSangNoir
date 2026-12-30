@@ -1,122 +1,140 @@
 {
-  "suite": "mission-1-feedback-runtime-fingerprint-20261230",
+  "suite": "entrypoint-main-runtime-fingerprint-20261230",
   "mode": "SOFTWARE_ONLY",
   "status": "PASS_SOFTWARE_ONLY",
-  "algorithm": "SHA-256 sur relativePath UTF-8, octet 0, contenu du fichier, octet 0, pour chacun des 22 chemins triés.",
+  "algorithm": "SHA-256 sur relativePath UTF-8, octet 0, contenu du fichier, octet 0, pour chacun des 21 chemins triés.",
   "files": [
-    {
-      "path": "LeFleauDuSangNoir-Mission1-30min.html",
-      "bytes": 16255,
-      "sha256": "8c40da7bba9c37cccdb1800e16a0ee884bbcc4e1cc18425c3d05d537db0352ec"
-    },
     {
       "path": "LeFleauDuSangNoir.html",
       "bytes": 16255,
-      "sha256": "8c40da7bba9c37cccdb1800e16a0ee884bbcc4e1cc18425c3d05d537db0352ec"
+      "sha256": "8c40da7bba9c37cccdb1800e16a0ee884bbcc4e1cc18425c3d05d537db0352ec",
+      "gitSha1": "95ad43224dedb6bde2032611be8aef2277ae7372"
     },
     {
       "path": "mission-1-30min/js/arrival-system.js",
       "bytes": 41637,
-      "sha256": "eb17fb8c35872e1dd9be16ead92fbd1daa23158522b7bf9071f1ac410a9b7a44"
+      "sha256": "eb17fb8c35872e1dd9be16ead92fbd1daa23158522b7bf9071f1ac410a9b7a44",
+      "gitSha1": "76fba7f13618e8d2fd4486c8b1c678a386018fcc"
     },
     {
       "path": "mission-1-30min/js/audio-system.js",
       "bytes": 25210,
-      "sha256": "c55ea7d9feda9ce12835a1858d242ce6e271bd9881680cea7199262bcbf921a9"
+      "sha256": "c55ea7d9feda9ce12835a1858d242ce6e271bd9881680cea7199262bcbf921a9",
+      "gitSha1": "cdda3cc25faebe5d7672c99283e8c48f1fc6d6c2"
     },
     {
       "path": "mission-1-30min/js/menu-prologue-init.js",
       "bytes": 105322,
-      "sha256": "7d66e34fb285f348f4c1585303888f9db20336fd0e7239ad1d8513db43afeaca"
+      "sha256": "7d66e34fb285f348f4c1585303888f9db20336fd0e7239ad1d8513db43afeaca",
+      "gitSha1": "76b771e68d6b0a0f70d3a95ca8c6ec1492fbe046"
     },
     {
       "path": "mission-1-30min/js/mission-1-content.js",
       "bytes": 38503,
-      "sha256": "9e46d3be39b1ddc2a9be7266eef6c7a099168902754751cabc84873af2aa1357"
+      "sha256": "9e46d3be39b1ddc2a9be7266eef6c7a099168902754751cabc84873af2aa1357",
+      "gitSha1": "9e5ed61939df81c83a2b0fccb2b91d695df15e17"
     },
     {
       "path": "mission-1-30min/js/mission-1-system.js",
       "bytes": 123738,
-      "sha256": "f84efe9d22161a16ba70836de36cdf88b1f3da95401da17e98c2aa09f7501063"
+      "sha256": "f84efe9d22161a16ba70836de36cdf88b1f3da95401da17e98c2aa09f7501063",
+      "gitSha1": "68bf87bb5905754bcb790272e8b71bcdb7c8d4c0"
     },
     {
       "path": "mission-1-30min/js/prologue-draw.js",
       "bytes": 4342,
-      "sha256": "aa3ff3f248c439b88eab8b82c47accd27d1e451085d00df38611526a7dc852db"
+      "sha256": "aa3ff3f248c439b88eab8b82c47accd27d1e451085d00df38611526a7dc852db",
+      "gitSha1": "97b9e1a803237846db41a6bfba2e80cb60df3a04"
     },
     {
       "path": "mission-1-30min/js/prologue-frames.js",
       "bytes": 990552,
-      "sha256": "934d0d5e43a8aa6246a057690f24bb9b799d794f688abc14e0344f4ef5fa0f00"
+      "sha256": "934d0d5e43a8aa6246a057690f24bb9b799d794f688abc14e0344f4ef5fa0f00",
+      "gitSha1": "3b4c12af5c3a0f2cafa8e0914a006b7c8b984f0f"
     },
     {
       "path": "mission-1-30min/js/rodeur-system.js",
       "bytes": 14764,
-      "sha256": "f41f727dcfc81b1b225e6a5bcd93a6596be7a8d53c43f09c04298cfbaed434e0"
+      "sha256": "f41f727dcfc81b1b225e6a5bcd93a6596be7a8d53c43f09c04298cfbaed434e0",
+      "gitSha1": "1ac97b1dbf71ff3027de03172cee1c6a77287f64"
     },
     {
       "path": "mission-1-30min/js/standalone-app-prefix.js",
       "bytes": 66373,
-      "sha256": "9f3b264be2bfce75440a3957db858c4bd83c4bc5532b62ad0f72a52d57365c28"
+      "sha256": "9f3b264be2bfce75440a3957db858c4bd83c4bc5532b62ad0f72a52d57365c28",
+      "gitSha1": "3e4bb615571a1c577d654bf2ae47a66a1708a2af"
     },
     {
       "path": "mission-1-30min/js/standalone-helpers.js",
       "bytes": 1027174,
-      "sha256": "e524fbf9ef102cc0654780bd459b0952c2a9c6c1bb0320d0d49f2d12ce8e8bfc"
+      "sha256": "e524fbf9ef102cc0654780bd459b0952c2a9c6c1bb0320d0d49f2d12ce8e8bfc",
+      "gitSha1": "25fd763966da5c20bb50e7434cd7761e526cac08"
     },
     {
       "path": "mission-1-30min/js/three.r128.min.js",
       "bytes": 603445,
-      "sha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2"
+      "sha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2",
+      "gitSha1": "b14f47c0908bab15e890b468d53bb07db0be3a18"
     },
     {
       "path": "mission-1-30min/js/village-interactions.js",
       "bytes": 9235,
-      "sha256": "25a16610a9e8ac76553fc5f5b7f8be74bbf6e169748c8cda1d482c847a5c5c00"
+      "sha256": "25a16610a9e8ac76553fc5f5b7f8be74bbf6e169748c8cda1d482c847a5c5c00",
+      "gitSha1": "b3b014d5f7864e0513628a1599491abf692b4a0e"
     },
     {
       "path": "mission-2-40min/js/mission-2-assets.js",
       "bytes": 35870,
-      "sha256": "1e323bc97ad4e99415f2ecc82583fad0baaeb568c563ea0665e36d72fa8b5e63"
+      "sha256": "1e323bc97ad4e99415f2ecc82583fad0baaeb568c563ea0665e36d72fa8b5e63",
+      "gitSha1": "854609d84bed1e71096f31ea808fc6581a91a3e4"
     },
     {
       "path": "mission-2-40min/js/mission-2-audio.js",
       "bytes": 13233,
-      "sha256": "f3174bcd62e390f0bbb56cf0bcc1605ce87c2c885dcda34846881d77a8d4cce8"
+      "sha256": "f3174bcd62e390f0bbb56cf0bcc1605ce87c2c885dcda34846881d77a8d4cce8",
+      "gitSha1": "3571e552010012f1bef3cc1841b96e8163a271a8"
     },
     {
       "path": "mission-2-40min/js/mission-2-campaign.js",
       "bytes": 20105,
-      "sha256": "42a6734ce8fe7c983a8ed6ca6166c96cfd8e90df084f6b78f6c5a25391a79259"
+      "sha256": "42a6734ce8fe7c983a8ed6ca6166c96cfd8e90df084f6b78f6c5a25391a79259",
+      "gitSha1": "2022049f0bbbb0fc882d8e5abd71e5b047093774"
     },
     {
       "path": "mission-2-40min/js/mission-2-content.js",
       "bytes": 10208,
-      "sha256": "dd4fa38987ba7068ec222a45fc7cd6ea00f1ff3bb4a33fe8ecbb37c87d5099cd"
+      "sha256": "dd4fa38987ba7068ec222a45fc7cd6ea00f1ff3bb4a33fe8ecbb37c87d5099cd",
+      "gitSha1": "8580af19b7b920b9e6d46e7e124d1b483a37b076"
     },
     {
       "path": "mission-2-40min/js/mission-2-core.js",
       "bytes": 53771,
-      "sha256": "516883dbf975036ce117e43a522607f293781cee84e30af0c1de567eaf7bdad2"
+      "sha256": "516883dbf975036ce117e43a522607f293781cee84e30af0c1de567eaf7bdad2",
+      "gitSha1": "ee3caf6eec97068e866ab8c986ea47fbdd9ba1d4"
     },
     {
       "path": "mission-2-40min/js/mission-2-runtime.js",
       "bytes": 49422,
-      "sha256": "ed64bc2233fc0758230ddf0572e5b56dcd590190315e6f371b17d1ec48e4c19e"
+      "sha256": "ed64bc2233fc0758230ddf0572e5b56dcd590190315e6f371b17d1ec48e4c19e",
+      "gitSha1": "e15a0a1e21e2c9d0c739f1dd6c5b06e413c4b1a8"
     },
     {
       "path": "mission-2-40min/js/mission-2-simulation.js",
       "bytes": 30287,
-      "sha256": "c9ee96352799fb542eb8d6d5e00a7625245bc87c969deab3272e616cb5172b5e"
+      "sha256": "c9ee96352799fb542eb8d6d5e00a7625245bc87c969deab3272e616cb5172b5e",
+      "gitSha1": "b681ec353311445af19511728708273ad7ce4c5c"
     },
     {
       "path": "mission-2-40min/js/mission-2-world.js",
       "bytes": 23087,
-      "sha256": "23743ae3e82afd7b5ee74dbb264681bd5e945efcbaea0eddbc6f43f0507dc5fd"
+      "sha256": "23743ae3e82afd7b5ee74dbb264681bd5e945efcbaea0eddbc6f43f0507dc5fd",
+      "gitSha1": "aa10c3ad630f9eb8885f15700d82882ea044e10a"
     }
   ],
-  "fileCount": 22,
-  "htmlIdentical": true,
-  "fingerprint": "1fba98f3fc276e52b9b9cfb0044abfe850c2625177274e17e237daf1f8765521",
+  "fileCount": 21,
+  "scriptCount": 20,
+  "singleHtmlEntrypoint": true,
+  "aliasAbsent": true,
+  "fingerprint": "b801f6e94388ec9ea5fa12ff106aad872a43a3168aae591e6a8a9281c6f9b126",
   "limits": "Empreinte locale du runtime candidat, pas un commit GitHub ni une preuve de déploiement."
 }

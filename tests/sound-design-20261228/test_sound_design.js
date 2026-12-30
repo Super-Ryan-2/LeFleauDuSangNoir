@@ -437,7 +437,7 @@ function testMissionMapping() {
 
 function testStaticIntegration() {
   group('intégration HTML et scripts');
-  const html = fs.readFileSync(path.join(ROOT, 'LeFleauDuSangNoir-Mission1-30min.html'), 'utf8');
+  const html = fs.readFileSync(path.join(ROOT, 'LeFleauDuSangNoir.html'), 'utf8');
   const menu = fs.readFileSync(path.join(ROOT, 'mission-1-30min/js/menu-prologue-init.js'), 'utf8');
   check('CSP same-origin uniquement', html.includes("connect-src 'self'") && !html.includes("connect-src 'none'"));
   const scripts = Array.from(html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"[^>]*><\/script>/g)).map((match) => match[1]);

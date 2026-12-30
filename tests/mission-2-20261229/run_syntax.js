@@ -55,21 +55,21 @@ function checkFile(relativePath) {
 }
 
 const MISSION2_SCRIPTS = MISSION2_FILES.filter((file) => file.startsWith("mission-2-40min/js/"));
-const HTML_FILES = ["LeFleauDuSangNoir.html", "LeFleauDuSangNoir-Mission1-30min.html"];
+const ENTRYPOINT = "LeFleauDuSangNoir.html";
+const ALIAS = "LeFleauDuSangNoir-Mission1-30min.html";
 function scriptsIn(relativePath) {
   const html = fs.readFileSync(path.join(ROOT, relativePath), "utf8");
   return Array.from(html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"[^>]*><\/script>/g)).map((match) => match[1]);
 }
-const unifiedScriptOrder = scriptsIn(HTML_FILES[0]);
-const aliasScriptOrder = scriptsIn(HTML_FILES[1]);
+const unifiedScriptOrder = scriptsIn(ENTRYPOINT);
+const aliasAbsent = !fs.existsSync(path.join(ROOT, ALIAS));
+const noAliasReferenceInEntrypoint = !fs.readFileSync(path.join(ROOT, ENTRYPOINT), "utf8").includes(ALIAS);
 const mission1Scripts = unifiedScriptOrder.filter((file) => EXPECTED_MISSION1_SCRIPTS.includes(file));
 const mission2Scripts = unifiedScriptOrder.filter((file) => MISSION2_SCRIPTS.includes(file));
 const classicOrderPreserved = JSON.stringify(mission1Scripts) === JSON.stringify(EXPECTED_MISSION1_SCRIPTS);
 const mission2OrderPreserved = JSON.stringify(mission2Scripts) === JSON.stringify(MISSION2_SCRIPTS);
-const identicalHtmlEntrypoints = fs.readFileSync(path.join(ROOT, HTML_FILES[0])).equals(fs.readFileSync(path.join(ROOT, HTML_FILES[1])));
-const scriptOrderPreserved = classicOrderPreserved && mission2OrderPreserved && identicalHtmlEntrypoints
-  && unifiedScriptOrder.length === EXPECTED_MISSION1_SCRIPTS.length + MISSION2_SCRIPTS.length
-  && JSON.stringify(aliasScriptOrder) === JSON.stringify(unifiedScriptOrder);
+const scriptOrderPreserved = classicOrderPreserved && mission2OrderPreserved && aliasAbsent && noAliasReferenceInEntrypoint
+  && unifiedScriptOrder.length === EXPECTED_MISSION1_SCRIPTS.length + MISSION2_SCRIPTS.length;
 const mission2Results = MISSION2_FILES.map(checkFile);
 const mission1Results = mission1Scripts.map(checkFile);
 const mission2Passed = mission2Results.filter((result) => result.status === "PASS").length;
@@ -93,13 +93,13 @@ const report = {
     scriptOrderPreserved,
     classicOrderPreserved,
     mission2OrderPreserved,
-    identicalHtmlEntrypoints,
+    aliasAbsent,
+    noAliasReferenceInEntrypoint,
     actualScriptOrder: mission1Scripts,
     expectedScriptOrder: EXPECTED_MISSION1_SCRIPTS,
     actualMission2ScriptOrder: mission2Scripts,
     expectedMission2ScriptOrder: MISSION2_SCRIPTS,
     unifiedScriptOrder,
-    aliasScriptOrder,
     results: mission1Results
   },
   countersAdditive: false,

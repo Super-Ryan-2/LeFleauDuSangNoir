@@ -2,7 +2,7 @@
   "schema": "visual-feedback-20261230-v1",
   "mode": "PASS_SOFTWARE_ONLY",
   "root": ".",
-  "generatedAt": "2026-12-30T18:23:18.631Z",
+  "generatedAt": "2026-12-30T20:31:39.284Z",
   "ok": true,
   "tests": [
     {
@@ -1052,7 +1052,8 @@
         },
         "headless": true,
         "declarations": 7,
-        "htmlIdentical": true
+        "singleHtmlEntrypoint": true,
+        "aliasAbsent": true
       }
     }
   ],

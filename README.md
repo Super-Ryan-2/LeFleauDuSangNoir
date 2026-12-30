@@ -2,7 +2,7 @@ Ce dossier contient le jeu LeFléauDuSangNoir et ses documents de développement
 
 ## Campagne unifiée courante au 30 décembre 2026
 
-Le point d’entrée de la campagne Three.js est `LeFleauDuSangNoir.html`. `LeFleauDuSangNoir-Mission1-30min.html` est conservé comme alias et doit rester identique octet pour octet. Les deux pages chargent les 12 scripts classiques dans leur ordre relatif, puis les 8 scripts de mission 2 avant `menu-prologue-init.js`.
+Le point d’entrée unique de la campagne Three.js est `LeFleauDuSangNoir.html`. L’ancien alias `LeFleauDuSangNoir-Mission1-30min.html` est supprimé et ne doit pas être recréé. La page charge les 12 scripts classiques dans leur ordre relatif, puis les 8 scripts de mission 2 avant `menu-prologue-init.js`.
 
 La mission 1 conserve les 33 frames, les palettes et les assets gelés, le Sang Noir `#000000`, les cinq Rôdeurs principaux à 45 PV, les deux invocations et la Mère des Cendres à 450 PV. La poursuite scriptée, la cachette, `embrace`, les murmures et la réflexion finale sont conservés. Après le boss et le Cœur, le joueur revient à pied par l’arène, le moulin, le chemin et le village jusqu’au puits. Le rite est suivi d’un fondu au noir avant la mission 2 avec les PV et les fioles courants. Le ramassage de la clef dans la chapelle, `#exit-path` et le chandelier central sont supprimés. Le nouveau dessin et les nouvelles couleurs de la fresque restent des propositions à valider par Ryan. Les rasters des surfaces marchables de M1 et M2 ne contiennent aucun pixel noir ; la même règle s’applique aux futures missions. Cette mesure ne prouve pas le rendu éclairé à l’écran, qui reste à tester dans un vrai navigateur.
 
@@ -10,7 +10,7 @@ La mission 2 possède maintenant un runtime Three.js, dix zones, des assets et u
 
 La gravité, les plateformes, les placements, la boucle du boss, les checkpoints, les assets et l’audio restent des choix réversibles, pas du canon validé. Les textes intégraux absents de la page du couronnement et de la lettre de la galerie est ne sont pas inventés ; ces deux props restent non interactifs. Le manifeste DA 1.7.0 documente cinq déclarations M2 provisoires et six assets du retour M1, sans nouvelle couleur ni approbation artistique présumée. Les déclarations des acteurs et du Chœur restent bloquées pendant l’arbitrage de Ryan.
 
-Les preuves et commandes sont dans [tests/mission-2-unified-20261229/README.md](tests/mission-2-unified-20261229/README.md). Le [rapport d’audit du lot du 30 décembre](docs/mission-1-feedback-20261230-audit.md) consigne les 19 contrôles et leurs blocages. Le runtime des corrections est publié dans [b1f7a96](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/b1f7a960f4438d887a30d1745a85745afc415002). Les neuf commits, les 66 blobs pré-documentaires vérifiés, les cinq WAV et les mesures Pages sont consignés dans [publication.json](tests/mission-2-unified-20261229/reports/publication.json), jusqu’au code HEAD [e8c2c29](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/e8c2c297d38eaafe51e34576b4c260022864dca1). Pages reste partiel : les deux textes HTML extraits sont identiques, mais le HTML brut, les CSS, JavaScript et assets servis ne sont pas comparés et `runtimeDeploymentProven` reste `false`. Le commit documentaire final est vérifié séparément après push, sans auto-référencer son SHA. Les tests Node simulent le DOM, le canvas, WebGL et Web Audio. Ils ne valent ni vrai navigateur, ni rendu GPU, ni écoute réelle, ni mesure de performance, ni playtest humain.
+Les preuves et commandes sont dans [tests/mission-2-unified-20261229/README.md](tests/mission-2-unified-20261229/README.md). Le [rapport d’audit du point d’entrée unique](docs/entrypoint-main-20261230-audit.md) consigne les 19 contrôles et leurs blocages. Les commits, les blobs vérifiés, les cinq WAV et les mesures Pages sont consignés dans [publication.json](tests/mission-2-unified-20261229/reports/publication.json). Pages reste partiel : le HTML brut, les CSS, JavaScript et assets servis ne sont pas comparés et `runtimeDeploymentProven` reste `false`. Le commit documentaire final est vérifié séparément après push, sans auto-référencer son SHA. Les tests Node simulent le DOM, le canvas, WebGL et Web Audio. Ils ne valent ni vrai navigateur, ni rendu GPU, ni écoute réelle, ni mesure de performance, ni playtest humain.
 
 ## Historique de la mission 1 au 24 décembre 2026
 
@@ -63,7 +63,7 @@ Le [rapport d'audit post-travail](docs/mission-3-4-slice3-audit.md) consigne les
 ## Contenu
 
 - `LeFleauDuSangNoir-Mission3.html` et `mission-3-45min/`, puis `LeFleauDuSangNoir-Mission4.html` et `mission-4-50min/` : slice 3 greybox PC des missions 3 et 4, avec parcours logiques jusqu'aux écrans de fin, correctifs techniques et tests Node partagés, sans validation navigateur ni durée validée.
-- `LeFleauDuSangNoir.html` : point d’entrée unifié de la campagne, avec `LeFleauDuSangNoir-Mission1-30min.html` comme alias identique.
+- `LeFleauDuSangNoir.html` : point d’entrée unique de la campagne ; l’ancien alias `LeFleauDuSangNoir-Mission1-30min.html` est supprimé.
 - `mission-2-40min/` : noyau, monde, simulation, runtime Three.js, assets, audio, campagne et tests de la mission 2.
 - `mission-1-30min/` : sources JavaScript et CSS de la mission 1 et du menu commun.
 - `assets/images/Jeu` : 5 planches PNG du jeu, avec leurs statuts détaillés dans `docs/index-references-DA.md`.
@@ -206,7 +206,7 @@ Le rendu du prologue, des décors et des personnages, la capture du pointeur, le
 
 ## Organisation retenue
 
-La campagne Pages utilise `LeFleauDuSangNoir.html` à la racine et ses sources dans `mission-1-30min/` et `mission-2-40min/`. L’ancien alias de mission 1 charge exactement la même page. `assets/images` ne contient que `Jeu` et `References`. L’ancien dossier de travail local reste historique et n’est pas une source de publication. Les six propositions JPG locales ont été supprimées à ta demande ; leurs références Drive restent dans les index. Le dossier `Mission 1` accueille les dialogues, notes, scénario exact et gameplay de la mission.
+La campagne Pages utilise uniquement `LeFleauDuSangNoir.html` à la racine et ses sources dans `mission-1-30min/` et `mission-2-40min/`. L’ancien alias de mission 1 est supprimé et ne doit pas être recréé. `assets/images` ne contient que `Jeu` et `References`. L’ancien dossier de travail local reste historique et n’est pas une source de publication. Les six propositions JPG locales ont été supprimées à ta demande ; leurs références Drive restent dans les index. Le dossier `Mission 1` accueille les dialogues, notes, scénario exact et gameplay de la mission.
 
 Le canvas séparé « Le Fléau du Sang Noir : prologue et mission 1 » existe toujours dans Vibe. Cette réorganisation locale ne l’a pas supprimé ; ne pas le modifier sans demande explicite.
 

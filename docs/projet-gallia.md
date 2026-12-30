@@ -8,7 +8,7 @@ description: "Jeu personnel d'horreur LeFléauDuSangNoir en développement conti
 ## Workflow courant, prioritaire sur les sections historiques
 
 - Le dépôt exclusif est [Super-Ryan-2/LeFleauDuSangNoir](https://github.com/Super-Ryan-2/LeFleauDuSangNoir), branche `main`. Ne pas lire ni modifier `~\Desktop\LeFléauDuSangNoir` pour ce workflow.
-- **Version à tester :** [mission 1 sur GitHub Pages](https://super-ryan-2.github.io/LeFleauDuSangNoir/LeFleauDuSangNoir-Mission1-30min.html). Sur PC, faire **Ctrl+F5** et choisir **« Jouer la mission 1 »**. Sur mobile, recharger sans cache et choisir **« Mobile tactile »** pour lancer directement la mission 1 sans prologue. L’ancien `LeFléauDuSangNoir.html` reste séparé.
+- **Version à tester :** [campagne unifiée sur GitHub Pages](https://super-ryan-2.github.io/LeFleauDuSangNoir/LeFleauDuSangNoir.html). Sur PC, faire **Ctrl+F5** et choisir **« Jouer la mission 1 »**. Sur mobile, recharger sans cache et choisir **« Mobile tactile »** pour lancer directement la mission 1 sans prologue. L’ancien alias `LeFleauDuSangNoir-Mission1-30min.html` est supprimé ; ne pas l’utiliser.
 - **Runtime courant :**
   - [`b911919`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/b911919f08022e3c3ec0356276efe9cfa362b5ff) (30/6, 3 fichiers) : Corrige le sol du moulin et la saisie des PV.
   - [`73726b5`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/73726b5f1672c003dfa2c3f599b0fd40351f269e) (38/72, 4 fichiers) : Remplace la cachette du moulin par une note et texture les vannes.

@@ -71,13 +71,13 @@ try {
     reportStatus: original.syntax.report && original.syntax.report.status
   });
 
-  const alias = path.join(temporary, "LeFleauDuSangNoir-Mission1-30min.html");
+  const entrypoint = path.join(temporary, "LeFleauDuSangNoir.html");
   const audio = "src=\"mission-1-30min/js/audio-system.js\"";
   const rodeur = "src=\"mission-1-30min/js/rodeur-system.js\"";
-  let html = fs.readFileSync(alias, "utf8");
+  let html = fs.readFileSync(entrypoint, "utf8");
   check("mutant-sources-uniques", html.split(audio).length === 2 && html.split(rodeur).length === 2);
   html = html.replace(audio, "src=\"__PERMUTATION__\"").replace(rodeur, audio).replace("src=\"__PERMUTATION__\"", rodeur);
-  fs.writeFileSync(alias, html);
+  fs.writeFileSync(entrypoint, html);
 
   const mutant = runSuite();
   const villageFailures = failedCheckNames(mutant.village.report);
@@ -85,8 +85,8 @@ try {
   check("mutant-village-detecte", mutant.village.result.status !== 0 && villageFailures.includes(orderCheck), { failures: villageFailures });
   check("mutant-sound-detecte", mutant.sound.result.status !== 0 && soundFailures.includes(orderCheck), { failures: soundFailures });
   check("mutant-syntaxe-detecte", mutant.syntax.result.status !== 0 && mutant.syntax.report && mutant.syntax.report.status === "FAIL"
-    && mutant.syntax.report.html.checks.aliasScriptOrder === false
-    && mutant.syntax.report.html.checks.identicalHtmlEntrypoints === false, {
+    && mutant.syntax.report.html.checks.exactScriptOrder === false
+    && mutant.syntax.report.html.checks.aliasAbsent === true, {
     status: mutant.syntax.result.status,
     checks: mutant.syntax.report && mutant.syntax.report.html.checks
   });
@@ -101,7 +101,7 @@ const report = {
   schema: "gallia.mission-2.legacy-script-order-countertests.v1",
   status: failed.length ? "FAIL" : "PASS",
   mode: "SOFTWARE_ONLY",
-  mutant: "Permutation de audio-system.js et rodeur-system.js dans le seul alias HTML",
+  mutant: "Permutation de audio-system.js et rodeur-system.js dans le HTML principal",
   checks: checks.length,
   passed: checks.length - failed.length,
   failed: failed.length,
