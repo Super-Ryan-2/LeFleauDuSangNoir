@@ -60,7 +60,7 @@ f93b6749b299fbb0f5475e919906e9e7688fab6bf03171ed138db54664ce044f  ./docs/DA-PIPE
 4a92680dec0a7570e7d36f9e51e80fe560ba453c6df282a1ba850a51aaf3a121  ./docs/da-sources/mission-1-feedback-20261230/m2-wood-floor-native-64x64.svg
 ad24ce71f885bc4fe880357cfe93c253dbc474fc9460f220e6426eb627ef4c42  ./docs/da-sources/mission-1-feedback-20261230/road-cobbles-native-64x128.svg
 446052ed77c3dff26e63d51c35a857755c9c4902d52d832a20341e6f1fce227d  ./docs/da-sources/mission-1-feedback-20261230/sol-proposalB-64x64.svg
-8849fbfccd25f6b869c6a7390a0a3ca0ec478b08aaf2244cce06ae63a473ffed  ./docs/entrypoint-main-20261230-audit.md
+51fd8a87e6cfaaab023d4c9d980de10e4975ea4831964eeb03563b7248f3d36c  ./docs/entrypoint-main-20261230-audit.md
 4c2ca584f9f266059c9a0a282e18d06f68003021225ed2700764014547c6c98a  ./docs/index-references-DA.md
 37019ef59325856235e7758fd663c79f6310cbefe22f6387146be9d6f48a68bf  ./docs/mission-1-2-unified-audit.md
 0152515ae10750bace0841ff0d4e39565135fd50f6d411f0d621cdd4800cddcc  ./docs/mission-1-30min-audit.md
@@ -116,7 +116,7 @@ c9a339642b4e8cbafc68c7a482406fd2edbe3957ac14187e3030fbec66227ff7  ./mission-3-45
 8745ee50db2e7c686bb122adcb9fa67a7f2840af0f24e0446b63d7ff27ceff23  ./mission-4-50min/js/mission-4-world.js
 9f318c5e6ae05eff7d5190ae4a8a2d041eb19ec48ade44c6138a99e37c0fbf9a  ./mission-4-50min/js/slice3-boot.js
 27da6d6d99b1c88c667c13db5038ef22e44cef6413caa8246dc998d13c6f32dd  ./mission-4-50min/README.md
-feeea99b1f56a40479cb3121c01ea55e698bd28f8f23cd282a09fb17ef324c53  ./README.md
+63f06719f04958043956410b2914cf1bf8279471ea0d988a96d54b11f0f0ffac  ./README.md
 995a176034e9a7c75a4288316dbfa14cef29dbde38bce577981acc7c10c1b9bc  ./tests/boss-carcasse-20261227/README.md
 4f54d2f7d106b6b42e5083299e88a07fc3115235ab3907c56ae97388563376af  ./tests/boss-carcasse-20261227/reports/countertests.json
 4c0beb790f9e37afafcfa118a7df21ff23dd77d83c718379afc29af51b518afd  ./tests/boss-carcasse-20261227/reports/dead-rotation.json
