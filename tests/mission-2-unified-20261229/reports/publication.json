@@ -1,102 +1,257 @@
 {
   "schema": "gallia.mission-2.publication.v1",
+  "lot": "mission-1-feedback-20261230",
   "status": "PASS_PARTIAL_SOFTWARE_ONLY",
   "complete": false,
-  "checkedAt": "2026-12-30T00:04:18.836Z",
+  "checkedAt": "2026-12-30T18:37:10.785Z",
   "baseline": {
-    "sha": "53d46a1a1045efd105de4260455bc866912e3cc1",
-    "url": "https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/53d46a1a1045efd105de4260455bc866912e3cc1"
+    "sha": "7ee5dfd2c43dd18fe0dd808e258840c46c90e87e",
+    "url": "https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/7ee5dfd2c43dd18fe0dd808e258840c46c90e87e"
+  },
+  "runtimeCommit": {
+    "sha": "b1f7a960f4438d887a30d1745a85745afc415002",
+    "url": "https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/b1f7a960f4438d887a30d1745a85745afc415002"
   },
   "codeHead": {
-    "sha": "57b579326e800f7f1d62e4bab0a5d49217f4f2e9",
-    "url": "https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/57b579326e800f7f1d62e4bab0a5d49217f4f2e9"
+    "sha": "e8c2c297d38eaafe51e34576b4c260022864dca1",
+    "url": "https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/e8c2c297d38eaafe51e34576b4c260022864dca1"
   },
   "commits": [
     {
-      "sha": "4a65bd4789f4ee6edd4ff33f2b70b16d85df83f8",
-      "url": "https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/4a65bd4789f4ee6edd4ff33f2b70b16d85df83f8",
-      "message": "Synchronise les helpers de la campagne unifiée",
-      "files": 1
+      "sha": "a8b4817df2a945847b2eed623214798f553ff493",
+      "url": "https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/a8b4817df2a945847b2eed623214798f553ff493",
+      "message": "Déclare le manifeste des corrections M1",
+      "files": 1,
+      "paths": [
+        "docs/da-manifest.json"
+      ],
+      "note": null
     },
     {
-      "sha": "24a2896e5b32213f72c48d8b2600d52d2bff8921",
-      "url": "https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/24a2896e5b32213f72c48d8b2600d52d2bff8921",
-      "message": "Ajoute le runtime jouable de la mission 2",
-      "files": 6
+      "sha": "5f4b5f7ec7d9246df7d9f63ace2067f81d2f6b76",
+      "url": "https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/5f4b5f7ec7d9246df7d9f63ace2067f81d2f6b76",
+      "message": "Intègre les textures M1 dans le helper",
+      "files": 1,
+      "paths": [
+        "mission-1-30min/js/standalone-helpers.js"
+      ],
+      "note": null
     },
     {
-      "sha": "490116ba0f6c57939c1aef06634a880bd20cef59",
-      "url": "https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/490116ba0f6c57939c1aef06634a880bd20cef59",
-      "message": "Unifie les missions 1 et 2 dans Three.js",
-      "files": 7
+      "sha": "b1f7a960f4438d887a30d1745a85745afc415002",
+      "url": "https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/b1f7a960f4438d887a30d1745a85745afc415002",
+      "message": "Corrige le retour, le rite et les sols des missions 1 et 2",
+      "files": 10,
+      "paths": [
+        "mission-1-30min/js/menu-prologue-init.js",
+        "mission-1-30min/js/mission-1-content.js",
+        "mission-1-30min/js/mission-1-system.js",
+        "mission-1-30min/js/standalone-app-prefix.js",
+        "mission-2-40min/js/mission-2-assets.js",
+        "mission-2-40min/js/mission-2-campaign.js",
+        "mission-2-40min/js/mission-2-content.js",
+        "mission-2-40min/js/mission-2-core.js",
+        "mission-2-40min/js/mission-2-runtime.js",
+        "mission-2-40min/js/mission-2-world.js"
+      ],
+      "note": null
     },
     {
-      "sha": "57b579326e800f7f1d62e4bab0a5d49217f4f2e9",
-      "url": "https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/57b579326e800f7f1d62e4bab0a5d49217f4f2e9",
-      "message": "Ajoute les tests et documente la campagne unifiée",
-      "files": 47
+      "sha": "843ab472dae033082b989084ceddbdf356a670ba",
+      "url": "https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/843ab472dae033082b989084ceddbdf356a670ba",
+      "message": "Conserve les petites sources visuelles M1 en SVG",
+      "files": 6,
+      "paths": [
+        "docs/da-sources/mission-1-feedback-20261230/dessin-v11-native-128x96.svg",
+        "docs/da-sources/mission-1-feedback-20261230/fresque-a-native-128x112.svg",
+        "docs/da-sources/mission-1-feedback-20261230/m2-stone-floor-native-64x64.svg",
+        "docs/da-sources/mission-1-feedback-20261230/m2-wood-floor-native-64x64.svg",
+        "docs/da-sources/mission-1-feedback-20261230/road-cobbles-native-64x128.svg",
+        "docs/da-sources/mission-1-feedback-20261230/sol-proposalB-64x64.svg"
+      ],
+      "note": null
+    },
+    {
+      "sha": "d6bcf7f22b686a1eb649db37c90c4b0ec9e57c39",
+      "url": "https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/d6bcf7f22b686a1eb649db37c90c4b0ec9e57c39",
+      "message": "Conserve la source haute résolution du dessin M1",
+      "files": 1,
+      "paths": [
+        "docs/da-sources/mission-1-feedback-20261230/dessin-propre-source-retouchee-v11.svg"
+      ],
+      "note": "Push effectué puis erreur mémoire au rejeu; HEAD et commit revérifiés séparément."
+    },
+    {
+      "sha": "e42e1c86705609e3974d8cdd919aff2650ec957c",
+      "url": "https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/e42e1c86705609e3974d8cdd919aff2650ec957c",
+      "message": "Ajoute les tests logiques et les contre-tests M1",
+      "files": 13,
+      "paths": [
+        "tests/mission-2-campaign-20261229/test_campaign.js",
+        "tests/mission-2-full-20261229/test_logic.js",
+        "tests/mission-2-unified-20261229/README.md",
+        "tests/mission-2-unified-20261229/campaign-fixtures.js",
+        "tests/mission-2-unified-20261229/candidate-paths.txt",
+        "tests/mission-2-unified-20261229/color-baseline-paths.json",
+        "tests/mission-2-unified-20261229/color-feedback-scope.json",
+        "tests/mission-2-unified-20261229/countertests_feedback_scope_20261230.js",
+        "tests/mission-2-unified-20261229/countertests_m1_feedback_20261230.js",
+        "tests/mission-2-unified-20261229/countertests_visual_feedback_20261230.js",
+        "tests/mission-2-unified-20261229/menu-mutants.js",
+        "tests/mission-2-unified-20261229/test_color_scope.js",
+        "tests/mission-2-unified-20261229/test_da_manifest.js"
+      ],
+      "note": null
+    },
+    {
+      "sha": "f71fe9ea9d464922292392f710530727bad1debf",
+      "url": "https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/f71fe9ea9d464922292392f710530727bad1debf",
+      "message": "Ajoute les tests de campagne, de rendu et audio M1",
+      "files": 6,
+      "paths": [
+        "tests/mission-2-unified-20261229/test_handoff_envelope.js",
+        "tests/mission-2-unified-20261229/test_m1_feedback_20261230.js",
+        "tests/mission-2-unified-20261229/test_menu_integration.js",
+        "tests/mission-2-unified-20261229/test_mission1_restoration.js",
+        "tests/mission-2-unified-20261229/test_visual_feedback_20261230.js",
+        "tests/sound-design-20261228/test_sound_design.js"
+      ],
+      "note": null
+    },
+    {
+      "sha": "ad2a05f85c80bb9899304e969a4e6ccc18919a23",
+      "url": "https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/ad2a05f85c80bb9899304e969a4e6ccc18919a23",
+      "message": "Documente M1 et publie ses rapports de non-régression",
+      "files": 14,
+      "paths": [
+        "AGENTS.md",
+        "docs/DA-PIPELINE.md",
+        "mission-1-30min/README.md",
+        "mission-2-40min/README.md",
+        "tests/mission-2-20261229/reports/non-regression.json",
+        "tests/mission-2-20261229/reports/preservation.json",
+        "tests/mission-2-20261229/reports/sound-design.json",
+        "tests/mission-2-20261229/reports/syntax.json",
+        "tests/mission-2-campaign-20261229/reports/campaign-tests.json",
+        "tests/mission-2-full-20261229/reports/countertests.json",
+        "tests/mission-2-full-20261229/reports/logic-tests.json",
+        "tests/mission-2-full-20261229/reports/sha256sums.json",
+        "tests/mission-2-full-20261229/reports/syntax.json",
+        "tests/mission-2-unified-20261229/reports/color-scope.json"
+      ],
+      "note": null
+    },
+    {
+      "sha": "e8c2c297d38eaafe51e34576b4c260022864dca1",
+      "url": "https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/e8c2c297d38eaafe51e34576b4c260022864dca1",
+      "message": "Publie les rapports DA, relais, menu et visuels M1",
+      "files": 14,
+      "paths": [
+        "tests/mission-2-unified-20261229/reports/da-manifest.json",
+        "tests/mission-2-unified-20261229/reports/feedback-scope-countertests-20261230.json",
+        "tests/mission-2-unified-20261229/reports/handoff-countertests.json",
+        "tests/mission-2-unified-20261229/reports/handoff-envelope.json",
+        "tests/mission-2-unified-20261229/reports/m1-feedback-20261230-countertests.json",
+        "tests/mission-2-unified-20261229/reports/m1-feedback-20261230.json",
+        "tests/mission-2-unified-20261229/reports/menu-countertests.json",
+        "tests/mission-2-unified-20261229/reports/menu-integration.json",
+        "tests/mission-2-unified-20261229/reports/mission1-restoration.json",
+        "tests/mission-2-unified-20261229/reports/runtime-fingerprint-20261230.json",
+        "tests/mission-2-unified-20261229/reports/visual-feedback-20261230.json",
+        "tests/mission-2-unified-20261229/reports/visual-feedback-countertests-20261230.json",
+        "tests/mission-2-unified-20261229/reports/visual-feedback-native-comparison-20261230.json",
+        "tests/village-moulin-20261228/reports/village-moulin.json"
+      ],
+      "note": null
     }
   ],
   "remoteVerification": {
+    "status": "PASS_REMOTE_METADATA",
     "headMatchedCodeHead": true,
-    "expectedPaths": 61,
-    "actualPaths": 61,
+    "expectedPaths": 66,
+    "actualPaths": 66,
     "missingPaths": [],
     "unexpectedPaths": [],
     "duplicatedPaths": [],
-    "candidateBlobsMatched": 61,
-    "candidateBlobsTotal": 61,
+    "mismatchedPaths": [],
+    "candidateBlobsMatched": 66,
+    "candidateBlobsTotal": 66,
     "blobAlgorithm": "SHA-1 de l’en-tête Git 'blob <taille>\\0' suivi du contenu, comparé au champ sha renvoyé par github_app.get_file_contents sur les répertoires au commit final.",
     "wavBlobsMatched": 5,
     "wavBlobsTotal": 5,
+    "wavBaselineAndHeadComparisonsMatched": 10,
+    "wavBaselineAndHeadComparisonsTotal": 10,
+    "wavRefs": [
+      "7ee5dfd2c43dd18fe0dd808e258840c46c90e87e",
+      "e8c2c297d38eaafe51e34576b4c260022864dca1"
+    ],
     "htmlBlobIdentical": true,
-    "htmlBlobSha": "95ad43224dedb6bde2032611be8aef2277ae7372"
+    "htmlBlobSha": "95ad43224dedb6bde2032611be8aef2277ae7372",
+    "htmlBlobSize": 16255,
+    "errors": []
   },
   "pages": {
+    "status": "PARTIAL_PAGES_EXTRACTED_TEXT",
     "root": {
-      "url": "https://super-ryan-2.github.io/LeFleauDuSangNoir/LeFleauDuSangNoir.html",
+      "url": "https://super-ryan-2.github.io/LeFleauDuSangNoir/LeFleauDuSangNoir.html?audit=e8c2c297",
       "canOpen": true,
       "title": "Le Fléau du Sang Noir : Missions 1 et 2",
-      "date": "2026-12-30T00:02:35",
       "extractedLength": 2241
     },
     "alias": {
-      "url": "https://super-ryan-2.github.io/LeFleauDuSangNoir/LeFleauDuSangNoir-Mission1-30min.html",
+      "url": "https://super-ryan-2.github.io/LeFleauDuSangNoir/LeFleauDuSangNoir-Mission1-30min.html?audit=e8c2c297",
       "canOpen": true,
       "title": "Le Fléau du Sang Noir : Missions 1 et 2",
-      "date": "2026-12-30T00:02:35",
       "extractedLength": 2241
     },
     "extractedHtmlIdentical": true,
+    "extractedSha256": "995e02ae8598bc01755667bd2d82c2c28d8feea87d18d112dfd85ff2c285b3fc",
+    "extractedBytes": 2350,
     "extractedMarkers": {
       "PROGRESSION 0/11": true,
       "SECONDAIRES 0/7": true,
       "Maj dash après le rite": true,
-      "MODE DÉVELOPPEMENT · F3": true
+      "MODE DÉVELOPPEMENT · F3": true,
+      "Campagne · Les Cendres de Valmire puis Le Monastère des Veines": true,
+      "Maj pour Pas de cendre après le rite. Aucun kill n’est requis pour progresser.": true
     },
-    "css": {
-      "url": "https://super-ryan-2.github.io/LeFleauDuSangNoir/mission-1-30min/css/menu-prologue-style.css",
-      "canOpen": true,
-      "normalizedExact": true,
-      "rawExact": false,
-      "difference": "Un caractère d’espacement final en plus dans la sortie de l’outil ; égalité après normalisation CRLF et suppression des espaces de fin."
-    },
+    "dynamicWebglErrorTextObserved": true,
+    "dynamicWebglErrorInterpretation": "Texte dynamique observé dans la sortie de l’extracteur. Ce n’est ni un vrai test navigateur automatisé selon l’audit, ni une preuve de fonctionnement ou d’échec WebGL chez Ryan.",
+    "htmlRawCompared": false,
+    "cssServedCompared": 0,
     "javascriptServedCompared": 0,
     "assetsServedCompared": 0,
     "runtimeDeploymentProven": false,
     "refusedJavaScriptUrls": [
       "https://super-ryan-2.github.io/LeFleauDuSangNoir/mission-1-30min/js/menu-prologue-init.js",
+      "https://super-ryan-2.github.io/LeFleauDuSangNoir/mission-1-30min/js/mission-1-content.js?audit=e8c2c297",
       "https://super-ryan-2.github.io/LeFleauDuSangNoir/mission-2-40min/js/mission-2-campaign.js",
       "https://super-ryan-2.github.io/LeFleauDuSangNoir/mission-2-40min/js/mission-2-runtime.js",
       "https://super-ryan-2.github.io/LeFleauDuSangNoir/mission-2-40min/js/mission-2-content.js",
-      "https://super-ryan-2.github.io/LeFleauDuSangNoir/mission-2-40min/js/mission-2-core.js"
+      "https://super-ryan-2.github.io/LeFleauDuSangNoir/mission-2-40min/js/mission-2-core.js",
+      "https://super-ryan-2.github.io/LeFleauDuSangNoir/mission-2-40min/js/mission-2-assets.js?audit=e8c2c297"
     ],
     "refusal": "Could not open this page: its file type cannot be read as text. Do not retry this URL."
   },
+  "documentary": {
+    "codeHead": "e8c2c297d38eaafe51e34576b4c260022864dca1",
+    "paths": [
+      "README.md",
+      "SHA256SUMS.txt",
+      "docs/mission-1-feedback-20261230-audit.md",
+      "tests/mission-2-unified-20261229/reports/publication.json",
+      "tests/mission-2-unified-20261229/reports/final-scope-20261230.json"
+    ],
+    "selfHashIncluded": false,
+    "note": "Ce rapport couvre les 66 fichiers pré-documentaires jusqu’au codeHead. Les cinq fichiers documentaires et le HEAD final sont vérifiés séparément après leur push; le SHA du commit documentaire n’est pas auto-référencé dans son propre contenu."
+  },
   "limits": [
-    "Les ouvertures Pages et les comparaisons de blobs ne valent pas un vrai navigateur, du WebGL, une écoute ou un playtest humain.",
-    "Le HTML Pages est seulement extrait en texte ; ses balises, son ordre de scripts et ses octets ne sont pas comparables avec cette sortie.",
-    "Les JavaScript et assets effectivement servis n’ont pas pu être comparés octet par octet avec les outils disponibles.",
-    "Les cinq URL JavaScript refusées ne doivent pas être réessayées avec le même outil."
+    "Le HTML Pages est seulement extrait en texte visible; ses balises, son ordre de scripts et ses octets ne sont pas comparés.",
+    "Aucun JavaScript, CSS ou asset effectivement servi n’a été comparé au candidat pour ce lot.",
+    "Les URL JavaScript refusées ne doivent pas être réessayées avec le même outil.",
+    "Les ouvertures Pages ne valent ni vrai navigateur, ni WebGL, ni écoute, ni playtest humain.",
+    "Les 66 blobs et les cinq WAV sont vérifiés par métadonnées Git distant, pas par une exécution navigateur.",
+    "Aucun vrai navigateur automatisé avec WebGL, capture GPU, mesure de performance, écoute réelle ou playtest humain n’a été réalisé.",
+    "Le texte WebGL observé dans l’extracteur n’est pas conservé comme un défaut confirmé chez Ryan ni comme une validation WebGL."
   ]
 }

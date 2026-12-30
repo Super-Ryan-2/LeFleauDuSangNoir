@@ -1,0 +1,22 @@
+{
+  "suite": "mission-1-feedback-final-scope-20261230",
+  "mode": "SOFTWARE_ONLY",
+  "status": "PASS_SOFTWARE_ONLY",
+  "baseline": "7ee5dfd2c43dd18fe0dd808e258840c46c90e87e",
+  "changedIncludingGeneratedReports": 71,
+  "changedExcludingGeneratedReports": 46,
+  "addedExcludingGeneratedReports": 14,
+  "allowlistPaths": 93,
+  "htmlIdentical": true,
+  "failures": {
+    "unexpectedChanged": [],
+    "deleted": [],
+    "invalidAllowlist": [],
+    "duplicateAllowlist": [],
+    "missingAllowlistFiles": [],
+    "forbiddenChanged": [],
+    "localPathMatches": [],
+    "htmlIdentical": []
+  },
+  "limits": "Comparaison locale contre la baseline. Les rapports générés sont comptés séparément et exclus de allowlist. Le scan de chemins locaux porte sur les fichiers texte changés ou nouveaux, y compris les rapports générés présents lors du scan. Aucun contrôle distant, navigateur ou audio."
+}
