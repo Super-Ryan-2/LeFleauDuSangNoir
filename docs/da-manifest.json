@@ -1,5 +1,5 @@
 {
-  "version": "1.6.0",
+  "version": "1.7.0",
   "status": "Règle de production du jeu en développement, application aux assets actuels et futurs obligatoire",
   "pipeline": [
     "Source originale conservée et empreinte SHA-256 enregistrée",
@@ -192,8 +192,8 @@
     "arbitraryBlackLineOverlays": false,
     "animation": "Recadrage lent et braises seulement ; aucun grain, tracking ou réseau de lignes noires ajouté."
   },
-  "futureAssetRule": "Tout nouvel asset doit déclarer sa source, sa résolution, sa famille de palette et son statut de validation ici avant intégration. Toute nouvelle couleur impose une révision explicite du manifeste et des tests ; les clés préservées ne peuvent pas être modifiées par le post-traitement global.",
-  "visualRevision": "2026-12-29-M2-PROVISOIRE",
+  "futureAssetRule": "Tout nouvel asset doit déclarer sa source, sa résolution, sa famille de palette et son statut de validation ici avant intégration. Toute nouvelle couleur impose une révision explicite du manifeste et des tests ; les clés préservées ne peuvent pas être modifiées par le post-traitement global. Aucun pixel noir ni teint noir n’est autorisé sur une surface marchable de M1, M2 ou une future mission. #000000 reste autorisé hors surfaces marchables pour les props, les ombres et le Sang Noir. Un multiplicateur blanc ou walkable de matériau n’est pas une couleur de pixel et ne doit pas être ajouté globalement aux palettes.",
+  "visualRevision": "2026-12-30-M1-FEEDBACK",
   "assets": {
     "first-person-sword": {
       "source": "Dessin procédural original dans patch_visual_corrections.py",
@@ -3890,7 +3890,7 @@
     },
     "mission-2-surfaces": {
       "source": "mission-2-40min/js/mission-2-assets.js · Textures procédurales mission-2-assets.js",
-      "sourceSha256": "2da2cf629ac0e185b0de348203b5aba57da71a71bf50cd865a52443c462bc383",
+      "sourceSha256": "1e323bc97ad4e99415f2ecc82583fad0baaeb568c563ea0665e36d72fa8b5e63",
       "raster": [
         64,
         64
@@ -3911,7 +3911,6 @@
         "#747875",
         "#90827e",
         "#afafb5",
-        "#d2d0d0",
         "#1c1816",
         "#302822",
         "#58483a",
@@ -3919,7 +3918,11 @@
         "#ac8368",
         "#d3bdae",
         "#1d2424",
-        "#4b5848"
+        "#4b5848",
+        "#303741",
+        "#454c52",
+        "#44382e",
+        "#886a58"
       ],
       "encoding": "Dessin procédural exclusif via pixelTexture/px",
       "nearestNeighbor": true,
@@ -3929,7 +3932,7 @@
     },
     "mission-2-fire": {
       "source": "mission-2-40min/js/mission-2-assets.js · Textures procédurales mission-2-assets.js",
-      "sourceSha256": "2da2cf629ac0e185b0de348203b5aba57da71a71bf50cd865a52443c462bc383",
+      "sourceSha256": "1e323bc97ad4e99415f2ecc82583fad0baaeb568c563ea0665e36d72fa8b5e63",
       "raster": [
         32,
         32
@@ -3953,7 +3956,7 @@
     },
     "mission-2-sang-noir": {
       "source": "mission-2-40min/js/mission-2-assets.js · Calques procéduraux mission-2-assets.js",
-      "sourceSha256": "2da2cf629ac0e185b0de348203b5aba57da71a71bf50cd865a52443c462bc383",
+      "sourceSha256": "1e323bc97ad4e99415f2ecc82583fad0baaeb568c563ea0665e36d72fa8b5e63",
       "raster": [
         16,
         16
@@ -3974,7 +3977,7 @@
     },
     "mission-2-zone-geometry": {
       "source": "mission-2-40min/js/mission-2-assets.js · Géométries procédurales mission-2-assets.js",
-      "sourceSha256": "2da2cf629ac0e185b0de348203b5aba57da71a71bf50cd865a52443c462bc383",
+      "sourceSha256": "1e323bc97ad4e99415f2ecc82583fad0baaeb568c563ea0665e36d72fa8b5e63",
       "raster": null,
       "family": "surface+fire",
       "paletteFamilies": [
@@ -3993,7 +3996,6 @@
         "#747875",
         "#90827e",
         "#afafb5",
-        "#d2d0d0",
         "#1c1816",
         "#302822",
         "#58483a",
@@ -4002,6 +4004,10 @@
         "#d3bdae",
         "#1d2424",
         "#4b5848",
+        "#303741",
+        "#454c52",
+        "#44382e",
+        "#886a58",
         "#7e2d18",
         "#c84c1d",
         "#ffb34d",
@@ -4015,7 +4021,7 @@
     },
     "mission-2-props-pages": {
       "source": "mission-2-40min/js/mission-2-assets.js · Pages et props procéduraux mission-2-assets.js",
-      "sourceSha256": "2da2cf629ac0e185b0de348203b5aba57da71a71bf50cd865a52443c462bc383",
+      "sourceSha256": "1e323bc97ad4e99415f2ecc82583fad0baaeb568c563ea0665e36d72fa8b5e63",
       "raster": [
         16,
         16
@@ -4036,7 +4042,6 @@
         "#747875",
         "#90827e",
         "#afafb5",
-        "#d2d0d0",
         "#1c1816",
         "#302822",
         "#58483a",
@@ -4044,13 +4049,296 @@
         "#ac8368",
         "#d3bdae",
         "#1d2424",
-        "#4b5848"
+        "#4b5848",
+        "#303741",
+        "#454c52",
+        "#44382e",
+        "#886a58"
       ],
       "encoding": "Dessin procédural exclusif via pixelTexture/px",
       "nearestNeighbor": true,
       "mipmaps": false,
       "newColors": [],
       "status": "PROVISOIRE AUTORISÉ · PALETTES EXISTANTES · RENDU NAVIGATEUR ET VALIDATION ARTISTIQUE REQUIS"
+    },
+    "mission1-chapel-drawing-v11": {
+      "source": "docs/da-sources/mission-1-feedback-20261230/dessin-propre-source-retouchee-v11.svg",
+      "sourceSha256": "0e62b2364f3c7f99391ddb68456aa8d2f839b534079a6807bc50be42ca25970c",
+      "nativeSource": "docs/da-sources/mission-1-feedback-20261230/dessin-v11-native-128x96.svg",
+      "nativeSha256": "0f91c0b151c39b4ec9735732a09dc50a45b91bf9f4dc16ef52d0f9f766f07c36",
+      "raster": [
+        128,
+        96
+      ],
+      "family": "surface",
+      "paletteFamilies": [
+        "surface"
+      ],
+      "palette": [
+        "#000000",
+        "#050811",
+        "#090d12",
+        "#11141b",
+        "#171922",
+        "#1c1d25",
+        "#23232a",
+        "#293039",
+        "#303741",
+        "#383d46",
+        "#3d4148",
+        "#454c52",
+        "#565c60",
+        "#646b6a",
+        "#747875",
+        "#90827e",
+        "#afafb5",
+        "#d2d0d0",
+        "#1c1816",
+        "#302822",
+        "#44382e",
+        "#58483a",
+        "#6f5040",
+        "#886a58",
+        "#ac8368",
+        "#d3bdae",
+        "#1d2424",
+        "#293330",
+        "#4b5848",
+        "#626b55",
+        "#7b8063"
+      ],
+      "rgbaSha256": "23a85b6ad2e5257b31b5a69655e069a9c6e6b489adfeec68eb63f438d6b5ec1c",
+      "operations": 7639,
+      "opaquePixels": 12288,
+      "transparentPixels": 0,
+      "blackPixels": 9,
+      "material": "#ffffff",
+      "materialRole": "Multiplicateur de matériau, pas une couleur de pixel",
+      "nearestNeighbor": true,
+      "mipmaps": false,
+      "newColors": [],
+      "status": "PROPOSITION INTÉGRÉE · VALIDATION ARTISTIQUE ET RENDU WEBGL PAR RYAN REQUIS",
+      "encoding": "RLE continu numérisé hors ligne, index -1 pour la transparence",
+      "decoder": "mission1ChapelDigitizedTexture avec daRawFill, jamais px",
+      "runs": 7636,
+      "rleSha256": "563ee36e2a3a2f39d4a8a4bda626593e2a29440f19cc34e6c7873d70de991789",
+      "walkableSurface": false,
+      "sourceEncoding": "svg-xlink-png-base64",
+      "nativeEncoding": "svg-xlink-png-base64"
+    },
+    "mission1-chapel-fresco-a": {
+      "source": "docs/da-sources/mission-1-feedback-20261230/fresque-a-native-128x112.svg",
+      "sourceSha256": "9f14a99ddfe17eb8ab39ea25e67d9d3d08e1004987dae217f27c41f126286783",
+      "nativeSource": "docs/da-sources/mission-1-feedback-20261230/fresque-a-native-128x112.svg",
+      "nativeSha256": "9f14a99ddfe17eb8ab39ea25e67d9d3d08e1004987dae217f27c41f126286783",
+      "raster": [
+        128,
+        112
+      ],
+      "family": "surface",
+      "paletteFamilies": [
+        "surface"
+      ],
+      "palette": [
+        "#000000",
+        "#050811",
+        "#090d12",
+        "#11141b",
+        "#171922",
+        "#1c1d25",
+        "#23232a",
+        "#293039",
+        "#303741",
+        "#383d46",
+        "#3d4148",
+        "#454c52",
+        "#565c60",
+        "#646b6a",
+        "#747875",
+        "#90827e",
+        "#afafb5",
+        "#d2d0d0",
+        "#1c1816",
+        "#302822",
+        "#44382e",
+        "#58483a",
+        "#6f5040",
+        "#886a58",
+        "#ac8368",
+        "#d3bdae",
+        "#1d2424",
+        "#293330",
+        "#4b5848",
+        "#626b55",
+        "#7b8063"
+      ],
+      "rgbaSha256": "4bfb29fa255347889413ecb9dd08f1a5d1419227bb218b5da1046910bdd5d6ea",
+      "operations": 10425,
+      "opaquePixels": 14336,
+      "transparentPixels": 0,
+      "blackPixels": 269,
+      "material": "#ffffff",
+      "materialRole": "Multiplicateur de matériau, pas une couleur de pixel",
+      "nearestNeighbor": true,
+      "mipmaps": false,
+      "newColors": [],
+      "status": "PROPOSITION INTÉGRÉE · VALIDATION ARTISTIQUE ET RENDU WEBGL PAR RYAN REQUIS",
+      "encoding": "RLE continu numérisé hors ligne, index -1 pour la transparence",
+      "decoder": "mission1ChapelDigitizedTexture avec daRawFill, jamais px",
+      "runs": 10390,
+      "rleSha256": "1c12e1aa292f861f3f7af805419dd84c8ece5d91abe12662f610120d50788dda",
+      "walkableSurface": false,
+      "sourceEncoding": "svg-xlink-png-base64",
+      "nativeEncoding": "svg-xlink-png-base64"
+    },
+    "ground-mud": {
+      "source": "docs/da-sources/mission-1-feedback-20261230/sol-proposalB-64x64.svg",
+      "sourceSha256": "a76211239ba9f5ce8476ee128a76fe9dbc00ffde04b31b54df2c2dbe56a2dae6",
+      "nativeSource": "docs/da-sources/mission-1-feedback-20261230/sol-proposalB-64x64.svg",
+      "nativeSha256": "a76211239ba9f5ce8476ee128a76fe9dbc00ffde04b31b54df2c2dbe56a2dae6",
+      "raster": [
+        64,
+        64
+      ],
+      "family": "surface",
+      "paletteFamilies": [
+        "surface"
+      ],
+      "palette": [
+        "#303741",
+        "#383d46",
+        "#454c52",
+        "#565c60"
+      ],
+      "rgbaSha256": "7f8122d113b145db868a38a29111a277d4d2fcedab37662a9e4fa5fce88a2a9d",
+      "operations": 4096,
+      "opaquePixels": 4096,
+      "transparentPixels": 0,
+      "blackPixels": 0,
+      "material": "#d2d0d0",
+      "materialRole": "Multiplicateur de matériau, pas une couleur de pixel",
+      "nearestNeighbor": true,
+      "mipmaps": false,
+      "newColors": [],
+      "status": "PROPOSITION INTÉGRÉE · VALIDATION ARTISTIQUE ET RENDU WEBGL PAR RYAN REQUIS",
+      "encoding": "Texture procédurale pixelTexture/px reproduisant le raster B de référence",
+      "decoder": "getGroundTexture avec px, palette surface existante",
+      "walkableSurface": true,
+      "walkableRule": "Aucun pixel noir et aucune transparence dans le raster marchable",
+      "sourceEncoding": "svg-xlink-png-base64",
+      "nativeEncoding": "svg-xlink-png-base64"
+    },
+    "road-cobbles": {
+      "source": "docs/da-sources/mission-1-feedback-20261230/road-cobbles-native-64x128.svg",
+      "sourceSha256": "873397f349d97012b059b96ecbd7934bd161fe187d74af79aa0153afab5cd3ef",
+      "nativeSource": "docs/da-sources/mission-1-feedback-20261230/road-cobbles-native-64x128.svg",
+      "nativeSha256": "873397f349d97012b059b96ecbd7934bd161fe187d74af79aa0153afab5cd3ef",
+      "raster": [
+        64,
+        128
+      ],
+      "family": "surface",
+      "paletteFamilies": [
+        "surface"
+      ],
+      "palette": [
+        "#303741",
+        "#383d46",
+        "#454c52",
+        "#565c60",
+        "#646b6a",
+        "#747875"
+      ],
+      "rgbaSha256": "528cccbb603988b10118aed31cfdc5435b545a03e35bfc755cd01ef7baae93ae",
+      "operations": 2064,
+      "opaquePixels": 8192,
+      "transparentPixels": 0,
+      "blackPixels": 0,
+      "material": "#d2d0d0",
+      "materialRole": "Multiplicateur de matériau, pas une couleur de pixel",
+      "nearestNeighbor": true,
+      "mipmaps": false,
+      "newColors": [],
+      "status": "PROPOSITION INTÉGRÉE · VALIDATION ARTISTIQUE ET RENDU WEBGL PAR RYAN REQUIS",
+      "sourceOrigin": "Raster natif de référence extrait des opérations réelles de getRoadTexture, pas une validation artistique",
+      "encoding": "Texture procédurale pixelTexture/px",
+      "decoder": "getRoadTexture avec px, palette surface existante",
+      "walkableSurface": true,
+      "walkableRule": "Aucun pixel noir et aucune transparence dans le raster marchable",
+      "sourceEncoding": "svg-xlink-png-base64",
+      "nativeEncoding": "svg-xlink-png-base64"
+    },
+    "m2-stone-floor": {
+      "source": "mission-2-40min/js/mission-2-assets.js · surfaceTexture(kind, true)",
+      "sourceSha256": "1e323bc97ad4e99415f2ecc82583fad0baaeb568c563ea0665e36d72fa8b5e63",
+      "nativeSource": "docs/da-sources/mission-1-feedback-20261230/m2-stone-floor-native-64x64.svg",
+      "nativeSha256": "4ee2930bddb6a1538533a29f01098c71c3900b5e0a3534ed252fcd8bf84d5bed",
+      "raster": [
+        64,
+        64
+      ],
+      "family": "surface",
+      "paletteFamilies": [
+        "surface"
+      ],
+      "palette": [
+        "#303741",
+        "#383d46",
+        "#454c52",
+        "#565c60"
+      ],
+      "rgbaSha256": "7f8122d113b145db868a38a29111a277d4d2fcedab37662a9e4fa5fce88a2a9d",
+      "operations": 4096,
+      "opaquePixels": 4096,
+      "transparentPixels": 0,
+      "blackPixels": 0,
+      "material": "#d2d0d0",
+      "materialRole": "Multiplicateur de matériau, pas une couleur de pixel",
+      "nearestNeighbor": true,
+      "mipmaps": false,
+      "newColors": [],
+      "status": "PROPOSITION INTÉGRÉE · VALIDATION ARTISTIQUE ET RENDU WEBGL PAR RYAN REQUIS",
+      "encoding": "Dessin procédural exclusif via pixelTexture/px",
+      "decoder": "surfaceTexture(\"stone\", true) avec le bruit et le Bayer injectés",
+      "walkableSurface": true,
+      "walkableRule": "Teint walkable appliqué seulement dans buildFloor; aucun pixel noir dans le raster marchable",
+      "nativeEncoding": "svg-xlink-png-base64"
+    },
+    "m2-wood-floor": {
+      "source": "mission-2-40min/js/mission-2-assets.js · surfaceTexture(kind, true)",
+      "sourceSha256": "1e323bc97ad4e99415f2ecc82583fad0baaeb568c563ea0665e36d72fa8b5e63",
+      "nativeSource": "docs/da-sources/mission-1-feedback-20261230/m2-wood-floor-native-64x64.svg",
+      "nativeSha256": "560a5ed6384d0074d8675383520a2d0ebbff0d1d8fa9d37419778af9c6551ec7",
+      "raster": [
+        64,
+        64
+      ],
+      "family": "surface",
+      "paletteFamilies": [
+        "surface"
+      ],
+      "palette": [
+        "#44382e",
+        "#58483a",
+        "#6f5040",
+        "#886a58"
+      ],
+      "rgbaSha256": "e36f1eeab36f3b1804a0581612a194e3ce4875b7b3a57641f1c9f134ddb11de9",
+      "operations": 4100,
+      "opaquePixels": 4096,
+      "transparentPixels": 0,
+      "blackPixels": 0,
+      "material": "#d2d0d0",
+      "materialRole": "Multiplicateur de matériau, pas une couleur de pixel",
+      "nearestNeighbor": true,
+      "mipmaps": false,
+      "newColors": [],
+      "status": "PROPOSITION INTÉGRÉE · VALIDATION ARTISTIQUE ET RENDU WEBGL PAR RYAN REQUIS",
+      "encoding": "Dessin procédural exclusif via pixelTexture/px",
+      "decoder": "surfaceTexture(\"wood\", true) avec le bruit et le Bayer injectés",
+      "walkableSurface": true,
+      "walkableRule": "Teint walkable appliqué seulement dans buildFloor; aucun pixel noir dans le raster marchable",
+      "nativeEncoding": "svg-xlink-png-base64"
     }
   },
   "mission1Candidate": {
@@ -6114,9 +6402,9 @@
     }
   },
   "mission2Candidate": {
-    "status": "INTÉGRATION PROVISOIRE · DECLARATIONS SURFACE/FEU/NOIR SYNCHRONISÉES · ACTEURS ET CHŒUR BLOQUÉS POUR ARBITRAGE DA",
+    "status": "INTÉGRATION PROVISOIRE · SURFACES/FEU/NOIR ET PLANCHERS WALKABLE DOCUMENTÉS · ACTEURS ET CHŒUR BLOQUÉS POUR ARBITRAGE DA",
     "source": "mission-2-40min/js/mission-2-assets.js",
-    "sourceSha256": "2da2cf629ac0e185b0de348203b5aba57da71a71bf50cd865a52443c462bc383",
+    "sourceSha256": "1e323bc97ad4e99415f2ecc82583fad0baaeb568c563ea0665e36d72fa8b5e63",
     "declaredAssets": [
       "mission-2-surfaces",
       "mission-2-fire",
@@ -6151,6 +6439,42 @@
       "Assets et audio procéduraux provisoires, pas du canon validé.",
       "Tests Node et canvas simulé seulement ; aucun vrai navigateur, WebGL, rendu GPU, écoute réelle ou playtest humain.",
       "Les textes intégraux absents de la page du couronnement et de la lettre de la galerie est ne sont pas inventés."
+    ],
+    "derivedRasterAssets": [
+      "m2-stone-floor",
+      "m2-wood-floor"
     ]
+  },
+  "mission1Feedback": {
+    "status": "PROPOSITIONS INTÉGRÉES · VALIDATION ARTISTIQUE ET RENDU WEBGL PAR RYAN REQUIS",
+    "declaredAssets": [
+      "mission1-chapel-drawing-v11",
+      "mission1-chapel-fresco-a",
+      "ground-mud",
+      "road-cobbles",
+      "m2-stone-floor",
+      "m2-wood-floor"
+    ],
+    "newColors": [],
+    "preservedAssetsChanged": false,
+    "requestedChanges": [
+      "Retour à pied après le boss et le Cœur par le moulin, le chemin et le village, sans téléportation.",
+      "Fondu au noir après le rite de M1 avant la transition vers M2.",
+      "Suppression de la clef de chapelle et de #exit-path.",
+      "Nouveau dessin de chapelle.",
+      "Nouvelles couleurs de la fresque de chapelle.",
+      "Suppression du chandelier central de la chapelle.",
+      "Aucun sol noir visible dans M1, M2 et les futures missions."
+    ],
+    "walkableRule": "Les rasters des surfaces marchables ne contiennent aucun pixel #000000. Les murs, props, ombres et le Sang Noir ne sont pas soumis à cette interdiction globale.",
+    "neutralMaterialRule": "#ffffff est uniquement un multiplicateur neutre sur les nouveaux plans digitizedSurface et les meshes texturés non-planchers M2. #d2d0d0 est le teint walkable. Ces multiplicateurs ne sont pas ajoutés aux palettes de pixels.",
+    "artisticApproval": "REQUISE",
+    "validationLimits": [
+      "Rasters RGBA reconstruits depuis les opérations fillRect réelles sous Node, pas un rendu WebGL.",
+      "Aucun navigateur, GPU, screenshot réel, mesure de performance, écoute ou playtest humain.",
+      "La visibilité des sols sous éclairage et lanterne ainsi que le dessin, la fresque et les teintes restent à valider par Ryan.",
+      "Les textes absents de la page du couronnement et de la lettre de la galerie est ne sont pas inventés."
+    ],
+    "sourceContainerRule": "Les sept sources de ce lot utilisent des wrappers SVG texte avec xlink:href data:image/png;base64. sourceSha256 et nativeSha256 portent sur les octets PNG décodés, jamais sur le wrapper SVG. Les tests vérifient la signature, les dimensions et le SHA-256 après décodage."
   }
 }
