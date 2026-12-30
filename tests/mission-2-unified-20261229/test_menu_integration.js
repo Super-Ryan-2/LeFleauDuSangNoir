@@ -114,9 +114,7 @@ function transitionDirect(h, hp = 73, flasks = 1) {
   m.started = true;
   const state = m.mission1.getState();
   Object.assign(state.flags, {
-    endingSeen: true,
     riteDone: true,
-    waxKey: true,
     heartCollected: true,
     heartDeposited: true,
     bossDefeated: true
@@ -280,7 +278,7 @@ function test(name, fn) {
   }
 }
 
-test("Relais M1 réel, clef instantanée, sortie et transition avec PV et fioles conservés", () => {
+test("Relais M1 réel, suppression de la clef, fondu du rite et transition directe", () => {
   const h = harness();
   const m = h.menu;
   equal(m.mission.getMission2(), null, "Le runtime M2 reste paresseux à l’ouverture");
@@ -294,13 +292,12 @@ test("Relais M1 réel, clef instantanée, sortie et transition avec PV et fioles
   deepEqual(mainHp, [45, 45, 45, 45, 45], "Les cinq Rôdeurs principaux conservent 45 PV");
   equal(m.mission1.getState().boss.maxHp, 450, "La Mère conserve 450 PV");
   equal(Array.from(m.mission1.getEnemyViews().keys()).filter((id) => id.startsWith("boss-add-")).length, 2, "Les deux invocations sont préservées");
+  equal(h.evaluate('MISSION1_ZONE_DEFINITIONS.chapel.targets.some((target) => target.id === "wax-key")'), false);
+  equal(h.evaluate('MISSION1_ZONE_DEFINITIONS.village.targets.some((target) => target.id === "exit-path")'), false);
+  equal(h.evaluate('Boolean(MISSION1_ZONE_DEFINITIONS.exit)'), false);
+  equal(h.evaluate('MISSION1_ZONE_DEFINITIONS.chapel.obstacles.some((obstacle) => obstacle.kind === "candles")'), false);
 
   const state = m.mission1.getState();
-  state.zone = "chapel";
-  equal(useM1(h, "wax-key"), null, "La clef de cire ne doit pas créer de page vide");
-  equal(state.flags.waxKey, true);
-  equal(state.checkpoint.id, "clef-cire", "Le checkpoint est posé pendant le ramassage sans dialogue");
-
   Object.assign(state.flags, { heartCollected: true, bossDefeated: true });
   state.inventory.push("coeur-de-cendre");
   state.zone = "village";
@@ -317,54 +314,25 @@ test("Relais M1 réel, clef instantanée, sortie et transition avec PV et fioles
   equal(state.player.dashUnlocked, true);
   equal(state.flags.riteDone, true);
   equal(state.flags.heartDeposited, true);
+  equal(state.flags.endingSeen, undefined);
   check(state.inventory.includes("coeur-de-cendre"), "La relique M1 reste dans l’inventaire");
-
-  equal(useM1(h, "exit-path"), null);
-  equal(state.zone, "exit");
-  near(m.camera.position.z, 18, 1e-9, "Spawn de la sortie M1");
-  equal(m.playerHealth, 125, "Le checkpoint de sortie recharge les PV avant le test de dégâts");
-  m.handleGameEvents([{ type: "playerHit", damage: 52 }]);
-  equal(m.playerHealth, 73, "Le hit M1 de 52 PV est appliqué une fois par le menu");
-  state.player.fioles = 1;
-
-  walkM1Forward(h, 1);
-  tap(h, "ShiftLeft");
-  m.setKeys({ KeyW: true });
-  frames(h, 12);
-  m.setKeys({});
-  equal(state.flags.holeCrossed, true, "Le premier Pas de cendre franchit le trou");
-  check(m.camera.position.z < -5, "Le trou est réellement franchi");
-  equal(m.playerHealth, 73, "Le premier tutoriel conserve les PV");
-  walkM1Forward(h, -8.3);
-  equal(m.playerHealth, 73, "L’approche des flammes conserve les PV");
-  for (let index = 0; index < 30 && state.player.dashCooldown > 0; index += 1) h.advance(50);
-  equal(state.player.dashCooldown, 0, "Le second Pas de cendre est disponible");
-  tap(h, "ShiftLeft");
-  m.setKeys({ KeyW: true });
-  frames(h, 12);
-  m.setKeys({});
-  equal(state.flags.flameCrossed, true, "Le second Pas de cendre franchit les flammes");
-  walkM1Forward(h, -16.5);
-  equal(m.playerHealth, 73, "Les tutoriels de sortie ne rechargent pas les PV du relais");
-
-  equal(useM1(h, "exit-finish"), "ending");
-  deepEqual(m.dialoguePages.map((page) => page.text), [
-    "Il est venu avant la cloche.",
-    "Alors il était déjà ici.",
-    "dans une flaque, le reflet du joueur semble brièvement porter des yeux rouges. Cut sec."
-  ], "La réflexion finale M1 reste exacte");
-  closeDialogue(h, 3);
-  equal(m.playerHealth, 73, "La scène finale ne recharge pas les PV avant le relais");
-  equal(m.mode, "rite-fade");
-  equal(state.flags.endingSeen, true);
+  equal(m.mode, "rite-fade", "Le fondu commence après le dialogue du rite, pas avant");
   equal(m.mission.getActiveId(), "mission1", "Le fondu précède la transition");
-  frames(h, 70);
+  equal(h.document.getElementById("blackout").style.opacity, "0");
+  frames(h, 10);
+  const opacity = Number(h.document.getElementById("blackout").style.opacity);
+  check(opacity > 0 && opacity < 1, `Le fondu doit être progressif: ${opacity}`);
+  equal(m.mission.getActiveId(), "mission1", "M2 ne démarre pas pendant le fondu");
+  frames(h, 60);
   equal(m.mode, "playing");
-  equal(m.mission.getActiveId(), "mission2", "La fin M1 enchaîne directement M2 sans retour au menu");
+  equal(m.mission.getActiveId(), "mission2", "Le rite M1 enchaîne directement M2 sans retour au menu");
   equal(m.mission.getState().zone, "entrance");
-  equal(m.mission.getState().player.hp, 73);
-  equal(m.mission.getState().player.flasks, 1);
-  equal(m.playerHealth, 73);
+  equal(m.mission.getState().world.doors.monasteryGate, true, "Le monastère est déjà ouvert");
+  equal(m.mission.getState().flags.waxKey, undefined, "Aucune clef n’est créée dans la nouvelle sauvegarde M2");
+  equal(m.mission.getState().player.hp, 125, "Le checkpoint du rite conserve son équilibrage de PV");
+  equal(m.mission.getState().player.flasks, 2, "Le checkpoint du rite conserve son équilibrage de fioles");
+  equal(m.playerHealth, 125);
+  equal(WORLD.getObjective(m.mission.getState(), "entrance"), "FRANCHIR LA PASSERELLE EFFONDRÉE AVEC LE DASH");
   near(m.camera.position.y, CONTENT.player.eyeHeight, 1e-9, "Une seule hauteur yeux au relais");
   assertClean(h);
 });
@@ -555,6 +523,7 @@ test("Route relique, rite, récompense, double saut, Elianor finale et fin M2", 
   equal(useM2(h, "chapel-reliquary"), "rite-formula");
   closeDialogue(h, 2);
   equal(m.mission.getState().flags.riteCompleted, true);
+  equal(m.mode, "playing", "Le même identifiant de dialogue ne déclenche pas le fondu M1 pendant le rite M2");
   check(m.mission.getState().recoveredRelics.includes("poumon-de-cire"), "Le dépôt visuel ne retire pas la relique");
   walkM2(h, 0, -4.7);
   equal(useM2(h, "air-current"), "mission-2-reward");

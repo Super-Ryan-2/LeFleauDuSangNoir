@@ -404,7 +404,7 @@ function testMissionMapping() {
   check('quatre sources de bougies dans la maison 1', candles.length === 4 && candles.every((fire) => fire.kind === 'candle' && fire.volume === 0.22), candles);
   check('foyer froid sans source de feu', !candles.some((fire) => near(fire.x, -85) && near(fire.z, -11.06)), candles);
   check('aucun feu invisible inventé sur le chemin', mission.getFireSources('millPath').length === 0 && mission.getFireSources('arena').length === 0);
-  const expectedLogicalFlames = { house1: 4, house2: 4, house3: 4, chapel: 9 };
+  const expectedLogicalFlames = { house1: 4, house2: 4, house3: 4, chapel: 6 };
   let logicalFlameTotal = 0;
   let physicalFlameTotal = 0;
   for (const zone of Object.keys(expectedLogicalFlames)) {
@@ -430,7 +430,8 @@ function testMissionMapping() {
     logicalFlameTotal += logicalFlames.length;
     physicalFlameTotal += physicalFlames;
   }
-  check('21 sources pour les 23 meshes de flammes intérieures', logicalFlameTotal === 21 && physicalFlameTotal === 23, { logicalFlameTotal, physicalFlameTotal, note: 'Les deux bougies de l’autel ont chacune un cône intérieur et extérieur, regroupés en une source.' });
+  check('18 sources pour les 20 meshes de flammes intérieures après retrait du chandelier', logicalFlameTotal === 18 && physicalFlameTotal === 20, { logicalFlameTotal, physicalFlameTotal, note: 'Les deux bougies de l’autel ont chacune un cône intérieur et extérieur, regroupés en une source. Le chandelier près du banc est retiré.' });
+  check('chandelier de la chapelle supprimé sans retirer les autres bougies', harness.evaluate('MISSION1_ZONE_DEFINITIONS.chapel.obstacles.every((obstacle) => obstacle.kind !== "candles")') && expectedLogicalFlames.house1 === 4 && expectedLogicalFlames.chapel === 6);
   check('sept acteurs Rôdeur préservés', mission.getEnemyViews().size === 7 && ['rodeur-path-1', 'rodeur-path-2', 'rodeur-path-3'].every((id) => mission.getEnemyViews().get(id).maxHp === 45) && mission.getState().boss.maxHp === 450, { actors: mission.getEnemyViews().size, bossHp: mission.getState().boss.maxHp });
 }
 

@@ -28,20 +28,35 @@ try {
   h.sandbox.environment = environment;
   api = h.evaluate('createMission1System(scene, camera, { villageObjects: [] })');
 
+  const expectedZones = ['village', 'house1', 'house2', 'house3', 'chapel', 'millPath', 'millExterior', 'millInterior', 'arena'];
   const zoneIds = h.evaluate('Object.keys(MISSION1_ZONE_DEFINITIONS)');
-  check('exit-zone-present', zoneIds.includes('exit'), zoneIds);
-  equal('zone-count-preserved-plus-exit', zoneIds.length, 10);
+  deepEqual('nine-zones-without-obsolete-exit', zoneIds, expectedZones);
   const coreIds = h.evaluate('MISSION1_CORE_TARGET_IDS');
-  ['mill-hide', 'wax-key', 'exit-path', 'exit-finish'].forEach((id) => check('core-target-' + id, coreIds.includes(id)));
-  const endingPages = h.evaluate('MISSION1_ZONE_DEFINITIONS.exit.targets.find(t => t.id === "exit-finish").pages.map(p => p.text)');
-  deepEqual('canonical-ending-pages', endingPages, [
-    'Il est venu avant la cloche.',
-    'Alors il était déjà ici.',
-    'dans une flaque, le reflet du joueur semble brièvement porter des yeux rouges. Cut sec.'
-  ]);
-  equal('canonical-ending-title', h.evaluate('MISSION1_ZONE_DEFINITIONS.exit.targets.find(t => t.id === "exit-finish").pages[2].title'), 'Dernière image');
-  deepEqual('no-new-exterior-exit-barriers', h.evaluate('MISSION1_ZONE_DEFINITIONS.exit.structures'), []);
+  ['mill-hide', 'mill-path-return', 'mill-exterior-return', 'mill-return', 'arena-return'].forEach((id) => check('core-target-' + id, coreIds.includes(id)));
+  ['wax-key', 'exit-path', 'exit-finish'].forEach((id) => check('obsolete-core-target-absent-' + id, !coreIds.includes(id)));
+  const allTargets = h.evaluate('Object.values(MISSION1_ZONE_DEFINITIONS).flatMap((zone) => zone.targets.map((target) => target.id))');
+  ['wax-key', 'exit-path', 'exit-finish'].forEach((id) => check('obsolete-target-absent-' + id, !allTargets.includes(id)));
   equal('no-invented-miller-service-page', h.evaluate('MISSION1_ZONE_DEFINITIONS.millInterior.targets.find(t => t.id === "mill-puzzle-note").pages.length'), 2);
+
+  const returnTargets = h.evaluate(`(() => {
+    const ids = ['arena-return', 'mill-return', 'mill-exterior-return', 'mill-path-return'];
+    return Object.values(MISSION1_ZONE_DEFINITIONS).flatMap((zone) => zone.targets).filter((target) => ids.includes(target.id)).map((target) => ({
+      id: target.id,
+      to: target.to,
+      spawn: target.spawn,
+      preserveCheckpoint: Boolean(target.data && target.data.preserveCheckpoint),
+      automatic: Boolean(target.data && target.data.automatic)
+    }));
+  })()`);
+  equal('four-return-transitions', returnTargets.length, 4);
+  check('return-transitions-preserve-checkpoint', returnTargets.every((target) => target.preserveCheckpoint), returnTargets);
+  deepEqual('return-destinations', returnTargets.map((target) => [target.id, target.to]), [
+    ['mill-path-return', 'village'],
+    ['mill-exterior-return', 'millPath'],
+    ['mill-return', 'millExterior'],
+    ['arena-return', 'millInterior']
+  ]);
+
   const enemyData = h.evaluate(`(() => {
     const regular = Object.values(MISSION1_ZONE_DEFINITIONS).flatMap(z => z.enemies);
     return { count: regular.length, hp: regular.map(e => e.hp), zones: regular.map(e => e.zone) };
@@ -51,19 +66,14 @@ try {
   equal('boss-hp-450', api.getState().boss.maxHp, 450);
   equal('two-summons', h.evaluate('["boss-add-1","boss-add-2"].filter(id => MISSION1_ACTIVE.getEnemyViews().has(id)).length'), 2);
 
-  // Clef de cire près du registre, sans texte de direction ajouté.
-  api.getState().zone = 'chapel';
-  h.sandbox.camera.position.set(-190.2, 1.6, -8);
-  const keyResult = api.interact(h.sandbox.camera.position, null, 'wax-key');
-  equal('wax-key-interaction', keyResult && keyResult.id, 'wax-key');
-  equal('wax-key-flag', api.getState().flags.waxKey, true);
-  equal('wax-key-no-invented-dialogue', keyResult.pages.length, 0);
-  api.completeDialogue('wax-key');
-  equal('wax-key-checkpoint', api.getState().checkpoint.id, 'clef-cire');
-  const keyView = api.getTargetViews().get('wax-key');
-  check('wax-key-physical-prop', keyView.mesh.userData.waxKey === true && keyView.mesh.userData.temporaryProcedural === true);
-  api.update(0, 0, { active: false, mode: 'playing', timerActive: false, lanternOn: true, animationEnabled: false });
-  equal('wax-key-hidden-after-pickup', keyView.mesh.visible, false);
+  // La clef et le chandelier près du banc sont absents, pas les bougies de l’autel.
+  equal('chapel-has-no-candle-obstacle', h.evaluate('MISSION1_ZONE_DEFINITIONS.chapel.obstacles.some((obstacle) => obstacle.kind === "candles")'), false);
+  const chapelNames = [];
+  api.getZoneGroups().chapel.traverse((object) => { if (object.name) chapelNames.push(object.name); });
+  check('chapel-chandelier-meshes-removed', !chapelNames.some((name) => /^(candle-stand|candle-tray|stand-candle-)/.test(name)), chapelNames.filter((name) => name.includes('candle')));
+  check('chapel-altar-candles-preserved', chapelNames.some((name) => name.includes('altar-flame-')), chapelNames.filter((name) => name.includes('flame')));
+  equal('chapel-drawing-target-preserved', allTargets.includes('drawing'), true);
+  equal('chapel-fresco-target-preserved', allTargets.includes('fresco'), true);
 
   // Erreur de vanne : poursuite scriptée, lanterne obligatoirement éteinte, cachette.
   api.reset();
@@ -114,7 +124,7 @@ try {
   });
   equal('ground-slam-telegraph-preserved', api.getTelegraphs().groundSlam[0].material.color.getHexString(), 'f07d28');
 
-  // Le dépôt est visuel : la relique reste dans l'inventaire et le relais.
+  // Le dépôt est visuel : la relique reste dans l’inventaire et le relais.
   api.reset();
   api.getState().zone = 'village';
   api.getState().flags.heartCollected = true;
@@ -126,40 +136,24 @@ try {
   api.completeDialogue('well-deposit');
   const formula = api.interact(h.sandbox.camera.position, null, 'well');
   equal('rite-formula-dialogue', formula && formula.id, 'rite-formula');
+  deepEqual('rite-pages-canonical', formula.pages.map((page) => page.text), [
+    'Que le sang ouvre la voie.',
+    '[ les flammes noires reculent et le puits se calme. Tu crois avoir accompli une purification ]',
+    'Pas de cendre et vie maximale portée à 125. Le rituel est terminé.'
+  ]);
   api.completeDialogue('rite-formula');
   equal('rite-done', api.getState().flags.riteDone, true);
   equal('dash-unlocked', api.getState().player.dashUnlocked, true);
   equal('max-hp-125', api.getMaxHp(), 125);
   deepEqual('relic-conserved-after-rite', api.getState().inventory, ['coeur-de-cendre']);
   check('no-premature-complete-at-rite', !api.drainEvents().some((event) => event.type === 'complete'));
+  equal('no-obsolete-ending-flag', api.getState().flags.endingSeen, undefined);
 
-  // Chute, feu et double franchissement avec le vrai déplacement/dash.
-  api.getState().zone = 'exit';
-  api.getState().flags.waxKey = true;
-  let moved = api.movePlayer({ x: 200, y: 1.6, z: -1 }, 0, {}, 0.01, false);
-  equal('hole-fall-returns-to-start', moved.z, 18);
-  equal('hole-fall-count', api.getState().tutorialResets, 1);
-  moved = api.movePlayer({ x: 200, y: 1.6, z: -6 }, 0, {}, 0.01, false);
-  equal('hole-crossed-flag', api.getState().flags.holeCrossed, true);
-  moved = api.movePlayer({ x: 200, y: 1.6, z: -10 }, 0, {}, 0.01, false);
-  equal('flames-return-to-start', moved.z, 18);
-  api.getState().player.dashTimer = 0.22;
-  api.getState().player.dashX = 0;
-  api.getState().player.dashZ = -1;
-  moved = api.movePlayer({ x: 200, y: 1.6, z: -10 }, 0, {}, 0.2, false);
-  equal('flame-crossed-with-dash', api.getState().flags.flameCrossed, true);
-  check('dash-crosses-flames', moved.z < -10.65, moved);
-
-  const finish = api.interact({ x: 200, y: 1.6, z: -16.5 }, null, 'exit-finish');
-  equal('ending-dialogue-id', finish && finish.id, 'ending');
-  equal('ending-has-no-meta-page', finish.pages.length, 3);
-  api.completeDialogue('ending');
-  equal('ending-seen', api.getState().flags.endingSeen, true);
-  check('complete-only-after-ending', api.drainEvents().some((event) => event.type === 'complete'));
   const handoff = api.getCampaignHandoff({ hp: 73, flasks: 1 });
   equal('handoff-version', handoff.progression.version, 2);
   equal('handoff-complete', handoff.progression.mission1Complete, true);
-  equal('handoff-key', handoff.progression.waxKey, true);
+  equal('handoff-without-key', handoff.progression.waxKey, undefined);
+  equal('handoff-gate-open', handoff.progression.monasteryGateOpen, true);
   deepEqual('handoff-relic-inventory', handoff.progression.recoveredRelics, ['coeur-de-cendre']);
   deepEqual('handoff-rite', handoff.progression.completedRites, ['sang']);
   deepEqual('handoff-runtime-hp-flasks', handoff.runtime, { version: 1, hp: 73, maxHp: 125, flasks: 1 });
@@ -177,6 +171,7 @@ try {
 
   const sources = ['mission-1-30min/js/mission-1-content.js', 'mission-1-30min/js/mission-1-system.js', 'mission-1-30min/js/menu-prologue-init.js']
     .map((file) => fs.readFileSync(path.join(root, file), 'utf8')).join('\n');
+  check('no-obsolete-key-or-exit-code', !/waxKey|wax-key|exit-path|exit-finish|endingSeen|clef-cire/.test(sources));
   check('no-obsolete-missing-mission2-meta', !sources.includes('La mission 2 et l’emplacement de la clef de cire ne sont pas inclus'));
   check('no-physical-relic-loss-wording', !sources.includes('Déposé physiquement sur le puits'));
   check('no-invented-service-note', !sources.includes('Consigne de service'));

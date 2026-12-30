@@ -40,11 +40,10 @@ function validProgression() {
     mission1Complete: true,
     riteDone: true,
     dashUnlocked: true,
-    waxKey: true,
     maxHp: CONTENT.entry.maxHp,
     recoveredRelics: ["coeur-de-cendre"],
     completedRites: ["sang"],
-    monasteryGateOpen: false
+    monasteryGateOpen: true
   };
 }
 
@@ -94,7 +93,7 @@ function mission1Stub(options = {}) {
     getCampaignHandoff(runtime) {
       this.receivedRuntime.push(runtime);
       if (options.invalidRuntime) return { progression: validProgression(), runtime: runtimeSave(0, 1) };
-      if (options.flat) return validProgression();
+      if (options.flat) return Object.assign(validProgression(), { waxKey: true, monasteryGateOpen: false });
       return { progression: validProgression(), runtime: runtime || runtimeSave() };
     },
     setActive(value) { this.active = Boolean(value); }
@@ -120,9 +119,11 @@ function expectThrow(fn, label) {
 }
 
 test("Le relais plat reste compatible et reçoit les valeurs par défaut explicites", () => {
-  const flat = validProgression();
+  const flat = Object.assign(validProgression(), { waxKey: true, monasteryGateOpen: false });
   const state = CORE.createCampaignHandoff(flat);
   equal(state.entrySource, "campaign");
+  equal(state.flags.waxKey, undefined);
+  equal(state.world.doors.monasteryGate, true);
   const normalized = CORE.normalizeCampaignHandoff(flat);
   deepEqual(normalized.runtime, runtimeSave());
   equal(normalized.progression.entrySource, "campaign");
@@ -249,7 +250,7 @@ test("Continuer puis redémarrer ne dépend plus de la mission 1 réinitialisée
   equal(oldSave.getState().completedRites.includes("sang"), true);
 });
 
-test("Un ancien relais plat reste accepté par la campagne", () => {
+test("Un ancien relais plat avec clef reste accepté par la campagne", () => {
   const mission1 = mission1Stub({ flat: true });
   const campaign = createCampaign(mission1);
   campaign.startMission2();
