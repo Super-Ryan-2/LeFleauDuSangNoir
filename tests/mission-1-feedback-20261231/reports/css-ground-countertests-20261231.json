@@ -1,0 +1,97 @@
+{
+  "schema": "mission-1-css-ground-countertests-20261231-v1",
+  "mode": "PASS_SOFTWARE_ONLY",
+  "realBrowser": false,
+  "realCssCompositor": false,
+  "realWebGL": false,
+  "passed": 9,
+  "failed": 0,
+  "total": 9,
+  "mutationsDetected": 8,
+  "checks": [
+    {
+      "name": "témoin candidate PASS",
+      "status": "PASS",
+      "details": {
+        "status": 0,
+        "stdout": "{\"passed\":28,\"failed\":0,\"total\":28,\"mode\":\"PASS_SOFTWARE_ONLY\",\"report\":null}\n",
+        "stderr": "(node:2974) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+      }
+    },
+    {
+      "name": "mutation détectée: old-contrast",
+      "status": "PASS",
+      "details": {
+        "status": 1,
+        "expectedFailure": "contraste limité à 1.02",
+        "output": "{\"passed\":25,\"failed\":3,\"total\":28,\"mode\":\"FAIL_SOFTWARE_ONLY\",\"report\":null}\n\n{\"name\":\"contraste limité à 1.02\",\"status\":\"FAIL\",\"details\":1.24}\n{\"name\":\"#050811: aucun canal écrêté par le filtre\",\"status\":\"FAIL\",\"details\":{\"contrastRows\":[-0.09568627450980391,-0.08109803921568627,-0.03733333333333333],\"saturationRows\":[0,0,0],\"output\":[0,0,0]}}\n{\"name\":\"#050811: fond et sol non nuls au pire bord de vignette\",\"status\":\"FAIL\",\"details\":{\"edge\":[0,0,0],\"edgeBytes\":[0,0,0],\"remaining\":0.3192}}\n(node:2982) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+      }
+    },
+    {
+      "name": "mutation détectée: old-saturation",
+      "status": "PASS",
+      "details": {
+        "status": 1,
+        "expectedFailure": "saturation portée à 0.72",
+        "output": "{\"passed\":27,\"failed\":1,\"total\":28,\"mode\":\"FAIL_SOFTWARE_ONLY\",\"report\":null}\n\n{\"name\":\"saturation portée à 0.72\",\"status\":\"FAIL\",\"details\":0.52}\n(node:2990) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+      }
+    },
+    {
+      "name": "mutation détectée: old-brightness",
+      "status": "PASS",
+      "details": {
+        "status": 1,
+        "expectedFailure": "luminosité portée à 0.94",
+        "output": "{\"passed\":27,\"failed\":1,\"total\":28,\"mode\":\"FAIL_SOFTWARE_ONLY\",\"report\":null}\n\n{\"name\":\"luminosité portée à 0.94\",\"status\":\"FAIL\",\"details\":0.86}\n(node:2998) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+      }
+    },
+    {
+      "name": "mutation détectée: old-radial-start",
+      "status": "PASS",
+      "details": {
+        "status": 1,
+        "expectedFailure": "centre sans vignette jusqu’à 32 %",
+        "output": "{\"passed\":27,\"failed\":1,\"total\":28,\"mode\":\"FAIL_SOFTWARE_ONLY\",\"report\":null}\n\n{\"name\":\"centre sans vignette jusqu’à 32 %\",\"status\":\"FAIL\",\"details\":18}\n(node:3006) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+      }
+    },
+    {
+      "name": "mutation détectée: old-radial-alpha",
+      "status": "PASS",
+      "details": {
+        "status": 1,
+        "expectedFailure": "bord radial limité à 0.62",
+        "output": "{\"passed\":26,\"failed\":2,\"total\":28,\"mode\":\"FAIL_SOFTWARE_ONLY\",\"report\":null}\n\n{\"name\":\"bord radial limité à 0.62\",\"status\":\"FAIL\",\"details\":0.9}\n{\"name\":\"#050811: fond et sol non nuls au pire bord de vignette\",\"status\":\"FAIL\",\"details\":{\"edge\":[0.001055701516799999,0.0017379159167999988,0.0037845591167999983],\"edgeBytes\":[0,0,1],\"remaining\":0.08399999999999998}}\n(node:3014) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+      }
+    },
+    {
+      "name": "mutation détectée: old-lateral",
+      "status": "PASS",
+      "details": {
+        "status": 1,
+        "expectedFailure": "assombrissement latéral limité à 0.16",
+        "output": "{\"passed\":27,\"failed\":1,\"total\":28,\"mode\":\"FAIL_SOFTWARE_ONLY\",\"report\":null}\n\n{\"name\":\"assombrissement latéral limité à 0.16\",\"status\":\"FAIL\",\"details\":0.24}\n(node:3022) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+      }
+    },
+    {
+      "name": "mutation détectée: background-clamp",
+      "status": "PASS",
+      "details": {
+        "status": 1,
+        "expectedFailure": "#050811: aucun canal écrêté par le filtre",
+        "output": "{\"passed\":23,\"failed\":5,\"total\":28,\"mode\":\"FAIL_SOFTWARE_ONLY\",\"report\":null}\n\n{\"name\":\"contraste limité à 1.02\",\"status\":\"FAIL\",\"details\":1.24}\n{\"name\":\"saturation portée à 0.72\",\"status\":\"FAIL\",\"details\":0.52}\n{\"name\":\"luminosité portée à 0.94\",\"status\":\"FAIL\",\"details\":0.86}\n{\"name\":\"#050811: aucun canal écrêté par le filtre\",\"status\":\"FAIL\",\"details\":{\"contrastRows\":[-0.09568627450980391,-0.08109803921568627,-0.03733333333333333],\"saturationRows\":[0,0,0],\"output\":[0,0,0]}}\n{\"name\":\"#050811: fond et sol non nuls au pire bord de vignette\",\"status\":\"FAIL\",\"details\":{\"edge\":[0,0,0],\"edgeBytes\":[0,0,0],\"remaining\":0.3192}}\n(node:3030) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+      }
+    },
+    {
+      "name": "mutation détectée: black-edge",
+      "status": "PASS",
+      "details": {
+        "status": 1,
+        "expectedFailure": "#050811: fond et sol non nuls au pire bord de vignette",
+        "output": "{\"passed\":25,\"failed\":3,\"total\":28,\"mode\":\"FAIL_SOFTWARE_ONLY\",\"report\":null}\n\n{\"name\":\"centre sans vignette jusqu’à 32 %\",\"status\":\"FAIL\",\"details\":18}\n{\"name\":\"bord radial limité à 0.62\",\"status\":\"FAIL\",\"details\":0.9}\n{\"name\":\"#050811: fond et sol non nuls au pire bord de vignette\",\"status\":\"FAIL\",\"details\":{\"edge\":[0.001055701516799999,0.0017379159167999988,0.0037845591167999983],\"edgeBytes\":[0,0,1],\"remaining\":0.08399999999999998}}\n(node:3038) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+      }
+    }
+  ],
+  "limits": [
+    "Mutations statiques et calculs CSS sous Node, sans navigateur ni WebGL."
+  ]
+}

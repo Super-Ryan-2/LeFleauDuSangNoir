@@ -23,15 +23,15 @@ button:disabled { cursor: not-allowed; }
   cursor: none;
   image-rendering: crisp-edges;
   image-rendering: pixelated;
-  filter: contrast(1.24) saturate(0.52) brightness(0.86);
+  filter: contrast(1.02) saturate(0.72) brightness(0.94);
 }
 .overlay { position: absolute; pointer-events: none; }
 .vignette {
   inset: 0;
   z-index: 2;
   background:
-    linear-gradient(90deg, rgba(0,0,0,0.20), transparent 12%, transparent 88%, rgba(0,0,0,0.24)),
-    radial-gradient(ellipse at 50% 44%, transparent 18%, rgba(0,0,0,0.90) 100%);
+    linear-gradient(90deg, rgba(0,0,0,0.12), transparent 12%, transparent 88%, rgba(0,0,0,0.16)),
+    radial-gradient(ellipse at 50% 44%, transparent 32%, rgba(0,0,0,0.62) 100%);
 }
 .grain {
   inset: 0;

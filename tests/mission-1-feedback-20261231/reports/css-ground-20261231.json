@@ -1,0 +1,789 @@
+{
+  "schema": "mission-1-css-ground-20261231-v1",
+  "mode": "PASS_SOFTWARE_ONLY",
+  "root": ".",
+  "cssSha256": "21ed0c76ff4ebdaacd24562f1607af87eb0e42c5d4854d524250dc8f27d0b30c",
+  "realBrowser": false,
+  "realCssCompositor": false,
+  "realWebGL": false,
+  "gpuCapture": false,
+  "humanPlaytest": false,
+  "passed": 28,
+  "failed": 0,
+  "total": 28,
+  "filter": {
+    "contrast": 1.02,
+    "saturation": 0.72,
+    "brightness": 0.94
+  },
+  "vignette": {
+    "radialStart": 32,
+    "radialAlpha": 0.62,
+    "lateralMax": 0.16
+  },
+  "oldBackground": {
+    "input": [
+      0.0196078431372549,
+      0.03137254901960784,
+      0.06666666666666667
+    ],
+    "contrastRows": [
+      -0.09568627450980391,
+      -0.08109803921568627,
+      -0.03733333333333333
+    ],
+    "afterContrast": [
+      0,
+      0,
+      0
+    ],
+    "saturationRows": [
+      0,
+      0,
+      0
+    ],
+    "afterSaturation": [
+      0,
+      0,
+      0
+    ],
+    "output": [
+      0,
+      0,
+      0
+    ],
+    "bytes": [
+      0,
+      0,
+      0
+    ],
+    "clamped": true
+  },
+  "samples": [
+    {
+      "hex": "#050811",
+      "input": [
+        0.0196078431372549,
+        0.03137254901960784,
+        0.06666666666666667
+      ],
+      "contrastRows": [
+        0.009999999999999992,
+        0.021999999999999992,
+        0.057999999999999996
+      ],
+      "afterContrast": [
+        0.009999999999999992,
+        0.021999999999999992,
+        0.057999999999999996
+      ],
+      "saturationRows": [
+        0.013370079999999993,
+        0.02201007999999999,
+        0.04793007999999999
+      ],
+      "afterSaturation": [
+        0.013370079999999993,
+        0.02201007999999999,
+        0.04793007999999999
+      ],
+      "output": [
+        0.012567875199999991,
+        0.02068947519999999,
+        0.045054275199999994
+      ],
+      "bytes": [
+        3,
+        5,
+        11
+      ],
+      "clamped": false,
+      "edge": [
+        0.004011665763839997,
+        0.006604080483839997,
+        0.014381324643839998
+      ],
+      "edgeBytes": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "hex": "#303741",
+      "input": [
+        0.18823529411764706,
+        0.21568627450980393,
+        0.2549019607843137
+      ],
+      "contrastRows": [
+        0.182,
+        0.21,
+        0.25
+      ],
+      "afterContrast": [
+        0.182,
+        0.21,
+        0.25
+      ],
+      "saturationRows": [
+        0.18897647999999997,
+        0.20913647999999999,
+        0.23793647999999998
+      ],
+      "afterSaturation": [
+        0.18897647999999997,
+        0.20913647999999999,
+        0.23793647999999998
+      ],
+      "output": [
+        0.17763789119999995,
+        0.1965882912,
+        0.22366029119999997
+      ],
+      "bytes": [
+        45,
+        50,
+        57
+      ],
+      "clamped": false,
+      "edge": [
+        0.056702014871039985,
+        0.06275098255103999,
+        0.07139236495103998
+      ],
+      "edgeBytes": [
+        14,
+        16,
+        18
+      ]
+    },
+    {
+      "hex": "#383d46",
+      "input": [
+        0.2196078431372549,
+        0.23921568627450981,
+        0.27450980392156865
+      ],
+      "contrastRows": [
+        0.214,
+        0.234,
+        0.27
+      ],
+      "afterContrast": [
+        0.214,
+        0.234,
+        0.27
+      ],
+      "saturationRows": [
+        0.21913296000000002,
+        0.23353296,
+        0.25945296
+      ],
+      "afterSaturation": [
+        0.21913296000000002,
+        0.23353296,
+        0.25945296
+      ],
+      "output": [
+        0.20598498240000002,
+        0.2195209824,
+        0.2438857824
+      ],
+      "bytes": [
+        53,
+        56,
+        62
+      ],
+      "clamped": false,
+      "edge": [
+        0.06575040638208,
+        0.07007109758208,
+        0.07784834174208
+      ],
+      "edgeBytes": [
+        17,
+        18,
+        20
+      ]
+    },
+    {
+      "hex": "#454c52",
+      "input": [
+        0.27058823529411763,
+        0.2980392156862745,
+        0.3215686274509804
+      ],
+      "contrastRows": [
+        0.26599999999999996,
+        0.294,
+        0.318
+      ],
+      "afterContrast": [
+        0.26599999999999996,
+        0.294,
+        0.318
+      ],
+      "saturationRows": [
+        0.27265392,
+        0.29281392,
+        0.31009392
+      ],
+      "afterSaturation": [
+        0.27265392,
+        0.29281392,
+        0.31009392
+      ],
+      "output": [
+        0.2562946848,
+        0.2752450848,
+        0.2914882848
+      ],
+      "bytes": [
+        65,
+        70,
+        74
+      ],
+      "clamped": false,
+      "edge": [
+        0.08180926338816,
+        0.08785823106815999,
+        0.09304306050816
+      ],
+      "edgeBytes": [
+        21,
+        22,
+        24
+      ]
+    },
+    {
+      "hex": "#565c60",
+      "input": [
+        0.33725490196078434,
+        0.3607843137254902,
+        0.3764705882352941
+      ],
+      "contrastRows": [
+        0.334,
+        0.358,
+        0.374
+      ],
+      "afterContrast": [
+        0.334,
+        0.358,
+        0.374
+      ],
+      "saturationRows": [
+        0.3396112,
+        0.35689119999999996,
+        0.3684112
+      ],
+      "afterSaturation": [
+        0.3396112,
+        0.35689119999999996,
+        0.3684112
+      ],
+      "output": [
+        0.31923452799999996,
+        0.3354777279999999,
+        0.346306528
+      ],
+      "bytes": [
+        81,
+        86,
+        88
+      ],
+      "clamped": false,
+      "edge": [
+        0.10189966133759998,
+        0.10708449077759997,
+        0.1105410437376
+      ],
+      "edgeBytes": [
+        26,
+        27,
+        28
+      ]
+    },
+    {
+      "hex": "#646b6a",
+      "input": [
+        0.39215686274509803,
+        0.4196078431372549,
+        0.41568627450980394
+      ],
+      "contrastRows": [
+        0.39,
+        0.418,
+        0.41400000000000003
+      ],
+      "afterContrast": [
+        0.39,
+        0.418,
+        0.41400000000000003
+      ],
+      "saturationRows": [
+        0.39608944,
+        0.41624943999999997,
+        0.41336944000000003
+      ],
+      "afterSaturation": [
+        0.39608944,
+        0.41624943999999997,
+        0.41336944000000003
+      ],
+      "output": [
+        0.37232407359999997,
+        0.39127447359999995,
+        0.3885672736
+      ],
+      "bytes": [
+        95,
+        100,
+        99
+      ],
+      "clamped": false,
+      "edge": [
+        0.11884584429311998,
+        0.12489481197311998,
+        0.12403067373311999
+      ],
+      "edgeBytes": [
+        30,
+        32,
+        32
+      ]
+    },
+    {
+      "hex": "#747875",
+      "input": [
+        0.4549019607843137,
+        0.47058823529411764,
+        0.4588235294117647
+      ],
+      "contrastRows": [
+        0.454,
+        0.47,
+        0.45799999999999996
+      ],
+      "afterContrast": [
+        0.454,
+        0.47,
+        0.45799999999999996
+      ],
+      "saturationRows": [
+        0.45728384,
+        0.46880383999999997,
+        0.46016384
+      ],
+      "afterSaturation": [
+        0.45728384,
+        0.46880383999999997,
+        0.46016384
+      ],
+      "output": [
+        0.4298468096,
+        0.44067560959999996,
+        0.43255400959999996
+      ],
+      "bytes": [
+        110,
+        112,
+        110
+      ],
+      "clamped": false,
+      "edge": [
+        0.13720710162431998,
+        0.14066365458431998,
+        0.13807123986432
+      ],
+      "edgeBytes": [
+        35,
+        36,
+        35
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "name": "bloc canvas WebGL présent",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "bloc vignette présent",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "filtre canvas contrast/saturate/brightness lisible",
+      "status": "PASS",
+      "details": [
+        "filter: contrast(1.02) saturate(0.72) brightness(0.94);"
+      ]
+    },
+    {
+      "name": "contraste limité à 1.02",
+      "status": "PASS",
+      "details": 1.02
+    },
+    {
+      "name": "saturation portée à 0.72",
+      "status": "PASS",
+      "details": 0.72
+    },
+    {
+      "name": "luminosité portée à 0.94",
+      "status": "PASS",
+      "details": 0.94
+    },
+    {
+      "name": "vignette radiale lisible",
+      "status": "PASS",
+      "details": "\n  inset: 0;\n  z-index: 2;\n  background:\n    linear-gradient(90deg, rgba(0,0,0,0.12), transparent 12%, transparent 88%, rgba(0,0,0,0.16)),\n    radial-gradient(ellipse at 50% 44%, transparent 32%, rgba(0,0,0,0.62) 100%);\n"
+    },
+    {
+      "name": "centre sans vignette jusqu’à 32 %",
+      "status": "PASS",
+      "details": 32
+    },
+    {
+      "name": "bord radial limité à 0.62",
+      "status": "PASS",
+      "details": 0.62
+    },
+    {
+      "name": "assombrissement latéral limité à 0.16",
+      "status": "PASS",
+      "details": 0.16
+    },
+    {
+      "name": "contre-test: ancien filtre écrase les trois canaux du fond",
+      "status": "PASS",
+      "details": {
+        "input": [
+          0.0196078431372549,
+          0.03137254901960784,
+          0.06666666666666667
+        ],
+        "contrastRows": [
+          -0.09568627450980391,
+          -0.08109803921568627,
+          -0.03733333333333333
+        ],
+        "afterContrast": [
+          0,
+          0,
+          0
+        ],
+        "saturationRows": [
+          0,
+          0,
+          0
+        ],
+        "afterSaturation": [
+          0,
+          0,
+          0
+        ],
+        "output": [
+          0,
+          0,
+          0
+        ],
+        "bytes": [
+          0,
+          0,
+          0
+        ],
+        "clamped": true
+      }
+    },
+    {
+      "name": "#050811: aucun canal écrêté par le filtre",
+      "status": "PASS",
+      "details": {
+        "contrastRows": [
+          0.009999999999999992,
+          0.021999999999999992,
+          0.057999999999999996
+        ],
+        "saturationRows": [
+          0.013370079999999993,
+          0.02201007999999999,
+          0.04793007999999999
+        ],
+        "output": [
+          0.012567875199999991,
+          0.02068947519999999,
+          0.045054275199999994
+        ]
+      }
+    },
+    {
+      "name": "#050811: fond et sol non nuls au pire bord de vignette",
+      "status": "PASS",
+      "details": {
+        "edge": [
+          0.004011665763839997,
+          0.006604080483839997,
+          0.014381324643839998
+        ],
+        "edgeBytes": [
+          1,
+          2,
+          4
+        ],
+        "remaining": 0.3192
+      }
+    },
+    {
+      "name": "#303741: aucun canal écrêté par le filtre",
+      "status": "PASS",
+      "details": {
+        "contrastRows": [
+          0.182,
+          0.21,
+          0.25
+        ],
+        "saturationRows": [
+          0.18897647999999997,
+          0.20913647999999999,
+          0.23793647999999998
+        ],
+        "output": [
+          0.17763789119999995,
+          0.1965882912,
+          0.22366029119999997
+        ]
+      }
+    },
+    {
+      "name": "#303741: fond et sol non nuls au pire bord de vignette",
+      "status": "PASS",
+      "details": {
+        "edge": [
+          0.056702014871039985,
+          0.06275098255103999,
+          0.07139236495103998
+        ],
+        "edgeBytes": [
+          14,
+          16,
+          18
+        ],
+        "remaining": 0.3192
+      }
+    },
+    {
+      "name": "#383d46: aucun canal écrêté par le filtre",
+      "status": "PASS",
+      "details": {
+        "contrastRows": [
+          0.214,
+          0.234,
+          0.27
+        ],
+        "saturationRows": [
+          0.21913296000000002,
+          0.23353296,
+          0.25945296
+        ],
+        "output": [
+          0.20598498240000002,
+          0.2195209824,
+          0.2438857824
+        ]
+      }
+    },
+    {
+      "name": "#383d46: fond et sol non nuls au pire bord de vignette",
+      "status": "PASS",
+      "details": {
+        "edge": [
+          0.06575040638208,
+          0.07007109758208,
+          0.07784834174208
+        ],
+        "edgeBytes": [
+          17,
+          18,
+          20
+        ],
+        "remaining": 0.3192
+      }
+    },
+    {
+      "name": "#454c52: aucun canal écrêté par le filtre",
+      "status": "PASS",
+      "details": {
+        "contrastRows": [
+          0.26599999999999996,
+          0.294,
+          0.318
+        ],
+        "saturationRows": [
+          0.27265392,
+          0.29281392,
+          0.31009392
+        ],
+        "output": [
+          0.2562946848,
+          0.2752450848,
+          0.2914882848
+        ]
+      }
+    },
+    {
+      "name": "#454c52: fond et sol non nuls au pire bord de vignette",
+      "status": "PASS",
+      "details": {
+        "edge": [
+          0.08180926338816,
+          0.08785823106815999,
+          0.09304306050816
+        ],
+        "edgeBytes": [
+          21,
+          22,
+          24
+        ],
+        "remaining": 0.3192
+      }
+    },
+    {
+      "name": "#565c60: aucun canal écrêté par le filtre",
+      "status": "PASS",
+      "details": {
+        "contrastRows": [
+          0.334,
+          0.358,
+          0.374
+        ],
+        "saturationRows": [
+          0.3396112,
+          0.35689119999999996,
+          0.3684112
+        ],
+        "output": [
+          0.31923452799999996,
+          0.3354777279999999,
+          0.346306528
+        ]
+      }
+    },
+    {
+      "name": "#565c60: fond et sol non nuls au pire bord de vignette",
+      "status": "PASS",
+      "details": {
+        "edge": [
+          0.10189966133759998,
+          0.10708449077759997,
+          0.1105410437376
+        ],
+        "edgeBytes": [
+          26,
+          27,
+          28
+        ],
+        "remaining": 0.3192
+      }
+    },
+    {
+      "name": "#646b6a: aucun canal écrêté par le filtre",
+      "status": "PASS",
+      "details": {
+        "contrastRows": [
+          0.39,
+          0.418,
+          0.41400000000000003
+        ],
+        "saturationRows": [
+          0.39608944,
+          0.41624943999999997,
+          0.41336944000000003
+        ],
+        "output": [
+          0.37232407359999997,
+          0.39127447359999995,
+          0.3885672736
+        ]
+      }
+    },
+    {
+      "name": "#646b6a: fond et sol non nuls au pire bord de vignette",
+      "status": "PASS",
+      "details": {
+        "edge": [
+          0.11884584429311998,
+          0.12489481197311998,
+          0.12403067373311999
+        ],
+        "edgeBytes": [
+          30,
+          32,
+          32
+        ],
+        "remaining": 0.3192
+      }
+    },
+    {
+      "name": "#747875: aucun canal écrêté par le filtre",
+      "status": "PASS",
+      "details": {
+        "contrastRows": [
+          0.454,
+          0.47,
+          0.45799999999999996
+        ],
+        "saturationRows": [
+          0.45728384,
+          0.46880383999999997,
+          0.46016384
+        ],
+        "output": [
+          0.4298468096,
+          0.44067560959999996,
+          0.43255400959999996
+        ]
+      }
+    },
+    {
+      "name": "#747875: fond et sol non nuls au pire bord de vignette",
+      "status": "PASS",
+      "details": {
+        "edge": [
+          0.13720710162431998,
+          0.14066365458431998,
+          0.13807123986432
+        ],
+        "edgeBytes": [
+          35,
+          36,
+          35
+        ],
+        "remaining": 0.3192
+      }
+    },
+    {
+      "name": "filtre du prologue inchangé",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "vignette du prologue inchangée",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "aucune couleur hexadécimale ajoutée au filtre ou à la vignette",
+      "status": "PASS",
+      "details": null
+    }
+  ],
+  "limits": [
+    "Calcul des fonctions CSS et inspection statique seulement.",
+    "Aucun navigateur, compositeur CSS, WebGL, GPU ou playtest humain.",
+    "La disparition perçue du vide et la qualité du sol restent à valider sur captures réelles."
+  ]
+}
