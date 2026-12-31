@@ -7,6 +7,8 @@ const MISSION1_HIT_RECOIL_TILT = 0.16;
 const MISSION1_HIT_PARTICLE_LIMIT = 40;
 const MISSION1_HIT_PARTICLES_PER_HIT = 5;
 const MISSION1_HIT_PARTICLE_LIFETIMES = Object.freeze([0.16, 0.19, 0.22, 0.16, 0.19]);
+const MISSION1_MILL_ROAD_WIDTH = 7.4;
+const MISSION1_MILL_ROAD_END_OVERLAP = 0.02;
 
 function missionClampPlayer(next) {
   return MISSION1_ACTIVE ? MISSION1_ACTIVE.clampPlayer(next) : false;
@@ -998,16 +1000,18 @@ function createMission1System(scene, camera, options = {}) {
     const furnishedInterior = ["house1", "house2", "house3", "chapel"].includes(zone.id);
     const interiorHeight = Number.isFinite(zone.interiorHeight) ? zone.interiorHeight : 4.2;
     group.userData.interior = furnishedInterior;
-    const floorTexture = getGroundTexture().clone();
-    floorTexture.wrapS = THREE.RepeatWrapping;
-    floorTexture.wrapT = THREE.RepeatWrapping;
-    floorTexture.repeat.set(Math.max(1, zone.width / 5), Math.max(1, zone.depth / 5));
-    floorTexture.needsUpdate = true;
-    const floor = new THREE.Mesh(new THREE.PlaneGeometry(zone.width, zone.depth), makeLambert("#d2d0d0", floorTexture, furnishedInterior));
-    floor.name = `mission1-${zone.id}-floor`;
-    floor.rotation.x = -Math.PI / 2;
-    floor.position.set(cx, -0.06, cz);
-    group.add(floor);
+    if (!outdoorPath) {
+      const floorTexture = getGroundTexture().clone();
+      floorTexture.wrapS = THREE.RepeatWrapping;
+      floorTexture.wrapT = THREE.RepeatWrapping;
+      floorTexture.repeat.set(Math.max(1, zone.width / 5), Math.max(1, zone.depth / 5));
+      floorTexture.needsUpdate = true;
+      const floor = new THREE.Mesh(new THREE.PlaneGeometry(zone.width, zone.depth), makeLambert("#d2d0d0", floorTexture, furnishedInterior));
+      floor.name = `mission1-${zone.id}-floor`;
+      floor.rotation.x = -Math.PI / 2;
+      floor.position.set(cx, -0.06, cz);
+      group.add(floor);
+    }
 
     if (!zone.outdoor) {
       const ceiling = new THREE.Mesh(new THREE.PlaneGeometry(zone.width, zone.depth), new THREE.MeshBasicMaterial({ color: furnishedInterior ? proceduralLinearColor("#11141b") : "#11141b", side: THREE.DoubleSide, toneMapped: false }));
@@ -1086,6 +1090,8 @@ function createMission1System(scene, camera, options = {}) {
     if (["house1", "house2", "house3", "chapel"].includes(zone.id)) buildInteriorDetails(zone, group);
 
     if (outdoorPath) {
+      // Une seule boue continue hors route : l'ancien plancher générique et
+      // ce grand sol utilisaient deux échelles UV et trois centimètres d'écart.
       const outerGroundTexture = getGroundTexture().clone();
       outerGroundTexture.wrapS = THREE.RepeatWrapping;
       outerGroundTexture.wrapT = THREE.RepeatWrapping;
@@ -1102,9 +1108,12 @@ function createMission1System(scene, camera, options = {}) {
       roadTexture.wrapT = THREE.RepeatWrapping;
       roadTexture.repeat.set(1, Math.max(1, zone.depth / 8));
       roadTexture.needsUpdate = true;
-      const road = new THREE.Mesh(new THREE.PlaneGeometry(7.4, zone.depth), makeLambert("#d2d0d0", roadTexture));
+      // Un centimètre à chaque bout stabilise l'arête dans les raycasts, sans
+      // changer la longueur logique ni les collisions de la zone.
+      const road = new THREE.Mesh(new THREE.PlaneGeometry(MISSION1_MILL_ROAD_WIDTH, zone.depth + MISSION1_MILL_ROAD_END_OVERLAP), makeLambert("#d2d0d0", roadTexture));
       road.name = "mission1-mill-road";
       road.userData.logicalLength = zone.depth;
+      road.userData.endOverlap = MISSION1_MILL_ROAD_END_OVERLAP;
       road.rotation.x = -Math.PI / 2;
       road.position.set(cx, -0.025, cz);
       group.add(road);
@@ -2805,7 +2814,11 @@ function createMission1System(scene, camera, options = {}) {
       if (mainRoad || square || millPathFirst || millPathOnward || millPathJoint) return "stone";
       return "mud";
     }
-    if (zoneId === "millPath") return audioPointInRect(x, z, 40, -20, 7.4, 260) ? "stone" : "mud";
+    if (zoneId === "millPath") {
+      const zone = MISSION1_ZONE_DEFINITIONS.millPath;
+      const [roadX, roadZ] = zone.center;
+      return audioPointInRect(x, z, roadX, roadZ, MISSION1_MILL_ROAD_WIDTH, zone.depth + MISSION1_MILL_ROAD_END_OVERLAP) ? "stone" : "mud";
+    }
     // buildGenericZone dessine ground-mud sous les maisons, la chapelle,
     // le moulin intérieur et l’arène. Ne pas leur attribuer une matière audio
     // que le joueur ne voit pas ; les autres samples restent disponibles.

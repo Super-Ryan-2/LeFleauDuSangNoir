@@ -1,0 +1,1281 @@
+{
+  "schema": "mission-1-mill-path-ground-20261231-v1",
+  "mode": "PASS_SOFTWARE_ONLY",
+  "root": ".",
+  "systemSha256": "3d0eb75206e9de074a2167e4934c947146590ddc7efbbb182bfbb192cfef6fb6",
+  "realBrowser": false,
+  "realWebGL": false,
+  "gpuCapture": false,
+  "humanPlaytest": false,
+  "passed": 55,
+  "failed": 0,
+  "total": 55,
+  "samples": [
+    {
+      "x": 40,
+      "z": 109,
+      "top": {
+        "name": "mission1-mill-road",
+        "texture": "road-cobbles",
+        "y": -0.025000000000028645,
+        "u": 0.5,
+        "v": 0.0038842956292211516
+      },
+      "audio": "stone",
+      "matches": true,
+      "grounds": [
+        {
+          "name": "mission1-mill-road",
+          "texture": "road-cobbles",
+          "y": -0.025000000000028645,
+          "u": 0.5,
+          "v": 0.0038842956292211516
+        },
+        {
+          "name": "mission1-mill-outer-ground",
+          "texture": "ground-mud",
+          "y": -0.0900000000000322,
+          "u": 0.5,
+          "v": 0.28500000000000003
+        }
+      ],
+      "surfaceCount": 2
+    },
+    {
+      "x": 50,
+      "z": 109,
+      "top": {
+        "name": "mission1-mill-outer-ground",
+        "texture": "ground-mud",
+        "y": -0.0900000000000322,
+        "u": 0.5277777777777778,
+        "v": 0.28500000000000003
+      },
+      "audio": "mud",
+      "matches": true,
+      "grounds": [
+        {
+          "name": "mission1-mill-outer-ground",
+          "texture": "ground-mud",
+          "y": -0.0900000000000322,
+          "u": 0.5277777777777778,
+          "v": 0.28500000000000003
+        }
+      ],
+      "surfaceCount": 1
+    },
+    {
+      "x": 40,
+      "z": 110,
+      "top": {
+        "name": "mission1-mill-road",
+        "texture": "road-cobbles",
+        "y": -0.025000000000028867,
+        "u": 0.5,
+        "v": 0.00003843745580426126
+      },
+      "audio": "stone",
+      "matches": true,
+      "grounds": [
+        {
+          "name": "mission1-mill-road",
+          "texture": "road-cobbles",
+          "y": -0.025000000000028867,
+          "u": 0.5,
+          "v": 0.00003843745580426126
+        },
+        {
+          "name": "mission1-mill-outer-ground",
+          "texture": "ground-mud",
+          "y": -0.09000000000003242,
+          "u": 0.5,
+          "v": 0.2833333333333333
+        }
+      ],
+      "surfaceCount": 2
+    },
+    {
+      "x": 50,
+      "z": 110,
+      "top": {
+        "name": "mission1-mill-outer-ground",
+        "texture": "ground-mud",
+        "y": -0.09000000000003242,
+        "u": 0.5277777777777778,
+        "v": 0.2833333333333333
+      },
+      "audio": "mud",
+      "matches": true,
+      "grounds": [
+        {
+          "name": "mission1-mill-outer-ground",
+          "texture": "ground-mud",
+          "y": -0.09000000000003242,
+          "u": 0.5277777777777778,
+          "v": 0.2833333333333333
+        }
+      ],
+      "surfaceCount": 1
+    },
+    {
+      "x": 40,
+      "z": 111,
+      "top": {
+        "name": "mission1-mill-outer-ground",
+        "texture": "ground-mud",
+        "y": -0.09000000000003264,
+        "u": 0.5,
+        "v": 0.2816666666666667
+      },
+      "audio": "mud",
+      "matches": true,
+      "grounds": [
+        {
+          "name": "mission1-mill-outer-ground",
+          "texture": "ground-mud",
+          "y": -0.09000000000003264,
+          "u": 0.5,
+          "v": 0.2816666666666667
+        }
+      ],
+      "surfaceCount": 1
+    },
+    {
+      "x": 50,
+      "z": 111,
+      "top": {
+        "name": "mission1-mill-outer-ground",
+        "texture": "ground-mud",
+        "y": -0.09000000000003264,
+        "u": 0.5277777777777778,
+        "v": 0.2816666666666667
+      },
+      "audio": "mud",
+      "matches": true,
+      "grounds": [
+        {
+          "name": "mission1-mill-outer-ground",
+          "texture": "ground-mud",
+          "y": -0.09000000000003264,
+          "u": 0.5277777777777778,
+          "v": 0.2816666666666667
+        }
+      ],
+      "surfaceCount": 1
+    },
+    {
+      "x": 40,
+      "z": -149,
+      "top": {
+        "name": "mission1-mill-road",
+        "texture": "road-cobbles",
+        "y": -0.024999999999971358,
+        "u": 0.49999999999999994,
+        "v": 0.9961157043707788
+      },
+      "audio": "stone",
+      "matches": true,
+      "grounds": [
+        {
+          "name": "mission1-mill-road",
+          "texture": "road-cobbles",
+          "y": -0.024999999999971358,
+          "u": 0.49999999999999994,
+          "v": 0.9961157043707788
+        },
+        {
+          "name": "mission1-mill-outer-ground",
+          "texture": "ground-mud",
+          "y": -0.08999999999997135,
+          "u": 0.5,
+          "v": 0.715
+        }
+      ],
+      "surfaceCount": 2
+    },
+    {
+      "x": 50,
+      "z": -149,
+      "top": {
+        "name": "mission1-mill-outer-ground",
+        "texture": "ground-mud",
+        "y": -0.08999999999997135,
+        "u": 0.5277777777777778,
+        "v": 0.715
+      },
+      "audio": "mud",
+      "matches": true,
+      "grounds": [
+        {
+          "name": "mission1-mill-outer-ground",
+          "texture": "ground-mud",
+          "y": -0.08999999999997135,
+          "u": 0.5277777777777778,
+          "v": 0.715
+        }
+      ],
+      "surfaceCount": 1
+    },
+    {
+      "x": 40,
+      "z": -150,
+      "top": {
+        "name": "mission1-mill-road",
+        "texture": "road-cobbles",
+        "y": -0.024999999999971136,
+        "u": 0.49999999999999994,
+        "v": 0.9999615625441957
+      },
+      "audio": "stone",
+      "matches": true,
+      "grounds": [
+        {
+          "name": "mission1-mill-road",
+          "texture": "road-cobbles",
+          "y": -0.024999999999971136,
+          "u": 0.49999999999999994,
+          "v": 0.9999615625441957
+        },
+        {
+          "name": "mission1-mill-outer-ground",
+          "texture": "ground-mud",
+          "y": -0.08999999999997113,
+          "u": 0.5,
+          "v": 0.7166666666666667
+        }
+      ],
+      "surfaceCount": 2
+    },
+    {
+      "x": 50,
+      "z": -150,
+      "top": {
+        "name": "mission1-mill-outer-ground",
+        "texture": "ground-mud",
+        "y": -0.08999999999997113,
+        "u": 0.5277777777777778,
+        "v": 0.7166666666666667
+      },
+      "audio": "mud",
+      "matches": true,
+      "grounds": [
+        {
+          "name": "mission1-mill-outer-ground",
+          "texture": "ground-mud",
+          "y": -0.08999999999997113,
+          "u": 0.5277777777777778,
+          "v": 0.7166666666666667
+        }
+      ],
+      "surfaceCount": 1
+    },
+    {
+      "x": 40,
+      "z": -151,
+      "top": {
+        "name": "mission1-mill-outer-ground",
+        "texture": "ground-mud",
+        "y": -0.08999999999997091,
+        "u": 0.5,
+        "v": 0.7183333333333333
+      },
+      "audio": "mud",
+      "matches": true,
+      "grounds": [
+        {
+          "name": "mission1-mill-outer-ground",
+          "texture": "ground-mud",
+          "y": -0.08999999999997091,
+          "u": 0.5,
+          "v": 0.7183333333333333
+        }
+      ],
+      "surfaceCount": 1
+    },
+    {
+      "x": 50,
+      "z": -151,
+      "top": {
+        "name": "mission1-mill-outer-ground",
+        "texture": "ground-mud",
+        "y": -0.08999999999997091,
+        "u": 0.5277777777777778,
+        "v": 0.7183333333333333
+      },
+      "audio": "mud",
+      "matches": true,
+      "grounds": [
+        {
+          "name": "mission1-mill-outer-ground",
+          "texture": "ground-mud",
+          "y": -0.08999999999997091,
+          "u": 0.5277777777777778,
+          "v": 0.7183333333333333
+        }
+      ],
+      "surfaceCount": 1
+    },
+    {
+      "x": 36.3,
+      "z": 100,
+      "top": {
+        "name": "mission1-mill-road",
+        "texture": "road-cobbles",
+        "y": -0.025000000000026647,
+        "u": 6.443744914002453e-9,
+        "v": 0.03849701918997332
+      },
+      "audio": "stone",
+      "matches": true,
+      "grounds": [
+        {
+          "name": "mission1-mill-road",
+          "texture": "road-cobbles",
+          "y": -0.025000000000026647,
+          "u": 6.443744914002453e-9,
+          "v": 0.03849701918997332
+        },
+        {
+          "name": "mission1-mill-outer-ground",
+          "texture": "ground-mud",
+          "y": -0.09000000000002664,
+          "u": 0.4897222222222223,
+          "v": 0.3
+        }
+      ],
+      "surfaceCount": 2
+    },
+    {
+      "x": 36.29,
+      "z": 100,
+      "top": {
+        "name": "mission1-mill-outer-ground",
+        "texture": "ground-mud",
+        "y": -0.09000000000002664,
+        "u": 0.4896944444444443,
+        "v": 0.3
+      },
+      "audio": "mud",
+      "matches": true,
+      "grounds": [
+        {
+          "name": "mission1-mill-outer-ground",
+          "texture": "ground-mud",
+          "y": -0.09000000000002664,
+          "u": 0.4896944444444443,
+          "v": 0.3
+        }
+      ],
+      "surfaceCount": 1
+    },
+    {
+      "x": 43.7,
+      "z": 100,
+      "top": {
+        "name": "mission1-mill-road",
+        "texture": "road-cobbles",
+        "y": -0.025000000000026647,
+        "u": 0.9999999935562552,
+        "v": 0.038497019189973156
+      },
+      "audio": "stone",
+      "matches": true,
+      "grounds": [
+        {
+          "name": "mission1-mill-road",
+          "texture": "road-cobbles",
+          "y": -0.025000000000026647,
+          "u": 0.9999999935562552,
+          "v": 0.038497019189973156
+        },
+        {
+          "name": "mission1-mill-outer-ground",
+          "texture": "ground-mud",
+          "y": -0.09000000000002664,
+          "u": 0.5102777777777778,
+          "v": 0.3
+        }
+      ],
+      "surfaceCount": 2
+    },
+    {
+      "x": 43.71,
+      "z": 100,
+      "top": {
+        "name": "mission1-mill-outer-ground",
+        "texture": "ground-mud",
+        "y": -0.09000000000002664,
+        "u": 0.5103055555555556,
+        "v": 0.3
+      },
+      "audio": "mud",
+      "matches": true,
+      "grounds": [
+        {
+          "name": "mission1-mill-outer-ground",
+          "texture": "ground-mud",
+          "y": -0.09000000000002664,
+          "u": 0.5103055555555556,
+          "v": 0.3
+        }
+      ],
+      "surfaceCount": 1
+    }
+  ],
+  "checks": [
+    {
+      "name": "ancien plancher générique absent",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "un seul grand sol extérieur",
+      "status": "PASS",
+      "details": 1
+    },
+    {
+      "name": "une seule route",
+      "status": "PASS",
+      "details": 1
+    },
+    {
+      "name": "grand sol 360 x 600 à y=-0.09",
+      "status": "PASS",
+      "details": {
+        "width": 360,
+        "height": 600,
+        "y": -0.09
+      }
+    },
+    {
+      "name": "échelle UV du grand sol préservée",
+      "status": "PASS",
+      "details": {
+        "x": 72,
+        "y": 120
+      }
+    },
+    {
+      "name": "route 7.4 x 260.02 à y=-0.025",
+      "status": "PASS",
+      "details": {
+        "width": 7.4,
+        "height": 260.02,
+        "y": -0.025
+      }
+    },
+    {
+      "name": "longueur logique et collisions inchangées",
+      "status": "PASS",
+      "details": {
+        "logicalLength": 260,
+        "endOverlap": 0.02
+      }
+    },
+    {
+      "name": "sol préservé village-square-road",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "sol préservé village-mill-path",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "sol préservé village-mill-path-onward",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "sol préservé village-mill-path-joint",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "sol préservé mission1-house1-floor",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "sol préservé mission1-house2-floor",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "sol préservé mission1-house3-floor",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "sol préservé mission1-chapel-floor",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "sol préservé mission1-millExterior-floor",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "sol préservé mission1-millInterior-floor",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "sol préservé mission1-arena-floor",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "surface visible/audio x=40 z=109",
+      "status": "PASS",
+      "details": {
+        "top": {
+          "name": "mission1-mill-road",
+          "texture": "road-cobbles",
+          "y": -0.025000000000028645,
+          "u": 0.5,
+          "v": 0.0038842956292211516
+        },
+        "audio": "stone",
+        "matches": true,
+        "grounds": [
+          {
+            "name": "mission1-mill-road",
+            "texture": "road-cobbles",
+            "y": -0.025000000000028645,
+            "u": 0.5,
+            "v": 0.0038842956292211516
+          },
+          {
+            "name": "mission1-mill-outer-ground",
+            "texture": "ground-mud",
+            "y": -0.0900000000000322,
+            "u": 0.5,
+            "v": 0.28500000000000003
+          }
+        ],
+        "surfaceCount": 2
+      }
+    },
+    {
+      "name": "empilement route/sol sans doublon x=40 z=109",
+      "status": "PASS",
+      "details": [
+        {
+          "name": "mission1-mill-road",
+          "texture": "road-cobbles",
+          "y": -0.025000000000028645,
+          "u": 0.5,
+          "v": 0.0038842956292211516
+        },
+        {
+          "name": "mission1-mill-outer-ground",
+          "texture": "ground-mud",
+          "y": -0.0900000000000322,
+          "u": 0.5,
+          "v": 0.28500000000000003
+        }
+      ]
+    },
+    {
+      "name": "surface visible/audio x=50 z=109",
+      "status": "PASS",
+      "details": {
+        "top": {
+          "name": "mission1-mill-outer-ground",
+          "texture": "ground-mud",
+          "y": -0.0900000000000322,
+          "u": 0.5277777777777778,
+          "v": 0.28500000000000003
+        },
+        "audio": "mud",
+        "matches": true,
+        "grounds": [
+          {
+            "name": "mission1-mill-outer-ground",
+            "texture": "ground-mud",
+            "y": -0.0900000000000322,
+            "u": 0.5277777777777778,
+            "v": 0.28500000000000003
+          }
+        ],
+        "surfaceCount": 1
+      }
+    },
+    {
+      "name": "empilement route/sol sans doublon x=50 z=109",
+      "status": "PASS",
+      "details": [
+        {
+          "name": "mission1-mill-outer-ground",
+          "texture": "ground-mud",
+          "y": -0.0900000000000322,
+          "u": 0.5277777777777778,
+          "v": 0.28500000000000003
+        }
+      ]
+    },
+    {
+      "name": "surface visible/audio x=40 z=110",
+      "status": "PASS",
+      "details": {
+        "top": {
+          "name": "mission1-mill-road",
+          "texture": "road-cobbles",
+          "y": -0.025000000000028867,
+          "u": 0.5,
+          "v": 0.00003843745580426126
+        },
+        "audio": "stone",
+        "matches": true,
+        "grounds": [
+          {
+            "name": "mission1-mill-road",
+            "texture": "road-cobbles",
+            "y": -0.025000000000028867,
+            "u": 0.5,
+            "v": 0.00003843745580426126
+          },
+          {
+            "name": "mission1-mill-outer-ground",
+            "texture": "ground-mud",
+            "y": -0.09000000000003242,
+            "u": 0.5,
+            "v": 0.2833333333333333
+          }
+        ],
+        "surfaceCount": 2
+      }
+    },
+    {
+      "name": "empilement route/sol sans doublon x=40 z=110",
+      "status": "PASS",
+      "details": [
+        {
+          "name": "mission1-mill-road",
+          "texture": "road-cobbles",
+          "y": -0.025000000000028867,
+          "u": 0.5,
+          "v": 0.00003843745580426126
+        },
+        {
+          "name": "mission1-mill-outer-ground",
+          "texture": "ground-mud",
+          "y": -0.09000000000003242,
+          "u": 0.5,
+          "v": 0.2833333333333333
+        }
+      ]
+    },
+    {
+      "name": "surface visible/audio x=50 z=110",
+      "status": "PASS",
+      "details": {
+        "top": {
+          "name": "mission1-mill-outer-ground",
+          "texture": "ground-mud",
+          "y": -0.09000000000003242,
+          "u": 0.5277777777777778,
+          "v": 0.2833333333333333
+        },
+        "audio": "mud",
+        "matches": true,
+        "grounds": [
+          {
+            "name": "mission1-mill-outer-ground",
+            "texture": "ground-mud",
+            "y": -0.09000000000003242,
+            "u": 0.5277777777777778,
+            "v": 0.2833333333333333
+          }
+        ],
+        "surfaceCount": 1
+      }
+    },
+    {
+      "name": "empilement route/sol sans doublon x=50 z=110",
+      "status": "PASS",
+      "details": [
+        {
+          "name": "mission1-mill-outer-ground",
+          "texture": "ground-mud",
+          "y": -0.09000000000003242,
+          "u": 0.5277777777777778,
+          "v": 0.2833333333333333
+        }
+      ]
+    },
+    {
+      "name": "surface visible/audio x=40 z=111",
+      "status": "PASS",
+      "details": {
+        "top": {
+          "name": "mission1-mill-outer-ground",
+          "texture": "ground-mud",
+          "y": -0.09000000000003264,
+          "u": 0.5,
+          "v": 0.2816666666666667
+        },
+        "audio": "mud",
+        "matches": true,
+        "grounds": [
+          {
+            "name": "mission1-mill-outer-ground",
+            "texture": "ground-mud",
+            "y": -0.09000000000003264,
+            "u": 0.5,
+            "v": 0.2816666666666667
+          }
+        ],
+        "surfaceCount": 1
+      }
+    },
+    {
+      "name": "empilement route/sol sans doublon x=40 z=111",
+      "status": "PASS",
+      "details": [
+        {
+          "name": "mission1-mill-outer-ground",
+          "texture": "ground-mud",
+          "y": -0.09000000000003264,
+          "u": 0.5,
+          "v": 0.2816666666666667
+        }
+      ]
+    },
+    {
+      "name": "surface visible/audio x=50 z=111",
+      "status": "PASS",
+      "details": {
+        "top": {
+          "name": "mission1-mill-outer-ground",
+          "texture": "ground-mud",
+          "y": -0.09000000000003264,
+          "u": 0.5277777777777778,
+          "v": 0.2816666666666667
+        },
+        "audio": "mud",
+        "matches": true,
+        "grounds": [
+          {
+            "name": "mission1-mill-outer-ground",
+            "texture": "ground-mud",
+            "y": -0.09000000000003264,
+            "u": 0.5277777777777778,
+            "v": 0.2816666666666667
+          }
+        ],
+        "surfaceCount": 1
+      }
+    },
+    {
+      "name": "empilement route/sol sans doublon x=50 z=111",
+      "status": "PASS",
+      "details": [
+        {
+          "name": "mission1-mill-outer-ground",
+          "texture": "ground-mud",
+          "y": -0.09000000000003264,
+          "u": 0.5277777777777778,
+          "v": 0.2816666666666667
+        }
+      ]
+    },
+    {
+      "name": "surface visible/audio x=40 z=-149",
+      "status": "PASS",
+      "details": {
+        "top": {
+          "name": "mission1-mill-road",
+          "texture": "road-cobbles",
+          "y": -0.024999999999971358,
+          "u": 0.49999999999999994,
+          "v": 0.9961157043707788
+        },
+        "audio": "stone",
+        "matches": true,
+        "grounds": [
+          {
+            "name": "mission1-mill-road",
+            "texture": "road-cobbles",
+            "y": -0.024999999999971358,
+            "u": 0.49999999999999994,
+            "v": 0.9961157043707788
+          },
+          {
+            "name": "mission1-mill-outer-ground",
+            "texture": "ground-mud",
+            "y": -0.08999999999997135,
+            "u": 0.5,
+            "v": 0.715
+          }
+        ],
+        "surfaceCount": 2
+      }
+    },
+    {
+      "name": "empilement route/sol sans doublon x=40 z=-149",
+      "status": "PASS",
+      "details": [
+        {
+          "name": "mission1-mill-road",
+          "texture": "road-cobbles",
+          "y": -0.024999999999971358,
+          "u": 0.49999999999999994,
+          "v": 0.9961157043707788
+        },
+        {
+          "name": "mission1-mill-outer-ground",
+          "texture": "ground-mud",
+          "y": -0.08999999999997135,
+          "u": 0.5,
+          "v": 0.715
+        }
+      ]
+    },
+    {
+      "name": "surface visible/audio x=50 z=-149",
+      "status": "PASS",
+      "details": {
+        "top": {
+          "name": "mission1-mill-outer-ground",
+          "texture": "ground-mud",
+          "y": -0.08999999999997135,
+          "u": 0.5277777777777778,
+          "v": 0.715
+        },
+        "audio": "mud",
+        "matches": true,
+        "grounds": [
+          {
+            "name": "mission1-mill-outer-ground",
+            "texture": "ground-mud",
+            "y": -0.08999999999997135,
+            "u": 0.5277777777777778,
+            "v": 0.715
+          }
+        ],
+        "surfaceCount": 1
+      }
+    },
+    {
+      "name": "empilement route/sol sans doublon x=50 z=-149",
+      "status": "PASS",
+      "details": [
+        {
+          "name": "mission1-mill-outer-ground",
+          "texture": "ground-mud",
+          "y": -0.08999999999997135,
+          "u": 0.5277777777777778,
+          "v": 0.715
+        }
+      ]
+    },
+    {
+      "name": "surface visible/audio x=40 z=-150",
+      "status": "PASS",
+      "details": {
+        "top": {
+          "name": "mission1-mill-road",
+          "texture": "road-cobbles",
+          "y": -0.024999999999971136,
+          "u": 0.49999999999999994,
+          "v": 0.9999615625441957
+        },
+        "audio": "stone",
+        "matches": true,
+        "grounds": [
+          {
+            "name": "mission1-mill-road",
+            "texture": "road-cobbles",
+            "y": -0.024999999999971136,
+            "u": 0.49999999999999994,
+            "v": 0.9999615625441957
+          },
+          {
+            "name": "mission1-mill-outer-ground",
+            "texture": "ground-mud",
+            "y": -0.08999999999997113,
+            "u": 0.5,
+            "v": 0.7166666666666667
+          }
+        ],
+        "surfaceCount": 2
+      }
+    },
+    {
+      "name": "empilement route/sol sans doublon x=40 z=-150",
+      "status": "PASS",
+      "details": [
+        {
+          "name": "mission1-mill-road",
+          "texture": "road-cobbles",
+          "y": -0.024999999999971136,
+          "u": 0.49999999999999994,
+          "v": 0.9999615625441957
+        },
+        {
+          "name": "mission1-mill-outer-ground",
+          "texture": "ground-mud",
+          "y": -0.08999999999997113,
+          "u": 0.5,
+          "v": 0.7166666666666667
+        }
+      ]
+    },
+    {
+      "name": "surface visible/audio x=50 z=-150",
+      "status": "PASS",
+      "details": {
+        "top": {
+          "name": "mission1-mill-outer-ground",
+          "texture": "ground-mud",
+          "y": -0.08999999999997113,
+          "u": 0.5277777777777778,
+          "v": 0.7166666666666667
+        },
+        "audio": "mud",
+        "matches": true,
+        "grounds": [
+          {
+            "name": "mission1-mill-outer-ground",
+            "texture": "ground-mud",
+            "y": -0.08999999999997113,
+            "u": 0.5277777777777778,
+            "v": 0.7166666666666667
+          }
+        ],
+        "surfaceCount": 1
+      }
+    },
+    {
+      "name": "empilement route/sol sans doublon x=50 z=-150",
+      "status": "PASS",
+      "details": [
+        {
+          "name": "mission1-mill-outer-ground",
+          "texture": "ground-mud",
+          "y": -0.08999999999997113,
+          "u": 0.5277777777777778,
+          "v": 0.7166666666666667
+        }
+      ]
+    },
+    {
+      "name": "surface visible/audio x=40 z=-151",
+      "status": "PASS",
+      "details": {
+        "top": {
+          "name": "mission1-mill-outer-ground",
+          "texture": "ground-mud",
+          "y": -0.08999999999997091,
+          "u": 0.5,
+          "v": 0.7183333333333333
+        },
+        "audio": "mud",
+        "matches": true,
+        "grounds": [
+          {
+            "name": "mission1-mill-outer-ground",
+            "texture": "ground-mud",
+            "y": -0.08999999999997091,
+            "u": 0.5,
+            "v": 0.7183333333333333
+          }
+        ],
+        "surfaceCount": 1
+      }
+    },
+    {
+      "name": "empilement route/sol sans doublon x=40 z=-151",
+      "status": "PASS",
+      "details": [
+        {
+          "name": "mission1-mill-outer-ground",
+          "texture": "ground-mud",
+          "y": -0.08999999999997091,
+          "u": 0.5,
+          "v": 0.7183333333333333
+        }
+      ]
+    },
+    {
+      "name": "surface visible/audio x=50 z=-151",
+      "status": "PASS",
+      "details": {
+        "top": {
+          "name": "mission1-mill-outer-ground",
+          "texture": "ground-mud",
+          "y": -0.08999999999997091,
+          "u": 0.5277777777777778,
+          "v": 0.7183333333333333
+        },
+        "audio": "mud",
+        "matches": true,
+        "grounds": [
+          {
+            "name": "mission1-mill-outer-ground",
+            "texture": "ground-mud",
+            "y": -0.08999999999997091,
+            "u": 0.5277777777777778,
+            "v": 0.7183333333333333
+          }
+        ],
+        "surfaceCount": 1
+      }
+    },
+    {
+      "name": "empilement route/sol sans doublon x=50 z=-151",
+      "status": "PASS",
+      "details": [
+        {
+          "name": "mission1-mill-outer-ground",
+          "texture": "ground-mud",
+          "y": -0.08999999999997091,
+          "u": 0.5277777777777778,
+          "v": 0.7183333333333333
+        }
+      ]
+    },
+    {
+      "name": "surface visible/audio x=36.3 z=100",
+      "status": "PASS",
+      "details": {
+        "top": {
+          "name": "mission1-mill-road",
+          "texture": "road-cobbles",
+          "y": -0.025000000000026647,
+          "u": 6.443744914002453e-9,
+          "v": 0.03849701918997332
+        },
+        "audio": "stone",
+        "matches": true,
+        "grounds": [
+          {
+            "name": "mission1-mill-road",
+            "texture": "road-cobbles",
+            "y": -0.025000000000026647,
+            "u": 6.443744914002453e-9,
+            "v": 0.03849701918997332
+          },
+          {
+            "name": "mission1-mill-outer-ground",
+            "texture": "ground-mud",
+            "y": -0.09000000000002664,
+            "u": 0.4897222222222223,
+            "v": 0.3
+          }
+        ],
+        "surfaceCount": 2
+      }
+    },
+    {
+      "name": "empilement route/sol sans doublon x=36.3 z=100",
+      "status": "PASS",
+      "details": [
+        {
+          "name": "mission1-mill-road",
+          "texture": "road-cobbles",
+          "y": -0.025000000000026647,
+          "u": 6.443744914002453e-9,
+          "v": 0.03849701918997332
+        },
+        {
+          "name": "mission1-mill-outer-ground",
+          "texture": "ground-mud",
+          "y": -0.09000000000002664,
+          "u": 0.4897222222222223,
+          "v": 0.3
+        }
+      ]
+    },
+    {
+      "name": "surface visible/audio x=36.29 z=100",
+      "status": "PASS",
+      "details": {
+        "top": {
+          "name": "mission1-mill-outer-ground",
+          "texture": "ground-mud",
+          "y": -0.09000000000002664,
+          "u": 0.4896944444444443,
+          "v": 0.3
+        },
+        "audio": "mud",
+        "matches": true,
+        "grounds": [
+          {
+            "name": "mission1-mill-outer-ground",
+            "texture": "ground-mud",
+            "y": -0.09000000000002664,
+            "u": 0.4896944444444443,
+            "v": 0.3
+          }
+        ],
+        "surfaceCount": 1
+      }
+    },
+    {
+      "name": "empilement route/sol sans doublon x=36.29 z=100",
+      "status": "PASS",
+      "details": [
+        {
+          "name": "mission1-mill-outer-ground",
+          "texture": "ground-mud",
+          "y": -0.09000000000002664,
+          "u": 0.4896944444444443,
+          "v": 0.3
+        }
+      ]
+    },
+    {
+      "name": "surface visible/audio x=43.7 z=100",
+      "status": "PASS",
+      "details": {
+        "top": {
+          "name": "mission1-mill-road",
+          "texture": "road-cobbles",
+          "y": -0.025000000000026647,
+          "u": 0.9999999935562552,
+          "v": 0.038497019189973156
+        },
+        "audio": "stone",
+        "matches": true,
+        "grounds": [
+          {
+            "name": "mission1-mill-road",
+            "texture": "road-cobbles",
+            "y": -0.025000000000026647,
+            "u": 0.9999999935562552,
+            "v": 0.038497019189973156
+          },
+          {
+            "name": "mission1-mill-outer-ground",
+            "texture": "ground-mud",
+            "y": -0.09000000000002664,
+            "u": 0.5102777777777778,
+            "v": 0.3
+          }
+        ],
+        "surfaceCount": 2
+      }
+    },
+    {
+      "name": "empilement route/sol sans doublon x=43.7 z=100",
+      "status": "PASS",
+      "details": [
+        {
+          "name": "mission1-mill-road",
+          "texture": "road-cobbles",
+          "y": -0.025000000000026647,
+          "u": 0.9999999935562552,
+          "v": 0.038497019189973156
+        },
+        {
+          "name": "mission1-mill-outer-ground",
+          "texture": "ground-mud",
+          "y": -0.09000000000002664,
+          "u": 0.5102777777777778,
+          "v": 0.3
+        }
+      ]
+    },
+    {
+      "name": "surface visible/audio x=43.71 z=100",
+      "status": "PASS",
+      "details": {
+        "top": {
+          "name": "mission1-mill-outer-ground",
+          "texture": "ground-mud",
+          "y": -0.09000000000002664,
+          "u": 0.5103055555555556,
+          "v": 0.3
+        },
+        "audio": "mud",
+        "matches": true,
+        "grounds": [
+          {
+            "name": "mission1-mill-outer-ground",
+            "texture": "ground-mud",
+            "y": -0.09000000000002664,
+            "u": 0.5103055555555556,
+            "v": 0.3
+          }
+        ],
+        "surfaceCount": 1
+      }
+    },
+    {
+      "name": "empilement route/sol sans doublon x=43.71 z=100",
+      "status": "PASS",
+      "details": [
+        {
+          "name": "mission1-mill-outer-ground",
+          "texture": "ground-mud",
+          "y": -0.09000000000002664,
+          "u": 0.5103055555555556,
+          "v": 0.3
+        }
+      ]
+    },
+    {
+      "name": "même sol continu à z=109",
+      "status": "PASS",
+      "details": {
+        "name": "mission1-mill-outer-ground",
+        "texture": "ground-mud",
+        "y": -0.0900000000000322,
+        "u": 0.5277777777777778,
+        "v": 0.28500000000000003
+      }
+    },
+    {
+      "name": "même sol continu à z=110",
+      "status": "PASS",
+      "details": {
+        "name": "mission1-mill-outer-ground",
+        "texture": "ground-mud",
+        "y": -0.09000000000003242,
+        "u": 0.5277777777777778,
+        "v": 0.2833333333333333
+      }
+    },
+    {
+      "name": "même sol continu à z=111",
+      "status": "PASS",
+      "details": {
+        "name": "mission1-mill-outer-ground",
+        "texture": "ground-mud",
+        "y": -0.09000000000003264,
+        "u": 0.5277777777777778,
+        "v": 0.2816666666666667
+      }
+    },
+    {
+      "name": "pas UV continu 109 vers 110",
+      "status": "PASS",
+      "details": {
+        "previous": 0.28500000000000003,
+        "current": 0.2833333333333333,
+        "step": -0.0016666666666667052,
+        "expected": -0.0016666666666666668
+      }
+    },
+    {
+      "name": "pas UV continu 110 vers 111",
+      "status": "PASS",
+      "details": {
+        "previous": 0.2833333333333333,
+        "current": 0.2816666666666667,
+        "step": -0.0016666666666666496,
+        "expected": -0.0016666666666666668
+      }
+    }
+  ],
+  "limits": [
+    "Raycasts Three.js et logique audio dans Node seulement.",
+    "Aucun navigateur, WebGL, rendu GPU, playtest humain ou validation artistique.",
+    "La continuité perçue et la qualité du sol restent à valider sur captures réelles."
+  ]
+}

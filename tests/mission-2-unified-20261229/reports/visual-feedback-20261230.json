@@ -2,7 +2,7 @@
   "schema": "visual-feedback-20261230-v1",
   "mode": "PASS_SOFTWARE_ONLY",
   "root": ".",
-  "generatedAt": "2026-12-30T20:31:39.284Z",
+  "generatedAt": "2026-12-31T00:10:32.447Z",
   "ok": true,
   "tests": [
     {
@@ -121,7 +121,7 @@
     },
     {
       "name": "scène M1, supports et sols",
-      "checks": 181,
+      "checks": 183,
       "payload": {
         "surfaces": [
           {
@@ -132,7 +132,9 @@
             "map": true,
             "mapId": 1,
             "width": 60,
-            "height": 100
+            "height": 100,
+            "logicalLength": null,
+            "endOverlap": null
           },
           {
             "name": "",
@@ -142,7 +144,9 @@
             "map": true,
             "mapId": 2,
             "width": 7.4,
-            "height": 96
+            "height": 96,
+            "logicalLength": null,
+            "endOverlap": null
           },
           {
             "name": "village-square-road",
@@ -152,7 +156,9 @@
             "map": true,
             "mapId": 2,
             "width": 14,
-            "height": 44
+            "height": 44,
+            "logicalLength": null,
+            "endOverlap": null
           },
           {
             "name": "village-mill-path",
@@ -162,7 +168,9 @@
             "map": true,
             "mapId": 3,
             "width": 3.6,
-            "height": 7
+            "height": 7,
+            "logicalLength": null,
+            "endOverlap": null
           },
           {
             "name": "village-mill-path-onward",
@@ -172,7 +180,9 @@
             "map": true,
             "mapId": 3,
             "width": 3.6,
-            "height": 22.2
+            "height": 22.2,
+            "logicalLength": null,
+            "endOverlap": null
           },
           {
             "name": "village-mill-path-joint",
@@ -182,7 +192,9 @@
             "map": true,
             "mapId": 3,
             "width": 0.2,
-            "height": 1.8
+            "height": 1.8,
+            "logicalLength": null,
+            "endOverlap": null
           },
           {
             "name": "mission1-house1-floor",
@@ -192,7 +204,9 @@
             "map": true,
             "mapId": 4,
             "width": 20,
-            "height": 24
+            "height": 24,
+            "logicalLength": null,
+            "endOverlap": null
           },
           {
             "name": "mission1-house2-floor",
@@ -202,7 +216,9 @@
             "map": true,
             "mapId": 4,
             "width": 24,
-            "height": 26
+            "height": 26,
+            "logicalLength": null,
+            "endOverlap": null
           },
           {
             "name": "mission1-house3-floor",
@@ -212,7 +228,9 @@
             "map": true,
             "mapId": 4,
             "width": 20,
-            "height": 24
+            "height": 24,
+            "logicalLength": null,
+            "endOverlap": null
           },
           {
             "name": "mission1-chapel-floor",
@@ -222,17 +240,9 @@
             "map": true,
             "mapId": 4,
             "width": 24,
-            "height": 30
-          },
-          {
-            "name": "mission1-millPath-floor",
-            "zone": "millPath",
-            "kind": "zone",
-            "color": "d2d0d0",
-            "map": true,
-            "mapId": 4,
-            "width": 44,
-            "height": 260
+            "height": 30,
+            "logicalLength": null,
+            "endOverlap": null
           },
           {
             "name": "mission1-mill-outer-ground",
@@ -242,7 +252,9 @@
             "map": true,
             "mapId": 4,
             "width": 360,
-            "height": 600
+            "height": 600,
+            "logicalLength": null,
+            "endOverlap": null
           },
           {
             "name": "mission1-mill-road",
@@ -252,7 +264,9 @@
             "map": true,
             "mapId": 3,
             "width": 7.4,
-            "height": 260
+            "height": 260.02,
+            "logicalLength": 260,
+            "endOverlap": 0.02
           },
           {
             "name": "mission1-millExterior-floor",
@@ -262,7 +276,9 @@
             "map": true,
             "mapId": 4,
             "width": 36,
-            "height": 40
+            "height": 40,
+            "logicalLength": null,
+            "endOverlap": null
           },
           {
             "name": "mission1-millInterior-floor",
@@ -272,7 +288,9 @@
             "map": true,
             "mapId": 4,
             "width": 26,
-            "height": 30
+            "height": 30,
+            "logicalLength": null,
+            "endOverlap": null
           },
           {
             "name": "mission1-arena-floor",
@@ -282,7 +300,9 @@
             "map": true,
             "mapId": 4,
             "width": 24,
-            "height": 24
+            "height": 24,
+            "logicalLength": null,
+            "endOverlap": null
           }
         ],
         "targets": {
@@ -1057,7 +1077,7 @@
       }
     }
   ],
-  "checks": 629,
+  "checks": 631,
   "failure": null,
   "limits": [
     "Rasters RGBA reconstruits depuis les opérations fillRect réelles, pas un rendu WebGL.",

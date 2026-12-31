@@ -390,7 +390,23 @@ function testMissionMapping() {
     ['house3', -160, 9.5, 'ground-mud', 'mud', 'maison 3 spawn'],
     ['chapel', -200, 12.5, 'ground-mud', 'mud', 'chapelle spawn'],
     ['millInterior', 120, 0, 'ground-mud', 'mud', 'moulin intérieur centre'],
-    ['arena', 160, 10, 'ground-mud', 'mud', 'arène']
+    ['arena', 160, 10, 'ground-mud', 'mud', 'arène'],
+    ['millPath', 40, 109, 'road-cobbles', 'stone', 'jonction village, route avant la limite'],
+    ['millPath', 50, 109, 'ground-mud', 'mud', 'jonction village, sol continu avant la limite'],
+    ['millPath', 40, 110, 'road-cobbles', 'stone', 'jonction village, route sur la limite'],
+    ['millPath', 50, 110, 'ground-mud', 'mud', 'jonction village, sol continu sur la limite'],
+    ['millPath', 40, 111, 'ground-mud', 'mud', 'jonction village, route après la limite logique'],
+    ['millPath', 50, 111, 'ground-mud', 'mud', 'jonction village, sol continu après la limite'],
+    ['millPath', 40, -149, 'road-cobbles', 'stone', 'jonction extérieur, route avant la limite'],
+    ['millPath', 50, -149, 'ground-mud', 'mud', 'jonction extérieur, sol continu avant la limite'],
+    ['millPath', 40, -150, 'road-cobbles', 'stone', 'jonction extérieur, route sur la limite'],
+    ['millPath', 50, -150, 'ground-mud', 'mud', 'jonction extérieur, sol continu sur la limite'],
+    ['millPath', 40, -151, 'ground-mud', 'mud', 'jonction extérieur, route après la limite logique'],
+    ['millPath', 50, -151, 'ground-mud', 'mud', 'jonction extérieur, sol continu après la limite'],
+    ['millPath', 36.3, 100, 'road-cobbles', 'stone', 'bord gauche, route'],
+    ['millPath', 36.29, 100, 'ground-mud', 'mud', 'bord gauche, sol'],
+    ['millPath', 43.7, 100, 'road-cobbles', 'stone', 'bord droit, route'],
+    ['millPath', 43.71, 100, 'ground-mud', 'mud', 'bord droit, sol']
   ];
   for (const [zone, x, z, expectedTexture, expectedSurface, label] of cases) {
     const result = groundAt(zone, x, z);

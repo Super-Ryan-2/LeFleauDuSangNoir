@@ -277,7 +277,9 @@ function testMission1Scene() {
         map: Boolean(map),
         mapId: id,
         width: object.geometry.parameters && object.geometry.parameters.width,
-        height: object.geometry.parameters && object.geometry.parameters.height
+        height: object.geometry.parameters && object.geometry.parameters.height,
+        logicalLength: object.userData.logicalLength || null,
+        endOverlap: Number.isFinite(object.userData.endOverlap) ? object.userData.endOverlap : null
       });
     }
     add(__menu.environment.ground, 'village', 'ground');
@@ -342,7 +344,13 @@ function testMission1Scene() {
   c.deepEqual(payload.oldNames, [], 'anciens meshes, chandelier central et calque sombre absents');
   c.check(payload.altarCandles > 0 && payload.altarFlames > 0, 'bougies de l’autel préservées');
   c.check(payload.wallCandles > 0 && payload.wallFlames > 0, 'bougies murales préservées');
-  c.equal(payload.surfaces.length, 16, '16 surfaces marchables M1 inspectées');
+  c.equal(payload.surfaces.length, 15, '15 surfaces marchables M1 après suppression du plancher redondant');
+  c.check(!payload.surfaces.some((surface) => surface.name === 'mission1-millPath-floor'), 'ancien plancher du chemin absent');
+  c.equal(payload.surfaces.filter((surface) => surface.name === 'mission1-mill-outer-ground').length, 1, 'un seul sol extérieur continu');
+  c.equal(payload.surfaces.filter((surface) => surface.name === 'mission1-mill-road').length, 1, 'une seule route du moulin');
+  const road = payload.surfaces.find((surface) => surface.name === 'mission1-mill-road');
+  c.check(Boolean(road) && Math.abs(road.height - 260.02) < 1e-9, 'route étendue de deux centimètres');
+  c.check(Boolean(road) && road.logicalLength === 260 && road.endOverlap === 0.02, 'longueur logique et overlap de route préservés');
   const rasters = new Map();
   for (const entry of payload.textures) {
     const keys = Object.keys(EXPECTED).filter(key => ['ground-mud', 'road-cobbles'].includes(key));
