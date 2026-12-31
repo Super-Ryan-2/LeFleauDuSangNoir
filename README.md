@@ -1,4 +1,4 @@
-Ce dossier contient le jeu LeFléauDuSangNoir et ses documents de développement dans l’univers de Gallia. Commence par `AGENTS.md`, puis lis `docs/projet-gallia.md`, `docs/bible-canonique.md` et `docs/audit-synchronisation.md`. Pour tout travail sur un asset, lis aussi `docs/DA-PIPELINE.md` et `docs/da-manifest.json`.
+Ce dossier contient le jeu LeFléauDuSangNoir et ses documents de développement dans l’univers de Gallia. Commence par le [GDD opérationnel](docs/GDD.md), puis lis `AGENTS.md`. Le GDD consolide les choix validés de la mission 1 et distingue le canon, l’implémenté, le provisoire et l’historique. Lis ensuite `docs/bible-canonique.md` et `docs/audit-synchronisation.md` pour le canon et les corrections, ainsi que `docs/projet-gallia.md` pour l’ancien index de contexte. Pour tout travail sur un asset, lis aussi `docs/DA-PIPELINE.md` et `docs/da-manifest.json`. En cas de contradiction, la demande explicite la plus récente de Ryan et la section courante de `AGENTS.md` priment sur les sections historiques.
 
 ## Campagne unifiée courante au 30 décembre 2026
 
@@ -69,7 +69,7 @@ Le [rapport d'audit post-travail](docs/mission-3-4-slice3-audit.md) consigne les
 - `assets/images/Jeu` : 5 planches PNG du jeu, avec leurs statuts détaillés dans `docs/index-references-DA.md`.
 - `assets/images/References` : 4 designs Drive validés. Les propositions 16 bits n’ont plus de copie JPG locale, mais leurs liens Drive restent documentés.
 - `Mission 1` : dialogue de l’Aveugle à réécrire, puis notes, scénario exact et gameplay de la mission.
-- `docs` : bible canonique, audit, index du projet, index DA, sources des images, pipeline DA commun et manifeste des palettes.
+- `docs` : [GDD opérationnel](docs/GDD.md), bible canonique, audit, index du projet, index DA, sources des images, pipeline DA commun et manifeste des palettes.
 - `assets/audio/Gallia_Valmire_Music` : 5 WAV, script de génération, composition, guide d’intégration et vérifications techniques.
 - `SHA256SUMS.txt` : empreintes des fichiers de cet espace de travail.
 

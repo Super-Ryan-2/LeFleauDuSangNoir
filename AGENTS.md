@@ -16,15 +16,17 @@ Les sections suivantes conservent l’historique des candidates R2 à R6. Elles 
 
 Pour toute tâche liée à LeFléauDuSangNoir, le jeu en développement dans l’univers de Gallia :
 
-1. Lis `README.md` et `docs/projet-gallia.md` pour comprendre l’organisation et l’état du projet.
-2. Lis intégralement `docs/bible-canonique.md` et `docs/audit-synchronisation.md` avant la première modification de design ou de code dans la session. Pour les tâches suivantes, relis au moins les sections concernées.
-3. Avant tout travail sur un asset, lis `docs/DA-PIPELINE.md` et `docs/da-manifest.json`.
-4. Inspecte l’état réel du dossier et de chaque fichier concerné avant de proposer ou d’écrire une modification. La bible décrit une cible, pas une preuve que les systèmes existent déjà.
+1. Lis `docs/GDD.md` pour retrouver les choix validés de la mission 1 et les règles de production communes.
+2. Lis `README.md` et la section « Campagne unifiée courante » de ce fichier. `docs/projet-gallia.md` est un ancien index de contexte, pas le point d’entrée courant.
+3. Lis intégralement `docs/bible-canonique.md` et `docs/audit-synchronisation.md` avant la première modification de design ou de code dans la session. Pour les tâches suivantes, relis au moins les sections concernées.
+4. Avant tout travail sur un asset, lis `docs/DA-PIPELINE.md` et `docs/da-manifest.json`.
+5. Inspecte l’état réel du dossier et de chaque fichier concerné avant de proposer ou d’écrire une modification. Le GDD et la bible décrivent le design, pas une preuve que les systèmes existent déjà.
 
 ## Priorité des sources
 
-- `docs/bible-canonique.md` et `docs/audit-synchronisation.md` forment la référence de design.
-- `docs/projet-gallia.md` est un index de contexte, pas un remplacement de la bible.
+- `docs/GDD.md` est le point d’entrée opérationnel et la synthèse des arbitrages validés de la mission 1. Il ne remplace pas le code ni les preuves de test.
+- `docs/bible-canonique.md` et `docs/audit-synchronisation.md` forment la référence narrative et l’historique de design, sous réserve des arbitrages explicites plus récents de Ryan et de la section courante ci-dessus.
+- `docs/projet-gallia.md` est un ancien index de contexte, pas un remplacement du GDD ou de la bible.
 - `docs/DA-PIPELINE.md` et `docs/da-manifest.json` définissent le pipeline obligatoire des assets actuels et futurs du jeu.
 - Le code, les assets et la configuration existants décrivent l’implémentation réelle, pas le canon narratif.
 - `assets/images/References` contient les quatre designs Drive validés.
