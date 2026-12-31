@@ -1,6 +1,6 @@
 # Sources des images de LeFléauDuSangNoir
 
-Les liens ci-dessous conservent la provenance des quatre fichiers copiés dans `assets/images/References`. Les dossiers Drive restent les sources externes de référence.
+Les liens ci-dessous conservent la provenance des quatre fichiers copiés dans `assets/images/References`. Les dossiers Drive restent les sources externes de référence. Les statuts courants et les consignes de production sont dans [le GDD](GDD.md), sections 8 et IV.2.
 
 ## Designs validés
 
@@ -15,6 +15,6 @@ Dossier parent : [01 - Designs validés](https://drive.google.com/drive/folders/
 
 ## Propositions 16 bits
 
-Leurs copies JPG locales ont été supprimées à la demande de Ryan. Les liens Drive et le statut de chaque proposition sont conservés dans [l’index des références DA](index-references-DA.md).
+Le périmètre nettoyé ne contient pas de copies JPG locales des propositions. Les liens Drive et le statut de chaque proposition sont conservés dans le GDD, section IV.2. Ne pas déclarer une proposition validée sans arbitrage explicite.
 
 Dossier parent : [02 - Propositions 16 bits](https://drive.google.com/drive/folders/1Jn5qAzV-DpTwnNMn54IDrwDSOf-5yLby).

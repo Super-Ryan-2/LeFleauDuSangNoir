@@ -1,37 +1,80 @@
 SOUND DESIGN GALIA / VALMIRE
-Révision : 2026-12-28-SOUND-DESIGN-2
+Révision technique : 2026-12-28-SOUND-DESIGN-2
 
-CONTENU
-22 WAV originaux, mono, PCM 16 bits, 44 100 Hz, synthétisés sans échantillon externe :
-- 10 pas : herbe, boue, pierre, bois et cendre, deux variantes chacun ;
-- vent extérieur en boucle ;
-- feu en boucle et crépitement ;
-- épée : whoosh et impact ;
-- Rôdeur non vocal : alerte, télégraphe, attaque et respiration ;
-- 3 cris de villageois synthétisés, non verbaux et sans parole, déclenchés à l’entrée dans le village pendant la fuite.
+STATUT
+------
+22 WAV originaux, mono, PCM 16 bits, 44 100 Hz, synthétisés sans échantillon
+externe : 10 pas (herbe, boue, pierre, bois et cendre, deux variantes chacun),
+vent, feu et crépitement, deux sons d'épée, quatre événements Rôdeur non vocaux
+et trois cris de villageois synthétisés non verbaux.
+Version de travail. Aucun mix, rendu stéréo ou équilibre n'est validé par écoute.
 
 INTÉGRATION MISSION 1
-Les pas sont déclenchés tous les 1,45 m avec alternance des deux variantes. Le mapping audio suit les textures effectivement visibles sans les modifier : pierre sur road-cobbles, boue sur ground-mud. Les planchers génériques des maisons, de la chapelle, du moulin intérieur et de l’arène utilisent ground-mud ; les bandes accessibles hors route du chemin du moulin aussi. Les samples herbe, bois et cendre restent dans le pack et supportés par le système audio, mais ne sont pas attribués à des sols qui ne montrent pas ces matières. black-puddle reste du Sang Noir, pas de l’eau : aucun pas d’eau n’est déclenché.
-Mix logiciel des pas : le gain de base passe de 0,72 à 0,36, puis un trim par surface aligne le RMS moyen des deux variantes sur la pierre : herbe 0,965, boue 0,724, pierre 1, bois 1,04 et cendre 1,158. Les gains finaux sont respectivement 0,3474, 0,26064, 0,36, 0,3744 et 0,41688. Le repli procédural est multiplié par 0,5, avec pics de bruit 0,055 et de tonalité 0,045. Les gains de l’épée (0,55), de l’impact (0,65), les bus et les autres effets ne changent pas. Ce calcul ne remplace pas une écoute réelle.
-Le vent est audible dehors et coupé dans les intérieurs. La boucle de feu et les crépitements sont atténués par distance ; les bougies intérieures utilisent un niveau réduit. Les 21 flammes logiques des intérieurs sont couvertes : 16 bougies murales, deux sur l’autel et trois sur le chandelier de la chapelle, sans source pour le foyer froid de la maison 1. Les cris utilisent le même déclencheur unique que la fuite à VILLAGE_ENTRY_Z, avec trois variantes, léger décalage, distance et panoramique. Les événements Rôdeurs et impacts sont spatialisés à partir de leurs positions ; la respiration a un cooldown sous 7 m.
-Le drone, les cloches, les portes et les autres cues procéduraux existants sont préservés. Si un asset manque, si sa taille ou son SHA-256 est invalide, ou si son décodage échoue, le repli procédural correspondant reste actif.
+---------------------
+Les pas sont déclenchés tous les 1,45 m avec alternance des deux variantes.
+Le mapping suit la matière visiblement affichée : pierre sur road-cobbles, boue
+sur ground-mud. Les routes visibles utilisent la pierre. Les autres planchers
+génériques, y compris maisons, chapelle, moulin intérieur, arène et bandes hors
+route du chemin du moulin, utilisent la boue. Les samples herbe, bois et cendre
+restent dans le pack et supportés, sans les attribuer à un sol qui ne montre pas
+cette matière. black-puddle reste du Sang Noir, pas de l'eau. Aucun pas de béton
+sans sol béton visible déclaré.
 
-TRANSPORT GITHUB
-Le connecteur GitHub disponible ne préserve pas de manière fiable les binaires. Les fichiers .wav.base64 sont donc la source versionnée dans ce lot. Le navigateur charge manifest.json en même origine après un geste utilisateur, supprime les espaces, décode le Base64, vérifie la taille et le SHA-256 du WAV si Web Crypto est disponible, puis appelle decodeAudioData. La CSP autorise uniquement connect-src 'self' pour ce chargement.
+Mix logiciel des pas : gain de base 0,36, puis trims herbe 0,965, boue 0,724,
+pierre 1, bois 1,04 et cendre 1,158. Gains finaux respectifs : 0,3474, 0,26064,
+0,36, 0,3744 et 0,41688. Le repli procédural est multiplié par 0,5, avec pics de
+bruit 0,055 et de tonalité 0,045. Épée 0,55, impact 0,65 et autres bus inchangés
+dans ce correctif documenté. Ces calculs ne remplacent pas une écoute réelle.
 
-REGÉNÉRATION NATIVE
-Depuis ce dossier, avec Python, NumPy et SciPy :
-python generate_sfx.py --output-dir ./native
+Le vent est audible dehors et coupé dans les intérieurs. Feu et crépitements sont
+atténués par distance. Les bougies intérieures utilisent un niveau réduit. Les
+cris utilisent le même déclencheur unique que la fuite à VILLAGE_ENTRY_Z, avec
+trois variantes, léger décalage, distance et panoramique. Les événements Rôdeurs
+et impacts sont spatialisés depuis leur position ; la respiration a un cooldown
+sous 7 m. Les cues procéduraux existants sont préservés. Un asset manquant, une
+taille ou un SHA-256 invalide, ou un échec de décodage active le repli procédural
+correspondant.
 
-Pour régénérer aussi les fichiers Base64 versionnés :
-python generate_sfx.py --output-dir ./native --base64-dir .
+Le chandelier central de la chapelle a été supprimé, sans supprimer les bougies
+murales ni celles de l'autel. Ne pas restaurer l'ancien comptage de 21 flammes et
+relire le runtime avant de donner un total courant.
 
-Les WAV natifs sont destinés au portage Godot ou Unreal. Ne pas les confondre avec les fichiers .wav.base64. Le générateur est déterministe : graine 24122026, pas d'horloge et pas de hasard non initialisé. Les 19 assets de la révision 1 conservent leur synthèse et leurs empreintes ; les trois cris sont ajoutés à la fin pour ne pas décaler leurs graines.
+TRANSPORT GITHUB ET NAVIGATEUR
+------------------------------
+Les fichiers .wav.base64 sont la source versionnée chargée par le runtime.
+Le navigateur charge manifest.json en même origine après un geste utilisateur,
+supprime les espaces, décode le Base64, vérifie la taille et le SHA-256 du WAV si
+Web Crypto est disponible, puis appelle decodeAudioData. La CSP du HTML autorise
+connect-src 'self' pour ce chargement. Ne pas confondre ces fichiers texte avec
+des WAV natifs.
 
-CONTROLES
-manifest.json déclare les fichiers, durées, tailles et empreintes.
-verification.json contient les contrôles PCM, Base64, SHA-256, durée, signal non silencieux, absence de saturation et raccords de boucle.
-Ces contrôles sont logiciels. Aucune écoute réelle, aucun mix sur appareil et aucun playtest humain n'ont été effectués.
+RÉGÉNÉRATION ISOLÉE
+-------------------
+Prérequis : Python, NumPy et SciPy. Le générateur est déterministe, graine
+24122026, sans horloge ni hasard non initialisé. Les 19 assets de la révision 1
+conservent leur synthèse ; les trois cris sont ajoutés à la fin pour ne pas
+décaler leurs graines.
 
-LIMITES
-Aucun pas de béton n'est ajouté : aucun sol béton visible n'est déclaré dans la mission. Les cris sont des synthèses non verbales originales, pas des voix humaines enregistrées et pas des dialogues parlés. Les dialogues restent sous-titrés. Le mix, l’équilibre des niveaux et le rendu stéréo doivent encore être écoutés sur PC et appareil tactile.
+Depuis ce dossier, pour produire toutes les sorties hors du dépôt :
+
+python generate_sfx.py --output-dir /tmp/gallia-sfx/native --base64-dir /tmp/gallia-sfx
+
+Comparer ensuite les WAV natifs, les Base64, manifest.json et verification.json
+avec les fichiers versionnés. Adapter le répertoire temporaire à l'environnement.
+
+Ne pas utiliser `--base64-dir .` ni `--output-dir ./native` : ces options
+écraseraient les Base64 et JSON du pack ou créeraient des WAV dans le dépôt.
+Toute régénération sur place exige une autorisation explicite de Ryan pour ce
+chantier. La commande isolée ci-dessus est la seule commande courante.
+
+CONTRÔLES ET LIMITES
+--------------------
+manifest.json déclare fichiers, durées, tailles et empreintes.
+verification.json conserve les contrôles PCM, Base64, SHA-256, durée, signal non
+silencieux, absence de saturation et raccords de boucle du pack versionné.
+Après toute régénération autorisée, mettre à jour le GDD. Ne modifier
+SHA256SUMS.txt que si Ryan l'a explicitement autorisé pour ce chantier.
+
+Aucune écoute réelle, aucun mix sur appareil et aucun playtest humain ne sont
+présumés. Les dialogues restent sous-titrés. Les cris sont des synthèses non
+verbales originales, pas des voix humaines enregistrées.

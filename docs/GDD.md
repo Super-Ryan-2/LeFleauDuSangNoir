@@ -14,6 +14,14 @@
 - [10. Menus, contrôles, options et sauvegarde courants](#10-menus-contrôles-options-et-sauvegarde-courants)
 - [11. Règles de production pour la mission suivante](#11-règles-de-production-pour-la-mission-suivante)
 - [Partie I complémentaire : détails techniques M1 à préserver ou revérifier](#partie-i-complémentaire--détails-techniques-m1-à-préserver-ou-revérifier)
+  - [Scène de la témoin](#scène-de-la-témoin)
+  - [Marche et continuité des villageois](#marche-et-continuité-des-villageois)
+  - [Quatrième fuyard](#quatrième-fuyard)
+  - [Rôdeurs, yeux, peau et saignement](#rôdeurs-yeux-peau-et-saignement)
+  - [Feedback des coups](#feedback-des-coups)
+  - [Surfaces audio et niveaux de pas M1](#surfaces-audio-et-niveaux-de-pas-m1)
+  - [Mère des Cendres, cadavre et relique](#mère-des-cendres-cadavre-et-relique)
+  - [Repères techniques M1 vérifiés lors du nettoyage](#repères-techniques-m1-vérifiés-lors-du-nettoyage)
 - [Partie II : conception canonique intégrale du jeu](#partie-ii--conception-canonique-intégrale-du-jeu)
   - [II.1. Verrou narratif du twist](#ii1-verrou-narratif-du-twist)
   - [II.2. Boucle de progression, combat et level design](#ii2-boucle-de-progression-combat-et-level-design)
@@ -36,39 +44,36 @@
   - [II.19. Vertical slices](#ii19-vertical-slices)
   - [II.20. Interface, audio, direction artistique et accessibilité](#ii20-interface-audio-direction-artistique-et-accessibilité)
   - [II.21. Assets, systèmes techniques et critère de fin de production](#ii21-assets-systèmes-techniques-et-critère-de-fin-de-production)
-- [Partie III : implémentation courante de M2, M3 et M4](#partie-iii--implémentation-courante-de-m2-m3-et-m4)
+- [Partie III : implémentation courante de M2](#partie-iii--implémentation-courante-de-m2)
   - [III.1 : Mission 2, implémentation unifiée et choix provisoires](#iii1--mission-2-implémentation-unifiée-et-choix-provisoires)
-  - [III.2 : Mission 3, greybox PC de la slice 3](#iii2--mission-3-greybox-pc-de-la-slice-3)
-  - [III.3 : Mission 4, greybox PC de la slice 3](#iii3--mission-4-greybox-pc-de-la-slice-3)
-- [Partie IV : pipeline DA, références visuelles et tests](#partie-iv--pipeline-da-références-visuelles-et-tests)
-  - [IV.1 : Chaîne DA obligatoire et état documenté](#iv1--chaîne-da-obligatoire-et-état-documenté)
-  - [IV.2 : Rôdeurs R4, peau et feedback documentés](#iv2--rôdeurs-r4-peau-et-feedback-documentés)
-  - [IV.3 : Rôdeurs R5, dernier déplacement des yeux documenté](#iv3--rôdeurs-r5-dernier-déplacement-des-yeux-documenté)
-  - [IV.4 : Franchissement du quatrième fuyard](#iv4--franchissement-du-quatrième-fuyard)
-  - [IV.5 : Animation R6 de la Mère des Cendres](#iv5--animation-r6-de-la-mère-des-cendres)
-  - [IV.6 : Familles DA, exceptions et déclaration des nouveaux assets](#iv6--familles-da-exceptions-et-déclaration-des-nouveaux-assets)
-  - [IV.7 : Références visuelles et statuts des assets](#iv7--références-visuelles-et-statuts-des-assets)
-  - [IV.8 : Commandes de test et limites d’exécution](#iv8--commandes-de-test-et-limites-dexécution)
-  - [IV.9 : Audit obligatoire de fin de travail](#iv9--audit-obligatoire-de-fin-de-travail)
+- [Partie IV : production et vérification](#partie-iv--production-et-vérification)
+  - [IV.1 : Chaîne DA obligatoire](#iv1--chaîne-da-obligatoire)
+  - [IV.2 : Références visuelles et statuts des assets](#iv2--références-visuelles-et-statuts-des-assets)
+  - [IV.3 : Fabriquer un niveau sans improviser](#iv3--fabriquer-un-niveau-sans-improviser)
+  - [IV.4 : Fabriquer et intégrer les sons](#iv4--fabriquer-et-intégrer-les-sons)
+  - [IV.5 : Vérifications disponibles après le nettoyage](#iv5--vérifications-disponibles-après-le-nettoyage)
+  - [IV.6 : Audit obligatoire de fin de travail](#iv6--audit-obligatoire-de-fin-de-travail)
 - [Partie V : Arbitrages ouverts, dettes techniques et interdits](#partie-v--arbitrages-ouverts-dettes-techniques-et-interdits)
   - [5.1 Arbitrages humains encore ouverts](#51-arbitrages-humains-encore-ouverts)
   - [5.2 Dettes techniques et preuves à revérifier](#52-dettes-techniques-et-preuves-à-revérifier)
   - [5.3 HISTORIQUE à ne pas réappliquer sans nouvel arbitrage](#53-historique-à-ne-pas-réappliquer-sans-nouvel-arbitrage)
   - [5.4 Règles de mise à jour du GDD unique](#54-règles-de-mise-à-jour-du-gdd-unique)
   - [5.5 Critère de fin](#55-critère-de-fin)
-  - [5.6 Traçabilité des sources consolidées](#56-traçabilité-des-sources-consolidées)
+  - [5.6 Sources et guides techniques courants](#56-sources-et-guides-techniques-courants)
 
 ## 1. Rôle du document unique et priorité des sources
 
-Ce document est l’unique référence de conception et de travail pour LeFléauDuSangNoir. Il contient le prologue, les six missions, les dialogues, les plans, les PNJ, les ennemis, les boss, les statistiques, les capacités, les menus, les contrôles, la sauvegarde, l’audio, la direction artistique, le pipeline DA, l’état d’implémentation, les commandes de test, les critères de fin et les arbitrages ouverts.
+Ce document est l’unique référence de conception et de travail pour LeFléauDuSangNoir. Il contient le prologue, les six missions, les dialogues, les plans, les PNJ, les ennemis, les boss, les statistiques, les capacités, les menus, les contrôles, la sauvegarde, l’audio, la direction artistique, le pipeline DA, l’état d’implémentation, les vérifications, les critères de fin et les arbitrages ouverts.
 
-Pour une nouvelle conversation, lire intégralement ce fichier sur la branche `main`. Pour une tâche suivante, relire la partie 1, la mission concernée et les sections de production et de test correspondantes. Aucun autre document de design n’est nécessaire.
+Pour une nouvelle conversation, lire intégralement ce fichier sur la branche `main`, puis `AGENTS.md`. Pour une tâche suivante, relire la partie 1, la mission concernée et les sections de production et de vérification correspondantes. Aucun autre document de design n’est nécessaire. Les guides techniques courts ne définissent pas de canon parallèle.
 
-Les fichiers `docs/bible-canonique.md`, `docs/audit-synchronisation.md`, `docs/projet-gallia.md`, `docs/DA-PIPELINE.md`, les anciens README et les anciens rapports sont des archives de traçabilité. Ne pas les utiliser pour trancher une règle courante. Ne pas les supprimer dans ce chantier.
+Lors du nettoyage du 31 décembre 2026, Ryan a autorisé la suppression des greybox M3/M4, de tout le dossier `tests/`, des rapports et des documentations redondantes. Les anciennes bibles, audits, commandes de test et consignes R2 à R6 ne sont plus des sources de travail. Ne pas les recréer. Le canon des missions 3 et 4 reste intégralement conservé dans la partie II.
 
-Le code, les assets, `docs/da-manifest.json`, `SHA256SUMS.txt` et les rapports de test restent des sources techniques à inspecter pour connaître l’implémentation réelle et exécuter les vérifications. Ils ne définissent pas le canon et ne prouvent pas qu’un choix est validé artistiquement ou par playtest.
+Le code, les assets, `docs/da-manifest.json`, `docs/sources-images.md`, les guides `LISEZ_MOI.txt` des packs audio et `SHA256SUMS.txt` sont des sources techniques à inspecter. Ils ne définissent pas le canon et ne prouvent pas qu’un choix est validé artistiquement, par écoute ou par playtest. Les champs de vérification historique du manifeste DA peuvent citer des fichiers supprimés ; ils ne sont pas des commandes disponibles.
 
 La demande explicite la plus récente de Ryan prime sur tout texte plus ancien. Toute nouvelle décision doit être intégrée dans ce GDD dans le même chantier. Ne pas modifier le canon, un dialogue, une frame validée, une palette, un asset gelé, l’audio ou l’équilibrage sans arbitrage explicite de Ryan.
+
+Règle anti-improvisation : toute information absente, contradiction non résolue ou point marqué ouvert impose de s’arrêter et de demander un arbitrage précis à Ryan. Ne jamais inventer un texte, une dimension, un placement, une statistique, une palette, un son, une sauvegarde, une transition ou une règle de gameplay pour combler un silence. Une valeur présente dans le code reste PROVISOIRE tant que Ryan ne l’a pas validée.
 
 ### 1.1 Statuts utilisés dans tout le document
 
@@ -83,11 +88,11 @@ La demande explicite la plus récente de Ryan prime sur tout texte plus ancien. 
 
 | Sujet | Règle courante à suivre |
 | --- | --- |
-| Document de travail | Ce GDD est la seule référence de design. Les autres documents sont des archives. Inspecter toujours les fichiers techniques réellement concernés avant une modification. |
+| Document de travail | Ce GDD est la seule référence de design. README, AGENTS et les guides techniques sont des modes d’emploi courants, pas des canons parallèles. Inspecter toujours les fichiers réellement concernés avant une modification. |
 | Stack | Conserver Three.js dans Vibe Work comme version jouable de référence. Le port du prologue et de M1 vers Unreal Engine 5.9 avec Vibe Code est annoncé. C++ ou Blueprint et Blank ou First Person restent à arbitrer. Ne pas réécrire Three.js pendant ce port. Blender reste mis de côté. |
 | Cible | PC avec mode tactile navigateur en complément pour le prototype. Le cap final est un vrai jeu d’horreur PC et console d’au moins trois heures. La console précise n’est pas choisie. Xbox est mis de côté pour le prototype. |
 | Identité du joueur | Le joueur incarne le Porteur du Fléau depuis le début. Sir Lucian est distinct et devient le boss final. Ne jamais écrire « vous êtes Sir Lucian ». |
-| Point d’entrée | Utiliser `LeFleauDuSangNoir.html` pour la campagne unifiée. Ne pas recréer `LeFleauDuSangNoir-Mission1-30min.html`. Les pages M3 et M4 sont des greybox séparées, pas la campagne complète. |
+| Point d’entrée | Utiliser `LeFleauDuSangNoir.html` pour la campagne unifiée M1/M2. Ne pas recréer `LeFleauDuSangNoir-Mission1-30min.html`, les pages M3/M4 ou leurs greybox supprimés. |
 | Retour après le boss M1 | Revenir à pied par l’arène, le moulin intérieur, l’extérieur, le chemin et le village jusqu’au puits. Aucune téléportation directe au puits. |
 | Transition M1 vers M2 | Après le rite, un fondu au noir enchaîne directement sur M2 avec les PV et les fioles courants, sans retour au menu. Conserver les murmurs et la réflexion finale et revérifier leur intégration effective dans le runtime avant de modifier cette transition. |
 | Entrée du monastère | Aucune clef de cire n’est requise dans la campagne courante. Les anciennes données `waxKey` servent seulement à migrer les sauvegardes. Ne pas réintroduire le ramassage d’une clef dans la chapelle. |
@@ -96,7 +101,7 @@ La demande explicite la plus récente de Ryan prime sur tout texte plus ancien. 
 | Boss M1 | `embrace` et `groundSlam` coexistent. Ne pas remplacer silencieusement l’une par l’autre. La planche R6 à cinq frames est validée et intégrée, mais son rendu en jeu reste non validé. |
 | Apprentissage du dash | Le canon prévoit un court espace sûr. Ne pas recréer automatiquement l’ancien tutoriel M1 trou et flammes. Inspecter le code pour savoir comment le dash est réellement enseigné avant de modifier la transition. |
 | Reliques | Les reliques récupérées restent dans l’inventaire réel malgré leurs dépôts visuels. La présentation physique et une éventuelle convocation dans M6 ne sont pas implémentées. Ne pas inventer de mécanisme. |
-| Sauvegarde | M1 utilise des checkpoints de session sans sauvegarde persistante. `Continuer` ne charge qu’une sauvegarde locale M2 valide. Les greybox M3 et M4 utilisent leurs propres sauvegardes slice 3 v2. Ne pas inventer de sauvegarde persistante M1. |
+| Sauvegarde | M1 utilise des checkpoints de session sans sauvegarde persistante. `Continuer` ne charge qu’une sauvegarde locale M2 valide. Ne pas inventer de sauvegarde persistante M1 ni de format pour M3 à M6 sans arbitrage. |
 | PNJ tuables | Les cinq PNJ secondaires de M1 ont 45 PV et peuvent être tués, sans kill obligatoire. Ne pas généraliser à Rovan, Lucian ou Elianor. Elianor est essentielle et non tuable. Lucian doit être épargné. |
 | Rôdeurs M1 | Trois rencontres principales sur `millPath`, deux sur `millExterior`, aucun dans la rue ou les maisons, puis deux invocations uniques en phase 2 du boss. Les cinq rencontres principales ont 45 PV. Leur design global reste non validé. |
 | Elianor M2 | Elle reste vivante, non combattante et non tuable. Ses deux choix sont visibles, répétables et annulables dans les deux ordres. |
@@ -104,10 +109,10 @@ La demande explicite la plus récente de Ryan prime sur tout texte plus ancien. 
 | Surfaces marchables | Aucun pixel `#000000` dans les rasters des surfaces marchables de M1, M2 et des futures missions. Cette règle ne s’étend pas aux props, ombres et au Sang Noir. Le rendu éclairé reste à vérifier dans un vrai navigateur. |
 | Textes absents M2 | Ne pas inventer les textes intégraux de la page du couronnement et de la lettre de la galerie est. Ces props restent non interactifs et l’ancien drapeau de lettre ne gonfle pas le compteur facultatif. |
 | Aveugle M1 | Ses six frames sont validées et gelées. Ses cinq pages de dialogue sont un texte de travail en cours de réécriture par Ryan. Ne pas les présenter comme canon et ne pas les réécrire à sa place. |
-| M2, M3 et M4 | Les implémentations existantes sont provisoires et réversibles. M2 est intégrée à la campagne unifiée. M3 et M4 sont des greybox PC séparées. Aucune durée, aucun rendu, aucun mix et aucun équilibrage ne sont validés. |
+| M2 à M6 | M2 est IMPLÉMENTÉ dans la campagne unifiée avec des choix PROVISOIRES. M3 et M4 sont CANON OU CIBLE dans ce GDD ; leurs greybox ont été supprimés à la demande de Ryan. M5 et M6 sont CANON OU CIBLE. Aucun runtime M3 à M6 n’est conservé. |
 | M5 et M6 | Les sections correspondantes décrivent le canon et la cible. Aucune implémentation complète n’a été trouvée dans les sources inspectées. |
 | Audio | Version sans voix, avec sous-titres. Les musiques et effets existants sont des versions de travail. Aucune écoute réelle ni validation du mix n’est présumée. |
-| Tests | Les simulations Node, DOM, Canvas, WebGL et Web Audio ne valent ni vrai navigateur, ni rendu GPU, ni écoute réelle, ni performance, ni playtest humain. Exécuter les 19 contrôles de fin de travail consignés dans ce GDD. |
+| Vérifications | Le dossier `tests/` et les anciens rapports sont supprimés. Utiliser les contrôles disponibles en IV.5, puis un vrai navigateur pour le rendu et les parcours. Les simulations ne valent ni rendu GPU, ni écoute réelle, ni performance, ni playtest humain. Appliquer les 19 contrôles de IV.6. |
 
 ### 1.3 État global d’implémentation à relire sur le HEAD courant
 
@@ -116,8 +121,8 @@ La demande explicite la plus récente de Ryan prime sur tout texte plus ancien. 
 | Prologue | IMPLÉMENTÉ dans Three.js avec trois rasters 384 × 216, lecture automatique et fondu. | Rendu navigateur et direction artistique non validés. La cible de cinq minutes n’est pas une durée mesurée. |
 | Mission 1 | IMPLÉMENTÉ dans la campagne unifiée avec village, maisons, chapelle, chemin, moulin, énigme, boss, relique, rite et récompense. | Vrai navigateur, durée, rendu, équilibrage et plusieurs validations artistiques restent ouverts. Présence effective des murmurs et de la réflexion finale à revérifier. |
 | Mission 2 | IMPLÉMENTÉ avec dix zones, runtime Three.js, simulation, assets et audio procéduraux, campagne et sauvegarde locale v2. | Gravité, plateformes, placements, boss, checkpoints, assets et audio sont PROVISOIRES. M3 n’est pas débloquée par cette campagne. |
-| Mission 3 | IMPLÉMENTÉ comme greybox PC séparée pour la slice 3, avec parcours logique jusqu’à l’écran de fin. | Ce n’est pas la mission complète de 45 minutes. Pas de tactile ni de validation navigateur. |
-| Mission 4 | IMPLÉMENTÉ comme greybox PC séparée pour la slice 3, avec quartiers, abattoir, rite et sortie logique. | Ce n’est pas la mission complète de 50 minutes. Pas de tactile ni de validation navigateur. |
+| Mission 3 | CANON OU CIBLE intégré dans ce GDD. La greybox PC séparée a été supprimée à la demande de Ryan le 31 décembre 2026. | Aucun runtime conservé. Ne pas recréer l’ancienne slice 3 ni déduire une implémentation du canon. |
+| Mission 4 | CANON OU CIBLE intégré dans ce GDD. La greybox PC séparée a été supprimée à la demande de Ryan le 31 décembre 2026. | Aucun runtime conservé. Ne pas recréer l’ancienne slice 3 ni déduire une implémentation du canon. |
 | Mission 5 | CANON OU CIBLE intégré dans ce GDD. | Aucune implémentation complète trouvée dans les sources inspectées. |
 | Mission 6 | CANON OU CIBLE intégré dans ce GDD. | Aucune implémentation complète trouvée dans les sources inspectées. |
 | Port Unreal | Direction annoncée pour le prologue et M1 avec Unreal Engine 5.9 et Vibe Code. | Choix techniques et template ouverts. Inspecter le projet réel avant tout portage et ne pas présumer l’existence d’un `.uproject` complet. |
@@ -265,7 +270,7 @@ Implémentation courante à préserver en plus du socle : `embrace` et `groundSl
 
 Style validé : pixel art 16 bits sombre, pixels visibles, palette limitée, dithering et ombres oppressantes. Inspiration technique des contraintes de Basilisk SNES, sans copie de sprites ou de décors. Une optimisation SNES de production reste distincte du pipeline DA du jeu.
 
-Références validées par Ryan, listées dans `docs/index-references-DA.md` et conservées dans `assets/images/References/` :
+Références validées par Ryan, détaillées en IV.2 et conservées dans `assets/images/References/`. Leur provenance Drive est consignée dans `docs/sources-images.md` :
 
 - Mère des Cendres : `01 - Mère des Cendres - design validé.jpg`.
 - Valmire nocturne : `02 - Valmire nocturne - design validé.jpg`.
@@ -290,8 +295,8 @@ Pipeline DA obligatoire pour tout asset actuel ou futur :
 4. Quantifier vers une palette fixe versionnée avec dithering ordonné Bayer 4×4, jamais de bruit coloré aléatoire.
 5. Pour une planche numérisée, encoder le RLE hors ligne puis décoder les indices déjà quantifiés avec `daRawFill`, sans `px()` ni requantification dans le runtime. Pour une texture procédurale, passer exclusivement par `pixelTexture()` puis `px()`.
 6. Afficher en nearest-neighbor : `imageSmoothingEnabled = false`, `NearestFilter`, pas de mipmaps et `image-rendering: pixelated`.
-7. Déclarer dans `docs/da-manifest.json` la source, la résolution, la famille, la palette et le statut. Toute nouvelle couleur exige une révision explicite du manifeste et des tests.
-8. Extraire les textures et géométries effectivement instanciées par le build, produire et inspecter une planche native, puis lancer les tests de palette, RLE, collisions et préservation. Une planche reconstruite séparément n’est pas une preuve du build.
+7. Déclarer dans `docs/da-manifest.json` la source, la résolution, la famille, la palette et le statut. Toute nouvelle couleur exige une révision explicite du manifeste et l’arbitrage de Ryan.
+8. Extraire les textures et géométries effectivement instanciées par le build, produire et inspecter une planche native, puis appliquer les vérifications de IV.5 et les contrôles de préservation pertinents. Une planche reconstruite séparément n’est pas une preuve du build.
 
 État technique documenté au 31 décembre 2026 : manifeste DA version 1.7.0, révision `2026-12-30-M1-FEEDBACK`, copie embarquée déclarée synchronisée. Vérifier `docs/da-manifest.json` et le bloc `DA_MANIFEST` sur le HEAD avant toute modification. Les déclarations M2 `mission-2-actors` et `mission-2-choeur-ecorche` restent bloquées pendant l’arbitrage de Ryan. Ne pas les activer ni ajouter de couleur sans accord explicite.
 
@@ -351,14 +356,13 @@ Pack SFX `assets/audio/Gallia_Valmire_SFX/` :
 - Le générateur musical est `generate_music.py`, avec `composition.json` pour le tempo, la progression et le motif, et `verification.json` pour les contrôles techniques. Ces musiques restent des versions de travail, pas un mix orchestral final.
 - Le générateur SFX est déterministe, avec la graine `24122026`, sans horloge ni hasard non initialisé. Les 19 assets de la révision 1 conservent leur synthèse et leurs empreintes ; les trois cris sont ajoutés à la fin pour ne pas décaler leurs graines.
 
-Depuis `assets/audio/Gallia_Valmire_SFX/`, les commandes documentées sont :
+Depuis `assets/audio/Gallia_Valmire_SFX/`, produire les sorties de comparaison hors du dépôt avec :
 
 ```bash
-python generate_sfx.py --output-dir ./native
-python generate_sfx.py --output-dir ./native --base64-dir .
+python generate_sfx.py --output-dir /tmp/gallia-sfx/native --base64-dir /tmp/gallia-sfx
 ```
 
-Les WAV natifs sont destinés au portage. Ne pas les confondre avec les fichiers `.wav.base64` versionnés pour GitHub. Toute régénération doit être contrôlée par tailles, durées et SHA-256, puis écoutée séparément.
+Comparer les WAV natifs, les Base64 et les JSON avec les fichiers versionnés. Ne pas utiliser `--base64-dir .` sans autorisation explicite de régénération des assets par Ryan. Les WAV natifs sont destinés au portage. Ne pas les confondre avec les fichiers `.wav.base64` versionnés pour GitHub. Toute régénération doit être contrôlée par tailles, durées et SHA-256, puis écoutée séparément.
 
 HISTORIQUE : l’ancien guide SFX compte 21 flammes logiques, dont trois sur le chandelier central de la chapelle. Ce comptage est antérieur à la suppression du chandelier central. Ne pas restaurer ce chandelier et relire le runtime avant de donner un nouveau total.
 
@@ -448,17 +452,17 @@ Prologue implémenté, rendu non validé :
 
 - Travailler uniquement dans `Super-Ryan-2/LeFleauDuSangNoir`, branche `main`. Ne pas utiliser l’ancien dossier Desktop comme copie de travail ou source de publication.
 - Relire le HEAD distant et ce GDD, puis inspecter les fichiers techniques concernés avant toute modification. `AGENTS.md`, `README.md` et les autres documents ne sont plus des sources de design parallèles. Préserver le travail de Ryan et faire la plus petite modification cohérente.
-- Ne pas modifier Unreal, les missions 3 et 4 ou un autre chantier sans demande explicite. Les missions 3 et 4 actuelles sont des greybox PC réversibles, pas les missions complètes.
+- Ne pas modifier Unreal, l’ancien Desktop ou un autre chantier sans demande explicite. Les greybox M3/M4 ont été supprimés à la demande de Ryan. Ne pas les restaurer depuis l’historique. Leur canon des parties II reste intact.
 - Distinguer dans chaque proposition le validé, le canon ou cible, l’implémenté, le provisoire et l’historique. Ne pas transformer une valeur de travail en canon parce qu’elle est dans le code.
 - Conserver les capacités et reliques précédentes, la continuité des sauvegardes et les exceptions narratives. Ne pas rendre un PNJ protégé tuable par généralisation.
 - Ne pas ajouter de kill obligatoire, de FPS, d’arme à feu, de voix, de lecture répétitive ou d’attente artificielle pour allonger une mission.
 - Pour tout asset, appliquer le pipeline DA et mettre à jour le manifeste avec son statut réel. Ne jamais modifier une clé préservée pour « améliorer » le rendu.
-- Exécuter les tests pertinents et les contre-tests sur la candidate exacte. Les simulations Node ne valent ni vrai navigateur, ni WebGL, ni rendu GPU, ni écoute réelle, ni mesure de performance, ni playtest humain.
+- Exécuter les vérifications de IV.5 sur la candidate exacte. Ne pas utiliser les anciennes commandes vers `tests/` et ne pas recréer cette arborescence sans demande explicite de Ryan. Un vrai navigateur, une écoute et un playtest restent des validations distinctes.
 - Publier depuis une candidate alignée sur le HEAD distant avec une liste explicite de chemins. Faire un commit par modification logique, puis revérifier HEAD, commit, diff, blobs et contenus réellement servis par Pages.
-- Recharger le skill `amelioration-lefleau` et exécuter ses 19 contrôles à la fin de chaque travail. Consigner chaque contrôle comme `PASS`, `ÉCHEC`, `BLOQUÉ` ou `NON APPLICABLE`, avec preuve ou justification.
+- Appliquer les 19 contrôles recopiés en IV.6 à la fin de chaque travail. Dans Vibe, recharger aussi le skill `amelioration-lefleau`. Consigner chaque contrôle comme `PASS`, `ÉCHEC`, `BLOQUÉ` ou `NON APPLICABLE`, avec preuve ou justification.
 - Vérifier `SHA256SUMS.txt` lors des audits et ne pas le déclarer vert sans rejeu. Ne pas le resynchroniser silencieusement dans un chantier qui ne l’autorise pas.
 
-Critère de fin d’une mission : parcours critique complet, objectifs et drapeaux cohérents, boss et relique fonctionnels, capacité suivante testable dans un espace sûr, PNJ et états continus, assets déclarés, sauvegardes et relais validés, textes au statut explicite, tests et contre-tests consignés, puis validation navigateur, visuelle, audio, performance et playtest humain séparément documentées.
+Critère de fin d’une mission : parcours critique complet, objectifs et drapeaux cohérents, boss et relique fonctionnels, capacité suivante testable dans un espace sûr, PNJ et états continus, assets déclarés, sauvegardes et relais validés, textes au statut explicite, vérifications et contre-vérifications consignées, puis validation navigateur, visuelle, audio, performance et playtest humain séparément documentées.
 
 # Partie I complémentaire : détails techniques M1 à préserver ou revérifier
 
@@ -517,6 +521,16 @@ Cette partie consolide les valeurs d’implémentation qui ne figuraient pas tou
 - Le cadavre utilise la frame `dead` horizontale persistante à `y=0.08`, avec l’ordre Euler `YXZ`, sans double rotation et avec le halo thoracique masqué. `deadOpaqueBounds` documenté : `[2,38,61,77]`.
 - `#heart-relic` est une cible séparée `digitizedRelic` de 17 × 27 pixels, 222 pixels opaques et sept couleurs existantes. Ancrage absolu `[34,31]`, ancrage crop `[8,10]`, SHA pixels documenté `d9433702e52704a2431fd8e9ae4d083b6fb46e5b9fb69e8b2284ff1f3d6826af`.
 - `groundSlam` documenté utilise deux mains et deux télégraphes au sol, 25 dégâts même pendant un saut, une annonce actuelle de `1,1 s`, un rayon de `0,88 m` et une pose de `0,22 s`. Il coexiste avec `embrace` dans la campagne courante.
+
+## Repères techniques M1 vérifiés lors du nettoyage
+
+Ces valeurs sont IMPLÉMENTÉES dans le code inspecté au 31 décembre 2026. Elles ne deviennent pas du canon par leur présence dans le code. Les revérifier sur le HEAD avant toute modification.
+
+- Interactions communes : distance `2,4 m`, cône de regard `cos(π/6)`. L’Aveugle utilise une distance spécifique de `2,0 m`. Conserver la sélection par proximité et regard, sans visée d’arme.
+- `millExterior` : centre `[80,0]`, emprise `36 × 40 m`, deux rectangles marchables `{x:80,z:4,w:6,d:28}` et `{x:85,z:-7,w:16,d:6}`. Ne pas remplacer cette union par quatre murs de zone.
+- Route du moulin : largeur constante documentée `7,4 m` et recouvrement de fin `0,02 m` dans `mission-1-system.js`. Inspecter la géométrie réelle avant de modifier les anciens repères de segments.
+- Arène : centre `[160,0]`, emprise `24 × 24 m`, `interiorHeight: 7`, `arenaRadius: 11,4`. Le billboard vivant de la Mère mesure `4 × 5 m`.
+- Propositions R2 toujours non validées : épée native `64 × 96`, lanterne native `24 × 32`, toits et murs de maisons selon les entrées du manifeste. Ne pas les déclarer validées ni les modifier sans arbitrage.
 
 # Partie II : conception canonique intégrale du jeu
 
@@ -1952,9 +1966,9 @@ Une mission est considérée comme terminée lorsque :
 
 Le jeu est terminé lorsque les six missions et le prologue sont jouables jusqu’aux crédits, que la sauvegarde fonctionne sur toute la campagne, que la fin et la Forme du Porteur sont accessibles sans commande développeur et que les huit critères de mission sont validés pour chaque niveau.
 
-# Partie III : implémentation courante de M2, M3 et M4
+# Partie III : implémentation courante de M2
 
-Cette partie intègre les guides techniques distants pour éviter toute lecture externe obligatoire. Elle décrit de l’IMPLÉMENTÉ et du PROVISOIRE, pas une validation artistique, audio, navigateur ou équilibrage. Les compteurs qu’elle contient sont historiques tant qu’ils n’ont pas été rejoués sur le HEAD exact. M1 est traitée dans la partie I et son complément technique.
+Cette partie décrit l’IMPLÉMENTÉ et le PROVISOIRE de M2, pas une validation artistique, audio, navigateur ou équilibrage. M1 est traitée dans la partie I et son complément technique. M3 à M6 restent CANON OU CIBLE dans la partie II ; aucun de leurs runtimes n’est conservé après le nettoyage autorisé par Ryan.
 
 ## III.1 : Mission 2, implémentation unifiée et choix provisoires
 
@@ -2041,6 +2055,8 @@ Les PV, placements, dégâts de cloche et temps de récupération ajoutés sont 
 
 ### Contrats d’intégration
 
+Les chemins ci-dessous sont relatifs à `mission-2-40min/`.
+
 - `js/mission-2-content.js` : constantes canoniques, choix de travail et dialogues exacts.
 - `js/mission-2-core.js` : mouvement normalisé, dash, sauts, progression et validation stricte des sauvegardes.
 - `js/mission-2-world.js` : zones, plateformes, collisions, interactions, rencontres et checkpoints.
@@ -2052,333 +2068,52 @@ Les PV, placements, dégâts de cloche et temps de récupération ajoutés sont 
 
 Dans le HTML unifié, les 12 scripts classiques conservent leur ordre relatif. Les huit scripts de mission 2 sont insérés après `mission-1-system.js` et avant `menu-prologue-init.js`, dans l’ordre contenu, noyau, monde, simulation, assets, audio, runtime, campagne. Le runtime de mission 2 reste instancié paresseusement. Pendant la mission 2, le menu filtre les anciens systèmes de village, les Rôdeurs et les cues audio legacy pour éviter les doubles mises à jour et les doubles sons.
 
-### Sols et tests
+### Sols et vérifications
 
 Les trente-deux rasters de planchers inspectés ne contiennent aucun pixel noir sur les surfaces marchables. Cette règle s’applique aussi aux futures missions. Elle ne prouve pas l’absence de zones sombres à l’écran sous l’éclairage, la lanterne ou le brouillard : ce rendu reste à vérifier dans un vrai navigateur.
 
-Les commandes sont regroupées dans la partie IV.8 de ce GDD et les compteurs distincts restent à rejouer sur le HEAD exact. Le socle initial reste dans `tests/mission-2-20261229/` et les tests du monde et de la simulation dans `tests/mission-2-full-20261229/`. Les parcours du menu utilisent les vrais noyaux et runtimes avec DOM, canvas, WebGL et Web Audio simulés. Ils ne prouvent ni un rendu WebGL réel, ni une écoute réelle, ni les performances, ni l’équilibrage. Les rapports JSON générés sont exclus de `SHA256SUMS.txt` pour éviter les références circulaires.
+Les anciennes suites et leurs rapports ont été supprimés avec `tests/`. Utiliser les vérifications de IV.5 sur le HEAD exact, puis tester les parcours dans un vrai navigateur. Ne pas présenter les anciens compteurs comme des preuves courantes. Les contrôles statiques ne prouvent ni un rendu WebGL réel, ni une écoute réelle, ni les performances, ni l’équilibrage.
 
-## III.2 : Mission 3, greybox PC de la slice 3
+# Partie IV : production et vérification
 
-> STATUT : greybox PC séparée et réversible, pas la mission complète de 45 minutes. Aucun vrai navigateur, tactile, écoute ou playtest n’est validé par les tests logiciels.
+## IV.1 : Chaîne DA obligatoire
 
-### Statut
-
-Candidate Three.js réversible pour la slice 3 de la bible, « map ouverte, contre
-et combo ». Le parcours logique de la greybox va de l'entrée à l'inscription de
-sortie. Ce n'est pas la mission complète de 45 minutes. La durée, le rendu, le
-confort, l'audio perçu et l'équilibrage ne sont pas validés.
-
-Page racine : `LeFleauDuSangNoir-Mission3.html`. Le runtime n'a pas été exécuté
-dans un vrai navigateur. Les résultats ci-dessous sont des tests Node et des
-simulations, pas une preuve WebGL, une écoute ou un playtest humain.
-
-### Contenu implémenté
-
-- Départ autonome avec 125 PV, deux fioles, dash de 7 m, course, double saut,
-  Cœur de cendre et Poumon de cire. Contre et Combo verrouillés.
-- Trois approches libres : galerie inondée avec plateformes, archive effondrée
-  et chaussée extérieure. Leurs fresques ouvrent les trois verrous du sanctuaire.
-- Catacombes optionnelles accessibles par une rampe, avec mémoire provisoire et
-  fiole temporaire. Son mesh est masqué après le ramassage et restauré au respawn.
-  Aucun kill d'ennemi normal n'est requis.
-- Gardien aux Deux Visages : 950 PV, deux chaînes de 60 PV, phases à 65 % et 30 %.
-  Le contre n'est pas encore acquis pendant ce combat.
-- Rite du Regard : « Que le regard brise la chaîne. ». L'Œil de basalte reste dans
-  l'inventaire réel et le contre parfait est débloqué.
-- Tutoriel après le rite : une Sentinelle isolée apparaît seulement après le rite.
-  Les murs bloquent désormais son aggro et ses coups de mêlée. Le joueur conserve
-  un plancher canonique de 1 PV tant que le contre n'a pas réussi.
-- Inscription « Ce que le Porteur récupère, Gallia le perd. », objectif de
-  traversée de la Cité-Noire et écran de fin de greybox.
-
-### Fichiers
-
-- `js/slice3-core.js` : noyau pur partagé, déplacement, combat, ennemis, boss,
-  objectifs, interactions, règles et sauvegardes.
-- `js/mission-3-world.js` : géométrie, contenu, dialogues, handlers et règles M3.
-- `js/slice3-settings.js` : options, accessibilité et remappage clavier.
-- `js/slice3-audio.js` : synthèse Web Audio procédurale sans voix.
-- `js/slice3-render.js` : runtime Three.js r128 partagé, rendu 480 × 270, HUD,
-  dialogues, télégraphes, sauvegarde et import de campagne.
-- `js/slice3-boot.js`, `css/slice3.css`, page HTML et `tests/`.
-- Three.js est chargé depuis `mission-1-30min/js/three.r128.min.js` sans modifier
-  ce fichier ni aucun autre fichier des missions 1 et 2.
-
-### Sauvegardes et options
-
-- Format de sauvegarde version 2. Clé partagée `gallia.slice3.save.v2` et slots
-  `gallia.slice3.save.v2.m3` et `gallia.slice3.save.v2.m4`.
-- Options version 3 dans `gallia.slice3.options.v3`, avec lecture des anciennes
-  clés d'options v1 et v2.
-- La page M4 peut importer une sauvegarde M3 validée et terminée. Les capacités,
-  reliques et rites sont conservés.
-- Les sauvegardes de jeu v1 ne sont pas migrées automatiquement vers v2.
-- Point à arbitrer : une reprise manuelle en cours de boss recrée ce boss éveillé à
-  pleine vie tout en conservant les PV du joueur. Le diagnostic reproductible donne
-  777 PV source contre 950 PV restaurés en M3 et 1 250 en M4, avec 33 PV joueur
-  conservés. Le format v2 n'a pas été redesigné silencieusement. La règle canonique
-  de remise à pleine vie concerne la mort contre un boss, pas explicitement ce cas.
-
-### Correctifs techniques avec régression
-
-- Les frappes du joueur exigent une ligne de visée 3D. Le collider propre de la
-  barricade reste franchissable pour la frapper, mais il bloque toujours les ennemis
-  placés derrière elle.
-- Le sol ennemi utilise les mêmes crossing, stepUp et snapDown bornés que le joueur :
-  plus de téléportation depuis dessous une plateforme, avec atterrissage et ressaut
-  conservés.
-- Une emprise acceptée pendant la fin vulnérable du dash interrompt ce dash pour
-  permettre les deux coups sur l'ancre. L'invulnérabilité du début du dash est préservée.
-- Un Choriste ne peut plus se choisir comme cible de soin, y compris si son dernier
-  allié disparaît. L'épée et les deux premiers coups du Combo interrompent son soin ;
-  le verrou canonique de 3 s et le troisième coup inchangé sont couverts par les tests.
-- Les entrées souris et clavier simultanées sont toutes deux consommées. Les répétitions
-  clavier de F, M, Échap, J et E ne basculent plus la lanterne, le son, la pause, le
-  journal ou les pages de dialogue. Le HUD distingue « Sortie disponible » et
-  « Mission terminée » après le drapeau de fin de chaque greybox.
-
-### Tests exécutés sur la candidate
-
-- `node mission-3-45min/tests/slice3-tests.js` : 74 contrôles, 0 échec, dont
-  15 tests adversariaux ajoutés avec témoins de non-régression.
-- `node mission-3-45min/tests/slice3-counter-tests.js` : 111 contrôles de mutation,
-  sauvegarde et reachabilité, 0 échec.
-- `node mission-3-45min/tests/slice3-traversal-tests.js` : 41 contrôles de
-  traversal à 60 Hz, 0 échec.
-- `node mission-3-45min/tests/slice3-audio-tests.js` : 15 contrôles avec Web Audio
-  factice, 0 échec.
-- `node mission-3-45min/tests/slice3-runtime-smoke.js` : M3 35 frames factices et
-  M4 40 frames factices, avec DOM et Three.js factices.
-- `node --check` : syntaxe valide pour les 15 fichiers JavaScript de la candidate,
-  tests inclus.
-
-Ces compteurs sont distincts et non additifs. Ils ne mesurent ni le rendu réel,
-ni le réseau, ni les performances, ni le ressenti.
-
-### Choix de travail réversibles, pas du canon
-
-- Géométrie, placements, checkpoints et statistiques non fixées par la bible.
-- Chaînes du Gardien : 60 PV chacune.
-- Emprise du Gardien : immobilisation de 1,5 s et deux frappes sur l'ancre.
-- Bouclier de la Sentinelle : coups frontaux réduits de 80 % hors étourdissement.
-- Plancher supplémentaire de 1 PV pour la Sentinelle du tutoriel avant le premier
-  contre réussi. C'est une protection anti-softlock, pas une règle canonique
-  explicite. Seul le plancher de 1 PV du joueur est canonique.
-- HUD, boussole optionnelle, synthèse audio et présentation greybox provisoires.
-
-### Limites et arbitrages restant nécessaires
-
-- PC clavier/souris uniquement. Pas de commandes tactiles dans ces deux pages.
-- La « vision » de l'archive est une succession de pages de dialogue, pas une
-  séquence interactive.
-- Fiole des catacombes : le code ajoute une fiole jusqu'à `maximum + 1`. Un
-  changement de checkpoint ou un respawn ramène les fioles au maximum. Le respawn
-  rend aussi la fiole à nouveau disponible, pas le checkpoint. Le sous-titre actuel ne mentionne
-  que le respawn. Ce décalage est documenté et n'a pas été corrigé sans arbitrage.
-- Les Veines sont posées à `y = 0` et soumises à la gravité. Leur placement réel
-  sur des murs ou plafonds n'est pas implémenté. L'exception de hauteur de leur
-  attaque de zone est volontaire, car le canon les fait attaquer depuis les murs
-  et les plafonds.
-- Le texte de la mémoire des catacombes est provisoire et étiqueté dans le jeu.
-- Aucune durée de 45 minutes n'a été mesurée. Aucun remplissage obligatoire ne doit
-  être ajouté pour atteindre cette durée.
-- Aucun vrai navigateur, WebGL, capture GPU, écoute réelle, mesure de performance,
-  appareil physique ou playtest humain n'a été réalisé.
-- Aucun asset raster, palette ou manifeste DA n'est modifié. La réserve de baseline
-  concernant `#b52a2d` et `#6f1518`, absents du manifeste, reste à arbitrer séparément.
-- La greybox 3D et son HUD attendent une validation visuelle. L'ancien prototype
-  `mission-4-cite-noire` et l'ancien prototype M3/M4 ne sont pas restaurés.
-
-## III.3 : Mission 4, greybox PC de la slice 3
-
-> STATUT : greybox PC séparée et réversible, pas la mission complète de 50 minutes. L’ancien prototype `mission-4-cite-noire` ne doit pas être restauré.
-
-### Statut
-
-Candidate Three.js réversible pour la slice 3. Le parcours logique relie les
-quartiers, l'abattoir, le rite et la sortie vers le palais. Ce n'est pas la
-mission complète de 50 minutes. La durée, le rendu, l'audio perçu, le confort et
-l'équilibrage ne sont pas validés.
-
-Page racine : `LeFleauDuSangNoir-Mission4.html`. L'ancien prototype
-`mission-4-cite-noire`, sa page, ses tests et son rapport ne sont pas restaurés.
-Aucun vrai navigateur, WebGL, écoute réelle ou playtest humain n'a été réalisé.
-
-### Contenu implémenté
-
-- Départ autonome avec le contre acquis et le Combo verrouillé. Une sauvegarde M3
-  validée et terminée peut être importée par « Continuer ».
-- Quatre quartiers en ordre libre :
-  - caserne : trois cloches à désactiver et archives avec l'ordre royal canonique ;
-  - aqueduc : vanne, pont, lit drainé et traversée réelle de la rivière ;
-  - marché : barricade à briser et raccourcis ;
-  - cathédrale : clef de l'abattoir et route de toits conditionnée par cette clef.
-- Égouts optionnels reliant l'aqueduc au marché, avec Colosse, page provisoire et
-  réapprovisionnement de fioles. Aucun kill n'est requis pour ces deux interactions.
-- Capitaine Rovan après deux objectifs de quartier. Le dialogue de base complet et
-  la branche « Le roi m'envoie » sont canoniques. Rovan fuit et n'est jamais une
-  cible. Les variantes liées au quartier sont provisoires et étiquetées.
-- Abattoir ouvert par les quatre objectifs et la clef. Tables de protection et
-  crocs suspendus. Boucher de 1 250 PV, phases à 60 % et 30 %.
-- Deux contres réussis, ou une charge stoppée par un croc, ouvrent une fenêtre de
-  6 s avec le Nœud exposé et les dégâts doublés. Le compteur de contres expire
-  après 12 s.
-- Six zones de feu : trois à partir de la phase 1 et trois à partir de la phase 2.
-  Leur temps de préparation est visible. Leurs dégâts actifs sont implémentés dans
-  le noyau et couverts par des simulations avec vérification de la hauteur du foyer.
-- Rite de la Chair : « Que la chair se souvienne. ». Le Nœud de chair reste dans
-  l'inventaire réel. Combo de Sang débloqué : 18/18/32 dégâts, intervalle de 0,38 s,
-  mémoire d’enchaînement et dash annulable après le deuxième coup.
-- Trois pantins et une Sentinelle après le rite pour tester le Combo, puis sortie
-  vers le Palais de Gallia.
-
-### Fichiers, sauvegardes et tests
-
-- `js/mission-4-world.js` : monde, dialogues, handlers et règles M4.
-- `js/slice3-boot.js` et page HTML racine.
-- Noyau, runtime, options, audio, style et tests partagés depuis
-  `../mission-3-45min/`, détaillé dans son README.
-- Sauvegardes version 2 : clé partagée `gallia.slice3.save.v2` et slots `.m3`/`.m4`.
-  Options version 3 : `gallia.slice3.options.v3`. Les sauvegardes de jeu v1 ne sont
-  pas migrées automatiquement.
-- Tests de la candidate : 74 contrôles principaux, dont 15 tests adversariaux
-  ajoutés, 111 contre-tests, 41 contrôles de traversal, 15 contrôles audio factices
-  et smoke tests runtime M3/M4 de 35/40 frames factices, tous sans échec. Syntaxe
-  valide pour les 15 JavaScript de la candidate. Ces compteurs sont distincts, non
-  additifs et logiciels uniquement. Le README M3 détaille les correctifs communs.
-
-### Choix de travail réversibles, pas du canon
-
-- Géométrie, placements, checkpoints et statistiques non fixées par la bible.
-- Boucher : 1 250 PV, balayage de chaîne avec télégraphe de 0,8 s et crochet de
-  0,7 s. Les fenêtres et valeurs non fixées par le canon restent provisoires.
-- Hors Combo, le cooldown de l'épée est multiplié par 0,85 pour représenter la
-  vitesse d'attaque augmentée. Ce choix est étiqueté provisoire dans le dialogue.
-- HUD, boussole optionnelle, synthèse audio et présentation greybox provisoires.
-
-### Limites et arbitrages restant nécessaires
-
-- Une reprise manuelle en cours de boss recrée le Boucher éveillé à ses 1 250 PV
-  tout en conservant les PV du joueur. Le diagnostic avec 777 PV source et 33 PV
-  joueur confirme ce comportement v2, également présent pour le Gardien à 950 PV.
-  Le format de sauvegarde n'a pas été changé sans arbitrage. La remise à pleine vie
-  canonique après une mort contre un boss ne tranche pas explicitement ce cas.
-- `requiresRovanForAbattoir` reste à `false`. Le canon impose quatre objectifs et
-  la clef, et fait apparaître Rovan après deux objectifs, mais ne dit pas clairement
-  que sa rencontre est un cinquième verrou. Cette interprétation est à arbitrer.
-- La Sentinelle dite d'élite de la cathédrale utilise les statistiques de base.
-  C'est un placeholder assumé, pas des statistiques d'élite validées.
-- La page du Colosse et le réapprovisionnement de fioles ne demandent pas de tuer
-  le Colosse. Ce choix préserve la règle « aucun kill obligatoire », mais son
-  interprétation narrative reste provisoire. Le texte de la page est étiqueté.
-- Les Veines sont posées à `y = 0` et soumises à la gravité. Leur placement réel
-  sur des murs, toits ou plafonds n'est pas implémenté.
-- Les télégraphes de feu ont un windup visuel mais pas de son d'avertissement
-  avancé. Le feu actif conserve le ton procédural non spatial existant. Toute
-  évolution audio demande un arbitrage et une écoute réelle.
-- PC clavier/souris uniquement, sans tactile. Aucune durée de 50 minutes n'a été
-  mesurée et aucun remplissage obligatoire ne doit être ajouté pour l'atteindre.
-- Aucun vrai navigateur, WebGL, capture GPU, écoute réelle, mesure de performance,
-  appareil physique ou playtest humain n'a été réalisé.
-- Aucun asset raster, palette ou manifeste DA n'est modifié. La greybox 3D et son
-  HUD attendent une validation visuelle.
-
-# Partie IV : pipeline DA, références visuelles et tests
-
-## IV.1 : Chaîne DA obligatoire et état documenté
-
-Statut : règle obligatoire pour les assets actuels et futurs du jeu en développement. Le manifeste lisible par les builds et les tests est `da-manifest.json`.
+Statut : règle obligatoire pour les assets actuels et futurs. La source technique des palettes, familles, résolutions et empreintes est `docs/da-manifest.json`. Le bloc `DA_MANIFEST` de `mission-1-30min/js/standalone-helpers.js` doit rester synchronisé avec le périmètre embarqué documenté dans ce manifeste.
 
 ### Chaîne de production
 
-1. Conserver la source originale et son SHA-256.
-2. Détourer ou recadrer sans écraser la source.
-3. Réduire à la résolution native de la famille : personnages 48 × 80 ou 64 × 80, prologue 384 × 216 dans un canvas de mêmes dimensions, décors selon leur raster déclaré.
-4. Appliquer le contraste, la luminosité et la désaturation de la famille.
-5. Quantifier vers une palette fixe du manifeste, avec dithering ordonné Bayer 4×4. Ne pas ajouter de couleurs au cas par cas dans le code.
-6. Encoder en RLE hors ligne pour les planches numérisées, puis décoder les indices déjà quantifiés avec `daRawFill`, sans `px()` ni requantification dans le runtime. Pour les textures procédurales, passer exclusivement par `pixelTexture()` puis `px()` ; le post-traitement commun y applique la famille active.
-7. Afficher en nearest-neighbor : `imageSmoothingEnabled = false`, `NearestFilter`, pas de mipmaps et `image-rendering: pixelated`.
-8. Exporter les textures et les géométries effectivement instanciées par le build, produire une planche native et l’inspecter, puis lancer les tests de palette, de RLE, de collisions et de préservation avant commit sur `main`. Une planche régénérée séparément ne constitue pas une preuve du contenu du build.
+1. Identifier la référence validée et le statut de l’asset. Si la référence, la famille, la palette ou la résolution manque, demander un arbitrage à Ryan au lieu d’inventer.
+2. Conserver la source originale dans `docs/da-sources/` ou dans le dossier d’assets approprié, avec son SHA-256. Ne jamais écraser une source ou un asset gelé.
+3. Détourer ou recadrer une copie, puis réduire à la résolution native déclarée : personnages 48 × 80 ou 64 × 80 selon l’entrée, prologue 384 × 216, décors selon leur raster déclaré.
+4. Appliquer le contraste, la luminosité et la désaturation de la famille définie dans le manifeste.
+5. Quantifier vers une palette fixe versionnée avec dithering ordonné Bayer 4×4, jamais de bruit coloré aléatoire. Toute nouvelle couleur demande l’arbitrage explicite de Ryan et une révision du manifeste.
+6. Pour une planche numérisée, encoder le RLE hors ligne puis décoder les indices déjà quantifiés avec `daRawFill`, sans `px()` ni requantification dans le runtime. Pour une texture procédurale, passer exclusivement par `pixelTexture()` puis `px()`, sans contourner par `fillRect`.
+7. Afficher en nearest-neighbor : `imageSmoothingEnabled = false`, `NearestFilter`, `generateMipmaps = false` et `image-rendering: pixelated`.
+8. Déclarer l’asset dans `docs/da-manifest.json` avec source, résolution, famille, palette, empreintes et statut réel avant intégration. Synchroniser le bloc embarqué lorsque le périmètre l’exige.
+9. Extraire les textures et géométries effectivement instanciées par le build, produire et inspecter une planche native, puis appliquer IV.5 et les contrôles de préservation pertinents. Une planche reconstruite séparément n’est pas une preuve du build.
+10. Faire inspecter le rendu dans un vrai navigateur. Ne pas transformer une validation de planche en validation artistique du jeu.
 
-Pour la candidate Pages, les scripts sont les fichiers de `mission-1-30min/js/` et les styles ceux de `mission-1-30min/css/`. Extraire les preuves de ces fichiers externes, sans recompresser les assets gelés. Faire un commit sur `main` après chaque modification logique, puis attendre Pages, recharger avec Ctrl+F5 et tester dans un vrai navigateur. Ne pas utiliser le dossier Desktop historique comme source de publication.
-
-### Campagne unifiée et corrections M1, état documenté au 30 décembre 2026
-
-Le point d’entrée unique `LeFleauDuSangNoir.html` charge les 12 scripts classiques dans leur ordre relatif, puis les 8 scripts de mission 2 avant le menu. L’ancien alias `LeFleauDuSangNoir-Mission1-30min.html` est supprimé. La poursuite, la cachette, `mill-hide`, `embrace` et le tutoriel du dash sont documentés comme conservés. Les murmurs et la réflexion finale sont à conserver, mais leur présence effective et leur raccord dans le runtime restent à revérifier. Après le boss et le Cœur, le joueur revient à pied par l’arène, le moulin, le chemin et le village. Un fondu au noir suit le rite avant l’entrée directe dans le monastère avec les PV et les fioles courants.
-
-Sept corrections du retour M1 sont intégrées : retour à pied, fondu après le rite, suppression du ramassage de la clef de chapelle et de `#exit-path`, nouveau dessin, couleurs de fresque reprises, chandelier central retiré et suppression du noir dans les rasters de surfaces marchables. Le nouveau dessin et la fresque sont des propositions en attente de validation artistique. Les seize surfaces M1 et les trente-deux planchers M2 inspectés ne contiennent aucun pixel `#000000`. Cette règle vaut pour les futures missions ; elle ne prouve pas l’absence de sol noir à l’écran sous éclairage, lanterne ou brouillard.
-
-Le runtime Three.js, les assets et l’audio de mission 2 restent des choix provisoires réversibles. Ils ne valident ni le canon, ni la direction artistique, ni le mix, ni l’équilibrage. Les textes intégraux absents de la page du couronnement et de la lettre de la galerie est ne sont pas inventés ; ces props restent non interactifs.
-
-Le manifeste passe en version 1.7.0, révision visuelle `2026-12-30-M1-FEEDBACK`, et reste synchronisé avec le bloc `DA_MANIFEST` de `standalone-helpers.js`. Six assets du retour sont déclarés : `mission1-chapel-drawing-v11`, `mission1-chapel-fresco-a`, `ground-mud`, `road-cobbles`, `m2-stone-floor` et `m2-wood-floor`. Aucune nouvelle couleur ni approbation artistique n’est présumée. Les cinq déclarations M2 provisoires restent autorisées. Les déclarations `mission-2-actors` et `mission-2-choeur-ecorche` restent bloquées pendant l’arbitrage explicite de Ryan sur les deux rouges déjà présents dans la baseline.
-
-Les sept sources PNG de ce lot sont conservées dans des wrappers SVG texte avec `xlink:href="data:image/png;base64,..."`. Ce format évite la corruption des fichiers binaires par le connecteur GitHub disponible et conserve une image consultable. Les champs `sourceSha256` et `nativeSha256` portent sur les octets PNG décodés, pas sur le wrapper SVG. Les tests décodent chaque data URI et vérifient la signature PNG, les dimensions et le SHA-256. `SHA256SUMS.txt` couvre séparément les fichiers SVG texte. Aucun pixel ni aucune fonction du runtime n’est changé par cette conversion.
-
-Le contrôle `tests/mission-2-unified-20261229/test_color_scope.js` compare les littéraux normalisés à la baseline HEAD et à la liste explicite du candidat. Les retraits, ajouts et lignes de couleur autorisés sont énumérés dans `color-feedback-scope.json`, pas déduits du diff lui-même. Les retraits globaux autorisés sont `#010208`, `#0a0d12`, `#0c1016`, `#10151c`, `#11151c`, `#121820`, `#151a22`, `#1b2128`, `#20241f`, `#242b34`, `#292a2d`, `#454952` et `#777d8c`. Les ajouts limités à `mission-2-assets.js` sont `#303741`, `#44382e`, `#454c52`, `#886a58` et `#ffffff`. Le blanc neutre `#ffffff` n’est contrôlé que sur les trois lignes explicitement listées, deux dans `standalone-app-prefix.js` et une dans `mission-2-assets.js`.
-
-`prologue-frames.js`, `rodeur-system.js` et `three.r128.min.js` sont comparés par SHA-256. Dans `standalone-helpers.js`, seuls `DA_MANIFEST`, `getGroundTexture`, `getRoadTexture` et le bloc borné `MISSION1 CHAPEL FEEDBACK DIGITIZED` peuvent différer. Le Sang Noir reste `#000000` et les 33 frames, palettes et assets gelés restent préservés.
-
-Les rapports DA et couleurs sont des preuves logicielles. Ils ne mesurent pas les couleurs calculées dynamiquement, le rendu sous lanterne, le WebGL réel, l’écoute, les performances ou le playtest humain. Le déploiement Pages doit être vérifié séparément sur le commit exact.
-
-## IV.2 : Rôdeurs R4, peau et feedback documentés
-
-> Les coordonnées des yeux R4 sont supersédées par R5. La peau R4 et le feedback restent des références d’implémentation provisoires. Les compteurs sont à rejouer sur le HEAD exact.
-
-- La demande de Ryan refuse la peau verdâtre, signale des yeux mal cadrés et l'absence de juice aux coups. Le correctif visuel R4 est limité à la peau et aux yeux dans la candidate de la mission 1. Le feedback des coups a été traité dans une modification logique séparée, sans changer les positions logiques, les collisions ou les dégâts.
-- Le feedback confirmé ajoute un flash de 0,16 s, un recul visuel et cinq éclats. Les Rôdeurs et le boss utilisent le Sang Noir `#000000` ; les PNJ utilisent l'éclat neutre `#d2d0d0` déjà présent. Preuves logicielles : 90/90 contrôles du feedback en `PASS_SOFTWARE_ONLY` et 21/21 contre-tests. Le rendu navigateur, les captures avant/après et le ressenti restent à valider.
-- La peau utilise seulement six couleurs déjà présentes : `85 #1d2424` vers `73 #26201c`, `86 #293330` vers `75 #3a3028`, `87 #38453d` vers `77 #4e4034`, `88 #4b5848` vers `78 #58483a`, `89 #626b55` vers `56 #72635a`, puis `90 #7b8063` vers `64 #90827e`. La palette reste à 100 couleurs, sans ajout ni retrait.
-- Les orbites front sont `[22,9]` et `[27,9]`, avec les iris `[23,9]` et `[26,9]`. De profil, l’orbite est `[29,8]` et l’iris `[30,8]`. Les couleurs restent `#6f1518` et `#b52a2d`, sans highlight `#f05a44` et sans œil de dos.
-- Les 33 frames gelées, les transparences, les vêtements, les 45 masques de Sang Noir R3, les PV, les dégâts et les 12 scripts sont préservés. Les 1 806 pixels modifiés comprennent 1 781 pixels classés peau et 40 classés yeux ; ces catégories se chevauchent et ne s’additionnent pas.
-- Le manifeste passe en 1.3.0, révision 2026-12-26-R4. Les preuves fraîches sont syntaxe 12/12, assets 621/621 en `PASS_LOGICIEL_SEULEMENT`, runtime simulé 338/338 en `PASS_SOFTWARE_ONLY` et contre-tests 11/11. Ces compteurs sont distincts et non additifs.
-- La [planche native R4](../assets/images/Jeu/planche-rodeurs-r4.svg) est régénérée par `tests/r4/render_rodeur_r4.py` depuis les frames du build. Ses quatre PNG ont été ouverts et inspectés comme rendus logiciels : peau gris-brun, yeux recentrés sur la planche, aucun œil de dos et progression du sang visible. Le stage 3 reste très massif, provisoire et non validé artistiquement. Aucun rendu WebGL ou navigateur n’est validé.
-
-## IV.3 : Rôdeurs R5, dernier déplacement des yeux documenté
-
-> R5 est une correction technique provisoire, pas une validation du design global. Conserver les trois avertissements de support `#493833`.
-
-- Ryan signale encore des yeux mal centrés sur sa capture et demande de les déplacer légèrement en haut à gauche. R5 interprète cette demande comme un décalage d’un pixel natif vers la gauche et un vers le haut (`x-1`, `y-1`) sur les frames front/side et leurs variantes de sang. Cette interprétation technique n’est pas une validation artistique humaine.
-- Les orbites front passent à `[21,8]` et `[26,8]`, avec les iris `[22,8]` et `[25,8]`. De profil, l’orbite passe à `[28,7]` et l’iris à `[29,7]`. Les rouges `#6f1518` et `#b52a2d` sont conservés, sans highlight `#f05a44` et sans œil de dos.
-- Soixante pixels changent sur les 15 frames de base et 180 sur les 45 variantes, uniquement dans l’union des anciennes et nouvelles coordonnées d’yeux. Le dos, la peau gris-brun R4, les 33 frames gelées, les transparences, les vêtements, les 45 masques de Sang Noir R3, les dialogues, les PV, les dégâts et les 12 scripts sont préservés. La palette reste à 100 couleurs.
-- Trois nouveaux iris gauches reposent sur le brun de visage R4 existant `#493833` : `rodeur-front-0`, `rodeur-front-2` et `rodeur-front-attack`, coordonnée `[22,8]`. Ces trois supports sont des avertissements explicitement documentés et autorisés sans nouvelle couleur, pas un PASS artistique masqué.
-- Le manifeste passe en 1.4.0, révision 2026-12-27-R5. Les entrées R4 restent comme historique. Preuves fraîches sur le snapshot R5 : syntaxe 12/12, assets 752/752 en `PASS_LOGICIEL_SEULEMENT_AVEC_3_AVERTISSEMENTS`, runtime simulé 338/338, contre-tests R5 12/12, feedback 90/90 et contre-tests feedback 21/21. Ces compteurs sont distincts et non additifs.
-- La [planche native R5](../assets/images/Jeu/planche-rodeurs-r5.svg) est régénérée par `tests/r5/render_rodeur_r5.py` depuis les frames du build. Sa régénération est identique et ses quatre PNG ont été ouverts et inspectés comme rendus logiciels. Le décalage y est visible, sans œil de dos. Cela ne prouve ni le rendu WebGL, ni le cadrage dans le navigateur, ni l’acceptation artistique.
-- Aucun dialogue n’est modifié dans ce chantier visuel R5. L’arbitrage éditorial du 27 décembre 2026 est appliqué séparément dans `door-man`, avec synchronisation de la bible et de l’audit ; l’indice `house2-table` reste inchangé.
-
-## IV.4 : Franchissement du quatrième fuyard
-
-- Le sprite `arrival-villager-3`, distinct du repère d’interaction `#door-man`, suit une traversée smoothstep de 0,65 s, de `(3.678, -6.2)` à `(5.158, -6.2)`. Avec le vrai `buildEnvironment` et THREE r128, la porte mesure `x=4.673` et la façade `x=4.708` : le centre visible franchit la façade puis termine 0,45 m derrière elle avant le masquage. La première itération, qui s’arrêtait à `x=4.628` devant la façade, est conservée comme historique dans l’audit et n’est plus présentée comme une entrée réussie.
-- La porte reste ouverte pendant la traversée puis se referme une fois. Aucun intérieur jouable, asset, dialogue, couleur ou mécanique n’est ajouté. Pause, reset, hors écran, persistance et retour de zone sont couverts. Une mort pendant la traversée annule la cachette ; si le seuil est déjà franchi, la résolution de collision replace le corps à 0,22 m devant la façade et synchronise sa position logique.
-- Preuves logicielles : test ciblé 28/28, runtimes R3, R4 et R5 341/341 chacun, syntaxe 12/12, feedback 90/90, rotation du cadavre 65/65 et contre-tests 9/9, dont 7/7 mutations détectées. Les compteurs sont distincts et non additifs. Ces simulations ne valident ni WebGL, ni le rendu réel, ni les performances, ni le JavaScript servi par Pages.
-
-## IV.5 : Animation R6 de la Mère des Cendres
-
-> La planche R6 est validée et intégrée. Le rendu en jeu reste non validé. Les anciens harnais et compteurs ne sont pas des preuves courantes sans rejeu.
-
-- Ryan a validé la planche dérivée puis demandé son intégration. La source conserve le PNG exact de SHA-256 `226e501fc52f5eed6be42cd9aa16d09a863f81b8e4cd8a8d087b97ae7d0be77e`, avec `gen-image://ed2f9800` pour `idle`, `walk` et `ashRain`, `gen-image://629e859f` pour `groundSlam`, et le design original `gen-image://76fb23ff`. L’ancienne entrée R5 est conservée dans `mission1Candidate.mereAnimation.supersededR5Entry`.
-- Le manifeste passe en 1.5.0, révision 2026-12-27-R6-MERE. La Mère utilise cinq frames natives 64 × 80 : `idle`, `walk`, `ashRain`, `groundSlam` et `dead`, avec la palette `surface+fire` de 43 couleurs, Bayer 4×4, RLE hors ligne et `daRawFill`, sans `px()` ni requantification runtime. La frame `dead` et la relique sont préservées exactement.
-- Les bras intégrés aux sprites remplacent visuellement les mains 3D séparées, dont les groups logiques sont conservés mais masqués. Le mapping utilise `walk` seulement après un déplacement réel mesuré, `ashRain` pendant `rain`, `sweep` et `fireline`, `groundSlam` pendant le windup et la pose d’impact, puis `idle` sinon. L’ancre du cœur suit chaque frame. Les dégâts, timings, cibles logiques, 450 PV, deux invocations et télégraphes ne changent pas.
-- Les cinq PNG extraits du RLE réel ont été ouverts et inspectés logiciellement. Limites sources conservées : les doigts d’`ashRain` touchent le bord haut du quadrant, les griffes du pied gauche de `groundSlam` touchent le bord gauche, et trois petites composantes isolées de un à deux pixels subsistent dans `ashRain`. Aucun pixel manquant n’a été inventé.
-- Preuves logicielles distinctes et non additives : test ciblé 69/69, syntaxe 12/12, runtime R5 simulé 341/341, rotation du cadavre 65/65 et feedback applicable sans baseline obsolète 84/84. Les rapports d’assets et de contre-tests sont dans `tests/mere-animation-20261227/reports/`. Aucun vrai navigateur, WebGL, GPU ou playtest humain n’est validé. Les anciens harnais R3/R4/R5 qui imposent l’ancien helper, le système inchangé et le manifeste R5 sont non applicables sans arbitrage.
-
-## IV.6 : Familles DA, exceptions et déclaration des nouveaux assets
+### Familles et exceptions
 
 - `surface` : décors, props, épée et textures procédurales générales ; 32 couleurs fixes.
-- `fire` : feux et lanterne ; 12 couleurs fixes, désaturation plus faible pour conserver les lueurs orange.
-- Personnages numérisés : palette de personnages versionnée séparément, actuellement 100 couleurs après l’ajout provisoire des Rôdeurs.
+- `fire` : feux et lanterne ; 12 couleurs fixes, avec désaturation plus faible pour conserver les lueurs orange.
+- Personnages numérisés : palette versionnée séparément, actuellement 100 couleurs avec les Rôdeurs provisoires.
 - Prologue : union des palettes `surface` et `fire`, quantification hors ligne en RLE.
+- Les 24 frames de villageois, les 6 frames de l’Aveugle et les 3 rasters de cadavres sont gelés. Les 15 frames de base R5 et les 45 variantes de sang des Rôdeurs sont exclues du filtre global. Seules des corrections ciblées explicitement arbitrées peuvent les modifier.
+- Le Sang Noir est strictement `#000000`. Les clés `blood` et `puddle` ne sont jamais requantifiées. Le rouge humain est réservé à l’Aveugle non infecté. Les yeux rouges sont réservés aux infectés prévus par le canon, jamais à Lucian dans le prologue.
+- Aucun pixel `#000000` dans les rasters des surfaces marchables. Cette règle ne s’étend pas aux props, ombres et au Sang Noir. Les multiplicateurs blancs ou walkable des matériaux ne sont pas des pixels et ne doivent pas entrer dans les palettes.
 
-Les 24 frames de villageois, les 6 frames du villageois aveugle validé et les 3 rasters de cadavres sont exclus du post-traitement et doivent rester identiques. Les 15 frames de base R5 dérivées de R4 et les 45 variantes de sang des Rôdeurs sont également exclues du filtre global car déjà quantifiées hors ligne. Seules les corrections ciblées demandées par Ryan sont appliquées, leur design global reste en attente de validation par Ryan.
+### État technique et métadonnées historiques
 
-Le Sang Noir est strictement `#000000`. Les clés `blood` et `puddle` ne sont jamais requantifiées. Le sang humain rouge est réservé au villageois aveugle non infecté. La proposition R2 utilisait seulement `#6f1518` et `#b52a2d` pour les yeux, sans highlight `#f05a44`. R3, R4 puis R5 conservent ces couleurs et déplacent seulement les pixels selon les corrections ciblées ci-dessus. Ils ne doivent apparaître ni de dos ni sur Sir Lucian dans le prologue.
+- État documenté au nettoyage : manifeste DA 1.7.0, révision `2026-12-30-M1-FEEDBACK`. Six assets du retour M1/M2 sont déclarés : `mission1-chapel-drawing-v11`, `mission1-chapel-fresco-a`, `ground-mud`, `road-cobbles`, `m2-stone-floor` et `m2-wood-floor`.
+- Cinq déclarations M2 provisoires restent autorisées. `mission-2-actors` et `mission-2-choeur-ecorche` restent bloquées pendant l’arbitrage explicite de Ryan sur les rouges déjà présents dans la baseline. Ne pas les activer.
+- Les sources PNG de ce lot sont conservées dans des wrappers SVG texte avec `xlink:href="data:image/png;base64,..."`. Les champs `sourceSha256` et `nativeSha256` portent sur les octets PNG décodés, pas sur le wrapper SVG. `SHA256SUMS.txt` couvre séparément les octets du fichier SVG.
+- Les anciennes entrées du manifeste peuvent contenir des champs `verification`, `report` ou `docs` vers `tests/`, d’anciens audits, `DA-PIPELINE.md` ou `index-references-DA.md`. Ces fichiers ont été supprimés lors du nettoyage. Ces champs sont HISTORIQUES et ne doivent pas être exécutés ni présentés comme des dépendances actuelles. Conserver les empreintes et statuts d’assets sauf arbitrage contraire. La copie embarquée `DA_MANIFEST` suit la même règle pour ses métadonnées.
+- Le commentaire `Crop RLE généré par tests/digitize_heart_relic.py` de `standalone-helpers.js` est HISTORIQUE. Ce script a été supprimé avec `tests/`. Ne pas le recréer ni l’exécuter ; préserver les runs RLE et leur empreinte sans autre modification runtime non autorisée.
 
-### Pour tout nouvel asset
+## IV.2 : Références visuelles et statuts des assets
 
-Déclarer dans `da-manifest.json` sa source, sa résolution, sa famille, sa palette et son statut de validation avant intégration. Toute nouvelle couleur demande une révision explicite du manifeste et des tests. Ne jamais contourner `px()` avec des `fillRect` dans une fabrique de texture procédurale. Pour une planche numérisée, utiliser uniquement le décodeur RLE déclaré qui appelle `daRawFill` avec les couleurs déjà quantifiées, sans `px()` ni nouveau littéral de couleur. Ne jamais modifier une clé préservée pour « améliorer » le rendu global.
-
-## IV.7 : Références visuelles et statuts des assets
-
-Date : 27 décembre 2026
+Statuts documentés au 31 décembre 2026, à revérifier sur le HEAD et auprès de Ryan avant toute modification.
 
 ### Designs Drive validés
 
@@ -2389,7 +2124,7 @@ Date : 27 décembre 2026
 
 ### Propositions 16 bits et références de travail
 
-Leurs copies JPG locales ont été supprimées. Seuls les liens Drive et les planches de `assets/images/Jeu` sont conservés localement.
+Le périmètre nettoyé ne contient pas de copies JPG locales des propositions. Les liens Drive et les planches de `assets/images/Jeu` sont conservés localement.
 
 - Rôdeur : [ancienne proposition Drive](https://drive.google.com/file/d/1WxbSJ68yYrMUQ5v2VrSG7WSTd1KuqI9J/view?usp=drivesdk), dont le fond était trop clair. L’[ancienne planche R2](../assets/images/Jeu/apercu-rodeurs-proposition.png), la [planche native R3](../assets/images/Jeu/planche-rodeurs-r3.svg) et la [planche native R4](../assets/images/Jeu/planche-rodeurs-r4.svg) sont historiques. La [planche native R5](../assets/images/Jeu/planche-rodeurs-r5.svg), décodée depuis les frames du build, conserve la peau gris-brun R4 et décale les yeux d’un pixel natif en haut à gauche, avec les 45 variantes de Sang Noir préservées. Trois supports bruns `#493833` existants sont documentés comme avertissements. Le design global, le stage 3 très massif et le rendu navigateur restent en attente de validation. Le principe est arbitré : ancien villageois infecté, corps à corps, yeux rouges, Sang Noir strictement `#000000`, distinct du Porteur.
 - Mère des Cendres : [proposition Drive historique](https://drive.google.com/file/d/13QvC0dhz-jjlgZrfBwJQsPrTGjD3_16k/view?usp=drivesdk). Ryan a validé la [planche dérivée R6](../assets/images/References/mere-poses-ciblees-validees-20261227.svg) puis demandé son intégration. La [planche native R6](../assets/images/Jeu/mere-animation-native-r6.svg) contient cinq frames 64 × 80 extraites du RLE du build, avec bras intégrés et cadavre préservé. Les contacts des bords sources et le rendu navigateur restent à arbitrer.
@@ -2410,176 +2145,115 @@ Ces 33 frames validées ou préservées, les 72 couleurs initiales et les 85 cou
 ### Notes de production
 
 - Direction 16 bits sombre inspirée des contraintes techniques de Basilisk SNES, sans copie de sprites ou de décors.
-- Le [pipeline DA commun](DA-PIPELINE.md) et le [manifeste](da-manifest.json) sont obligatoires pour les assets actuels et futurs du jeu : source conservée, résolution native, palette fixe déclarée, Bayer 4×4, RLE ou `pixelTexture()`/`px()`, nearest-neighbor, planche et tests.
-- Les concepts et aperçus ne sont pas des sprites SNES optimisés de production. Leur rendu réel reste à valider dans un navigateur. La planche R5 est une preuve logicielle reproductible par `tests/r5/render_rodeur_r5.py`, pas une capture WebGL. La planche native R6 de la Mère est de même extraite du helper, pas une capture navigateur. Ses cinq PNG ont été inspectés séparément et la régénération est identique. Les aplats noirs du stage 3 sont très massifs et restent un choix provisoire.
+- Appliquer IV.1 et `da-manifest.json` à tout asset nouveau ou modifié. Une planche logicielle ou un concept ne prouve ni le contenu du build ni son rendu WebGL.
+- Les anciennes planches R3 à R6 sont des références techniques conservées. Leurs anciens scripts de régénération et rapports dans `tests/` ont été supprimés. Ne pas annoncer une régénération reproductible sans avoir recréé un outil autorisé.
 - Le villageois aveugle est un vieux villageois anonyme, blessé et aveuglé après une attaque. Son bandana est sombre, sale et vieux ; son sang humain est rouge car il n’est pas infecté. Témoin optionnel, sans mission ni clef.
 - Valmire se déroule de nuit, après une attaque d’habitants transformés en monstres. Conserver cadavres, incendies, maisons délabrées et Sang Noir strictement noir.
 - Le Porteur est un chevalier médiéval noir que le joueur incarne à la première personne. Sir Lucian est un chevalier blanc noble distinct. Le Rôdeur est un ennemi distinct, sans l’armure du Porteur.
-- Le nouveau prologue utilise trois tableaux digitisés en lecture automatique, sans chapitre, compteur ni boutons. Voir [l’aperçu local](../assets/images/Jeu/apercu-prologue-digitise.png) ; son rendu réel reste à valider.
+- Le prologue utilise trois tableaux digitisés en lecture automatique, sans chapitre, compteur ni boutons. Voir [l’aperçu local](../assets/images/Jeu/apercu-prologue-digitise.png) ; son rendu réel reste à valider.
+- Les liens Drive des quatre designs validés et de leurs dossiers parents sont conservés dans [sources-images.md](sources-images.md).
 
-## IV.8 : Commandes de test et limites d’exécution
+## IV.3 : Fabriquer un niveau sans improviser
 
-Les commandes ci-dessous sont des références à adapter à une copie candidate alignée sur le HEAD distant. Remplacer les chemins `/chemin/...` par une baseline exacte lorsque la commande en exige une. Ne jamais injecter de mutant dans la candidate. Les rapports générés et les copies jetables doivent rester hors des fichiers préservés selon le guide correspondant.
+1. Lire intégralement ce GDD et `AGENTS.md`. Identifier la mission, sa vertical slice, son statut et les fichiers réellement concernés. M3 à M6 sont seulement CANON OU CIBLE après le nettoyage.
+2. Extraire de la partie II le parcours critique, les zones optionnelles, les objectifs, les PNJ, les ennemis, le boss, la relique, la capacité récompensée, les formules et les dialogues exacts. Relever aussi les capacités et reliques acquises dans les missions précédentes.
+3. Si un de ces éléments est absent ou si la partie V laisse le point ouvert, s’arrêter et demander un arbitrage précis à Ryan. Ne pas combler le silence par une convention personnelle.
+4. Inspecter les systèmes M1/M2 et les valeurs réellement implémentées : mouvement, dash, sauts, collisions, interactions, combat, caméra, HUD, audio, checkpoints et relais de sauvegarde. Réutiliser les systèmes existants lorsque le canon ne demande pas un nouveau mécanisme.
+5. Définir la plus petite vertical slice cohérente avant d’écrire du code. Faire valider tout choix qui n’est pas déjà CANON OU VALIDÉ PAR RYAN. Ne pas restaurer les greybox M3/M4 depuis l’historique Git.
+6. Construire le niveau à la première personne. Rendre le chemin critique lisible, conserver les espaces sûrs prévus et vérifier les distances avec les capacités réelles. Les interactions E exigent proximité et regard. Ne pas ajouter de visée d’arme, d’icône ou de porte flottante.
+7. Ne pas ajouter de kill obligatoire, de lecture répétitive, d’attente artificielle, de FPS, d’arme à feu, de voix ou de mécanisme de craft pour remplir la durée. Ne pas placer de pixel noir dans un raster marchable. Les checkpoints, rencontres et valeurs d’équilibrage non spécifiés restent à arbitrer.
+8. Appliquer IV.1 et IV.2 pour chaque asset, IV.4 pour chaque son et II.18 pour chaque dialogue. Ne réécrire aucun texte à la place de Ryan.
+9. Mettre à jour dans le même chantier les statuts d’implémentation, les points ouverts et les contrats de sauvegarde ou de transition concernés. Régénérer `SHA256SUMS.txt` seulement si Ryan l’a explicitement autorisé pour ce chantier, appliquer IV.5, puis faire les validations navigateur, visuelles, audio, performance et humaines séparément.
 
-La consolidation documentaire ne prétend pas avoir exécuté toutes ces suites. Pour chaque chantier, exécuter seulement les tests pertinents, puis consigner les résultats sur le commit exact. Les anciens compteurs ne sont pas additifs et ne deviennent pas courants sans rejeu.
+## IV.4 : Fabriquer et intégrer les sons
 
-### Campagne unifiée M1 et M2, bloc 1
+1. Identifier l’événement, l’état musical, le déclencheur exact et la zone concernés dans ce GDD et dans le runtime. Si le déclencheur, le mix ou le style n’est pas spécifié, demander un arbitrage à Ryan.
+2. Réutiliser en priorité les cues procéduraux et les assets existants. Ne pas ajouter de voix, de narration, d’échantillon externe ou de dialogue parlé. Tous les textes restent sous-titrés.
+3. Pour une musique, conserver une synthèse instrumentale originale. Les boucles destinées à être synchronisées doivent partager tempo, durée et motif. Pour Valmire : 120 BPM, mesure 4/4, ré mineur avec mi bémol et do dièse, motif ré, mi bémol, fa, do dièse.
+4. Pour un effet, suivre la matière visiblement affichée et la position réelle de la source. Pas toutes les distances de 1,45 m avec deux variantes alternées. Vent coupé à l’intérieur, feu atténué par distance, impact d’épée seulement sur un coup confirmé, événements des Rôdeurs spatialisés.
+5. Ne pas ajouter de pas de béton sans sol béton visible. `black-puddle` est du Sang Noir, pas de l’eau. Les cris de villageois restent non verbaux et liés à l’unique entrée qui déclenche la fuite.
+6. Conserver le démarrage après geste utilisateur, la coupure dans les options et le repli procédural si un asset manque, si sa taille ou son SHA-256 est invalide, ou si son décodage échoue.
+7. Régénérer avec les scripts et commandes des guides `LISEZ_MOI.txt` des packs. Utiliser un répertoire temporaire hors du dépôt pour comparer les sorties. Ne jamais écraser les assets versionnés sans arbitrage. Le générateur musical utilise la graine `24051996`, celui des SFX la graine `24122026`.
+8. Après toute régénération autorisée, contrôler format PCM, canaux, fréquence, durée, taille, SHA-256, silence, saturation et raccords de boucle selon le pack. Mettre à jour les JSON techniques concernés et ce GDD. Ne modifier `SHA256SUMS.txt` que si Ryan l’a explicitement autorisé pour ce chantier.
+9. Écouter séparément sur PC et appareil tactile. Les calculs et Web Audio simulé ne valident ni le mix, ni la spatialisation perçue, ni les fondus, ni le ducking.
 
-```bash
-node tests/mission-2-full-20261229/test_logic.js
-node tests/mission-2-full-20261229/countertests.js
-node tests/mission-2-campaign-20261229/test_campaign.js
-node tests/mission-2-unified-20261229/test_handoff_envelope.js
-node tests/mission-2-unified-20261229/countertests_handoff.js
-node tests/mission-2-unified-20261229/test_mission1_restoration.js
-node tests/mission-2-unified-20261229/test_menu_integration.js
-node tests/mission-2-unified-20261229/countertests_menu.js
-node tests/mission-2-unified-20261229/countertests_legacy_scripts.js
-GALLIA_FEEDBACK_BASELINE="/chemin/vers/HEAD" node tests/mission-2-unified-20261229/countertests_entrypoint_20261230.js
-node tests/mission-2-unified-20261229/test_m1_feedback_20261230.js
-node tests/mission-2-unified-20261229/countertests_m1_feedback_20261230.js
-node tests/mission-2-unified-20261229/test_visual_feedback_20261230.js
-node tests/mission-2-unified-20261229/countertests_visual_feedback_20261230.js
-node tests/mission-2-unified-20261229/test_da_manifest.js
-node tests/mission-2-full-20261229/run_syntax.js
-node tests/mission-2-20261229/run_syntax.js
-node tests/mission-2-full-20261229/verify_sha256sums.js
-```
+État d’intégration à ne pas sur-vendre : M1 charge les SFX Base64 via `mission-1-30min/js/audio-system.js`. Les cinq WAV musicaux sont des sources de travail conservées ; ne pas les déclarer chargés par le runtime Three.js sans avoir trouvé leur chargement effectif. M2 utilise un audio procédural PROVISOIRE dans `mission-2-audio.js`.
 
-### Campagne unifiée M1 et M2, bloc 2
+## IV.5 : Vérifications disponibles après le nettoyage
 
-```bash
-node tests/mission-2-unified-20261229/test_color_scope.js --before "/chemin/vers/HEAD" --after "$PWD"
-node tests/mission-2-20261229/preservation.js --before "/chemin/vers/HEAD" --after "$PWD"
-GALLIA_FEEDBACK_BASELINE="/chemin/vers/HEAD" GALLIA_FEEDBACK_ALLOWLIST="$PWD/tests/mission-2-unified-20261229/candidate-paths.txt" node tests/mission-2-unified-20261229/countertests_feedback_scope_20261230.js
-node tests/mission-2-full-20261229/verify_sha256sums.js
-```
+Le dossier `tests/` et les anciens rapports sont supprimés. Ne pas exécuter les anciennes commandes recopiées dans l’historique Git. Les contrôles suivants portent sur les fichiers réels conservés.
 
-### Monde et simulation M2, bloc 1
+Depuis la racine du dépôt, vérifier la syntaxe de tous les JavaScript M1/M2 :
 
 ```bash
-node tests/mission-2-full-20261229/test_logic.js
-node tests/mission-2-full-20261229/countertests.js
-node tests/mission-2-full-20261229/run_syntax.js
-node tests/mission-2-full-20261229/verify_sha256sums.js
+find mission-1-30min mission-2-40min -type f -name '*.js' -print0 | sort -z | xargs -0 -n1 node --check
 ```
 
-### Village, témoin et chemin M1, bloc 1
+Vérifier les empreintes après régénération du manifeste explicitement autorisée par Ryan :
 
 ```bash
-python3 tests/r5/run_syntax.py --candidate "$PWD" --report tests/village-moulin-20261228/reports/syntax.json
-node tests/village-moulin-20261228/test_village_moulin.js
-python3 tests/village-moulin-20261228/countertests.py
-LEFLEAU_SOUND_REPORT="$PWD/tests/village-moulin-20261228/reports/sound-design.json" node tests/sound-design-20261228/test_sound_design.js
-node tests/pnj-fuyard-20261227/test_door_entry.js "$PWD" "$PWD/tests/village-moulin-20261228/reports/door-entry.json"
-python3 tests/village-moulin-20261228/preservation.py --before /chemin/vers/la/baseline-5681bbc --after "$PWD" --report tests/village-moulin-20261228/reports/preservation.json
+sha256sum -c SHA256SUMS.txt
 ```
 
-### Animation R6 de la Mère, bloc 1
+Régénérer `SHA256SUMS.txt` seulement si Ryan a explicitement autorisé cette mise à jour pour le chantier, puis rejouer le contrôle :
 
 ```bash
-python3 tests/r5/run_syntax.py \
-  --candidate . \
-  --report tests/mere-animation-20261227/reports/syntax.json
-
-node tests/mere-animation-20261227/test_mere_animation.js \
-  . tests/mere-animation-20261227/reports/animation-tests.json /chemin/vers/baseline
-
-python3 tests/mere-animation-20261227/test_assets_and_render.py \
-  --candidate . --baseline /chemin/vers/baseline \
-  --source-board /chemin/vers/mere-poses-ciblees-assemblee.png \
-  --report tests/mere-animation-20261227/reports/assets-and-render.json \
-  --proof-dir /tmp/mere-r6-proof
-
-# Régénération séparée des SVG et PNG de preuve, sans lanceur de tests :
-python3 tests/mere-animation-20261227/test_assets_and_render.py \
-  --candidate . --render-only \
-  --source-board /chemin/vers/mere-poses-ciblees-assemblee.png \
-  --proof-dir /tmp/mere-r6-proof
-
-node tests/r5/test_runtime.js \
-  . tests/mere-animation-20261227/reports/runtime-r5.json
-
-node tests/boss-carcasse-20261227/test_dead_rotation.js \
-  . tests/mere-animation-20261227/reports/dead-rotation.json
-
-node tests/r5/test_hit_feedback.js \
-  . tests/mere-animation-20261227/reports/feedback-tests.json
-
-python3 tests/mere-animation-20261227/run_countertests.py \
-  --candidate . --baseline /chemin/vers/baseline \
-  --report tests/mere-animation-20261227/reports/countertests.json
+find . -type f ! -path './.git/*' ! -name 'SHA256SUMS.txt' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt
+sha256sum -c SHA256SUMS.txt
 ```
 
-### Cadavre de la Mère, bloc 1
+Contrôler les références locales du HTML et des Markdown avec ce script, à adapter si des fichiers sont ajoutés :
 
 ```bash
-node tests/boss-carcasse-20261227/test_dead_rotation.js . tests/boss-carcasse-20261227/reports/dead-rotation.json
-python3 tests/boss-carcasse-20261227/run_countertests.py --candidate . --baseline /chemin/baseline-77258e6 --work /chemin/jetable-carcasse --report tests/boss-carcasse-20261227/reports/countertests.json
-python3 tests/r5/run_syntax.py --candidate . --report tests/boss-carcasse-20261227/reports/syntax.json
-node tests/r5/test_runtime.js . tests/boss-carcasse-20261227/reports/runtime-tests.json
-node tests/r5/test_hit_feedback.js . tests/boss-carcasse-20261227/reports/feedback-tests.json
+python3 - <<'PY'
+from pathlib import Path
+from html.parser import HTMLParser
+from urllib.parse import unquote
+import re
+
+root = Path.cwd()
+missing = []
+
+class Links(HTMLParser):
+    def handle_starttag(self, tag, attrs):
+        for key, value in attrs:
+            if key in ('src', 'href') and value:
+                check(root / 'LeFleauDuSangNoir.html', value)
+
+def check(source, target):
+    if target.startswith(('http://', 'https://', 'data:', 'mailto:', '#', 'gen-image:')):
+        return
+    path = unquote(target.split('#', 1)[0].split('?', 1)[0])
+    if path and not (source.parent / path).resolve().exists():
+        missing.append(f'{source.relative_to(root)} -> {target}')
+
+Links().feed((root / 'LeFleauDuSangNoir.html').read_text(encoding='utf-8'))
+for source in [root / 'README.md', root / 'AGENTS.md', *root.glob('docs/*.md'), *root.glob('mission-*/*.md')]:
+    text = source.read_text(encoding='utf-8')
+    for target in re.findall(r'!?\[[^]]*\]\(([^)]+)\)', text):
+        check(source, target.strip().split(' ', 1)[0].strip('<>'))
+if missing:
+    raise SystemExit('Références locales manquantes :\n' + '\n'.join(missing))
+print('Références locales HTML et Markdown : OK')
+PY
 ```
 
-### Cadavre de la Mère, bloc 2
+Rechercher ensuite toute référence aux chemins supprimés dans le code exécutable, le HTML et les guides. Les commentaires et champs de métadonnées explicitement étiquetés HISTORIQUES dans III.1 ou dans le manifeste DA ne sont pas des dépendances. Toute référence exécutable du runtime ou tout lien courant vers un fichier absent est un échec.
 
-```bash
-python3 tests/boss-carcasse-20261227/test_preservation.py --baseline /chemin/baseline-77258e6 --candidate . --report /chemin/hors-candidate/preservation-tests.json
-```
+Ces contrôles ne remplacent ni un vrai navigateur avec WebGL, ni l’inspection visuelle, ni les parcours fonctionnels, ni les mesures de performance, ni une écoute réelle. Consigner séparément chaque validation non exécutée.
 
-### Quatrième fuyard, bloc 1
+## IV.6 : Audit obligatoire de fin de travail
 
-```bash
-node tests/pnj-fuyard-20261227/test_door_entry.js . tests/pnj-fuyard-20261227/reports/door-entry.json
-python3 tests/pnj-fuyard-20261227/run_countertests.py --baseline /chemin/baseline-parent --candidate . --work /chemin/jetable-pnj --report tests/pnj-fuyard-20261227/reports/countertests.json
-python3 tests/r5/run_syntax.py --candidate . --report tests/pnj-fuyard-20261227/reports/syntax.json
-node tests/r3/test_runtime.js . tests/r3/reports/runtime-tests.json
-node tests/r4/test_runtime.js . tests/r4/reports/runtime-tests.json
-node tests/r5/test_runtime.js . tests/r5/reports/runtime-tests.json
-node tests/r5/test_hit_feedback.js . tests/pnj-fuyard-20261227/reports/feedback-tests.json /chemin/baseline-parent
-node tests/boss-carcasse-20261227/test_dead_rotation.js . tests/pnj-fuyard-20261227/reports/dead-rotation.json
-python3 tests/pnj-fuyard-20261227/test_preservation.py --baseline /chemin/baseline-parent --candidate . --report /chemin/hors-candidate/preservation-tests.json
-```
-
-### Retour M1 du 31 décembre 2026
-
-```bash
-node tests/mission-1-feedback-20261231/test_css_ground_20261231.js
-node tests/mission-1-feedback-20261231/countertests_css_ground_20261231.js
-node tests/mission-1-feedback-20261231/test_mill_door_20261231.js
-node tests/mission-1-feedback-20261231/countertests_mill_door_20261231.js
-node tests/mission-1-feedback-20261231/test_mill_path_ground_20261231.js
-node tests/mission-1-feedback-20261231/countertests_mill_path_ground_20261231.js
-```
-
-### Greybox M3 et M4
-
-```bash
-node mission-3-45min/tests/slice3-tests.js
-node mission-3-45min/tests/slice3-counter-tests.js
-node mission-3-45min/tests/slice3-traversal-tests.js
-node mission-3-45min/tests/slice3-audio-tests.js
-node mission-3-45min/tests/slice3-runtime-smoke.js
-```
-
-Exécuter aussi `node --check` sur les 15 JavaScript de la candidate, tests inclus, selon le périmètre documenté dans la partie III.
-
-### Limites communes
-
-Ces suites utilisent Node, Python, des DOM, canvas, renderer, Pointer Events et Web Audio simulés ou des rendus logiciels selon les cas. Elles ne prouvent ni vrai navigateur, ni WebGL interactif, ni GPU, ni appareil physique, ni console réelle, ni chargement, FPS, frame time ou mémoire, ni écoute réelle, ni playtest humain. Les déclarations DA bloquées, les textes M2 absents et les points ouverts de la partie V restent à arbitrer.
-
-## IV.9 : Audit obligatoire de fin de travail
-
-Recharger le skill `amelioration-lefleau` à la fin de chaque travail sur le jeu et appliquer les 19 contrôles ci-dessous à la version exacte modifiée et publiée. Cette liste est recopiée ici pour que le GDD reste autonome. Ne pas la modifier silencieusement. Toute évolution doit être proposée à Ryan puis acceptée explicitement.
+Appliquer les 19 contrôles ci-dessous à la version exacte modifiée et publiée à la fin de chaque travail sur le jeu. Dans Vibe, recharger aussi le skill `amelioration-lefleau`. Cette liste est recopiée ici pour que le GDD reste autonome sans dépendre de ce skill. Ne pas la modifier silencieusement. Toute évolution doit être proposée à Ryan puis acceptée explicitement.
 
 Statuts autorisés : PASS, ÉCHEC, BLOQUÉ et NON APPLICABLE justifié. Joindre une preuve à chaque PASS. Corriger les échecs techniques reproductibles et effectuer les contre-tests. Ne jamais transformer un outil manquant en demande de playtest humain.
 
 1. Conformité à la demande. Vérifier chaque point demandé et chaque capture fournie, sans fonctionnalité, couleur, décor ou canon non arbitré.
 2. Périmètre du diff. Relire chaque fichier modifié. Vérifier l’absence de changement étranger, de modification de l’ancien Desktop et de régression dans les fichiers préservés.
-3. Tests sur la version exacte. Exécuter la syntaxe et les tests pertinents sur les fichiers réellement modifiés. Conserver commandes et rapports. Distinguer tests exécutés, réussis, échoués et ignorés.
+3. Tests sur la version exacte. Exécuter la syntaxe et les vérifications pertinentes de IV.5 sur les fichiers réellement modifiés. Conserver commandes et rapports. Distinguer tests exécutés, réussis, échoués et ignorés.
 4. Compteurs sans ambiguïté. Ne pas additionner des méta-contrôles aux tests sous-jacents. Expliquer ce que chaque compteur mesure réellement.
 5. Invariants du projet. Vérifier les 33 frames, les palettes et assets gelés, le Sang Noir `#000000`, l’ordre des 12 scripts, le correctif de souris, les PNJ et dialogues, les cinq Rôdeurs principaux de 45 PV, les deux invocations, le boss de 450 PV et l’absence de kill obligatoire, de FPS, d’arme à feu et de voix. Pour un chantier documentaire, une preuve de non-modification par diff peut suffire, sans la présenter comme un rejeu.
-6. Pipeline DA et documentation. Comparer couleurs, littéraux, assets et empreintes avant/après. Vérifier le manifeste DA, `DA-PIPELINE.md` ou son contenu intégré ici, `SHA256SUMS.txt` et les documents concernés. Toute nouvelle couleur ou tout nouvel asset non arbitré constitue un échec.
+6. Pipeline DA et documentation. Comparer couleurs, littéraux, assets et empreintes avant/après. Vérifier le manifeste DA, la chaîne de IV.1, `SHA256SUMS.txt` et les documents concernés. Traiter les anciens chemins de vérification du manifeste comme HISTORIQUES depuis la suppression de `tests/`. Toute nouvelle couleur ou tout nouvel asset non arbitré constitue un échec.
 7. Vrai navigateur automatisé. Tester l’artefact exact dans un vrai navigateur avec WebGL. Relever erreurs console, avertissements et requêtes en échec. Conserver les captures. Une simulation DOM, Canvas, WebGL ou Web Audio ne satisfait pas ce point.
 8. Inspection visuelle réelle. Comparer des captures navigateur avant/après depuis des points de vue comparables. Inspecter couleurs, textures, éclairage, objets flottants, intersections, lisibilité du HUD et style 16 bits.
 9. Cohérence visuelle globale. Ouvrir et regarder les captures comme un ensemble. Comparer objets, mobilier, personnages, décors, effets, HUD et transitions aux références validées. Vérifier unité 16 bits, taille des pixels, densité, palettes, proportions, perspectives, luminosité, ombres, contrastes et lisibilité, y compris entre intérieurs et extérieurs.
@@ -2622,9 +2296,7 @@ Utiliser exactement les rubriques Constat, Cause probable, Action, Validation et
 - Choix provisoires M2 : gravité, plateformes, placements, boucle du Chœur Écorché, checkpoints, assets, audio, équilibrage et durée.
 - Déclarations DA `mission-2-actors` et `mission-2-choeur-ecorche`, bloquées pendant l’arbitrage explicite de Ryan sur les rouges déjà présents dans la baseline.
 - Textes intégraux absents de la page du couronnement et de la lettre de la galerie est. Ne pas les inventer.
-- Reprise manuelle en cours de boss dans les greybox M3 et M4 : le boss est recréé éveillé à pleine vie tout en conservant les PV du joueur. Le format v2 n’a pas été redesigné silencieusement.
-- M3 : texte provisoire de la mémoire des catacombes, vision sous forme de pages de dialogue, placement réel des Veines sur les murs et plafonds, sous-titre incomplet de la fiole temporaire et statistiques de la Sentinelle du tutoriel.
-- M4 : nécessité éventuelle de Rovan pour ouvrir l’abattoir, statistiques de la Sentinelle dite d’élite, interprétation narrative du Colosse optionnel, placement des Veines, texte provisoire de sa page et avertissement sonore avancé des zones de feu.
+- Production de M3 à M6 : leur canon est conservé, mais aucun runtime n’est conservé. Avant toute implémentation, faire arbitrer le périmètre et chaque information absente ou ouverte. Les choix des anciennes greybox M3/M4 sont HISTORIQUES et ne doivent pas être réappliqués automatiquement.
 - Durées réelles, sensation de combat, lisibilité, collisions perçues, confort tactile, accessibilité, performances et équilibrage de toutes les missions.
 - Rendu WebGL, transitions, éclairages, brouillard, lisibilité des sols sous lanterne et cohérence visuelle dans un vrai navigateur.
 - Écoute réelle, équilibre des pas, transitions musicales, fondus, ducking, spatialisation et mix final.
@@ -2632,15 +2304,17 @@ Utiliser exactement les rubriques Constat, Cause probable, Action, Validation et
 
 ## 5.2 Dettes techniques et preuves à revérifier
 
-- `tests/test-mere-assets.js:172:66` est documenté comme lisant un ancien schéma `mission1Candidate.newAssets.find(...)` alors que le manifeste courant utilise `embeddedManifestSync.newEmbeddedAssets`. L’erreur historique est un `TypeError` après 34 contrôles réussis. Cela confirme un défaut d’outillage documenté, pas un défaut du jeu. Revérifier l’existence et le contenu du harnais sur le HEAD avant toute correction.
-- Des divergences de `SHA256SUMS.txt` ont été constatées lors de l’audit du GDD initial : deux documents modifiés avaient des empreintes différentes et le nouveau GDD n’était pas listé. Ne pas déclarer le manifeste vert sans rejeu complet sur le HEAD exact. Ne pas le resynchroniser silencieusement dans un chantier qui ne l’autorise pas.
+- `SHA256SUMS.txt` a été régénéré dans le chantier de nettoyage autorisé par Ryan. Rejouer `sha256sum -c SHA256SUMS.txt` sur le HEAD exact après chaque modification et ne jamais déclarer le manifeste vert sans résultat réel.
 - Les déploiements Pages documentés sont souvent partiels. Un run Actions réussi, une réponse HTTP 200 ou un blob GitHub ne prouve pas que tous les fichiers servis correspondent au commit. Comparer les contenus, y compris la fin des longs documents.
-- Les anciens compteurs de tests mesurent des périmètres et des commits différents. Ils ne sont ni additifs ni automatiquement courants. Rejouer les suites pertinentes sur la candidate exacte et conserver les rapports.
+- Les anciens compteurs, harnais et rapports ont été supprimés avec `tests/`. Ils ne sont plus des preuves courantes ni des outils disponibles. Seules de nouvelles exécutions documentées sur le HEAD exact peuvent être revendiquées.
+- Les champs historiques de `docs/da-manifest.json` qui citent des tests ou documents supprimés doivent être lus comme des métadonnées d’archive. Ne pas les transformer en commandes et ne pas modifier les empreintes d’assets sans arbitrage.
 - Les murmurs « Il est venu avant la cloche. » et « Alors il était déjà ici. », ainsi que la réflexion finale, sont des textes à préserver. Leur présence et leur raccord effectifs dans le runtime doivent être revérifiés avant toute modification de la transition M1 vers M2. Ne pas les déclarer implémentés sur la seule foi d’un document.
 
 ## 5.3 HISTORIQUE à ne pas réappliquer sans nouvel arbitrage
 
 - Ancienne copie Desktop, anciens textes Drive, anciens canvas comme source de canon et ancien prototype `mission-4-cite-noire`.
+- Greybox `LeFleauDuSangNoir-Mission3.html`, `LeFleauDuSangNoir-Mission4.html`, `mission-3-45min/`, `mission-4-50min/` et leurs sauvegardes slice 3 v2.
+- Anciennes suites `tests/`, rapports, compteurs et commandes de régénération des planches qui dépendaient de ces fichiers.
 - Ancien alias `LeFleauDuSangNoir-Mission1-30min.html` et ancienne page autonome présentée comme campagne courante.
 - Clef de cire à trouver dans Valmire, ramassage d’une clef dans la chapelle et condition `waxKey` pour entrer dans M2.
 - `exit`, `#exit-path`, `exit-finish`, retour au menu après le rite et téléportation directe au puits.
@@ -2657,27 +2331,25 @@ Utiliser exactement les rubriques Constat, Cause probable, Action, Validation et
 
 1. Toute nouvelle décision de Ryan est intégrée dans la table d’arbitrages, la mission concernée et les points ouverts, dans le même chantier.
 2. Une valeur implémentée ne devient pas canon parce qu’elle existe dans le code. Lui donner explicitement le statut VALIDÉ PAR RYAN après arbitrage.
-3. Une correction technique ne réécrit pas le design pour masquer un bug. Documenter la cause, la correction et le contre-test.
+3. Une correction technique ne réécrit pas le design pour masquer un bug. Documenter la cause, la correction et la contre-vérification.
 4. Une validation de planche ne valide pas automatiquement son rendu en jeu. Une simulation ne valide pas un navigateur. Un calcul audio ne valide pas une écoute.
-5. Les archives restent conservées pour la traçabilité. Ne pas les utiliser comme source concurrente et ne pas les supprimer dans un chantier de consolidation.
-6. Avant chaque tâche, relire le GDD distant et inspecter le HEAD, le code et les assets concernés. Ne pas se fier à une photographie d’état ancienne.
+5. Ne pas recréer les documents redondants, rapports ou greybox supprimés lors du nettoyage. Tout guide technique nouveau doit être nécessaire, courant, sans archive concurrente et relié à ce GDD.
+6. Toute information absente ou tout point ouvert impose un arbitrage de Ryan. Ne jamais improviser pour rendre une tâche apparemment complète.
+7. Avant chaque tâche, relire le GDD distant et inspecter le HEAD, le code et les assets concernés. Ne pas se fier à une photographie d’état ancienne.
 
 ## 5.5 Critère de fin
 
 Appliquer la définition de « mission terminée » et la définition de « jeu terminé » de la partie II.21. En complément, aucun échec technique reproductible connu ne doit rester sans correction ou sans explication explicite, les assets doivent être déclarés avec leur statut réel, les textes doivent porter leur statut exact et les validations navigateur, visuelles, audio, performance et playtest doivent être documentées séparément.
 
-## 5.6 Traçabilité des sources consolidées
+## 5.6 Sources et guides techniques courants
 
-Ces liens sont des archives facultatives. Leur lecture n’est pas requise pour travailler depuis ce GDD.
+Ces fichiers sont nécessaires à l’implémentation ou à la régénération. Ils ne définissent pas de canon parallèle.
 
-- [Ancienne bible canonique](bible-canonique.md)
-- [Ancien audit de synchronisation](audit-synchronisation.md)
-- [Ancien pipeline DA](DA-PIPELINE.md)
-- [Ancien index de projet](projet-gallia.md)
-- [Ancien guide M1](../mission-1-30min/README.md)
-- [Ancien guide M2](../mission-2-40min/README.md)
-- [Ancien guide M3](../mission-3-45min/README.md)
-- [Ancien guide M4](../mission-4-50min/README.md)
-- [Ancien guide de campagne unifiée](../tests/mission-2-unified-20261229/README.md)
 - [Manifeste DA technique](da-manifest.json)
+- [Provenance des images](sources-images.md)
+- [Sources DA](../docs/da-sources/)
+- [Guide M1](../mission-1-30min/README.md)
+- [Guide M2](../mission-2-40min/README.md)
+- [Guide musical](../assets/audio/Gallia_Valmire_Music/LISEZ_MOI.txt)
+- [Guide SFX](../assets/audio/Gallia_Valmire_SFX/LISEZ_MOI.txt)
 - [Point d’entrée du jeu](../LeFleauDuSangNoir.html)
