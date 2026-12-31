@@ -267,7 +267,7 @@
         "path": "mission-1-30min/js/mission-1-content.js",
         "status": "PASS",
         "exitCode": 0,
-        "sha256": "9e46d3be39b1ddc2a9be7266eef6c7a099168902754751cabc84873af2aa1357",
+        "sha256": "ebd9a09d884c154cc6ba3ae2b30269199e46a231154ec48c9cae3688d658e990",
         "stderr": "",
         "error": null
       },
@@ -275,7 +275,7 @@
         "path": "mission-1-30min/js/mission-1-system.js",
         "status": "PASS",
         "exitCode": 0,
-        "sha256": "f84efe9d22161a16ba70836de36cdf88b1f3da95401da17e98c2aa09f7501063",
+        "sha256": "3d0eb75206e9de074a2167e4934c947146590ddc7efbbb182bfbb192cfef6fb6",
         "stderr": "",
         "error": null
       },

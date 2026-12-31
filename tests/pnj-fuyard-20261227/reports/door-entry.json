@@ -1,7 +1,7 @@
 {
   "status": "PASS_SOFTWARE_ONLY",
   "source": "mission-1-30min/js/arrival-system.js",
-  "arrivalSha256": "c09e197bebe17b64c50baee9cb9829fc0ab7146ba72322f54d31bb8e8c5174fb",
+  "arrivalSha256": "eb17fb8c35872e1dd9be16ead92fbd1daa23158522b7bf9071f1ac410a9b7a44",
   "checksPassed": 28,
   "checksTotal": 28,
   "error": null,

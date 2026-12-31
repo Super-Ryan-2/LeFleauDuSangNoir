@@ -9,7 +9,7 @@ const { spawnSync } = require('child_process');
 const ROOT = path.resolve(__dirname, '../..');
 const TEST = path.join(__dirname, 'test_mill_path_ground_20261231.js');
 const SYSTEM_RELATIVE = 'mission-1-30min/js/mission-1-system.js';
-const BASELINE = process.env.LEFLEAU_BASELINE_ROOT || '/home/user/tool-results/m1-feedback-20261230/entrypoint-final-transfer';
+const BASELINE = process.env.LEFLEAU_BASELINE_ROOT || '';
 const original = fs.readFileSync(path.join(ROOT, SYSTEM_RELATIVE), 'utf8');
 const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'lefleau-ground-countertests-'));
 const cases = [
@@ -28,6 +28,8 @@ function run(root) {
     maxBuffer: 16 * 1024 * 1024
   });
 }
+
+if (!BASELINE) throw new Error('LEFLEAU_BASELINE_ROOT doit désigner la copie de référence pour le contre-test baseline.');
 
 const checks = [];
 function check(name, condition, details = null) {

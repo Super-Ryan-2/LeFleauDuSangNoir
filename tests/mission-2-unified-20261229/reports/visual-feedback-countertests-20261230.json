@@ -2,7 +2,7 @@
   "schema": "visual-feedback-countertests-20261230-v1",
   "mode": "PASS_SOFTWARE_ONLY",
   "root": ".",
-  "generatedAt": "2026-12-30T20:33:50.335Z",
+  "generatedAt": "2026-12-31T00:23:25.899Z",
   "ok": true,
   "tests": [
     {
@@ -11,7 +11,7 @@
       "expectedStatus": 0,
       "actualStatus": 0,
       "detectedBy": "PASS_SOFTWARE_ONLY",
-      "checks": 629
+      "checks": 631
     },
     {
       "id": "black-ground",
@@ -27,14 +27,14 @@
       "expectedStatus": 1,
       "actualStatus": 1,
       "detectedBy": "décodeur RLE exclusif daRawFill, sans px",
-      "checks": 595
+      "checks": 597
     },
     {
       "id": "corrupt-drawing-rle",
       "ok": true,
       "expectedStatus": 1,
       "actualStatus": 1,
-      "detectedBy": "Initialisation du menu impossible: Error: RLE de chapelle invalide : mission1-chapel-drawing-v11\n    at <tmp>/mission-1-30min/js/standalone-helpers.js:1265:15\n    at pixelTexture (<tmp>/mission-1-30min/js/standalone-helpers.js:321:5)\n    at mission1ChapelDigitizedTexture (<tmp>/mission-1-30min/js/standalone-helpers.js:1257:10)\n    at mission1DrawingPixelTexture (<tmp>/mission-1-30min/js/standalone-helpers.js:1281:10)\n    at createProceduralObjectModel (<tmp>/mission-1-30min/js/standalone-app-prefix.js:863:75)\n    at createProceduralTargetModel (<tmp>/mission-1-30min/js/mission-1-system.js:846:18)\n    at createTargetModel (<tmp>/mission-1-30min/js/mission-1-system.js:905:18)\n    at <tmp>/mission-1-30min/js/mission-1-system.js:1171:21\n    at Array.forEach (<anonymous>)\n    at <tmp>/mission-1-30min/js/mission-1-system.js:1170:18; fatal=Impossible de démarrer le prototype WebGL : RLE de chapelle invalide : mission1-chapel-drawing-v11",
+      "detectedBy": "Initialisation du menu impossible: Error: RLE de chapelle invalide : mission1-chapel-drawing-v11\n    at <tmp>/mission-1-30min/js/standalone-helpers.js:1265:15\n    at pixelTexture (<tmp>/mission-1-30min/js/standalone-helpers.js:321:5)\n    at mission1ChapelDigitizedTexture (<tmp>/mission-1-30min/js/standalone-helpers.js:1257:10)\n    at mission1DrawingPixelTexture (<tmp>/mission-1-30min/js/standalone-helpers.js:1281:10)\n    at createProceduralObjectModel (<tmp>/mission-1-30min/js/standalone-app-prefix.js:863:75)\n    at createProceduralTargetModel (<tmp>/mission-1-30min/js/mission-1-system.js:848:18)\n    at createTargetModel (<tmp>/mission-1-30min/js/mission-1-system.js:907:18)\n    at <tmp>/mission-1-30min/js/mission-1-system.js:1180:21\n    at Array.forEach (<anonymous>)\n    at <tmp>/mission-1-30min/js/mission-1-system.js:1179:18; fatal=Impossible de démarrer le prototype WebGL : RLE de chapelle invalide : mission1-chapel-drawing-v11",
       "checks": 0
     },
     {
@@ -67,7 +67,7 @@
       "expectedStatus": 1,
       "actualStatus": 1,
       "detectedBy": "M2: blanc global restauré: {\"actual\":\"#d2d0d0\",\"expected\":\"#ffffff\"}",
-      "checks": 308
+      "checks": 310
     },
     {
       "id": "m2-floor-back-to-white",
@@ -75,7 +75,7 @@
       "expectedStatus": 1,
       "actualStatus": 1,
       "detectedBy": "M2 entrance-near: teint walkable: {\"actual\":\"ffffff\",\"expected\":\"d2d0d0\"}",
-      "checks": 308
+      "checks": 310
     }
   ],
   "passed": 9,

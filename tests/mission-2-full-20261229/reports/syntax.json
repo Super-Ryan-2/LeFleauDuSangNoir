@@ -3,8 +3,8 @@
   "mode": "SOFTWARE_ONLY",
   "status": "PASS",
   "syntax": {
-    "passed": 75,
-    "total": 75,
+    "passed": 81,
+    "total": 81,
     "results": [
       {
         "path": "mission-1-30min/js/arrival-system.js",
@@ -34,7 +34,7 @@
         "path": "mission-1-30min/js/mission-1-content.js",
         "status": "PASS",
         "exitCode": 0,
-        "sha256": "9e46d3be39b1ddc2a9be7266eef6c7a099168902754751cabc84873af2aa1357",
+        "sha256": "ebd9a09d884c154cc6ba3ae2b30269199e46a231154ec48c9cae3688d658e990",
         "stderr": "",
         "error": null
       },
@@ -42,7 +42,7 @@
         "path": "mission-1-30min/js/mission-1-system.js",
         "status": "PASS",
         "exitCode": 0,
-        "sha256": "f84efe9d22161a16ba70836de36cdf88b1f3da95401da17e98c2aa09f7501063",
+        "sha256": "3d0eb75206e9de074a2167e4934c947146590ddc7efbbb182bfbb192cfef6fb6",
         "stderr": "",
         "error": null
       },
@@ -303,6 +303,54 @@
         "error": null
       },
       {
+        "path": "tests/mission-1-feedback-20261231/countertests_css_ground_20261231.js",
+        "status": "PASS",
+        "exitCode": 0,
+        "sha256": "39c5768dfc92c2b7461f4650a065c3f0987e5824d9c4281fef274fff5f6f8770",
+        "stderr": "",
+        "error": null
+      },
+      {
+        "path": "tests/mission-1-feedback-20261231/countertests_mill_door_20261231.js",
+        "status": "PASS",
+        "exitCode": 0,
+        "sha256": "daf7435753c13a53f2bbda0d11b6d36d0a07e809458003e7adca7d88d52789cc",
+        "stderr": "",
+        "error": null
+      },
+      {
+        "path": "tests/mission-1-feedback-20261231/countertests_mill_path_ground_20261231.js",
+        "status": "PASS",
+        "exitCode": 0,
+        "sha256": "6fd328c779cdd3424cd3cac0b532dd26e94024a3ddb091b547e9d36c753a887e",
+        "stderr": "",
+        "error": null
+      },
+      {
+        "path": "tests/mission-1-feedback-20261231/test_css_ground_20261231.js",
+        "status": "PASS",
+        "exitCode": 0,
+        "sha256": "d68053093777cc88ce22e6739fc385e503fa11cd81313bd18b1d964637ac26b1",
+        "stderr": "",
+        "error": null
+      },
+      {
+        "path": "tests/mission-1-feedback-20261231/test_mill_door_20261231.js",
+        "status": "PASS",
+        "exitCode": 0,
+        "sha256": "54491fd073a88818fa7c54b4e1ddb2610e92511f288847cd7347f4763781a56d",
+        "stderr": "",
+        "error": null
+      },
+      {
+        "path": "tests/mission-1-feedback-20261231/test_mill_path_ground_20261231.js",
+        "status": "PASS",
+        "exitCode": 0,
+        "sha256": "a00255bef32dc846e214172a26b3084c4b185b57d3e3853ae843a3aa9ad47a60",
+        "stderr": "",
+        "error": null
+      },
+      {
         "path": "tests/mission-2-20261229/compare_nonreg.js",
         "status": "PASS",
         "exitCode": 0,
@@ -490,7 +538,7 @@
         "path": "tests/mission-2-unified-20261229/test_m1_feedback_20261230.js",
         "status": "PASS",
         "exitCode": 0,
-        "sha256": "2902328604fbf88908e791e4504a7bb280bafe2e3d1eb8a9bea8682c3cd7b7d5",
+        "sha256": "76cc537bbee7be74c9f1d80c9971b32ab25597e00ea265e609258107d9f1f8bf",
         "stderr": "",
         "error": null
       },
@@ -514,7 +562,7 @@
         "path": "tests/mission-2-unified-20261229/test_visual_feedback_20261230.js",
         "status": "PASS",
         "exitCode": 0,
-        "sha256": "229d52e5135f48663cc12215ce4f5a2aa6603ce2b7e7c95e40d27bddd524c6dd",
+        "sha256": "2ef9f2be5f35f9bdf602dc207a0549c603f11c99d2879e07cbef54bcf704b9a1",
         "stderr": "",
         "error": null
       },
@@ -594,7 +642,7 @@
         "path": "tests/sound-design-20261228/test_sound_design.js",
         "status": "PASS",
         "exitCode": 0,
-        "sha256": "3503914940976a6d445ffb5b81c858a9b00c4983d4192c2db32347ed61af8407",
+        "sha256": "083cfa80c75cf7c77608ac4ac9deb68d9aa84456ba0ba4c2a5d4a07014285e89",
         "stderr": "",
         "error": null
       },
