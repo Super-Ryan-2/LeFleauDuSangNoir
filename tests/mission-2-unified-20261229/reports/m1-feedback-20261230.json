@@ -5,7 +5,7 @@
   "tests": 7,
   "passed": 7,
   "failed": 0,
-  "checks": 151,
+  "checks": 157,
   "results": [
     {
       "name": "Mesures du retour à pied",
@@ -145,7 +145,7 @@
     {
       "name": "Le retour après le Cœur refait le chemin par le moulin et le village",
       "ok": true,
-      "checks": 43
+      "checks": 49
     },
     {
       "name": "Les retours avant le Cœur restent ouverts sans ouvrir le raccourci de l’arène",

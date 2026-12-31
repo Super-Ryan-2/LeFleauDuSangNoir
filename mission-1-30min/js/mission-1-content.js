@@ -130,12 +130,12 @@ const MISSION1_ZONE_DEFINITIONS = Object.freeze({
       m1Target("well", "EXAMINER LE PUITS", 2.8, -22.0, "well", {
         action: "well", required: true, radius: 2.0, y: 0.85, presentation: "existingR2"
       }),
-      m1Target("mill-door", "REJOINDRE LE CHEMIN DU MOULIN", MILL_FACADE_POINT.x, MILL_FACADE_POINT.z, "door", {
+      m1Target("mill-door", "REJOINDRE LE CHEMIN DU MOULIN", 2.5, -27, "door", {
         action: "transition", to: "millPath", required: true, hideIcon: true,
         presentation: "existingFacade", radius: 2.6,
-        data: { automatic: true, aimY: 1.95 },
+        data: { automatic: true, interactionRadius: 0.8, aimY: 1.0 },
         spawn: { x: 40, z: 100, yaw: 0 },
-        lockedMessage: "Approche de la façade du moulin : le chemin commence automatiquement."
+        lockedMessage: "Le chemin du moulin commence automatiquement sur cette route."
       }),
     ]),
     enemies: Object.freeze([])

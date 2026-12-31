@@ -1,0 +1,97 @@
+{
+  "schema": "mission-1-mill-door-countertests-20261231-v1",
+  "mode": "PASS_SOFTWARE_ONLY",
+  "realBrowser": false,
+  "realWebGL": false,
+  "gpuCapture": false,
+  "humanPlaytest": false,
+  "passed": 9,
+  "failed": 0,
+  "total": 9,
+  "mutationsDetected": 7,
+  "checks": [
+    {
+      "name": "témoin candidate PASS",
+      "status": "PASS",
+      "details": {
+        "status": 0,
+        "stdout": "{\"passed\":25,\"failed\":0,\"total\":25,\"mode\":\"PASS_SOFTWARE_ONLY\",\"report\":null}\n",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "baseline avec déclencheur sur façade détectée",
+      "status": "PASS",
+      "details": {
+        "status": 1,
+        "output": "{\"passed\":16,\"failed\":9,\"total\":25,\"mode\":\"FAIL_SOFTWARE_ONLY\",\"report\":null}\n\n{\"name\":\"déclencheur sur le chemin à (2.5,-27)\",\"status\":\"FAIL\",\"details\":{\"x\":6.2,\"z\":-30.012}}\n{\"name\":\"repère ramené à hauteur du chemin\",\"status\":\"FAIL\",\"details\":{\"automatic\":true,\"aimY\":1.95}}\n{\"name\":\"rayon réel limité à 0.8 m pour préserver le retour\",\"status\":\"FAIL\",\"details\":{\"x\":6.2,\"z\":-30.012,\"yaw\":0,\"accessX\":6.2,\"accessZ\":-30.012,\"aimY\":1.95,\"radius\":1.3,\"automatic\":true,\"automaticHalfWidth\":0}}\n{\"name\":\"spawn de retour hors du rayon du déclencheur\",\"status\":\"FAIL\",\"details\":{\"returnDistance\":4.0120000000000005,\"radius\":1.3}}\n{\"name\":\"ancienne façade hors du rayon du déclencheur\",\"status\":\"FAIL\",\"details\":{\"facadeDistance\":0,\"radius\":1.3,\"oldFacade\":{\"x\":6.2,\"z\":-30.012}}}\n{\"name\":\"ancienne façade sans transition\",\"status\":\"FAIL\",\"details\":{\"zone\":\"millPath\",\"events\":[{\"type\":\"automaticTransition\",\"time\":0,\"id\":\"mill-door\",\"zone\":\"millPath\",\"x\":40,\"z\":100,\"yaw\":0}]}}\n{\"name\":\"point à 0.7 m avec transition\",\"status\":\"FAIL\",\"details\":{\"zone\":\"village\",\"events\":[]}}\n{\"name\":\"nouveau point du chemin avec transition\",\"status\":\"FAIL\",\"details\":{\"zone\":\"village\",\"events\":[]}}\n{\"name\":\"arrivée effective à (40,100,yaw 0)\",\"status\":\"FAIL\",\"details\":{\"camera\":{\"x\":2.5,\"z\":-27},\"events\":[]}}\n"
+      }
+    },
+    {
+      "name": "mutation détectée: facade-restored",
+      "status": "PASS",
+      "details": {
+        "status": 1,
+        "expectedFailure": "déclencheur sur le chemin à (2.5,-27)",
+        "output": "{\"passed\":18,\"failed\":7,\"total\":25,\"mode\":\"FAIL_SOFTWARE_ONLY\",\"report\":null}\n\n{\"name\":\"déclencheur sur le chemin à (2.5,-27)\",\"status\":\"FAIL\",\"details\":{\"x\":6.2,\"z\":-30.012}}\n{\"name\":\"spawn de retour hors du rayon du déclencheur\",\"status\":\"FAIL\",\"details\":{\"returnDistance\":4.0120000000000005,\"radius\":0.8}}\n{\"name\":\"ancienne façade hors du rayon du déclencheur\",\"status\":\"FAIL\",\"details\":{\"facadeDistance\":0,\"radius\":0.8,\"oldFacade\":{\"x\":6.2,\"z\":-30.012}}}\n{\"name\":\"ancienne façade sans transition\",\"status\":\"FAIL\",\"details\":{\"zone\":\"millPath\",\"events\":[{\"type\":\"automaticTransition\",\"time\":0,\"id\":\"mill-door\",\"zone\":\"millPath\",\"x\":40,\"z\":100,\"yaw\":0}]}}\n{\"name\":\"point à 0.7 m avec transition\",\"status\":\"FAIL\",\"details\":{\"zone\":\"village\",\"events\":[]}}\n{\"name\":\"nouveau point du chemin avec transition\",\"status\":\"FAIL\",\"details\":{\"zone\":\"village\",\"events\":[]}}\n{\"name\":\"arrivée effective à (40,100,yaw 0)\",\"status\":\"FAIL\",\"details\":{\"camera\":{\"x\":2.5,\"z\":-27},\"events\":[]}}\n"
+      }
+    },
+    {
+      "name": "mutation détectée: destination-direct-mill",
+      "status": "PASS",
+      "details": {
+        "status": 1,
+        "expectedFailure": "destination millPath préservée",
+        "output": "{\"passed\":21,\"failed\":4,\"total\":25,\"mode\":\"FAIL_SOFTWARE_ONLY\",\"report\":null}\n\n{\"name\":\"destination millPath préservée\",\"status\":\"FAIL\",\"details\":\"millExterior\"}\n{\"name\":\"parcours village -> millPath -> millExterior conservé\",\"status\":\"FAIL\",\"details\":null}\n{\"name\":\"point à 0.7 m avec transition\",\"status\":\"FAIL\",\"details\":{\"zone\":\"millExterior\",\"events\":[{\"type\":\"automaticTransition\",\"time\":0,\"id\":\"mill-door\",\"zone\":\"millExterior\",\"x\":40,\"z\":100,\"yaw\":0}]}}\n{\"name\":\"nouveau point du chemin avec transition\",\"status\":\"FAIL\",\"details\":{\"zone\":\"millExterior\",\"events\":[{\"type\":\"automaticTransition\",\"time\":0,\"id\":\"mill-door\",\"zone\":\"millExterior\",\"x\":40,\"z\":100,\"yaw\":0}]}}\n"
+      }
+    },
+    {
+      "name": "mutation détectée: spawn-changed",
+      "status": "PASS",
+      "details": {
+        "status": 1,
+        "expectedFailure": "spawn du chemin préservé",
+        "output": "{\"passed\":23,\"failed\":2,\"total\":25,\"mode\":\"FAIL_SOFTWARE_ONLY\",\"report\":null}\n\n{\"name\":\"spawn du chemin préservé\",\"status\":\"FAIL\",\"details\":{\"x\":40,\"z\":99,\"yaw\":0}}\n{\"name\":\"arrivée effective à (40,100,yaw 0)\",\"status\":\"FAIL\",\"details\":{\"camera\":{\"x\":40,\"z\":99},\"events\":[{\"type\":\"automaticTransition\",\"time\":0,\"id\":\"mill-door\",\"zone\":\"millPath\",\"x\":40,\"z\":99,\"yaw\":0}]}}\n"
+      }
+    },
+    {
+      "name": "mutation détectée: automatic-disabled",
+      "status": "PASS",
+      "details": {
+        "status": 1,
+        "expectedFailure": "nouveau point du chemin avec transition",
+        "output": "{\"passed\":21,\"failed\":4,\"total\":25,\"mode\":\"FAIL_SOFTWARE_ONLY\",\"report\":null}\n\n{\"name\":\"déclenchement automatique conservé\",\"status\":\"FAIL\",\"details\":{\"automatic\":false,\"interactionRadius\":0.8,\"aimY\":1}}\n{\"name\":\"point à 0.7 m avec transition\",\"status\":\"FAIL\",\"details\":{\"zone\":\"village\",\"events\":[]}}\n{\"name\":\"nouveau point du chemin avec transition\",\"status\":\"FAIL\",\"details\":{\"zone\":\"village\",\"events\":[]}}\n{\"name\":\"arrivée effective à (40,100,yaw 0)\",\"status\":\"FAIL\",\"details\":{\"camera\":{\"x\":2.5,\"z\":-27},\"events\":[]}}\n"
+      }
+    },
+    {
+      "name": "mutation détectée: radius-restored",
+      "status": "PASS",
+      "details": {
+        "status": 1,
+        "expectedFailure": "point de retour à 1.0 m sans transition",
+        "output": "{\"passed\":23,\"failed\":2,\"total\":25,\"mode\":\"FAIL_SOFTWARE_ONLY\",\"report\":null}\n\n{\"name\":\"rayon réel limité à 0.8 m pour préserver le retour\",\"status\":\"FAIL\",\"details\":{\"x\":2.5,\"z\":-27,\"yaw\":0,\"accessX\":2.5,\"accessZ\":-27,\"aimY\":1,\"radius\":1.3,\"automatic\":true,\"automaticHalfWidth\":0}}\n{\"name\":\"point de retour à 1.0 m sans transition\",\"status\":\"FAIL\",\"details\":{\"zone\":\"millPath\",\"events\":[{\"type\":\"automaticTransition\",\"time\":0,\"id\":\"mill-door\",\"zone\":\"millPath\",\"x\":40,\"z\":100,\"yaw\":0}]}}\n"
+      }
+    },
+    {
+      "name": "mutation détectée: return-spawn-on-trigger",
+      "status": "PASS",
+      "details": {
+        "status": 1,
+        "expectedFailure": "retour vers village préservé",
+        "output": "{\"passed\":21,\"failed\":4,\"total\":25,\"mode\":\"FAIL_SOFTWARE_ONLY\",\"report\":null}\n\n{\"name\":\"spawn de retour hors du rayon du déclencheur\",\"status\":\"FAIL\",\"details\":{\"returnDistance\":0,\"radius\":0.8}}\n{\"name\":\"retour vers village préservé\",\"status\":\"FAIL\",\"details\":{\"to\":\"village\",\"x\":40,\"z\":108.4,\"spawn\":{\"x\":2.5,\"z\":-27,\"yaw\":3.141592653589793}}}\n{\"name\":\"retour effectif au village\",\"status\":\"FAIL\",\"details\":{\"zone\":\"village\",\"camera\":{\"x\":2.5,\"z\":-27},\"events\":[{\"type\":\"automaticTransition\",\"time\":0,\"id\":\"mill-path-return\",\"zone\":\"village\",\"x\":2.5,\"z\":-27,\"yaw\":3.141592653589793}]}}\n{\"name\":\"retour sans réentrance immédiate\",\"status\":\"FAIL\",\"details\":{\"zone\":\"village\",\"lockedEvents\":[],\"unlockedEvents\":[]}}\n"
+      }
+    },
+    {
+      "name": "mutation détectée: path-rodeur-removed",
+      "status": "PASS",
+      "details": {
+        "status": 1,
+        "expectedFailure": "trois Rôdeurs du chemin préservés",
+        "output": "{\"passed\":22,\"failed\":3,\"total\":25,\"mode\":\"FAIL_SOFTWARE_ONLY\",\"report\":null}\n\n{\"name\":\"trois Rôdeurs du chemin préservés\",\"status\":\"FAIL\",\"details\":[{\"id\":\"rodeur-path-2\",\"zone\":\"millPath\",\"x\":38,\"z\":-2,\"hp\":45,\"damage\":18,\"speed\":1.1,\"summoned\":false,\"phase\":2},{\"id\":\"rodeur-path-3\",\"zone\":\"millPath\",\"x\":38,\"z\":-120,\"hp\":45,\"damage\":18,\"speed\":1.1,\"summoned\":false,\"phase\":0}]}\n{\"name\":\"cinq rencontres principales à 45 PV\",\"status\":\"FAIL\",\"details\":[{\"id\":\"rodeur-path-2\",\"hp\":45,\"summoned\":false},{\"id\":\"rodeur-path-3\",\"hp\":45,\"summoned\":false},{\"id\":\"rodeur-mill-1\",\"hp\":45,\"summoned\":false},{\"id\":\"rodeur-mill-2\",\"hp\":45,\"summoned\":false}]}\n{\"name\":\"deux invocations préservées\",\"status\":\"FAIL\",\"details\":{\"actors\":6,\"adds\":[{\"hp\":25,\"state\":\"dormant\"},{\"hp\":25,\"state\":\"dormant\"}]}}\n"
+      }
+    }
+  ],
+  "limits": [
+    "Mutations et transitions simulées sous Node, sans navigateur, WebGL, GPU ou playtest humain."
+  ]
+}

@@ -203,7 +203,13 @@ test("Le retour après le Cœur refait le chemin par le moulin et le village", (
   near(camera.position.x, 6.2, 1e-9);
   near(camera.position.z, -26, 1e-9);
   spawnStable(ctx, "arrivée village");
-  for (const [x, z] of [[1.2, -26], [1.2, -20.5], [2.8, -20.5]]) segments.push(walkTo(ctx, x, z));
+  // Le rayon réduit du déclencheur préserve ce passage de retour vers le puits.
+  for (const [x, z] of [[1.2, -26], [1.2, -20.5], [2.8, -20.5]]) {
+    const segment = walkTo(ctx, x, z);
+    segments.push(segment);
+    equal(segment.changed, false, "Le trajet vers le puits ne réactive pas le chemin");
+    equal(segment.zone, "village", "Le trajet vers le puits reste dans le village");
+  }
   const well = interact(ctx, "well");
   equal(well.id, "well-deposit", "Le retour à pied aboutit bien au puits");
 
