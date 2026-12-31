@@ -1,102 +1,36 @@
-## Règles courantes de travail
+# Règles obligatoires pour toute IA
 
-- Lire intégralement `docs/GDD.md` sur `main`. Ce GDD est l’unique référence de conception et de design pour le prologue, les six missions, les dialogues, les maps, les PNJ, le combat, les boss, les statistiques, les menus, les contrôles, la sauvegarde, l’audio, la direction artistique, l’implémentation et les tests.
-- Pour une tâche suivante, relire la partie 1 du GDD, la mission concernée et les sections de production et de test correspondantes. Tous les autres documents et toutes les sections archivées de ce fichier sont des archives de traçabilité et ne définissent plus une règle courante concurrente.
-- Inspecter le code, les assets, `docs/da-manifest.json`, `SHA256SUMS.txt` et les rapports techniques réellement concernés pour connaître l’implémentation et exécuter les vérifications. Ils ne définissent pas le canon et ne prouvent pas une validation artistique ou humaine.
-- Travailler exclusivement dans `Super-Ryan-2/LeFleauDuSangNoir`, branche `main`. Relire le HEAD distant, préserver le travail de Ryan, faire la plus petite modification cohérente et publier avec une liste explicite de chemins.
-- Intégrer toute nouvelle décision de Ryan dans `docs/GDD.md` dans le même chantier. La demande explicite la plus récente prime, puis le GDD à jour. Ne pas modifier le canon, un dialogue, une frame, une palette, un asset gelé, l’audio ou l’équilibrage sans arbitrage explicite.
-- Exécuter les tests pertinents sur la candidate exacte, recharger `amelioration-lefleau` et appliquer les 19 contrôles recopiés dans la section IV.9 du GDD. Consigner les preuves et les blocages sans présenter une simulation comme un vrai navigateur, une écoute ou un playtest.
+## Lecture et priorité
 
-## Archive : Campagne unifiée courante, priorité sur les sections historiques
+1. Lire intégralement `docs/GDD.md` sur `main`, puis `README.md` et le guide de la mission concernée.
+2. Pour un asset, lire aussi `docs/da-manifest.json` et les GDD IV.1 à IV.2. Pour un son, lire la section 9, IV.4 et le guide du pack concerné.
+3. Inspecter le HEAD distant, le code et les assets réels avant de proposer une modification. Le code décrit l’implémentation, pas le canon.
+4. La demande explicite la plus récente de Ryan prime, puis le GDD à jour. Intégrer toute nouvelle décision au GDD dans le même chantier.
 
-- Le point d’entrée unique est `LeFleauDuSangNoir.html`. L’ancien alias `LeFleauDuSangNoir-Mission1-30min.html` est supprimé et ne doit pas être recréé. Conserver les 12 scripts classiques dans leur ordre relatif et insérer les 8 scripts de mission 2 après `mission-1-system.js`, avant `menu-prologue-init.js` : contenu, noyau, monde, simulation, assets, audio, runtime, campagne.
-- Les arbitrages de Ryan des 29 et 30 décembre 2026 priment sur les anciennes exceptions ci-dessous. Conserver la poursuite scriptée sans ennemi ajouté, `mill-hide` en plus de la note facultative, `embrace` en plus de `groundSlam`, les murmures et la réflexion finale. Après le boss et le Cœur, le joueur revient à pied par l’arène, le moulin, le chemin et le village jusqu’au puits, sans téléportation directe au puits. Le rite est suivi d’un fondu au noir puis de la mission 2 avec les PV et les fioles courants, sans retour au menu.
-- Ne pas réintroduire le ramassage de la clef dans la chapelle ni `#exit-path`. Le relais ouvre directement le monastère ; les anciennes données `waxKey` restent seulement compatibles et ne conditionnent plus l’entrée. Elianor est essentielle, non tuable et ses deux choix sont répétables. Les reliques restent dans l’inventaire réel malgré les dépôts visuels. « Continuer » charge uniquement une sauvegarde locale de mission 2 valide ; ne pas inventer de sauvegarde persistante de mission 1.
-- Le chandelier central de la chapelle est supprimé. Le nouveau dessin et les nouvelles couleurs de la fresque sont des propositions intégrées, pas des validations artistiques. Aucun pixel noir n’est autorisé dans les rasters des surfaces marchables de M1, M2 ou des futures missions ; cette interdiction ne s’étend pas aux props, ombres et au Sang Noir. Les multiplicateurs blancs ou walkable des matériaux ne sont pas des pixels et ne doivent pas entrer dans les palettes.
-- Le runtime, les assets et l’audio de mission 2 sont intégrés mais provisoires. La gravité, les plateformes, les placements, la boucle du boss et les checkpoints restent réversibles. Ne pas inventer les textes intégraux absents de la page du couronnement et de la lettre de la galerie est ; ces props restent non interactifs et l’ancien drapeau de sauvegarde ne gonfle pas le compteur facultatif.
-- Préserver Three.js, les 33 frames, les palettes et assets gelés, le Sang Noir `#000000`, les cinq Rôdeurs principaux à 45 PV, les deux invocations et la Mère à 450 PV. Aucun kill requis, FPS, arme à feu ou voix. Ne pas modifier Unreal, les missions 3 et 4 ou l’ancienne copie Desktop dans ce chantier.
-- Le manifeste DA 1.7.0, révision `2026-12-30-M1-FEEDBACK`, et sa copie embarquée doivent rester synchronisés. Cinq déclarations M2 provisoires et six assets du retour M1 sont documentés ; `mission-2-actors` et `mission-2-choeur-ecorche` restent bloquées pendant l’arbitrage explicite de Ryan. Toute nouvelle couleur, fausse approbation artistique ou activation de ces déclarations sans arbitrage est un échec.
-- Publier seulement depuis une copie candidate alignée sur le HEAD distant et une liste explicite de chemins. Revérifier HEAD avant chaque push, puis le commit, le diff, les blobs et les contenus réellement servis par Pages. Ne jamais publier depuis l’ancien répertoire de travail local.
-- Recharger `amelioration-lefleau` et exécuter ses 19 contrôles sur le commit exact. Les simulations Node ne satisfont pas les contrôles de vrai navigateur, captures réelles, performance, écoute ou feedback perceptible. Consigner les blocages sans les transformer en demande de playtest.
+## Anti-improvisation
 
-Les sections suivantes conservent l’historique des candidates R2 à R6. Elles ne priment pas sur les règles ci-dessus lorsqu’elles décrivent une ancienne suppression, un ancien retour au menu ou un ancien nombre de contrôles.
+Toute information absente, contradiction non résolue ou point marqué ouvert impose de s’arrêter et de demander un arbitrage précis à Ryan. Ne jamais inventer un dialogue, une dimension, un placement, une statistique, une couleur, un son, une sauvegarde, une transition ou une règle de gameplay. Distinguer VALIDÉ PAR RYAN, CANON OU CIBLE, IMPLÉMENTÉ, PROVISOIRE, HISTORIQUE et NON VALIDÉ.
 
-## Archive : Lecture préalable
+## Périmètre préservé
 
-Pour toute tâche liée à LeFléauDuSangNoir, le jeu en développement dans l’univers de Gallia :
+- Travailler uniquement dans `Super-Ryan-2/LeFleauDuSangNoir`, branche `main`, avec la plus petite modification cohérente et une liste explicite de chemins.
+- Conserver Three.js et la campagne M1/M2. Ne pas modifier Unreal ou l’ancien Desktop sans demande explicite.
+- Ne pas modifier le canon, les dialogues, les frames, les palettes, les assets gelés, l’audio ou l’équilibrage sans arbitrage explicite. Ne pas réécrire le dialogue de l’Aveugle.
+- Ne pas restaurer les greybox M3/M4, le dossier `tests/`, les anciens rapports ou les documents redondants sans demande explicite de Ryan.
+- Ne pas ajouter de kill obligatoire, FPS, arme à feu, voix, lecture répétitive ou attente artificielle.
 
-1. Lis `docs/GDD.md` pour retrouver les choix validés de la mission 1 et les règles de production communes.
-2. Lis `README.md` et la section « Campagne unifiée courante » de ce fichier. `docs/projet-gallia.md` est un ancien index de contexte, pas le point d’entrée courant.
-3. Lis intégralement `docs/bible-canonique.md` et `docs/audit-synchronisation.md` avant la première modification de design ou de code dans la session. Pour les tâches suivantes, relis au moins les sections concernées.
-4. Avant tout travail sur un asset, lis `docs/DA-PIPELINE.md` et `docs/da-manifest.json`.
-5. Inspecte l’état réel du dossier et de chaque fichier concerné avant de proposer ou d’écrire une modification. Le GDD et la bible décrivent le design, pas une preuve que les systèmes existent déjà.
+## Intégration runtime
 
-## Archive : Priorité des sources
+Le seul point d’entrée est `LeFleauDuSangNoir.html`. Conserver l’ordre relatif des 12 scripts M1. Insérer les huit scripts M2 après `mission-1-system.js` et avant `menu-prologue-init.js`, dans l’ordre : contenu, noyau, monde, simulation, assets, audio, runtime, campagne. Ne pas charger deux fois un système et préserver les relais de campagne et de sauvegarde documentés.
 
-- `docs/GDD.md` est le point d’entrée opérationnel et la synthèse des arbitrages validés de la mission 1. Il ne remplace pas le code ni les preuves de test.
-- `docs/bible-canonique.md` et `docs/audit-synchronisation.md` forment la référence narrative et l’historique de design, sous réserve des arbitrages explicites plus récents de Ryan et de la section courante ci-dessus.
-- `docs/projet-gallia.md` est un ancien index de contexte, pas un remplacement du GDD ou de la bible.
-- `docs/DA-PIPELINE.md` et `docs/da-manifest.json` définissent le pipeline obligatoire des assets actuels et futurs du jeu.
-- Le code, les assets et la configuration existants décrivent l’implémentation réelle, pas le canon narratif.
-- `assets/images/References` contient les quatre designs Drive validés.
-- `assets/images/Jeu` contient les cinq planches PNG du jeu, pas des sources de canon ; consulter `docs/index-references-DA.md` pour leurs statuts. Les anciennes copies JPG des propositions 16 bits ont été supprimées, leurs liens Drive restent documentés.
-- Les anciens documents texte Drive n’ont pas été importés et ne doivent pas être réintroduits comme source de canon.
+## Production
 
-## Archive : Règles de travail historiques R2 à R6
+- Niveau : suivre GDD IV.3 et les plans II.17. Toute donnée manquante retourne à Ryan avant le code.
+- DA : suivre GDD IV.1 et IV.2. Conserver la source, déclarer l’asset et synchroniser le manifeste embarqué lorsque requis. Toute nouvelle couleur ou activation bloquée demande Ryan.
+- Audio : suivre GDD section 9 et IV.4. Régénérer hors du dépôt pour comparer. Ne jamais écraser les WAV ou Base64 versionnés sans arbitrage.
+- Vérification : appliquer GDD IV.5 sur la candidate exacte. Ne pas utiliser les anciennes commandes vers `tests/`.
+- Empreintes : ne régénérer `SHA256SUMS.txt` que si Ryan l’a explicitement autorisé pour ce chantier. Utiliser alors la commande de IV.5, puis exécuter `sha256sum -c SHA256SUMS.txt`.
 
-- Le joueur incarne le Porteur, jamais Sir Lucian. Les deux personnages restent distincts.
-- Ne pas ajouter de FPS, de tir, d’arme à feu ou de narration vocale à cette version.
-- Le Sang Noir reste strictement `#000000`. Le sang humain rouge est réservé au villageois aveugle non infecté.
-- Appliquer à tout asset actuel ou futur non préservé la chaîne DA commune : source et SHA-256 conservés, résolution native déclarée, palette fixe versionnée, Bayer 4×4, RLE hors ligne ou `pixelTexture()`/`px()`, nearest-neighbor sans mipmaps, planche native extraite des scripts inline ou externes du build puis inspectée, et tests avant livraison.
-- Déclarer tout nouvel asset dans `docs/da-manifest.json` avec sa source, sa résolution, sa famille, sa palette et son statut. Toute nouvelle couleur impose une révision explicite du manifeste et des tests.
-- Ne pas modifier les 24 frames de villageois, les 6 frames du villageois aveugle validé ou les 3 rasters de cadavres. Ne pas recompresser ou requantifier globalement les 72 couleurs initiales ou les 85 couleurs précédentes.
-- Ne pas réécrire le dialogue de l’Aveugle à la place de Ryan. Sa conversation reste optionnelle et ne change pas l’objectif.
-- Le principe des Rôdeurs est arbitré, mais leur design visuel reste en attente. La correction ciblée des yeux R3 et le saignement progressif sont des choix d’implémentation demandés par Ryan, pas une validation du design global. Les autres propositions R2 (toits, HUD, épée, lanterne et prologue) restent en attente tant que Ryan ne les a pas explicitement validées. Aucun kill ne conditionne l’objectif ou une récompense.
-- Dans la candidate de la mission 1 seulement, conserver les cinq PNJ tuables de 45 PV, leur mort de 0,9 s et la désactivation de l’interaction après la mort. Dans une maison accessible, ils fuient directement à l’opposé du joueur à 2,35 m/s avec rayon de 0,24 m, collisions et continuité aux seuils. Ne pas téléporter le quatrième fuyard et ne pas généraliser ce périmètre aux cinq autres missions sans demande.
-- **Distribution des Rôdeurs arbitrée par Ryan :** ne pas en réintroduire dans la rue ou les maisons du village. Conserver trois rencontres sur `millPath`, deux sur `millExterior` et les deux invocations du boss. Le tutoriel facultatif de l’épée se déclenche au premier aggro du chemin, sans kill requis ni prérequis de coup dans `house1`. Synchroniser les frames de marche des villageois avec la distance réellement parcourue, y compris à l’intérieur, et figer la pose pendant la pause. Ne pas redessiner les frames pour ces corrections.
-- Préserve les fichiers et modifications de Ryan. Lis chaque fichier avant de le modifier et privilégie les changements ciblés.
-- En cas de contradiction ou de choix de design ambigu, expose le point à Ryan au lieu de trancher silencieusement.
-- Identifie la mission, la vertical slice et les fichiers concernés, puis fais la plus petite modification cohérente.
-- Pour la version Pages, modifier les sources dans `mission-1-30min/js/`, `mission-1-30min/css/` ou `LeFleauDuSangNoir.html`. Conserver les 12 scripts classiques dans leur ordre actuel.
-- **Conserver le mode tactile navigateur en complément du PC :** bouton `mobile-game` « Mobile tactile » lançant directement la mission 1 sans prologue, joystick, glissement caméra et boutons Épée, E, Saut, Dash, Soin, Lampe et Pause. Utiliser les Pointer Events multi-touch avec capture et les systèmes existants, sans pointer lock ni overlay souris en mobile. Préserver safe-areas, reprise et respawn contrôlables ; masquer les commandes pendant dialogues, pauses et blackouts. Masquer « Recommencer le prologue » dans la pause mobile et conserver sa visibilité sur PC. Cette interface n’autorise aucun changement de canon, d’asset ou d’équilibrage et ne vaut pas validation sur appareil physique.
-- **Faire un commit sur `main` après chaque modification logique**, sans accumuler les changements non poussés. Revérifier le HEAD distant avant chaque push, puis le diff et les blobs. Attendre le déploiement Pages, recharger avec Ctrl+F5, vérifier la console et tester le jeu. Recharger `amelioration-lefleau` et exécuter ses 19 contrôles avant tout playtest humain, avec preuves et limites.
-- Exécute les tests disponibles. Si Unreal, un vrai navigateur, une écoute audio ou un playtest ne peut pas être validé, indique-le explicitement.
-- Pour la candidate actuelle, conserver les anciens designs extérieurs R2 restaurés dans le commit `e318f0cbc149aebabae200325e5be30a5a383710`. Ne plus ajouter de modèles, barrières ou décorations 3D extérieurs sans demande explicite de Ryan.
-- Conserver l’approche procédurale des intérieurs, sans la déclarer meilleure : le retour de Ryan sur la capture précédente refusait les volumes trop simples et les couleurs manquantes. La révision avec les palettes existantes doit être jugée par Ryan. Conserver l’alignement des seuils et les trajectoires des PNJ hors des murs.
-- Ne pas réintroduire d’icône ou de porte flottante. Les interactions **E** exigent la proximité et la direction du regard, sans ajouter de visée d’arme. Conserver les hitboxes divisées par deux des 18 portes physiques et ne pas créer d’entrée physique continue à travers les maisons sans arbitrage.
-- Dans la candidate courante, seules `#mill-door` et `#mill-path-exit` restent automatiques avec verrou. `#mill-puzzle-note` est facultative et remplace seulement `#mill-hide` ; `#house1-hide` reste. Les anciens `exit-path` et `exit-finish` ne sont plus créés dans cette candidate.
-- Pour les fuyards reliés à un intérieur, conserver les états `idle`, `entering` et `inside`, le relais par le seuil et le temps monde figé. Auditer les entrées anticipées et tardives, les courts trajets, les sorties pendant le relais, les réentrées, les pauses, les respawns et l’absence de pop ou de doublon. Ne pas téléporter le quatrième fuyard sans intérieur accessible.
-- Dans la candidate Pages, ne pas rétablir la jauge ou le texte numérique de vie. Le Sang Noir sur l’épée reste strictement `#000000`, progresse de la pointe vers le manche sur 21 paliers et n’atteint le manche qu’à 0 PV. Conserver le tremblement progressif sous 25 % et le réglage de confort.
-- Conserver **F3** désactivé au démarrage et ses repères. Le brouillon `devHealthDraft` survit au focus et au rafraîchissement ; Appliquer et Entrée appellent `setDevHealth`, borné à `mission.getMaxHp()`. Valeur vide ou invalide sans effet, 0 PV déclenche la mort.
-- Ne pas préfixer les prompts monde par leur touche et ne pas utiliser d’ordinal dans leurs libellés. Conserver les indications de touches dans l’aide, les tutoriels et les boutons de dialogue. Ne pas réintroduire `first-corpse` ou « EXAMINER LE CORPS AU SEUIL ».
-- Conserver le correctif de capture du pointeur pendant les dialogues lus avec E, dont Ryan confirme qu’il supprime le bug. Seule la pause volontaire avec Échap doit libérer le contrôle.
-- **Placements et énigme du moulin :** trois segments de sol, union 105,48 m², recouvrement 0 à 0,001 m près. `#mill-puzzle-note` donne œil, main, cœur et la réinitialisation ; une erreur réinitialise sans poursuite ni dégât. Les trois vannes ont des matières texturées et symboles colorés avec les palettes existantes.
-- **Mère des Cendres, historique :** arène `interiorHeight: 7`, boss vivant inchangé à 4 × 5 m. Dans cette ancienne candidate, `groundSlam` remplaçait `embrace` : deux mains, deux télégraphes au sol, 25 dégâts même pendant un saut, pose de 0,22 s et rayon de 0,88 m. La campagne courante conserve les deux attaques selon la section prioritaire.
-- **Mort, relique et rite :** frame `dead` horizontale persistante à `y=0.08`, sans double rotation, halo thoracique masqué. `#heart-relic` utilise `digitizedRelic`, 17 × 27 pixels. Récompense puis fondu de 2,4 s, noir de 0,8 s et retour au menu, choix d’implémentation non validé narrativement.
-- Laisser les maisons, le puits, l’Aveugle et les lectures facultatifs. Le joueur doit pouvoir aller directement au chemin du moulin sans examiner chaque porte ou objet.
-- Conserver un vrai extérieur pour le chemin du moulin avec les sprites R2, et n’ajouter aucune lecture, attente ou répétition obligatoire pour remplir la durée de 30 minutes.
-- Ne pas demander de playtest humain tant que le harnais local d’assets reste en échec sans arbitrage. Après correction et rejeu, limiter la passe aux six points PC du guide et au point tactile mobile. Ne pas étendre au village/refuge complet, à une sortie, à un mini-tutoriel ou à toute la mission.
+## Publication et audit
 
-## Archive : Jeu en développement et validation, historique R3
-
-Les six commits runtime de cette passe sont :
-- [`b911919`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/b911919f08022e3c3ec0356276efe9cfa362b5ff) (30/6, 3 fichiers) : Corrige le sol du moulin et la saisie des PV.
-- [`73726b5`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/73726b5f1672c003dfa2c3f599b0fd40351f269e) (38/72, 4 fichiers) : Remplace la cachette du moulin par une note et texture les vannes.
-- [`1307c7d`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/1307c7decd6f85eb8e81cc86997060a84e138c19) (285/54, 4 fichiers) : Corrige l’arène, les attaques et la relique de la Mère.
-- [`37511de`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/37511de4d6a9c2a6d3495613852e628c8b235b26) (62/120, 5 fichiers) : Termine le rite par un fondu au noir.
-- [`cfd1345`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/cfd1345eb82fba75de8b25236061d21d127d757c) (416/17, 3 fichiers) : Ajoute un mode tactile mobile à la mission 1.
-- [`fc11a1f`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/fc11a1f387230eb6752f3e458c1537063dc73e04) (9065/89, 21 fichiers) : Rend les PNJ tuables, ajoute la fuite intérieure et corrige les Rôdeurs R3.
-
-À cette étape historique R3, la candidate était [mission 1 sur GitHub Pages](https://super-ryan-2.github.io/LeFleauDuSangNoir/LeFleauDuSangNoir-Mission1-30min.html). Sur PC, faire **Ctrl+F5** et choisir **« Jouer la mission 1 »**. Sur mobile, recharger sans cache et choisir **« Mobile tactile »** pour lancer directement la mission 1. Le HEAD de `main` fait foi. Le lot documentaire compte dix fichiers, sans JavaScript, HTML ou asset. Il référence le runtime `fc11a1f` et ne contient pas le SHA de son propre commit.
-
-Preuves R3 rejouées sur les fichiers du runtime : syntaxe **12/12**, assets/RLE/préservation/manifestes **431/431** en `PASS_LOGICIEL_SEULEMENT`, runtime Node simulé **338/338** en `PASS_SOFTWARE_ONLY` et contre-tests jetables **9/9**. La planche native contient 60 frames et se régénère à l’identique. Ces compteurs sont distincts des compteurs mobiles précédents et non additifs.
-
-Compteurs mobiles historiques `cfd1345`, non rejoués sur R3 : syntaxe **12/12**, contrôle statique mobile **18/18**, tactile simulé **41/41** avec 90 rendus factices, runtime feedback **26/26**, menu/F3/rite PC **24/24** avec 107 rendus factices et supplément final **91/91** avec 44 rendus factices, ces trois derniers avec `finalMode: "playing"`. Préservation **17/17**, continuité **123/123**, chemins **7/7 avec 4/4**, interactions moulin **72/72**, chemins moulin **38/38 avec 21/21 et trois transitions automatiques**, scène **23/23** en `PASS_PARTIAL_SOFTWARE_ONLY`. Contre-tests finaux **10/10 + 5/5**, moulin **16/16 + 3/3**, détections boss **20/20**. Le rejeu boss est **2/3** uniquement parce que le harnais d’assets historique échoue, avec `baseUnchanged: true` et `knownAssetHarnessFailureOnly: true`.
-
-**Erratum assets :** `tests/test-mere-assets.js:172:66` lit encore `mission1Candidate.newAssets.find(...)`, alors que le manifeste courant utilise `embeddedManifestSync.newEmbeddedAssets`. Le test sort en échec après **34 contrôles réussis** sur `TypeError: Cannot read properties of undefined (reading 'find')`. L’ancien résultat **43/43 est retiré comme preuve courante**. Aucun défaut du jeu n’est confirmé par cette erreur, mais le harnais n’a pas été corrigé sans l’accord de Ryan. L’ancien invariant documentaire **95** lisait d’anciens rapports `stage4` ; il n’est pas rejoué ni revendiqué comme preuve fraîche. Tous les compteurs sont distincts et non additifs.
-
-Preuves logicielles et dépôt seulement. Aucun vrai navigateur, WebGL interactif, appareil mobile, console réelle, capture GPU, écoute réelle, mesure de performance ou playtest humain n'est disponible. Pages à `fc11a1f` reste **PASS_PARTIAL** : le nouveau `tests/r3/reports/native-sheet.json` est servi et comparé exactement, **14 624 octets**, SHA-256 `c05cd46bfc8b37e50bd41144be4f66d106dc7d727bf454ea6efd1cf3205aba51`. Le SVG R3 est reconnu mais son contenu n’est pas lisible comme texte par l’outil. HTML seulement extrait, HTML brut et libellés non comparés, zéro JavaScript servi comparé et `runtimeDeploymentProven: false`. Ne pas rouvrir les URL JavaScript précédemment refusées.
-
-- Préserver les 33 frames validées, les 15 frames de base R3 et leurs 45 variantes provisoires de Rôdeur, les palettes et assets gelés, le Sang Noir `#000000`, l’ordre des 12 scripts, les dialogues non concernés, les cinq Rôdeurs de 45 PV, les deux invocations et les 450 PV du boss. Aucun kill requis pour les objectifs ou récompenses, FPS, arme à feu ou voix.
-- À cette étape historique R3, `LeFléauDuSangNoir.html` était une version autonome partielle séparée. Ces consignes R3 ne décrivent plus le point d’entrée unifié courant ; ne pas utiliser le dossier Desktop historique comme source de publication.
-- Après le lot documentaire historique, la consigne était de recharger `amelioration-lefleau` et d’exécuter les 18 contrôles alors documentés sur le HEAD exact. La règle courante est maintenant les 19 contrôles de la section prioritaire ci-dessus.
+Revérifier le HEAD avant publication, puis le commit, le diff, les blobs et les contenus réellement servis par Pages, y compris la fin des longs documents. Appliquer les 19 contrôles de GDD IV.6 sur le commit exact. Dans Vibe, recharger aussi `amelioration-lefleau`. Consigner PASS, ÉCHEC, BLOQUÉ ou NON APPLICABLE avec preuves. Ne jamais présenter une simulation comme un vrai navigateur, une écoute ou un playtest.

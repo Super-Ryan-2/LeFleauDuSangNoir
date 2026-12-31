@@ -1,8 +1,7 @@
 // Contenu de la vertical slice « Les Cendres de Valmire ».
-// Le canon reste dans docs/bible-canonique.md. Les textes ci-dessous sont des
+// Le canon et les statuts sont dans docs/GDD.md. Les textes ci-dessous sont des
 // interactions environnementales de prototype, jamais une réécriture de l'Aveugle.
-// Cible de conception. Les estimations reproductibles et leurs hypothèses sont
-// calculées dans tests/audit-mission-duration.js, jamais présentées comme un playtest.
+// La cible de 30 minutes est une estimation de conception, pas un playtest validé.
 const MISSION1_DURATION_TARGET_SECONDS = 30 * 60;
 
 const MISSION1_REQUIRED_FLAGS = Object.freeze([
