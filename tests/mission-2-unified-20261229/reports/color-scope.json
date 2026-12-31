@@ -3,7 +3,7 @@
   "mode": "SOFTWARE_ONLY",
   "status": "PASS_SOFTWARE_ONLY",
   "complete": true,
-  "checks": 178,
+  "checks": 196,
   "failures": [],
   "canonicalBaselinePaths": [
     "LeFleauDuSangNoir.html",
@@ -42,7 +42,7 @@
     "tests/village-moulin-20261228/test_village_moulin.js"
   ],
   "canonicalColors": 467,
-  "scopedCodeFiles": 41,
+  "scopedCodeFiles": 47,
   "afterUnionColors": 454,
   "globalAdded": [],
   "globalRemoved": [
@@ -289,6 +289,72 @@
     {
       "path": "mission-2-40min/js/mission-2-world.js",
       "existedBefore": true,
+      "beforeColors": 0,
+      "afterColors": 0,
+      "added": [],
+      "removed": [],
+      "expectedAdded": [],
+      "expectedRemoved": [],
+      "controlledAddedLines": []
+    },
+    {
+      "path": "tests/mission-1-feedback-20261231/countertests_css_ground_20261231.js",
+      "existedBefore": false,
+      "beforeColors": 0,
+      "afterColors": 5,
+      "added": [],
+      "removed": [],
+      "expectedAdded": [],
+      "expectedRemoved": [],
+      "controlledAddedLines": []
+    },
+    {
+      "path": "tests/mission-1-feedback-20261231/countertests_mill_door_20261231.js",
+      "existedBefore": false,
+      "beforeColors": 0,
+      "afterColors": 0,
+      "added": [],
+      "removed": [],
+      "expectedAdded": [],
+      "expectedRemoved": [],
+      "controlledAddedLines": []
+    },
+    {
+      "path": "tests/mission-1-feedback-20261231/countertests_mill_path_ground_20261231.js",
+      "existedBefore": false,
+      "beforeColors": 0,
+      "afterColors": 0,
+      "added": [],
+      "removed": [],
+      "expectedAdded": [],
+      "expectedRemoved": [],
+      "controlledAddedLines": []
+    },
+    {
+      "path": "tests/mission-1-feedback-20261231/test_css_ground_20261231.js",
+      "existedBefore": false,
+      "beforeColors": 0,
+      "afterColors": 8,
+      "added": [],
+      "removed": [],
+      "expectedAdded": [],
+      "expectedRemoved": [],
+      "controlledAddedLines": []
+    },
+    {
+      "path": "tests/mission-1-feedback-20261231/test_mill_door_20261231.js",
+      "existedBefore": false,
+      "beforeColors": 0,
+      "afterColors": 0,
+      "added": [],
+      "removed": [],
+      "expectedAdded": [],
+      "expectedRemoved": [],
+      "controlledAddedLines": []
+    },
+    {
+      "path": "tests/mission-1-feedback-20261231/test_mill_path_ground_20261231.js",
+      "existedBefore": false,
       "beforeColors": 0,
       "afterColors": 0,
       "added": [],

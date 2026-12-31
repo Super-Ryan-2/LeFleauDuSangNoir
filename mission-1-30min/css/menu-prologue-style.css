@@ -30,8 +30,8 @@ button:disabled { cursor: not-allowed; }
   inset: 0;
   z-index: 2;
   background:
-    linear-gradient(90deg, rgba(0,0,0,0.12), transparent 12%, transparent 88%, rgba(0,0,0,0.16)),
-    radial-gradient(ellipse at 50% 44%, transparent 32%, rgba(0,0,0,0.62) 100%);
+    linear-gradient(90deg, rgba(0,0,0,0.18), transparent 12%, transparent 88%, rgba(0,0,0,0.18)),
+    radial-gradient(ellipse at 50% 44%, transparent 32%, rgba(0,0,0,0.60) 100%);
 }
 .grain {
   inset: 0;

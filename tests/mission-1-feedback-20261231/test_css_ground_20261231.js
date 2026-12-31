@@ -46,12 +46,12 @@ check('vignette radiale lisible', Boolean(radial), vignette);
 const radialStart = radial ? Number(radial[1]) : NaN;
 const radialAlpha = radial ? Number(radial[2]) : NaN;
 check('centre sans vignette jusqu’à 32 %', near(radialStart, 32), radialStart);
-check('bord radial limité à 0.62', near(radialAlpha, 0.62), radialAlpha);
+check('bord radial limité à 0.60', near(radialAlpha, 0.60), radialAlpha);
 const lateralAlphas = Array.from(vignette.matchAll(/linear-gradient\(90deg, rgba\(0,0,0,([\d.]+)\), transparent 12%, transparent 88%, rgba\(0,0,0,([\d.]+)\)\)/g));
 const lateralMax = lateralAlphas.length === 1
   ? Math.max(Number(lateralAlphas[0][1]), Number(lateralAlphas[0][2]))
   : NaN;
-check('assombrissement latéral limité à 0.16', near(lateralMax, 0.16), lateralMax);
+check('assombrissement latéral limité à 0.18', near(lateralMax, 0.18), lateralMax);
 
 function channels(hex) {
   return [1, 3, 5].map(offset => parseInt(hex.slice(offset, offset + 2), 16) / 255);

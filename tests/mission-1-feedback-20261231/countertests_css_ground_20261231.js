@@ -16,10 +16,10 @@ const cases = [
   ['old-saturation', 'saturate(0.72)', 'saturate(0.52)', 'saturation portée à 0.72'],
   ['old-brightness', 'brightness(0.94)', 'brightness(0.86)', 'luminosité portée à 0.94'],
   ['old-radial-start', 'transparent 32%', 'transparent 18%', 'centre sans vignette jusqu’à 32 %'],
-  ['old-radial-alpha', 'rgba(0,0,0,0.62) 100%', 'rgba(0,0,0,0.90) 100%', 'bord radial limité à 0.62'],
-  ['old-lateral', 'transparent 88%, rgba(0,0,0,0.16)', 'transparent 88%, rgba(0,0,0,0.24)', 'assombrissement latéral limité à 0.16'],
+  ['old-radial-alpha', 'rgba(0,0,0,0.60) 100%', 'rgba(0,0,0,0.90) 100%', 'bord radial limité à 0.60'],
+  ['old-lateral', 'transparent 88%, rgba(0,0,0,0.18)', 'transparent 88%, rgba(0,0,0,0.24)', 'assombrissement latéral limité à 0.18'],
   ['background-clamp', 'contrast(1.02) saturate(0.72) brightness(0.94)', 'contrast(1.24) saturate(0.52) brightness(0.86)', '#050811: aucun canal écrêté par le filtre'],
-  ['black-edge', 'transparent 32%, rgba(0,0,0,0.62) 100%', 'transparent 18%, rgba(0,0,0,0.90) 100%', '#050811: fond et sol non nuls au pire bord de vignette']
+  ['black-edge', 'transparent 32%, rgba(0,0,0,0.60) 100%', 'transparent 18%, rgba(0,0,0,0.90) 100%', '#050811: fond et sol non nuls au pire bord de vignette']
 ];
 
 function run(root) {

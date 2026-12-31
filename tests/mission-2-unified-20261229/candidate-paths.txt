@@ -31,6 +31,18 @@ mission-2-40min/js/mission-2-content.js
 mission-2-40min/js/mission-2-core.js
 mission-2-40min/js/mission-2-runtime.js
 mission-2-40min/js/mission-2-world.js
+tests/mission-1-feedback-20261231/countertests_css_ground_20261231.js
+tests/mission-1-feedback-20261231/countertests_mill_door_20261231.js
+tests/mission-1-feedback-20261231/countertests_mill_path_ground_20261231.js
+tests/mission-1-feedback-20261231/reports/css-ground-20261231.json
+tests/mission-1-feedback-20261231/reports/css-ground-countertests-20261231.json
+tests/mission-1-feedback-20261231/reports/mill-door-20261231.json
+tests/mission-1-feedback-20261231/reports/mill-door-countertests-20261231.json
+tests/mission-1-feedback-20261231/reports/mill-path-ground-20261231.json
+tests/mission-1-feedback-20261231/reports/mill-path-ground-countertests-20261231.json
+tests/mission-1-feedback-20261231/test_css_ground_20261231.js
+tests/mission-1-feedback-20261231/test_mill_door_20261231.js
+tests/mission-1-feedback-20261231/test_mill_path_ground_20261231.js
 tests/mission-2-20261229/README.md
 tests/mission-2-20261229/compare_nonreg.js
 tests/mission-2-20261229/preservation.js
@@ -93,6 +105,7 @@ tests/mission-2-unified-20261229/test_m1_feedback_20261230.js
 tests/mission-2-unified-20261229/test_menu_integration.js
 tests/mission-2-unified-20261229/test_mission1_restoration.js
 tests/mission-2-unified-20261229/test_visual_feedback_20261230.js
+tests/pnj-fuyard-20261227/reports/door-entry.json
 tests/sound-design-20261228/test_sound_design.js
 tests/village-moulin-20261228/reports/village-moulin.json
 tests/village-moulin-20261228/test_village_moulin.js
