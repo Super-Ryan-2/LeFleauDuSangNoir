@@ -1,6 +1,22 @@
+# LeFléauDuSangNoir
+
+## Document unique courant
+
+Commencer par le [GDD unique et autonome](docs/GDD.md) et le lire intégralement sur `main`. Il contient toute la conception et les consignes de travail du jeu : prologue, six missions, dialogues, maps, PNJ, ennemis, boss, statistiques, capacités, menus, contrôles, sauvegarde, audio, direction artistique, pipeline DA, état d’implémentation, commandes de test, critères de fin et arbitrages ouverts.
+
+Pour une tâche suivante, relire la partie 1 du GDD, la mission concernée et les sections de production et de test correspondantes. Aucun autre document de design n’est nécessaire. Les sections ci-dessous sont des archives de traçabilité.
+
+Inspecter le code, les assets, `docs/da-manifest.json`, `SHA256SUMS.txt` et les rapports techniques pour connaître l’implémentation réelle et exécuter les vérifications. Ils ne définissent pas le canon. Toute nouvelle décision de Ryan doit être intégrée au GDD dans le même chantier.
+
+- [Ouvrir le GDD unique](docs/GDD.md).
+- [Lancer la campagne unifiée](LeFleauDuSangNoir.html).
+- Consulter les sections IV et V du GDD pour les tests, la publication, les dettes techniques et les validations restantes.
+
+## Archive : introduction précédente
+
 Ce dossier contient le jeu LeFléauDuSangNoir et ses documents de développement dans l’univers de Gallia. Commence par le [GDD opérationnel](docs/GDD.md), puis lis `AGENTS.md`. Le GDD consolide les choix validés de la mission 1 et distingue le canon, l’implémenté, le provisoire et l’historique. Lis ensuite `docs/bible-canonique.md` et `docs/audit-synchronisation.md` pour le canon et les corrections, ainsi que `docs/projet-gallia.md` pour l’ancien index de contexte. Pour tout travail sur un asset, lis aussi `docs/DA-PIPELINE.md` et `docs/da-manifest.json`. En cas de contradiction, la demande explicite la plus récente de Ryan et la section courante de `AGENTS.md` priment sur les sections historiques.
 
-## Campagne unifiée courante au 30 décembre 2026
+## Archive : Campagne unifiée courante au 30 décembre 2026
 
 Le point d’entrée unique de la campagne Three.js est `LeFleauDuSangNoir.html`. L’ancien alias `LeFleauDuSangNoir-Mission1-30min.html` est supprimé et ne doit pas être recréé. La page charge les 12 scripts classiques dans leur ordre relatif, puis les 8 scripts de mission 2 avant `menu-prologue-init.js`.
 
@@ -12,7 +28,7 @@ La gravité, les plateformes, les placements, la boucle du boss, les checkpoints
 
 Les preuves et commandes sont dans [tests/mission-2-unified-20261229/README.md](tests/mission-2-unified-20261229/README.md). Le [rapport d’audit du point d’entrée unique](docs/entrypoint-main-20261230-audit.md) consigne les 19 contrôles et leurs blocages. La suppression de l’ancien alias est publiée dans [a40b794](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/a40b79425a0749d94ccce1f953e214ea73bee62c), puis les tests et la documentation dans [29933ee](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/29933ee906c75cb6d251182d17a98934f8a62afd). Au code HEAD `29933ee`, [publication.json](tests/mission-2-unified-20261229/reports/publication.json) consigne 86 chemins contrôlés, soit 85 blobs existants et une suppression, 21/21 fichiers runtime, 5/5 WAV et 10/10 comparaisons WAV baseline/HEAD ; ces périmètres se chevauchent. Pages reste partiel : l’ancien alias répond encore avec le même texte extrait que le HTML principal et que la mesure précédente, tandis que Actions affiche le run #209 `Pending`. Le HTML brut, les CSS, JavaScript et assets servis ne sont pas comparés et `runtimeDeploymentProven` reste `false`. Le commit documentaire final est vérifié séparément après push, sans auto-référencer son SHA. Les tests Node simulent le DOM, le canvas, WebGL et Web Audio. Ils ne valent ni vrai navigateur, ni rendu GPU, ni écoute réelle, ni mesure de performance, ni playtest humain.
 
-## Historique de la mission 1 au 24 décembre 2026
+## Archive : Historique de la mission 1 au 24 décembre 2026
 
 Les six commits runtime de cette passe sont :
 - [`b911919`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/b911919f08022e3c3ec0356276efe9cfa362b5ff) (30/6, 3 fichiers) : Corrige le sol du moulin et la saisie des PV.
@@ -40,13 +56,13 @@ Preuves logicielles et dépôt seulement. Aucun vrai navigateur, WebGL interacti
 
 Le lot documentaire est séparé, limité à dix fichiers, sans JavaScript, HTML ou asset. Il référence le runtime `fc11a1f` et ne contient pas le SHA de son propre commit. Le HEAD de `main` fait foi. Aucun playtest humain n'est demandé tant que l'échec du harnais local n'est pas traité ou explicitement arbitré.
 
-## Mission 2 : runtime intégré et limites
+## Archive : Mission 2 : runtime intégré et limites
 
 Le dossier `mission-2-40min/` contient le noyau de progression, dix zones avec collisions, les rencontres, la machine à états du Chœur Écorché, le runtime Three.js, les assets, l’audio et l’adaptateur de campagne. Le double saut canonique reste à 5,8 m/s, le dash conserve 7 m avec une entrée analogique normalisée et les reliques restent dans l’inventaire réel malgré leur dépôt visuel.
 
 L’intégration logicielle ne valide pas encore le rendu, la durée, l’équilibrage ou le mix. Les choix réversibles de gravité, plateformes, placements, boucle de boss et checkpoints restent à valider en jeu. Les dialogues repris dans le contenu sont ceux de la bible, sans voix. Voir le [README de mission 2](mission-2-40min/README.md), le [guide de tests complet](tests/mission-2-full-20261229/README.md) et le [guide de la campagne unifiée](tests/mission-2-unified-20261229/README.md).
 
-## Missions 3 et 4 : slice 3 greybox PC, chantier séparé
+## Archive : Missions 3 et 4 : slice 3 greybox PC, chantier séparé
 
 `LeFleauDuSangNoir-Mission3.html` et `mission-3-45min/`, puis `LeFleauDuSangNoir-Mission4.html` et `mission-4-50min/`, forment deux pages Three.js séparées pour la slice 3 de la bible (« map ouverte, contre et combo »). Mission 3 : trois approches libres, catacombes optionnelles, sanctuaire à trois verrous, Gardien aux Deux Visages, rite du Regard, tutoriel du contre et inscription de sortie. Mission 4 : quatre quartiers libres, égouts et Colosse optionnels, Rovan non tuable, clef et abattoir, Boucher avec six zones de feu actives, rite de la Chair, Combo de Sang et toits vers le palais. Les parcours logiques vont jusqu'aux écrans de fin, mais ce sont des greybox PC réversibles, pas les missions complètes de 45 et 50 minutes. Périmètre, choix de travail et limites : README de [mission 3](mission-3-45min/README.md) et [mission 4](mission-4-50min/README.md).
 
@@ -60,7 +76,7 @@ Aucun vrai navigateur, WebGL, capture GPU, écoute réelle, mesure de performanc
 
 Le [rapport d'audit post-travail](docs/mission-3-4-slice3-audit.md) consigne les 19 contrôles, les preuves, les corrections et les blocages sur le commit audité.
 
-## Contenu
+## Archive : Contenu
 
 - `LeFleauDuSangNoir-Mission3.html` et `mission-3-45min/`, puis `LeFleauDuSangNoir-Mission4.html` et `mission-4-50min/` : slice 3 greybox PC des missions 3 et 4, avec parcours logiques jusqu'aux écrans de fin, correctifs techniques et tests Node partagés, sans validation navigateur ni durée validée.
 - `LeFleauDuSangNoir.html` : point d’entrée unique de la campagne ; l’ancien alias `LeFleauDuSangNoir-Mission1-30min.html` est supprimé.
@@ -75,7 +91,7 @@ Le [rapport d'audit post-travail](docs/mission-3-4-slice3-audit.md) consigne les
 
 L’ancien HTML autonome incorpore ses assets. La candidate Pages charge ses scripts et styles locaux depuis `mission-1-30min/`, sans média distant. Les PNG de `assets/images/Jeu` sont des planches de contrôle et d’aperçu, pas des fichiers à charger séparément. Les quatre planches R2 sont produites à partir des scripts inline extraits de l’ancien HTML, puis rendues logiciellement. Ce ne sont pas des captures de navigateur.
 
-## Statuts à respecter
+## Archive : Statuts à respecter
 
 La bible et l’audit sont les références de design, sous réserve des arbitrages explicites plus récents de Ryan. LeFléauDuSangNoir est le jeu en développement, appelé à être amélioré continuellement. La campagne unifiée enchaîne la mission 1 restaurée et la mission 2 dans le même point d’entrée. Le tutoriel du dash, les murmures et la réflexion finale sont conservés; après le rite, le fondu au noir et le relais direct vers la mission 2 remplacent l’ancienne sortie `#exit-path` selon les arbitrages du 30 décembre. Le code et les simulations ne remplacent ni le vrai navigateur ni le playtest.
 
@@ -89,7 +105,7 @@ Pour le détail des compteurs, de l’erratum assets et des limites de la candid
 
 Aucun fichier `.uproject` ou `.blend` n’a été trouvé dans les sources rassemblées ici. Ce dossier n’est donc pas présenté comme un projet Unreal ou Blender complet. La stack de travail actuelle est Three.js dans Vibe Work.
 
-## Ancienne version autonome : Valmire en sprites 2D
+## Archive : Ancienne version autonome : Valmire en sprites 2D
 
 Cette section historique décrit l’ancienne version autonome autrefois appelée `LeFléauDuSangNoir.html`. Ce nom désigne maintenant le point d’entrée unifié de la campagne ; ne pas appliquer ces anciennes descriptions au build courant. L’ancienne version autonome incorporait Three.js r128 et sa licence MIT et possédait sa propre adaptation impérative du jeu. Les sections suivantes sont conservées comme historique technique, pas comme documentation de la campagne unifiée.
 
@@ -204,12 +220,12 @@ Ta capture contient deux barres verticales absentes des builds examinés. Elle p
 
 Le rendu du prologue, des décors et des personnages, la capture du pointeur, les collisions, la frappe, les Rôdeurs, le HUD, les menus, le sound design et les performances restent à tester par Ryan. Toutes les propositions visuelles R2 attendent ton accord. Cette version ne valide ni la durée cible, ni la sensation de combat, ni la mission canonique complète.
 
-## Organisation retenue
+## Archive : Organisation retenue
 
 La campagne Pages utilise uniquement `LeFleauDuSangNoir.html` à la racine et ses sources dans `mission-1-30min/` et `mission-2-40min/`. L’ancien alias de mission 1 est supprimé et ne doit pas être recréé. `assets/images` ne contient que `Jeu` et `References`. L’ancien dossier de travail local reste historique et n’est pas une source de publication. Les six propositions JPG locales ont été supprimées à ta demande ; leurs références Drive restent dans les index. Le dossier `Mission 1` accueille les dialogues, notes, scénario exact et gameplay de la mission.
 
 Le canvas séparé « Le Fléau du Sang Noir : prologue et mission 1 » existe toujours dans Vibe. Cette réorganisation locale ne l’a pas supprimé ; ne pas le modifier sans demande explicite.
 
-## Audio
+## Archive : Audio
 
 Les WAV du pack sont en PCM 16 bits, stéréo, 44 100 Hz. Le guide `LISEZ_MOI.txt` du pack explique leur usage et leur intégration conseillée. Les fondus, le ducking et le mix final restent à produire et à écouter dans le jeu. Le sound design procédural du HTML Three.js est un ajout temporaire distinct, également à écouter.

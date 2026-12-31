@@ -1,4 +1,13 @@
-## Campagne unifiée courante, priorité sur les sections historiques
+## Règles courantes de travail
+
+- Lire intégralement `docs/GDD.md` sur `main`. Ce GDD est l’unique référence de conception et de design pour le prologue, les six missions, les dialogues, les maps, les PNJ, le combat, les boss, les statistiques, les menus, les contrôles, la sauvegarde, l’audio, la direction artistique, l’implémentation et les tests.
+- Pour une tâche suivante, relire la partie 1 du GDD, la mission concernée et les sections de production et de test correspondantes. Tous les autres documents et toutes les sections archivées de ce fichier sont des archives de traçabilité et ne définissent plus une règle courante concurrente.
+- Inspecter le code, les assets, `docs/da-manifest.json`, `SHA256SUMS.txt` et les rapports techniques réellement concernés pour connaître l’implémentation et exécuter les vérifications. Ils ne définissent pas le canon et ne prouvent pas une validation artistique ou humaine.
+- Travailler exclusivement dans `Super-Ryan-2/LeFleauDuSangNoir`, branche `main`. Relire le HEAD distant, préserver le travail de Ryan, faire la plus petite modification cohérente et publier avec une liste explicite de chemins.
+- Intégrer toute nouvelle décision de Ryan dans `docs/GDD.md` dans le même chantier. La demande explicite la plus récente prime, puis le GDD à jour. Ne pas modifier le canon, un dialogue, une frame, une palette, un asset gelé, l’audio ou l’équilibrage sans arbitrage explicite.
+- Exécuter les tests pertinents sur la candidate exacte, recharger `amelioration-lefleau` et appliquer les 19 contrôles recopiés dans la section IV.9 du GDD. Consigner les preuves et les blocages sans présenter une simulation comme un vrai navigateur, une écoute ou un playtest.
+
+## Archive : Campagne unifiée courante, priorité sur les sections historiques
 
 - Le point d’entrée unique est `LeFleauDuSangNoir.html`. L’ancien alias `LeFleauDuSangNoir-Mission1-30min.html` est supprimé et ne doit pas être recréé. Conserver les 12 scripts classiques dans leur ordre relatif et insérer les 8 scripts de mission 2 après `mission-1-system.js`, avant `menu-prologue-init.js` : contenu, noyau, monde, simulation, assets, audio, runtime, campagne.
 - Les arbitrages de Ryan des 29 et 30 décembre 2026 priment sur les anciennes exceptions ci-dessous. Conserver la poursuite scriptée sans ennemi ajouté, `mill-hide` en plus de la note facultative, `embrace` en plus de `groundSlam`, les murmures et la réflexion finale. Après le boss et le Cœur, le joueur revient à pied par l’arène, le moulin, le chemin et le village jusqu’au puits, sans téléportation directe au puits. Le rite est suivi d’un fondu au noir puis de la mission 2 avec les PV et les fioles courants, sans retour au menu.
@@ -12,7 +21,7 @@
 
 Les sections suivantes conservent l’historique des candidates R2 à R6. Elles ne priment pas sur les règles ci-dessus lorsqu’elles décrivent une ancienne suppression, un ancien retour au menu ou un ancien nombre de contrôles.
 
-## Lecture préalable
+## Archive : Lecture préalable
 
 Pour toute tâche liée à LeFléauDuSangNoir, le jeu en développement dans l’univers de Gallia :
 
@@ -22,7 +31,7 @@ Pour toute tâche liée à LeFléauDuSangNoir, le jeu en développement dans l�
 4. Avant tout travail sur un asset, lis `docs/DA-PIPELINE.md` et `docs/da-manifest.json`.
 5. Inspecte l’état réel du dossier et de chaque fichier concerné avant de proposer ou d’écrire une modification. Le GDD et la bible décrivent le design, pas une preuve que les systèmes existent déjà.
 
-## Priorité des sources
+## Archive : Priorité des sources
 
 - `docs/GDD.md` est le point d’entrée opérationnel et la synthèse des arbitrages validés de la mission 1. Il ne remplace pas le code ni les preuves de test.
 - `docs/bible-canonique.md` et `docs/audit-synchronisation.md` forment la référence narrative et l’historique de design, sous réserve des arbitrages explicites plus récents de Ryan et de la section courante ci-dessus.
@@ -33,7 +42,7 @@ Pour toute tâche liée à LeFléauDuSangNoir, le jeu en développement dans l�
 - `assets/images/Jeu` contient les cinq planches PNG du jeu, pas des sources de canon ; consulter `docs/index-references-DA.md` pour leurs statuts. Les anciennes copies JPG des propositions 16 bits ont été supprimées, leurs liens Drive restent documentés.
 - Les anciens documents texte Drive n’ont pas été importés et ne doivent pas être réintroduits comme source de canon.
 
-## Règles de travail historiques R2 à R6
+## Archive : Règles de travail historiques R2 à R6
 
 - Le joueur incarne le Porteur, jamais Sir Lucian. Les deux personnages restent distincts.
 - Ne pas ajouter de FPS, de tir, d’arme à feu ou de narration vocale à cette version.
@@ -68,7 +77,7 @@ Pour toute tâche liée à LeFléauDuSangNoir, le jeu en développement dans l�
 - Conserver un vrai extérieur pour le chemin du moulin avec les sprites R2, et n’ajouter aucune lecture, attente ou répétition obligatoire pour remplir la durée de 30 minutes.
 - Ne pas demander de playtest humain tant que le harnais local d’assets reste en échec sans arbitrage. Après correction et rejeu, limiter la passe aux six points PC du guide et au point tactile mobile. Ne pas étendre au village/refuge complet, à une sortie, à un mini-tutoriel ou à toute la mission.
 
-## Jeu en développement et validation, historique R3
+## Archive : Jeu en développement et validation, historique R3
 
 Les six commits runtime de cette passe sont :
 - [`b911919`](https://github.com/Super-Ryan-2/LeFleauDuSangNoir/commit/b911919f08022e3c3ec0356276efe9cfa362b5ff) (30/6, 3 fichiers) : Corrige le sol du moulin et la saisie des PV.
